@@ -8,6 +8,7 @@ import { mona, instrument, jetbrains } from "../fonts";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { Analytics } from "@/components/site/analytics";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -48,6 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
           <Footer />
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

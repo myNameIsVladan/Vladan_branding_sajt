@@ -33,6 +33,18 @@ proba.vladandjurovic.me {
 	header X-Robots-Tag "noindex, nofollow"
 }
 
+# Umami (analitika). Traži DNS zapis: A  analitika  →  89.116.139.39.
+analitika.vladandjurovic.me {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy umami:3000
+}
+
 # Lansiranje: otkomentarisati tek kad Caddy radi na portu 80, pa onda usmjeriti DNS (pravilo iz CLAUDE.md).
 #
 # vladandjurovic.me {

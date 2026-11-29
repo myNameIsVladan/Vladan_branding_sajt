@@ -1,0 +1,58 @@
+# Umami (analitika bez kolačića) na istom serveru kao sajt i Hermes.
+# Na serveru: /opt/vladan-sajt/server/umami. Tajne su u .env pored ovog fajla (samo na serveru, ne commituje se):
+#   APP_SECRET, TWO_FACTOR_ENCRYPTION_KEY, POSTGRES_PASSWORD  (svaki: openssl rand -hex 32)
+# Javno je dostupan samo kroz zajednički Caddy: https://analitika.vladandjurovic.me
+
+name: umami
+
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:latest
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?Upiši APP_SECRET u .env}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?Upiši TWO_FACTOR_ENCRYPTION_KEY u .env}
+      # Neutralna imena, da ih blokeri reklama rjeđe zaustave
+      TRACKER_SCRIPT_NAME: s.js
+      COLLECT_API_ENDPOINT: /api/s
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - web
+      - interna
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Upiši POSTGRES_PASSWORD u .env}
+    volumes:
+      - baza:/var/lib/postgresql/data # podaci analitike: ne brisati
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - interna
+
+networks:
+  # Caddy dolazi do Umamija preko mreže „web“; baza je samo na internoj mreži
+  web:
+    name: web
+    external: true
+  interna:
+
+volumes:
+  baza:

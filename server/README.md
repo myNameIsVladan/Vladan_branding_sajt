@@ -46,6 +46,17 @@ internet ─► Caddy (80/443)
 **Rizik:** Hostinger upravlja Hermes compose fajlovima. Ako pri njihovom ažuriranju vrate `80:9119` ili prepišu override,
 Hermes i Caddy će se sudariti na portu 80. Poslije svakog ažuriranja Hermesa provjeriti `docker ps`.
 
+## Umami (analitika)
+
+- `server/umami/docker-compose.yml` → `/opt/vladan-sajt/server/umami`. Kontejneri `umami-umami-1` i `umami-db-1`,
+  bez javnih portova. Baza je samo na internoj mreži, a Umami na mreži `web` (do njega dolazi Caddy).
+- Tajne su u `/opt/vladan-sajt/server/umami/.env` (napravljene na serveru sa `openssl rand -hex 32`, nikad u chatu ni repou).
+- Skripta se zove `s.js`, a podaci idu na `/api/s` (neutralna imena, da ih blokeri rjeđe zaustave).
+- Adresa: `https://analitika.vladandjurovic.me` (DNS zapis `A analitika`, blok u Caddyfile-u).
+- Prva prijava: `admin` / `umami`. Lozinku Vladan mijenja odmah, pa se u Umamiju dodaje sajt `vladandjurovic.me`,
+  a njegov Website ID ide u `sajt/lib/site.ts` (`ANALYTICS.websiteId`). Dok je ID prazan, sajt ne učitava skriptu.
+- Lozinka je promijenjena i sajt je dodat 29. 11. 2026 (Website ID `fb5cdfea-…`), pa je privremeno IP ograničenje skinuto.
+
 ## Nova verzija sajta
 
 Na računaru, iz korijena repoa (Git Bash):
