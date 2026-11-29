@@ -12,7 +12,8 @@ VERZIJA="$(git rev-parse --short HEAD)"
 git archive --format=tar HEAD sajt server | ssh "$SERVER" "
   set -e
   cd /opt/vladan-sajt
-  rm -rf sajt server
+  # sajt/ se mijenja cijeli; server/ se samo prepisuje, da ostanu tajne (npr. server/umami/.env)
+  rm -rf sajt
   tar -x
   echo $VERZIJA > VERZIJA
   cd server
