@@ -1,0 +1,82 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, Measure, NextWork } from "@/components/study/study";
+
+{/* Dizajn: dizajn/studija-luka-glavcic.html. Snimci su sa pregledne verzije redizajna. ❓ Kad redizajn bude objavljen,
+    link ide na lukaglavcic.com i dodaje se poređenje sa prvom verzijom. „Rezultati“ sa Lukinog sajta se ne prikazuju. */}
+
+export const meta = {
+  title: "Luka Glavčić · studija slučaja · Vladan Đurović",
+  description: "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",
+};
+
+<Hero
+  kicker="Rad 02 · Online trener"
+  title={<>Luka <em className="s">Glavčić</em></>}
+  lead="Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave."
+  meta={[{ label: "Uloga", value: "Dizajn · Kod · Tekst" }, { label: "Godina", value: "2026" }, { label: "Status", value: "Redizajn u izradi" }]}
+  link={{ href: "https://preview.luka-glavcic.pages.dev/", label: "Pogledajte sajt" }}
+/>
+
+<Visual>
+  <Browser url="preview.luka-glavcic.pages.dev/#kako-radi" video="/images/studije/lk-kako.mp4" poster="/images/studije/lk-kako-poster.jpg" alt="Telefon na sajtu prati korake mentorstva" />
+  <Caption items={["Telefon prati korake: prijava, plan, video vježbe i check-in", "Snimak sa pregledne verzije redizajna"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Online trener se bira <em className="s">povjerenjem.</em> Klijenti su Luki stizali preko Instagrama i poruka, pa je svaki novi razgovor počinjao isto: ko je on, kako mentorstvo radi i koliko košta.
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Četiri odluke koje odgovaraju <em className="s">prije pitanja.</em></>}
+  items={[
+    { title: "Obećanje sa rokom", text: "„Jače tijelo za 12 sedmica“: naslov odmah kaže šta posjetilac dobija i za koliko vremena." },
+    { title: "Mentorstvo korak po korak", text: "Četiri koraka, od prijave do prvog check-ina, a telefon pored njih pokazuje kako svaki izgleda." },
+    { title: "Javna cijena", text: "Tri paketa sa cijenom po mjesecu i uštedom. Pitanje „koliko košta“ je odgovoreno prije poruke." },
+    { title: "Upitnik koji preporuči paket", text: "Četiri pitanja o cilju, iskustvu i treninzima, a na kraju preporuka paketa i prijava." },
+  ]}
+/>
+
+<Show label="Prikaz" title={<>Prijava koja <em className="s">preporuči</em> paket.</>}>
+  <ShowGrid>
+    <div>
+      <Browser url="preview.luka-glavcic.pages.dev/#prijava" video="/images/studije/lk-prijava.mp4" poster="/images/studije/lk-prijava-poster.jpg" alt="Upitnik u četiri pitanja preporučuje paket" />
+      <Caption items={["Četiri pitanja, pa preporuka paketa sa cijenom", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{ src: "/images/studije/lk-tel-hero.jpg", alt: "Lukin sajt na telefonu: početak" }, { src: "/images/studije/lk-tel-paketi.jpg", alt: "Lukin sajt na telefonu: paketi" }]}
+      caption={["Na telefonu je prijava uvijek pri dnu ekrana", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/lk-ukratko.jpg", alt: "Sve o mentorstvu u jednoj tabeli", title: "Sve na jednom mjestu", text: "Šta dobijaš, gdje treniraš, za koga je, cijena i početak." },
+      { image: "/images/studije/lk-za-koga.jpg", alt: "Za koga je mentorstvo, a za koga nije", title: "Za koga je, a za koga nije", text: "Iskreno, prije prijave: ko će dobiti rezultat, a ko ne." },
+      { image: "/images/studije/lk-paketi.jpg", alt: "Tri paketa sa javnom cijenom", title: "Cijena je javna", text: "Tri paketa, a preporučeni je naglašen." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Šta bi automatizacija <em className="s">dodala.</em></>}
+  steps={[
+    { when: "01 · Upitnik", title: "Odgovori i paket", text: "Posjetilac završi upitnik i dobije preporuku paketa." },
+    { when: "02 · Odmah", title: "Luka zna sve unaprijed", text: "Stiže mu poruka sa ciljem, iskustvom i paketom, prije prvog razgovora." },
+    { when: "03 · Odmah", title: "Potvrda i recepti", text: "Klijent dobija potvrdu prijave i e-knjigu recepata." },
+    { when: "04 · Svake sedmice", title: "Podsjetnik za check-in", text: "Klijent dobija podsjetnik, a Luka pregled ko je poslao napredak." },
+  ]}
+  note="Ovo je predlog nadogradnje. Na sajtu prijava sada otvara razgovor na Instagramu."
+/>
+
+<Measure
+  label="Šta se mjeri"
+  title={<>Rezultat se mjeri, <em className="s">ne izmišlja.</em></>}
+  items={[
+    { title: "Prijave sa sajta", text: "Koliko prijava stiže preko sajta, a koliko preko Instagrama." },
+    { title: "Upitnik do kraja", text: "Koliko ljudi završi upitnik i koji paket dobije." },
+    { title: "Manje istih pitanja", text: "Koliko pitanja o cijeni i načinu rada sajt odgovori unaprijed." },
+  ]}
+  note="Redizajn je u izradi. Kad bude objavljen, ovdje dolazi poređenje sa prvom verzijom sajta. Sekcija sa rezultatima klijenata na Lukinom sajtu čeka stvarne transformacije, uz pisani pristanak klijenata."
+/>
+
+<NextWork href="/hermes" label="Sljedeći rad · Rad 03" title={<>Hermes · <em className="s">moj AI tim</em></>} image="/images/hm-dash-pregled.jpg" />

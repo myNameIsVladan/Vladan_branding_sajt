@@ -1,8 +1,8 @@
-// Navigacija sajta. Linkovi ka sekcijama početne idu na sidra; /hermes i /radovi/* dolaze u fazi 6.
+// Navigacija sajta. Linkovi ka sekcijama početne idu na sidra, a Hermes ima svoju stranicu.
 export const NAV = [
   { key: "usluge", href: "/#usluge" },
   { key: "radovi", href: "/#radovi" },
-  { key: "hermes", href: "/#hermes" },
+  { key: "hermes", href: "/hermes" },
   { key: "oMeni", href: "/#o-meni" },
   { key: "kontakt", href: "/#kontakt" },
 ] as const;
@@ -31,13 +31,12 @@ export const ANALYTICS = {
 export const CHAT_ENABLED = false;
 
 // Radovi (S.06), istim redom kao tekstovi u messages/*.json. Dugme se prikazuje tek kad rad ima link, da ništa ne vodi na 404.
-// ❓ Studije i /hermes dolaze u fazi 6: tada dodati npr. { href: "/radovi/stara-varos", label: "study" } i { href: "/hermes", label: "hermes" }.
 // ❓ Od Vladana: adrese demo verzija i GitHub koda za Generator faktura i Mojito, npr. { href: "https://…", label: "demo", external: true }.
 export type WorkLink = { href: string; label: "study" | "hermes" | "demo" | "code"; external?: boolean };
 export const WORKS: { image: string; links: WorkLink[] }[] = [
-  { image: "/images/rad-stara-varos.jpg", links: [] },
-  { image: "/images/rad-luka.jpg", links: [] },
-  { image: "/images/hm-dash-pregled.jpg", links: [] },
+  { image: "/images/rad-stara-varos.jpg", links: [{ href: "/radovi/stara-varos", label: "study" }] },
+  { image: "/images/rad-luka.jpg", links: [{ href: "/radovi/fitness-coaching", label: "study" }] },
+  { image: "/images/hm-dash-pregled.jpg", links: [{ href: "/hermes", label: "hermes" }] },
   { image: "/images/rad-generator.jpg", links: [] },
   { image: "/images/rad-mojito.jpg", links: [] },
 ];

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { AboutVideo } from "./about-video";
+import { LazyVideo } from "@/components/lazy-video";
 import "./about.css";
 
 /*
@@ -33,7 +33,7 @@ export function About() {
               {i === TEMP && <span className="temp">{t("temp")}</span>}
               <div className="im">
                 {i === VIDEO ? (
-                  <AboutVideo src="/images/kolaz-karnak-video.mp4" poster={SRC[i]} label={p.alt} />
+                  <LazyVideo src="/images/kolaz-karnak-video.mp4" poster={SRC[i]} label={p.alt} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={SRC[i]} alt={p.alt} loading="lazy" decoding="async" />

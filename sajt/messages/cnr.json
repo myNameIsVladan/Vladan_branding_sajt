@@ -643,5 +643,13 @@
         "subject": "Poziv od 30 minuta"
       }
     }
+  },
+  "Study": {
+    "ctaLabel": "Vaš posao je sljedeći",
+    "ctaA": "Šta vama",
+    "ctaEm": "oduzima",
+    "ctaB": "vrijeme?",
+    "ctaInquiry": "Pošaljite upit →",
+    "ctaCall": "Zakažite razgovor"
   }
 }

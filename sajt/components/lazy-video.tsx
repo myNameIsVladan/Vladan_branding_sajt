@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-/** Video u kolažu: učitava se tek kad se sekcija približi i vrti se samo dok je u ekranu. Uz „smanji pokrete“ ostaje poster. */
-export function AboutVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+/** Video koji se učitava tek kad mu se približiš i vrti se samo dok je u ekranu. Uz „smanji pokrete“ ostaje poster. */
+export function LazyVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;

@@ -1,0 +1,80 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, Measure, NextWork } from "@/components/study/study";
+
+{/* Tekst: tekstovi/studije-slucaja.md. Snimci i video su sa živog sajta. Bez izmišljenih rezultata i izjava. */}
+
+export const meta = {
+  title: "Stara Varoš · studija slučaja · Vladan Đurović",
+  description: "Deset stanova u jednoj zgradi: sajt na kojem kupac sam izabere stan i odmah pošalje upit baš za njega.",
+};
+
+<Hero
+  kicker="Rad 01 · Stambena zgrada · Nikšić"
+  title={<>Stara <em className="s">Varoš</em></>}
+  lead="Deset stanova u jednoj zgradi: sajt na kojem kupac sam izabere stan i odmah pošalje upit baš za njega."
+  meta={[{ label: "Uloga", value: "Dizajn · Kod · Tekst · Dva jezika" }, { label: "Godina", value: "2026" }]}
+  link={{ href: "https://stara-varos-website.vercel.app", label: "Pogledajte sajt" }}
+/>
+
+<Visual>
+  <Browser url="stara-varos-website.vercel.app" video="/images/studije/sv-zgrada.mp4" poster="/images/studije/sv-zgrada-poster.jpg" alt="Skrol kroz otkrivanje zgrade na sajtu Stara Varoš" />
+  <Caption items={["Skrol otkriva zgradu, a zatim 3D model koji kupac okreće", "Snimak sa živog sajta"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Kad se prodaje deset stanova u istoj zgradi, kupac ima jedno pitanje: <em className="s">koji je stan za mene?</em> Spisak stanova i jedan broj telefona taj posao prebacuju na prodajni tim: isti planovi, iste cijene i ista pitanja, iznova.
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Četiri odluke koje kupca vode <em className="s">do upita.</em></>}
+  items={[
+    { title: "Zgrada kao meni", text: "Kupac prelazi mišem preko zgrade, a stan iza svake lođe se otvara. Izbor stana je interakcija, a ne tabela." },
+    { title: "Sve o stanu na jednom mjestu", text: "Površina, balkon, orijentacija, pogled i cijena su na kartici stana, bez preuzimanja PDF-a." },
+    { title: "Upit vezan za konkretan stan", text: "Forma već zna koji stan kupca zanima, pa prodajni tim odmah zna o čemu se razgovara." },
+    { title: "Dva jezika", text: "Crnogorski i engleski, za kupce iz dijaspore i strance." },
+  ]}
+/>
+
+<Show label="Prikaz" title={<>Izbor stana <em className="s">prelaskom</em> preko zgrade.</>}>
+  <ShowGrid>
+    <div>
+      <Browser url="stara-varos-website.vercel.app/#residences" video="/images/studije/sv-izbor.mp4" poster="/images/studije/sv-izbor-poster.jpg" alt="Prelazak mišem preko lođa otvara karticu stana" />
+      <Caption items={["Prelazak preko lođe otvara karticu stana", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{ src: "/images/studije/sv-tel-hero.jpg", alt: "Stara Varoš na telefonu: početak" }, { src: "/images/studije/sv-tel-res.jpg", alt: "Stara Varoš na telefonu: izbor stana" }]}
+      caption={["Na telefonu se stan bira dodirom", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/sv-3d.jpg", alt: "3D model zgrade", title: "3D model zgrade", text: "Kupac okreće zgradu i vidi je sa svih strana." },
+      { image: "/images/studije/sv-dostupnost.jpg", alt: "Pregled dostupnih stanova", title: "Dostupnost na jednom mjestu", text: "Svi stanovi sa površinom, spratom i cijenom." },
+      { image: "/images/studije/sv-forma.jpg", alt: "Forma za upit sa izabranim stanom", title: "Forma već zna stan", text: "„Pitajte za ovaj stan“ upisuje stan 4.02 u formu." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Šta bi automatizacija <em className="s">dodala.</em></>}
+  steps={[
+    { when: "01 · Upit", title: "Upit za stan 4.02", text: "Kupac pošalje formu sa izabranim stanom." },
+    { when: "02 · Odmah", title: "Planovi stižu kupcu", text: "Kupac odmah dobija planove i cjenovnik baš za taj stan." },
+    { when: "03 · Odmah", title: "Poruka prodaji", text: "Prodajni tim dobija poruku sa imenom kupca i stanom." },
+    { when: "04 · Termin", title: "Razgledanje u kalendaru", text: "Kupac sam izabere termin za razgledanje." },
+  ]}
+  note="Ovo je predlog nadogradnje i ne radi na postojećem sajtu."
+/>
+
+<Measure
+  label="Šta se mjeri"
+  title={<>Rezultat se mjeri, <em className="s">ne izmišlja.</em></>}
+  items={[
+    { title: "Upiti po stanu", text: "Koji stan dobija najviše upita." },
+    { title: "Najgledaniji stanovi", text: "Koje lođe kupci najčešće otvaraju." },
+    { title: "Od upita do razgledanja", text: "Koliko upita postane razgledanje." },
+  ]}
+/>
+
+<NextWork slug="fitness-coaching" label="Sljedeći rad · Rad 02" title={<>Luka Glavčić · <em className="s">online trener</em></>} image="/images/rad-luka.jpg" />

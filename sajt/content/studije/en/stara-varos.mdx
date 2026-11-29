@@ -1,0 +1,80 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, Measure, NextWork } from "@/components/study/study";
+
+{/* Working translation until phase 9. Screens and videos are from the live site. No invented results or quotes. */}
+
+export const meta = {
+  title: "Stara Varoš · case study · Vladan Đurović",
+  description: "Ten apartments in one building: a site where buyers pick an apartment and send an inquiry about that exact one.",
+};
+
+<Hero
+  kicker="Work 01 · Residential building · Nikšić"
+  title={<>Stara <em className="s">Varoš</em></>}
+  lead="Ten apartments in one building: a site where buyers pick an apartment and send an inquiry about that exact one."
+  meta={[{ label: "Role", value: "Design · Code · Copy · Two languages" }, { label: "Year", value: "2026" }]}
+  link={{ href: "https://stara-varos-website.vercel.app", label: "View the site" }}
+/>
+
+<Visual>
+  <Browser url="stara-varos-website.vercel.app" video="/images/studije/sv-zgrada.mp4" poster="/images/studije/sv-zgrada-poster.jpg" alt="Scrolling reveals the building on the Stara Varoš site" />
+  <Caption items={["Scrolling reveals the building, then a 3D model the buyer can rotate", "Recorded on the live site"]} />
+</Visual>
+
+<Situation label="Starting point">
+  When you're selling ten apartments in the same building, a buyer has one question: <em className="s">which apartment is for me?</em> A list of apartments and one phone number push that work onto the sales team: the same floor plans, the same prices and the same questions, again and again.
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>Four decisions that lead the buyer <em className="s">to an inquiry.</em></>}
+  items={[
+    { title: "The building as the menu", text: "The buyer moves the cursor over the building and the apartment behind each loggia opens. Choosing an apartment is an interaction, not a table." },
+    { title: "Everything about an apartment in one place", text: "Area, balcony, orientation, view and price are on the apartment card, with no PDF to download." },
+    { title: "An inquiry tied to one apartment", text: "The form already knows which apartment the buyer is interested in, so sales know what the conversation is about." },
+    { title: "Two languages", text: "Montenegrin and English, for buyers from the diaspora and abroad." },
+  ]}
+/>
+
+<Show label="Screens" title={<>Pick an apartment by <em className="s">hovering</em> over the building.</>}>
+  <ShowGrid>
+    <div>
+      <Browser url="stara-varos-website.vercel.app/#residences" video="/images/studije/sv-izbor.mp4" poster="/images/studije/sv-izbor-poster.jpg" alt="Hovering over a loggia opens the apartment card" />
+      <Caption items={["Hovering over a loggia opens the apartment card", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{ src: "/images/studije/sv-tel-hero.jpg", alt: "Stara Varoš on a phone: start" }, { src: "/images/studije/sv-tel-res.jpg", alt: "Stara Varoš on a phone: choosing an apartment" }]}
+      caption={["On a phone you tap to choose", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/sv-3d.jpg", alt: "3D model of the building", title: "3D building model", text: "The buyer rotates the building and sees it from every side." },
+      { image: "/images/studije/sv-dostupnost.jpg", alt: "Overview of available apartments", title: "Availability in one place", text: "All apartments with area, floor and price." },
+      { image: "/images/studije/sv-forma.jpg", alt: "Inquiry form with the chosen apartment", title: "The form knows the apartment", text: "“Ask about this apartment” fills apartment 4.02 into the form." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>What automation <em className="s">would add.</em></>}
+  steps={[
+    { when: "01 · Inquiry", title: "Inquiry for apartment 4.02", text: "The buyer sends the form with the chosen apartment." },
+    { when: "02 · Instantly", title: "Plans reach the buyer", text: "The buyer immediately gets floor plans and prices for that exact apartment." },
+    { when: "03 · Instantly", title: "Message to sales", text: "The sales team gets a message with the buyer's name and apartment." },
+    { when: "04 · Booking", title: "A viewing in the calendar", text: "The buyer picks a time for a viewing." },
+  ]}
+  note="This is a suggested upgrade and doesn't run on the current site."
+/>
+
+<Measure
+  label="What gets measured"
+  title={<>Results are measured, <em className="s">not invented.</em></>}
+  items={[
+    { title: "Inquiries per apartment", text: "Which apartment gets the most inquiries." },
+    { title: "Most viewed apartments", text: "Which loggias buyers open most often." },
+    { title: "From inquiry to viewing", text: "How many inquiries become viewings." },
+  ]}
+/>
+
+<NextWork slug="fitness-coaching" label="Next work · Work 02" title={<>Luka Glavčić · <em className="s">online coach</em></>} image="/images/rad-luka.jpg" />

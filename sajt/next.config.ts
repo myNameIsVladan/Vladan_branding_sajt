@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   // Za Docker: build pravi .next/standalone sa server.js i samo potrebnim paketima (server/README.md)
@@ -19,4 +20,6 @@ const nextConfig: NextConfig = {
 };
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
-export default withNextIntl(nextConfig);
+// MDX: tekstovi studija slučaja (content/studije/<jezik>/<studija>.mdx)
+const withMDX = createMDX();
+export default withNextIntl(withMDX(nextConfig));

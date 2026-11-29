@@ -1,0 +1,81 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, Measure, NextWork } from "@/components/study/study";
+
+{/* Working translation until phase 9. Screens are from the redesign preview. */}
+
+export const meta = {
+  title: "Luka Glavčić · case study · Vladan Đurović",
+  description: "Online coaching for training and nutrition: a site that explains how it works, shows the price and leads visitors to apply.",
+};
+
+<Hero
+  kicker="Work 02 · Online coach"
+  title={<>Luka <em className="s">Glavčić</em></>}
+  lead="Online coaching for training and nutrition: a site that explains how it works, shows the price and leads visitors to apply."
+  meta={[{ label: "Role", value: "Design · Code · Copy" }, { label: "Year", value: "2026" }, { label: "Status", value: "Redesign in progress" }]}
+  link={{ href: "https://preview.luka-glavcic.pages.dev/", label: "View the site" }}
+/>
+
+<Visual>
+  <Browser url="preview.luka-glavcic.pages.dev/#kako-radi" video="/images/studije/lk-kako.mp4" poster="/images/studije/lk-kako-poster.jpg" alt="A phone on the site follows the coaching steps" />
+  <Caption items={["The phone follows the steps: apply, plan, video exercises and check-in", "Recorded on the redesign preview"]} />
+</Visual>
+
+<Situation label="Starting point">
+  People choose an online coach based on <em className="s">trust.</em> Clients reached Luka through Instagram and messages, so every new conversation started the same way: who he is, how coaching works and what it costs.
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>Four decisions that answer <em className="s">before the question.</em></>}
+  items={[
+    { title: "A promise with a deadline", text: "“A stronger body in 12 weeks”: the headline says right away what the visitor gets and how long it takes." },
+    { title: "Coaching step by step", text: "Four steps, from applying to the first check-in, with a phone next to them showing what each one looks like." },
+    { title: "Public pricing", text: "Three packages with a monthly price and savings. “How much is it” is answered before the message." },
+    { title: "A quiz that recommends a package", text: "Four questions about goals, experience and training, then a recommended package and application." },
+  ]}
+/>
+
+<Show label="Screens" title={<>An application that <em className="s">recommends</em> a package.</>}>
+  <ShowGrid>
+    <div>
+      <Browser url="preview.luka-glavcic.pages.dev/#prijava" video="/images/studije/lk-prijava.mp4" poster="/images/studije/lk-prijava-poster.jpg" alt="A four-question quiz recommends a package" />
+      <Caption items={["Four questions, then a recommended package with its price", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{ src: "/images/studije/lk-tel-hero.jpg", alt: "Luka's site on a phone: start" }, { src: "/images/studije/lk-tel-paketi.jpg", alt: "Luka's site on a phone: packages" }]}
+      caption={["On a phone, applying is always at the bottom of the screen", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/lk-ukratko.jpg", alt: "Everything about coaching in one table", title: "Everything in one place", text: "What you get, where you train, who it's for, price and start." },
+      { image: "/images/studije/lk-za-koga.jpg", alt: "Who coaching is for and who it isn't", title: "Who it's for and who it isn't", text: "Honestly, before applying: who will get results and who won't." },
+      { image: "/images/studije/lk-paketi.jpg", alt: "Three packages with public pricing", title: "The price is public", text: "Three packages, with the recommended one highlighted." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>What automation <em className="s">would add.</em></>}
+  steps={[
+    { when: "01 · Quiz", title: "Answers and package", text: "The visitor finishes the quiz and gets a recommended package." },
+    { when: "02 · Instantly", title: "Luka knows everything upfront", text: "He gets a message with the goal, experience and package before the first conversation." },
+    { when: "03 · Instantly", title: "Confirmation and recipes", text: "The client gets a confirmation and a recipe e-book." },
+    { when: "04 · Every week", title: "Check-in reminder", text: "The client gets a reminder, and Luka sees who has sent progress." },
+  ]}
+  note="This is a suggested upgrade. For now, applying on the site opens an Instagram conversation."
+/>
+
+<Measure
+  label="What gets measured"
+  title={<>Results are measured, <em className="s">not invented.</em></>}
+  items={[
+    { title: "Applications from the site", text: "How many applications come through the site and how many through Instagram." },
+    { title: "Finished quizzes", text: "How many people finish the quiz and which package they get." },
+    { title: "Fewer repeat questions", text: "How many questions about price and process the site answers upfront." },
+  ]}
+  note="The redesign is in progress. Once it's live, a comparison with the first version will go here. The client results section on Luka's site is waiting for real transformations, with clients' written consent."
+/>
+
+<NextWork href="/hermes" label="Next work · Work 03" title={<>Hermes · <em className="s">my AI team</em></>} image="/images/hm-dash-pregled.jpg" />

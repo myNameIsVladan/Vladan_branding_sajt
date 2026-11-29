@@ -643,5 +643,13 @@
         "subject": "30-minute call"
       }
     }
+  },
+  "Study": {
+    "ctaLabel": "Your business is next",
+    "ctaA": "What's",
+    "ctaEm": "eating",
+    "ctaB": "your time?",
+    "ctaInquiry": "Send an inquiry →",
+    "ctaCall": "Book a call"
   }
 }

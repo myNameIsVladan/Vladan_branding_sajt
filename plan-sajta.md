@@ -405,7 +405,7 @@ Početna je odobrena 28. 11. 2026.
 | Selidba Hermesa na Hostinger VPS (sa Hetznera, ako tamo radi) + Umami na istom serveru | V+C |
 | **Pregled** | V |
 
-### Faza 5 · Početna stranica · U TOKU (od 29. 11. 2026)
+### Faza 5 · Početna stranica · ZAVRŠENA 29. 11. 2026
 
 - **Urađeno 29. 11. 2026:** S.00 Hero (odobren, sa optimizacijom za Firefox i sočivom koje se samo kreće na telefonu/tabletu), S.01 Problem i S.02 Kako razmišljam. Na Vladanov zahtjev S.01 i S.02 već imaju animacije na skrol iz plana animacija; ostale sekcije se rade po fazama (animacije u fazi 10). S.03 Šta dobijate i S.04 Kako to izgleda su u kodu (bez animacija; kačenje i crtanje linije u fazi 10). Pominjanje chata u S.03 i S.04 je sakriveno dok chat ne postoji (faza 8, CHAT_ENABLED). S.05–S.11 su takođe u kodu, pa su sve sekcije početne prenesene; Vladan ih je pregledao i odobrio 29. 11. 2026, i objavljene su na proba adresi. Do kasnijih faza: radovi su bez dugmadi dok nema linkova (WORKS), upitnik na kraju nudi slanje mejlom (faza 7), nema kalendara dok nema Cal.com (CALL_URL), a chat se ne pominje.
 | Posao | Ko |
@@ -413,7 +413,9 @@ Početna je odobrena 28. 11. 2026.
 | Sekcije S.00 do S.11, prvo bez animacija | C |
 | **Pregled** poslije hero-a i poslije svake 2–3 sekcije | V |
 
-### Faza 6 · Studije slučaja i /hermes
+### Faza 6 · Studije slučaja i /hermes · ZAVRŠENA 29. 11. 2026
+
+- **Urađeno:** šablon studije (`sajt/components/study/`, tekstovi u `sajt/content/studije/<jezik>/*.mdx`, spisak u `lib/studies.ts`) i **Stara Varoš** (`/radovi/stara-varos`, CG + EN), čeka pregled. Popravljen je `proxy.ts` iz faze 4: matcher je imao jednu kosu crtu, pa rutiranje jezika nije radilo ni za jednu putanju osim početne. Stara Varoš je odobrena 29. 11. 2026. Urađeni su i **Fitness Coaching** (`/radovi/fitness-coaching`) i **/hermes** (tekst u `sajt/content/hermes/`); Vladan ih je odobrio i objavljene su na proba adresi. Kartice radova, S.07 i meni vode na njih.
 | Posao | Ko |
 |---|---|
 | Šablon + Stara Varoš, Fitness Coaching, /hermes | C |

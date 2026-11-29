@@ -1,0 +1,98 @@
+/* Studija slučaja (dizajn/studija-stara-varos.html). Sve je pod .study, da se imena ne sudaraju sa menijem i početnom. */
+.study { padding-top: var(--hdr-h); }
+.study .cs-hero { padding: 90px 0 56px; }
+.study .cs-hero h1 { margin-top: 22px; font-weight: 850; font-stretch: 110%; font-size: clamp(64px, 11vw, 176px); line-height: 0.9; letter-spacing: -0.045em; }
+.study .cs-hero h1 em.s { letter-spacing: -0.02em; }
+.study .cs-hero .lead { margin-top: 30px; font-size: clamp(20px, 1.8vw, 26px); max-width: 760px; line-height: 1.4; color: var(--ink-2); }
+.study .cs-meta { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); }
+.study .cs-meta b { display: block; font: 500 11px var(--font-mono); letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.study .cs-meta span { font-size: 16px; font-weight: 600; }
+.study .cs-meta .btn { margin-left: auto; }
+
+/* okvir pretraživača i telefona */
+.study .browser { border-radius: 18px; overflow: hidden; background: #141414; border: 1px solid var(--line); box-shadow: 0 40px 90px -40px rgba(20, 20, 20, 0.45); }
+.study .browser .bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1e211a; }
+.study .browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3e33; }
+.study .browser .bar .url { margin: 0 auto; font: 500 12px var(--font-mono); color: #a3a698; background: #141414; padding: 5px 18px; border-radius: 999px; letter-spacing: 0.02em; }
+.study .browser video, .study .browser img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #141414; }
+.study .cap { margin-top: 14px; display: flex; justify-content: space-between; gap: 16px; }
+.study .cs-visual { padding: 0 0 40px; }
+
+.study .cs-block { padding: 110px 0; }
+.study .cs-block.flush-top { padding-top: 0; }
+.study .cs-block.show { padding-top: 90px; }
+.study .two { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start; }
+.study .two .big { font-weight: 650; font-stretch: 103%; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.32; letter-spacing: -0.02em; }
+.study .two .big em.s { font-weight: 400; }
+
+.study .decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 48px 0 0; padding: 0; list-style: none; }
+.study .dec { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; min-height: 230px; display: flex; flex-direction: column; align-items: flex-start; }
+.study .dec .n { font: 850 14px var(--font-mono); letter-spacing: 0.06em; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: #141414; }
+.study .dec h3 { margin-top: 22px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.study .dec p { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
+
+.study .show-grid { display: grid; grid-template-columns: 8fr 4fr; gap: 22px; align-items: start; margin-top: 40px; }
+.study .show-grid > div { min-width: 0; }
+.study .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.study .ph { border-radius: 30px; border: 7px solid #141414; overflow: hidden; background: #141414; box-shadow: 0 30px 60px -30px rgba(20, 20, 20, 0.5); }
+.study .ph img { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.study .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+.study .detail { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.study .detail img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.study .detail .t { padding: 16px 18px 18px; }
+.study .detail b { display: block; font-size: 17px; font-weight: 700; }
+.study .detail span { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+/* tamni blok u obje teme */
+.study .dark-block { background-color: var(--dark); color: var(--on-dark); background-image: linear-gradient(to right, rgba(243, 241, 235, 0.05) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.study .dark-block .lbl { color: var(--on-dark-muted); }
+.study .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 52px 0 0; padding: 0; list-style: none; }
+.study .flow .st { background: var(--dark-2); border: 1px solid var(--dline); border-radius: 16px; padding: 22px; min-height: 190px; position: relative; }
+.study .flow .st:not(:last-child)::after { content: "→"; position: absolute; right: -7px; top: 50%; transform: translate(50%, -50%); z-index: 1; width: 28px; height: 28px; border-radius: 50%; background: var(--lime); color: #141414; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.study .flow .st .lbl { color: var(--lime); }
+.study .flow .st h3 { margin-top: 12px; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.study .flow .st p { margin-top: 8px; font-size: 15px; color: var(--on-dark-muted); }
+.study .flow-note { margin-top: 26px; font: 500 12px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-muted); }
+
+.study .measure { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px; border-top: 1px solid var(--line); }
+.study .measure > div { padding: 26px 26px 26px 0; }
+.study .measure > div + div { padding-left: 26px; border-left: 1px solid var(--line); }
+.study .measure b { display: block; font-size: 22px; font-weight: 750; letter-spacing: -0.015em; line-height: 1.25; }
+.study .measure span { display: block; margin-top: 8px; color: var(--muted); font-size: 16px; }
+.study .measure-note { margin-top: 22px; color: var(--muted); font-size: 15px; max-width: 640px; }
+
+.study .next { display: block; position: relative; border-radius: 24px; overflow: hidden; background: #141414; color: #f3f1eb; aspect-ratio: 21 / 9; }
+.study .next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; transform: scale(1.02); transition: transform 900ms var(--ease-out), opacity 400ms ease; }
+.study .next .in { position: absolute; left: 48px; right: 48px; bottom: 44px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.study .next .lbl { color: #c9cbbf; }
+.study .next h2 { margin-top: 10px; color: #f3f1eb; }
+.study .next .go { width: 64px; height: 64px; border-radius: 50%; background: var(--lime); color: #141414; display: grid; place-items: center; font-size: 26px; font-weight: 800; flex: none; transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .study .next:hover img { transform: scale(1.07); opacity: 0.7; }
+  .study .next:hover .go { transform: rotate(-45deg); }
+}
+@media (prefers-reduced-motion: reduce) { .study .next img, .study .next .go { transition: none; } }
+
+.study .cs-cta { padding: 110px 0 120px; text-align: center; }
+.study .cs-cta h2 { max-width: 900px; margin: 16px auto 0; }
+.study .cs-cta .row { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .study .cs-hero { padding: 48px 0 36px; }
+  .study .cs-meta .btn { margin-left: 0; width: 100%; justify-content: center; }
+  .study .cs-block { padding: 80px 0; }
+  .study .cs-block.flush-top { padding-top: 0; }
+  .study .two, .study .show-grid, .study .decisions, .study .details, .study .flow, .study .measure { grid-template-columns: 1fr; }
+  .study .two { gap: 18px; }
+  .study .decisions { margin-top: 32px; }
+  .study .dec { min-height: 0; padding: 24px; }
+  .study .flow .st { min-height: 0; }
+  .study .flow .st:not(:last-child)::after { right: 50%; top: auto; bottom: -7px; transform: translate(50%, 50%) rotate(90deg); }
+  .study .measure > div, .study .measure > div + div { padding: 20px 0; border-left: 0; }
+  .study .measure > div + div { border-top: 1px solid var(--line); }
+  .study .next { aspect-ratio: 4 / 5; }
+  .study .next .in { left: 22px; right: 22px; bottom: 24px; }
+  .study .browser { border-radius: 12px; }
+  .study .browser .bar .url { display: none; }
+  .study .cap { flex-direction: column; gap: 4px; }
+}
