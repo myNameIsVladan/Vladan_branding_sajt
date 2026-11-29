@@ -74,10 +74,11 @@ export function Hero() {
     // ── Raspored riječi oko portreta ──
     function layout() {
       const words = hero!.querySelectorAll<HTMLElement>(".w");
-      if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); hero!.classList.add("ready"); return; }
+      // sadržaj sočiva mora biti iste veličine kao hero (i na telefonu)
       const H = hero!.getBoundingClientRect();
       const li = hero!.querySelector<HTMLElement>(".lens")!;
       li.style.width = H.width + "px"; li.style.height = H.height + "px";
+      if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); hero!.classList.add("ready"); return; }
       const S = stage!.getBoundingClientRect();
       const pad = parseFloat(getComputedStyle(hero!).getPropertyValue("--padL")) || 40;
       const sl = S.left - H.left, st = S.top - H.top, sw = S.width, sh = S.height, W = H.width;
@@ -121,7 +122,7 @@ export function Hero() {
     }
     function buildCode() {
       cancelAnimationFrame(buildRaf);
-      if (!src.complete || !src.naturalWidth || mobile()) return;
+      if (!src.complete || !src.naturalWidth) return;
       const r = cv!.getBoundingClientRect();
       if (!r.width) return;
       dpr = Math.min(2, devicePixelRatio || 1);
@@ -257,6 +258,51 @@ export function Hero() {
       sweepRaf = requestAnimationFrame(step);
     }
 
+    // ── Telefon i tablet (nema miša): sočivo se kreće samo ──
+    // Poslije učitavanja obiđe 4 koraka toka (Upit → Auto odgovor → Obavještenje → Termin), pa polako luta
+    // po heroju dok je hero na ekranu. Uz „smanji pokrete“ ne kreće se.
+    const autoMode = !reduce && (!fine || mobile());
+    let autoT = 0, wanderRaf = 0, stepI = 0, wanderOff = 0, autoPaused = false;
+    let autoPhase: "idle" | "steps" | "wander" = "idle";
+    const autoR = () => Math.min(150, Math.max(70, hero.getBoundingClientRect().width * 0.2));
+    function tagPoints() {
+      const H = hero!.getBoundingClientRect();
+      return [...hero!.querySelectorAll<HTMLElement>(".lens .tag")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - H.left + r.width / 2, y: r.top - H.top + r.height / 2 };
+      });
+    }
+    function steps(i: number) {
+      autoPhase = "steps"; stepI = i;
+      if (!visible) { autoPaused = true; return; }
+      const pts = tagPoints();
+      if (i >= pts.length) { wander(); return; }
+      tgt.x = pts[i].x; tgt.y = pts[i].y; tgt.r = autoR();
+      if (i === 0 && cur.r < 1) { cur.x = tgt.x; cur.y = tgt.y; } // prvi put se otvara na mjestu, ne doleće
+      kick();
+      autoT = window.setTimeout(() => steps(i + 1), 1500);
+    }
+    function wander() {
+      autoPhase = "wander";
+      const t0 = performance.now() - wanderOff, D = 16000;
+      const loop = (now: number) => {
+        if (!visible) { autoPaused = true; wanderOff = now - t0; wanderRaf = 0; return; }
+        const H = hero!.getBoundingClientRect();
+        const p = ((now - t0) % D) / D;
+        tgt.x = H.width * (0.5 + 0.36 * Math.sin(p * Math.PI * 2));
+        tgt.y = H.height * (0.38 + 0.28 * Math.sin(p * Math.PI * 4 + 1));
+        tgt.r = autoR();
+        kick();
+        wanderRaf = requestAnimationFrame(loop);
+      };
+      wanderRaf = requestAnimationFrame(loop);
+    }
+    const resumeAuto = () => {
+      if (!autoPaused) return;
+      autoPaused = false;
+      if (autoPhase === "steps") steps(stepI); else if (autoPhase === "wander") wander();
+    };
+
     // kod u portretu se mijenja dok je sočivo otvoreno
     const flicker = reduce ? 0 : window.setInterval(() => {
       if (!cells.length || cur.r < 1 || !cctx) return;
@@ -268,7 +314,7 @@ export function Hero() {
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       hero.classList.toggle("paused", !visible);
-      if (visible) kick();
+      if (visible) { kick(); resumeAuto(); }
     });
     io.observe(hero);
 
@@ -281,7 +327,8 @@ export function Hero() {
       if (!alive) return;
       layout();
       layoutT = window.setTimeout(() => { layout(); buildCode(); }, 300);
-      if (fine && !reduce && !mobile()) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
+      if (autoMode) sweepT = window.setTimeout(() => steps(0), 1200);
+      else if (fine && !reduce) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
     });
     set();
 
@@ -297,7 +344,8 @@ export function Hero() {
       cleanups.forEach((f) => f());
       io.disconnect();
       removeEventListener("resize", onResize);
-      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf); cancelAnimationFrame(buildRaf);
+      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf); cancelAnimationFrame(buildRaf); cancelAnimationFrame(wanderRaf);
+      clearTimeout(autoT);
       clearInterval(flicker); clearTimeout(rt); clearTimeout(sweepT); clearTimeout(layoutT);
       src.onload = null;
     };

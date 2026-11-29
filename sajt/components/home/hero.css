@@ -120,11 +120,10 @@
   .hero .topo, .hero .grain { animation: none; }
 }
 
-/* Telefon: riječi iznad portreta, bez sočiva i paralaksa */
+/* Telefon: riječi iznad portreta, bez paralaksa; sočivo se kreće samo (hero.tsx) */
 @media (max-width: 860px) {
   .hero { height: auto; min-height: 0; max-height: none; }
   .hero .layer.base { position: relative; inset: auto; }
-  .hero .lens-win, .hero .ring, .hero .ring-lbl { display: none; }
   .hero .words { position: relative; inset: auto; transform: none !important; padding: 14px var(--pad) 0; }
   .hero .meta, .hero .hint { display: none; }
   .hero .fog { height: 12%; }
