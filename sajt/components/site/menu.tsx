@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { CONTACT, NAV, type NavKey } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
@@ -17,6 +17,7 @@ type Preview = NavKey | "none";
  */
 export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolean; onClose: () => void; returnFocus: RefObject<HTMLButtonElement | null> }) {
   const t = useTranslations("Menu");
+  const email = useLocale() === "en" ? CONTACT.emailEn : CONTACT.email;
   const tn = useTranslations("Nav");
   const th = useTranslations("Header");
   const pathname = usePathname();
@@ -182,7 +183,7 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
 
         <div className="bottom">
           <span className="links">
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={`mailto:${email}`}>{email}</a>
             <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </span>

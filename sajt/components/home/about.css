@@ -1,0 +1,35 @@
+/* S.08 O meni (dizajn/pocetna.html) */
+.about { padding: 140px 0; scroll-margin-top: 0; overflow: hidden; }
+.about .wrap { position: relative; min-height: 920px; }
+.about .text { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; padding-top: 60px; }
+.about h2 { margin-top: 18px; }
+.about .text p { margin-top: 18px; color: var(--ink-2); }
+.about .facts { margin-top: 28px; }
+/* potpis kao maska, pa uzima boju teksta iz teme */
+.about .sig { margin-top: 26px; height: 64px; aspect-ratio: 2530 / 1296; background: var(--ink-2);
+  -webkit-mask: url(/potpis/potpis-vladan.svg) left center / contain no-repeat; mask: url(/potpis/potpis-vladan.svg) left center / contain no-repeat; }
+
+.about .ph-card { position: absolute; margin: 0; background: var(--surface); padding: 10px 10px 14px; border-radius: 6px; box-shadow: 0 20px 40px -24px rgba(20, 20, 20, 0.4); }
+.about .ph-card img, .about .ph-card video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+.about .ph-card figcaption { font-family: var(--font-serif); font-style: italic; font-size: 18px; color: var(--ink-2); margin-top: 8px; line-height: 1.2; }
+.about .temp { position: absolute; z-index: 1; top: 16px; left: 16px; font: 500 9.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--lime); color: #141414; padding: 2px 6px; border-radius: 999px; }
+.about .c1 { left: var(--pad); top: 20px; width: 230px; transform: rotate(-4deg); } .about .c1 .im { height: 290px; }
+.about .c2 { left: calc(var(--pad) + 30px); top: 430px; width: 210px; transform: rotate(3deg); } .about .c2 .im { height: 200px; }
+.about .c3 { right: var(--pad); top: 0; width: 230px; transform: rotate(4deg); } .about .c3 .im { height: 300px; }
+.about .c4 { right: var(--pad); top: 420px; width: 260px; transform: rotate(-3deg); } .about .c4 .im { height: 180px; }
+.about .c5 { left: calc(var(--pad) + 215px); top: 690px; width: 150px; transform: rotate(-2deg); } .about .c5 .im { height: 200px; }
+
+/* uži desktop i tablet: oko teksta nema mjesta za kolaž, pa ide ispod teksta u red koji se prevlači */
+@media (max-width: 1180px) {
+  .about .wrap { min-height: 0; }
+  .about .text { padding-top: 0; }
+  .about .collage { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; margin-top: 40px; padding: 12px 4px 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .about .ph-card { position: static; flex: none; width: 230px; scroll-snap-align: start; }
+  .about .ph-card .im { position: relative; height: 270px; }
+  .about .temp { position: relative; display: inline-block; top: 0; left: 0; margin-bottom: 6px; }
+}
+
+@media (max-width: 860px) {
+  .about { padding: 88px 0; }
+  .about .text { max-width: none; }
+}

@@ -1,0 +1,27 @@
+/* S.05 Saradnja (dizajn/pocetna.html) */
+.collab { padding: 140px 0; }
+.collab h2 { margin-top: 18px; }
+.collab .sub { margin-top: 18px; max-width: 620px; font-size: 18px; color: var(--ink-2); }
+
+.collab .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 64px 0 0; padding: 0; list-style: none; position: relative; }
+.collab .steps::before { content: ""; position: absolute; top: 15px; left: 16px; right: 16px; height: 2px; background: linear-gradient(to right, var(--ink) 0 38%, var(--line) 38%); }
+.collab .num { width: 32px; height: 32px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); display: grid; place-items: center; font: 500 11px var(--font-mono); position: relative; z-index: 1; }
+.collab .step.done .num { background: var(--ink); color: var(--lime); }
+/* tamna tema: --ink je svijetla, pa limeta ne smije biti tekst na njoj */
+[data-theme="dark"] .collab .step.done .num { background: var(--lime); color: #141414; border-color: var(--lime); }
+.collab .step > .lbl { margin-top: 22px; display: block; }
+.collab .step h3 { margin-top: 8px; font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.collab .step p { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
+.collab .get { margin-top: 14px; font-size: 15px; background: var(--paper-2); padding: 12px 14px; border-radius: 12px; }
+.collab .get b { font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; display: block; color: var(--muted); margin-bottom: 3px; }
+
+.collab .together { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
+.collab .together .lbl { display: block; color: var(--ink); }
+.collab .together p { margin-top: 8px; font-size: 15px; color: var(--ink-2); max-width: 330px; }
+
+@media (max-width: 860px) {
+  .collab { padding: 88px 0; }
+  .collab .steps { grid-template-columns: 1fr; gap: 34px; margin-top: 44px; }
+  .collab .steps::before { display: none; }
+  .collab .together { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+}

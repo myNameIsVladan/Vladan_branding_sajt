@@ -11,6 +11,7 @@ export type NavKey = (typeof NAV)[number]["key"];
 
 export const CONTACT = {
   email: "kontakt@vladandjurovic.me",
+  emailEn: "contact@vladandjurovic.me",
   github: "https://github.com/myNameIsVladan",
   linkedin: "https://www.linkedin.com/in/vladan-%C4%91urovi%C4%87/", // privremeno, profil se sređuje kasnije
 };
@@ -25,3 +26,21 @@ export const ANALYTICS = {
   websiteId: "fb5cdfea-014e-4bfd-b3f9-8c867003c476",
   domains: "vladandjurovic.me,www.vladandjurovic.me,proba.vladandjurovic.me", // proba se izbacuje pri lansiranju
 };
+
+// Chat na sajtu dolazi u fazi 8. Dok ga nema, sekcije ne pominju „pišite u chat“ i nema dugmeta za chat.
+export const CHAT_ENABLED = false;
+
+// Radovi (S.06), istim redom kao tekstovi u messages/*.json. Dugme se prikazuje tek kad rad ima link, da ništa ne vodi na 404.
+// ❓ Studije i /hermes dolaze u fazi 6: tada dodati npr. { href: "/radovi/stara-varos", label: "study" } i { href: "/hermes", label: "hermes" }.
+// ❓ Od Vladana: adrese demo verzija i GitHub koda za Generator faktura i Mojito, npr. { href: "https://…", label: "demo", external: true }.
+export type WorkLink = { href: string; label: "study" | "hermes" | "demo" | "code"; external?: boolean };
+export const WORKS: { image: string; links: WorkLink[] }[] = [
+  { image: "/images/rad-stara-varos.jpg", links: [] },
+  { image: "/images/rad-luka.jpg", links: [] },
+  { image: "/images/hm-dash-pregled.jpg", links: [] },
+  { image: "/images/rad-generator.jpg", links: [] },
+  { image: "/images/rad-mojito.jpg", links: [] },
+];
+
+// Zakazivanje poziva (S.11): adresa Cal.com stranice kad bude napravljena. Dok je prazna, dugme otvara mejl.
+export const CALL_URL = "";

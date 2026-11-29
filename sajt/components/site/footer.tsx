@@ -1,10 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CONTACT } from "@/lib/site";
 import { LangSwitch } from "./lang-switch";
 
 export function Footer() {
   const t = useTranslations("Footer");
+  const email = useLocale() === "en" ? CONTACT.emailEn : CONTACT.email;
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -17,7 +18,7 @@ export function Footer() {
         <div className="meta">
           <span>{t("tagline")}</span>
           <span>
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={`mailto:${email}`}>{email}</a>
             <a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </span>

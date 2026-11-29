@@ -1,0 +1,24 @@
+/* S.09 Za koga radim: tamna sekcija u obje teme (dizajn/pocetna.html) */
+.fit { padding: 130px 0; text-align: center; background-color: var(--dark); color: var(--on-dark);
+  background-image: linear-gradient(to right, rgba(243, 241, 235, 0.05) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.fit .lbl { color: var(--on-dark-muted); }
+.fit .fit-big { margin: 26px auto 0; max-width: 1040px; font-weight: 850; font-stretch: 108%; font-size: clamp(36px, 4.6vw, 68px); line-height: 1.08; letter-spacing: -0.035em; }
+.fit .fit-big em.s { color: var(--lime); font-weight: 400; letter-spacing: -0.01em; }
+.fit .fit-sub { margin: 26px auto 0; max-width: 620px; font-size: 19px; line-height: 1.55; color: var(--on-dark-muted); }
+.fit .fit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 940px; margin: 60px auto 0; text-align: left; }
+.fit .fit-cols > div { border: 1px solid var(--dline); border-radius: 18px; padding: 28px; }
+.fit .fit-cols .yes { background: var(--dark-2); }
+.fit .fit-cols ul { list-style: none; margin: 16px 0 0; padding: 0; }
+.fit .fit-cols li { position: relative; padding: 12px 0 12px 32px; border-top: 1px solid var(--dline); font-size: 16px; }
+.fit .fit-cols li:first-child { border-top: 0; }
+.fit .fit-cols .yes li::before { content: "✓"; position: absolute; left: 0; top: 13px; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); color: #141414; font: 800 11px/20px var(--font-sans); text-align: center; }
+.fit .fit-cols .no li { color: var(--on-dark-muted); }
+.fit .fit-cols .no li::before { content: "—"; position: absolute; left: 2px; top: 11px; }
+.fit .fit-cta { margin-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+@media (max-width: 860px) {
+  .fit { padding: 96px 0; }
+  .fit .fit-cols { grid-template-columns: 1fr; margin-top: 44px; }
+  .fit .fit-cols > div { padding: 22px; }
+  .fit .fit-cta .btn { width: 100%; justify-content: center; text-align: center; }
+}

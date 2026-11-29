@@ -1,0 +1,32 @@
+/* S.07 Moj AI tim: tamna sekcija u obje teme (dizajn/pocetna.html) */
+.hermes { padding: 140px 0; scroll-margin-top: 0; background-color: var(--dark); color: var(--on-dark);
+  background-image: linear-gradient(to right, rgba(243, 241, 235, 0.05) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.hermes .lbl { color: var(--on-dark-muted); }
+.hermes .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.hermes .wrap > div { min-width: 0; }
+.hermes h2 { margin-top: 18px; }
+.hermes .intro { margin-top: 22px; max-width: 460px; font-size: 19px; line-height: 1.55; color: var(--on-dark-muted); }
+.hermes .more { margin-top: 30px; color: var(--on-dark); border-color: var(--on-dark); }
+
+.hermes .agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.hermes .agent { background: var(--dark-2); border: 1px solid var(--dline); border-radius: 14px; padding: 16px; }
+.hermes .agent .lbl { font-size: 10.5px; }
+.hermes .agent b { display: block; margin-top: 8px; font-weight: 700; font-size: 16px; line-height: 1.35; }
+.hermes .agent.hot { background: var(--lime); color: #141414; border-color: var(--lime); }
+.hermes .agent.hot .lbl { color: #141414; opacity: 0.7; }
+.hermes .agent.soon { opacity: 0.5; border-style: dashed; }
+
+.hermes .editor { margin: 14px 0 0; border: 1px solid var(--dline); border-radius: 14px; overflow: hidden; }
+.hermes .editor .bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--dark-2); border-bottom: 1px solid var(--dline); }
+.hermes .editor .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3c4233; }
+.hermes .editor img { display: block; width: 100%; height: auto; }
+.hermes .editor figcaption { padding: 8px 12px; background: var(--dark-2); border-top: 1px solid var(--dline); font: 500 10.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-muted); }
+.hermes .chief { margin-top: 14px; display: flex; gap: 10px; align-items: center; font: 500 13px var(--font-mono); }
+.hermes .chief .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.35); }
+
+@media (max-width: 860px) {
+  .hermes { padding: 88px 0; }
+  .hermes .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hermes .intro { font-size: 18px; }
+  .hermes .agents { grid-template-columns: 1fr 1fr; }
+}

@@ -140,6 +140,508 @@
       "dim": "A website that only looks nice is a cost.",
       "b": "A website that takes inquiries, books and replies is",
       "mark": "an employee who never sleeps."
+    },
+    "services": {
+      "label": "S.03 · What you get",
+      "titleA": "One person.",
+      "titleEm": "Six",
+      "titleB": "things that take work off your plate.",
+      "scroll": "Scroll →",
+      "modesLabel": "What you need",
+      "modes": {
+        "all": "Everything",
+        "sajt": "Website only",
+        "auto": "Automation only",
+        "both": "Website + automation"
+      },
+      "notes": {
+        "all": "I build websites and automations, separately or together. Pick what interests you.",
+        "sajt": "Website only: a new site or a redesign of your current one, built so visitors send an inquiry or book a slot.",
+        "auto": "Automation only: works with the website you already have, or without one, using the tools you already use (email, calendar, forms, spreadsheets, Instagram).",
+        "both": "Website + automation: the most value. The site brings inquiries, and the system takes them, replies and books on its own."
+      },
+      "kinds": {
+        "sajt": "Website",
+        "auto": "Automation",
+        "all": "With everything"
+      },
+      "before": "Before",
+      "after": "After",
+      "included": "Included",
+      "prev": "Previous service",
+      "next": "Next service",
+      "tryChat": "Try it: the chat on this site works the same way →",
+      "panels": [
+        {
+          "title": "A website that sells",
+          "before": "There's a website, but visitors don't know what to do once they're on it.",
+          "after": "Every page leads to one clear step: an inquiry or a booking.",
+          "included": "design, copy, development, mobile-ready, basic SEO, two languages if needed."
+        },
+        {
+          "title": "Bookings and reminders",
+          "before": "Five messages to agree on one slot, and the client still forgets it.",
+          "after": "The client picks a free slot, and the reminder goes out automatically.",
+          "included": "online calendar, confirmation and reminder by email or message, all bookings in one place."
+        },
+        {
+          "title": "Live chat and auto replies",
+          "before": "The same questions every day, often late at night.",
+          "after": "Visitors get an answer right away in the chat on your site. You reply when you're there, an AI assistant when you're not, and it hands you everything that needs your decision.",
+          "included": "live chat on the site, answers to common questions on the site, email and messages, a knowledge base about your business, a phone notification when your reply is needed."
+        },
+        {
+          "title": "Admin and documents",
+          "before": "Sunday evening spent on spreadsheets and copying data.",
+          "after": "Data goes where it needs to on its own, and you just check it.",
+          "included": "automatic preparation of quotes and documents, connecting the tools you already use, all data in one place."
+        },
+        {
+          "title": "Reports and suggestions",
+          "before": "Your site and Instagram have stats, but you have no time to read them, so you don't know what works.",
+          "after": "Once a week or month you get a short message: what changed and three things worth fixing.",
+          "included": "tracking visits, inquiries and site speed, tracking your Instagram profile (reach, followers, posts that work), a plain-language report by email, Telegram or WhatsApp, concrete suggestions."
+        },
+        {
+          "title": "Support and updates",
+          "before": "A site gets built and forgotten, and when something needs changing there's no one to ask.",
+          "after": "You have a person who answers when something is needed.",
+          "included": "30 days of support after launch, then monthly maintenance by agreement, with a monthly report and suggestions."
+        }
+      ]
+    },
+    "how": {
+      "label": "S.04 · How it works",
+      "titleA": "One inquiry. Four steps.",
+      "titleEm": "You",
+      "titleB": "don't have to do anything.",
+      "try": "Try it yourself: write in the chat bottom right",
+      "steps": [
+        {
+          "title": "The inquiry arrives",
+          "text": "A client fills in the form on your site at 23:40."
+        },
+        {
+          "title": "Instant reply",
+          "text": "Within seconds they get an email: thanks, here's what happens next and when."
+        },
+        {
+          "title": "You're notified",
+          "text": "A message with all the details lands on your phone."
+        },
+        {
+          "title": "It's in your calendar",
+          "text": "The client picked a free slot. All that's left is to show up."
+        }
+      ],
+      "ui": {
+        "formLabel": "Inquiry · 23:40",
+        "formGo": "Send →",
+        "mailLabel": "Email · 23:40",
+        "mailText": "We got your inquiry ✓",
+        "mailSub": "We'll get back to you by 12:00 tomorrow.",
+        "tgLabel": "Telegram",
+        "tgText": "New inquiry · Ana",
+        "tgSub": "Slot for Saturday",
+        "calLabel": "Calendar",
+        "calDay": "Sat 10:00",
+        "calWho": "· Ana M."
+      }
+    },
+    "collab": {
+      "label": "S.05 · Working together",
+      "titleA": "What working",
+      "titleEm": "with me is like",
+      "sub": "This is your brand, not mine. You're involved from the first call to launch: we work together, you decide, and I suggest and build.",
+      "youGet": "You get",
+      "steps": [
+        {
+          "time": "30 min · free",
+          "title": "A call",
+          "text": "We talk about your business, not about websites.",
+          "get": "A list of where you're losing time."
+        },
+        {
+          "time": "24–72 h",
+          "title": "Proposal and quote",
+          "text": "What I'd build, what it costs and how long it takes.",
+          "get": "A clear plan, price and deadline."
+        },
+        {
+          "time": "In phases",
+          "title": "Design and build",
+          "text": "At the end of each phase you see the result and approve it before we move on.",
+          "get": "No surprises at the end."
+        },
+        {
+          "time": "30 days included",
+          "title": "Launch and support",
+          "text": "I show you how everything works and stay available.",
+          "get": "30 days of support, then maintenance by agreement."
+        }
+      ],
+      "together": [
+        {
+          "label": "Your brand",
+          "text": "The site speaks in your voice and shows your work, not my style."
+        },
+        {
+          "label": "Your decisions",
+          "text": "I suggest, you choose. Nothing moves on without your approval."
+        },
+        {
+          "label": "You always know where we are",
+          "text": "From the first call to launch you know what's being done and what's next."
+        }
+      ]
+    },
+    "works": {
+      "label": "S.06 · Work",
+      "title": "Work",
+      "actions": {
+        "study": "See how I built it",
+        "hermes": "How I built it",
+        "demo": "View demo",
+        "code": "Code on GitHub"
+      },
+      "items": [
+        {
+          "kicker": "Residential building · Nikšić",
+          "name": "Stara Varoš",
+          "text": "Ten apartments in one building: a site where buyers pick an apartment and send an inquiry about that exact one.",
+          "tags": "Design · Code · Copy · Two languages",
+          "alt": "Stara Varoš website"
+        },
+        {
+          "kicker": "Online coach",
+          "name": "Luka Glavčić",
+          "text": "Online coaching for training and nutrition: a site that explains how it works, shows the price and leads visitors to apply.",
+          "tags": "Design · Code · Copy",
+          "alt": "Luka Glavčić website"
+        },
+        {
+          "kicker": "My AI team",
+          "name": "Hermes",
+          "text": "Too much to keep track of and too few hours: a system of AI agents that plans, tracks and only reports what matters.",
+          "tags": "AI agents · Automation · Code",
+          "alt": "Hermes dashboard with sample data"
+        },
+        {
+          "kicker": "App",
+          "name": "Generator faktura",
+          "text": "Invoices in a few clicks: an app that remembers clients and items and creates the document for you.",
+          "tags": "Next.js · Supabase · TypeScript",
+          "alt": "Invoice generator app"
+        },
+        {
+          "kicker": "Landing page",
+          "name": "Mojito",
+          "text": "A landing page for a cocktail, where animations tell the story as you scroll.",
+          "tags": "React · Animations",
+          "alt": "Mojito landing page"
+        }
+      ]
+    },
+    "hermes": {
+      "label": "S.07 · My AI team",
+      "titleA": "My AI team is called",
+      "text": "I built it for myself and use it every day: a system of AI agents that plans my day, tracks what I'm learning and only reports what matters. I use the same principle when I build automations for your business.",
+      "textChat": "One of the agents can answer you in the chat right now.",
+      "more": "How I built it",
+      "agents": [
+        {
+          "name": "Chief",
+          "role": "Plans the day and hands out work"
+        },
+        {
+          "name": "Learning",
+          "role": "Tracks what I'm learning"
+        },
+        {
+          "name": "Accountability",
+          "role": "Keeps the rhythm"
+        },
+        {
+          "name": "Client",
+          "role": "Coming soon: chat on this site"
+        },
+        {
+          "name": "Research",
+          "role": "In progress"
+        },
+        {
+          "name": "Career",
+          "role": "In progress"
+        }
+      ],
+      "clientLive": "Answers you in the chat",
+      "alt": "Hermes dashboard: daily rhythm, main tasks and what's waiting for my approval",
+      "sample": "Shown with sample data",
+      "chief": "Chief: “Three tasks for today are ready. Shall I start?”"
+    },
+    "about": {
+      "label": "S.08 · About",
+      "titleA": "The person behind",
+      "titleEm": "the system.",
+      "paragraphs": [
+        "I'm Vladan Đurović from Nikšić. I build websites and automations for small businesses, from design and copy to the code and the system working behind the site. All in one place, without five different people and five different deadlines.",
+        "I completed two years of information technology studies at the Faculty of Science and Mathematics, and learned the rest on my own, through courses and projects. I use AI every day, not to skip the work, but to do it faster and more thoroughly.",
+        "Before I start designing, I ask where you're losing time. That's usually where the real work begins."
+      ],
+      "facts": "Nikšić, Montenegro · 2 years of IT studies · Next.js, TypeScript, AI",
+      "temp": "Temporary",
+      "photos": [
+        {
+          "alt": "Vladan in Kotor",
+          "note": "Kotor. Where I switch my phone off."
+        },
+        {
+          "alt": "Vladan at the Karnak temple",
+          "note": "Things that last are built with care."
+        },
+        {
+          "alt": "Vladan laughing under a tree",
+          "note": "This is me when the system runs on its own."
+        },
+        {
+          "alt": "Vladan at the computer",
+          "note": "This is where Hermes is built."
+        },
+        {
+          "alt": "Vladan in a narrow street",
+          "note": "The best ideas come far from the screen."
+        }
+      ]
+    },
+    "fit": {
+      "label": "S.09 · Who I work with",
+      "bigA": "I don't work with everyone. I work with people who take their business",
+      "bigEm": "seriously",
+      "bigB": "and want it to grow.",
+      "sub": "It doesn't matter whether you need just a website, just automation or both. What matters is that you want it done properly and you're ready to be part of the process. If that's you, we're working on the same thing.",
+      "yesTitle": "It's for you if",
+      "yes": [
+        "You want the job done properly, whether it's just a website or a whole system.",
+        "You're ready to say what you need and where your work gets stuck.",
+        "You want to be involved and make the decisions.",
+        "You see a website as an investment, not a cost."
+      ],
+      "noTitle": "It's not for you if",
+      "no": [
+        "You're looking for the cheapest option, whatever the result.",
+        "You want something finished by tomorrow, without a conversation.",
+        "You don't want to take part in the process."
+      ],
+      "cta": "Sound like you? Start with the first question →",
+      "ctaNote": "The questionnaire takes under a minute."
+    },
+    "faq": {
+      "label": "S.10 · Questions",
+      "title": "Frequently asked questions",
+      "cols": [
+        [
+          {
+            "q": "How much does it cost?",
+            "a": "It depends on what you need. After a 30-minute call you get an exact quote within 24–72 hours, with no obligation."
+          },
+          {
+            "q": "How long does it take?",
+            "a": "A simple website takes less time, a website with automations takes longer. The exact deadline is in the quote, and you see progress at the end of each phase."
+          },
+          {
+            "q": "What if I don't have copy or photos?",
+            "a": "I write the copy, based on our conversations. For photos I suggest what to shoot, or we use what you already have."
+          },
+          {
+            "q": "Who maintains the site afterwards?",
+            "a": "Support is included for the first 30 days after launch. After that we can agree on monthly maintenance, or I show you how to make small changes yourself."
+          },
+          {
+            "q": "What exactly is in the report?",
+            "a": "A short message by email, Telegram or WhatsApp, weekly or monthly. It has the numbers that matter for your business (visits, inquiries, Instagram reach), what changed since last time and three concrete things to fix. No spreadsheets, no jargon."
+          }
+        ],
+        [
+          {
+            "q": "Can I get just a website or just automation?",
+            "a": "Yes. I do both separately. Automation can work with the website you already have, or without one, using the tools you already use. Together they give the most, but you choose."
+          },
+          {
+            "q": "Do you work outside Montenegro?",
+            "a": "Yes. I work remotely, in Montenegrin and English."
+          },
+          {
+            "q": "What if I already have a website?",
+            "a": "I take a look and tell you honestly whether it makes sense to improve it or build a new one. Automations can often be added to your current site."
+          },
+          {
+            "q": "Who sees my data?",
+            "a": "Only you and I have access. The system only reads your statistics: it doesn't publish or change anything on your site or profile, and you can revoke access whenever you like. How data is processed, where and for how long is in a short agreement we sign before starting. Instagram requires a professional account (Business or Creator)."
+          },
+          {
+            "q": "Who answers me in the chat?",
+            "a": "I do, when I'm there. If I don't reply within two minutes, Hermes, my AI assistant who knows all about my services, answers. When something needs my decision, it hands the conversation to me.",
+            "chat": true
+          }
+        ]
+      ]
+    },
+    "contact": {
+      "label": "S.11 · Contact",
+      "titleA": "What's eating your",
+      "titleEm": "time?",
+      "sub": "Five short questions, then your contact. It takes under a minute.",
+      "email": "contact@vladandjurovic.me",
+      "questions": [
+        {
+          "title": "What do you need?",
+          "hint": "Pick one. You don't have to know exactly yet.",
+          "options": [
+            {
+              "label": "Website",
+              "small": "new or a redesign"
+            },
+            {
+              "label": "Automation",
+              "small": "messages, bookings, reports, admin"
+            },
+            {
+              "label": "Both",
+              "small": "a website that works with the system"
+            },
+            {
+              "label": "Not sure yet",
+              "small": "I'll help you decide"
+            }
+          ]
+        },
+        {
+          "title": "What's your business?",
+          "hint": "So I know what kind of client I'm building for.",
+          "options": [
+            {
+              "label": "Appointment-based services",
+              "small": "salon, clinic, coach, repair"
+            },
+            {
+              "label": "Sales",
+              "small": "a shop or online store"
+            },
+            {
+              "label": "Hospitality and tourism",
+              "small": "restaurant, accommodation, tours"
+            },
+            {
+              "label": "Something else",
+              "other": true
+            }
+          ],
+          "otherLabel": "What's your business",
+          "otherPlaceholder": "E.g. accounting agency, driving school, photographer…"
+        },
+        {
+          "title": "Where do you lose the most time?",
+          "hint": "You can pick more than one.",
+          "options": [
+            {
+              "label": "Answering the same questions"
+            },
+            {
+              "label": "Arranging appointments by message"
+            },
+            {
+              "label": "Copying data and spreadsheets"
+            },
+            {
+              "label": "No website, or an outdated one"
+            },
+            {
+              "label": "I don't know what works on my site and Instagram"
+            },
+            {
+              "label": "Something else",
+              "other": true
+            }
+          ],
+          "multi": true,
+          "otherLabel": "Where else do you lose time",
+          "otherPlaceholder": "E.g. I make quotes by hand, I search emails for data…"
+        },
+        {
+          "title": "Do you have a website?",
+          "hint": "",
+          "options": [
+            {
+              "label": "Yes, and I'm happy with it"
+            },
+            {
+              "label": "Yes, but it needs changing"
+            },
+            {
+              "label": "I don't have one"
+            }
+          ]
+        },
+        {
+          "title": "When would you like to start?",
+          "hint": "",
+          "options": [
+            {
+              "label": "As soon as possible"
+            },
+            {
+              "label": "In the next month or two"
+            },
+            {
+              "label": "Just exploring"
+            }
+          ]
+        }
+      ],
+      "describe": {
+        "title": "Briefly describe what's eating your time",
+        "hint": "Two or three sentences are enough. You can skip this step.",
+        "placeholder": "E.g. I answer the same questions on Instagram every day, and clients forget their appointments…"
+      },
+      "fields": {
+        "title": "Where should I send the proposal?",
+        "hint": "I'll get back to you within 24 hours. No obligation.",
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Phone (optional)",
+        "phoneShort": "Phone",
+        "consent": "I agree that Vladan Đurović may keep this data to reply to my inquiry. More in the",
+        "privacy": "Privacy policy"
+      },
+      "errors": {
+        "pick": "Pick at least one answer.",
+        "other": "Briefly type what, so I know what it's about.",
+        "name": "Enter your full name.",
+        "email": "This email doesn't look right. Please check it.",
+        "consent": "Your consent is needed to send."
+      },
+      "back": "← Back",
+      "next": "Next →",
+      "skip": "Next (or skip) →",
+      "finish": "Prepare inquiry →",
+      "tip": "Press A, B, C… or click",
+      "done": {
+        "title": "One more step.",
+        "text": "Sending directly from the site isn't switched on yet. Click below to open your email with all your answers, then just send it.",
+        "send": "Send inquiry by email →",
+        "fallback": "If your email doesn't open, write to",
+        "subject": "Inquiry from the website"
+      },
+      "call": {
+        "label": "Prefer to talk?",
+        "titleA": "Book a",
+        "titleEm": "30-minute",
+        "titleB": "call.",
+        "text": "Free, with no obligation. We talk about your business, and by the end you know what makes sense to do and how long it would take.",
+        "book": "Pick a time →",
+        "mail": "Suggest a time by email →",
+        "subject": "30-minute call"
+      }
     }
   }
 }

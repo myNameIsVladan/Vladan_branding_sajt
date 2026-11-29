@@ -140,6 +140,508 @@
       "dim": "Sajt koji samo lijepo izgleda je trošak.",
       "b": "Sajt koji prima upite, zakazuje i odgovara je",
       "mark": "zaposleni koji ne spava."
+    },
+    "services": {
+      "label": "S.03 · Šta dobijate",
+      "titleA": "Jedan čovjek.",
+      "titleEm": "Šest",
+      "titleB": "stvari koje vam skidaju posao.",
+      "scroll": "Skrolujte →",
+      "modesLabel": "Šta vam treba",
+      "modes": {
+        "all": "Sve",
+        "sajt": "Samo sajt",
+        "auto": "Samo automatizacija",
+        "both": "Sajt + automatizacija"
+      },
+      "notes": {
+        "all": "Radim sajtove i automatizacije, odvojeno ili zajedno. Izaberite šta vas zanima.",
+        "sajt": "Samo sajt: novi sajt ili redizajn postojećeg, napravljen tako da posjetilac pošalje upit ili zakaže termin.",
+        "auto": "Samo automatizacija: radi sa sajtom koji već imate ili bez njega, uz alate koje već koristite (mejl, kalendar, forme, tabele, Instagram).",
+        "both": "Sajt + automatizacija: najviše vrijednosti. Sajt dovodi upite, a sistem ih sam prima, odgovara i zakazuje."
+      },
+      "kinds": {
+        "sajt": "Sajt",
+        "auto": "Automatizacija",
+        "all": "Uz sve"
+      },
+      "before": "Prije",
+      "after": "Poslije",
+      "included": "Uključeno",
+      "prev": "Prethodna usluga",
+      "next": "Sljedeća usluga",
+      "tryChat": "Isprobajte: chat na ovom sajtu radi isto →",
+      "panels": [
+        {
+          "title": "Sajt koji prodaje",
+          "before": "Sajt postoji, ali posjetilac ne zna šta da uradi kad dođe na njega.",
+          "after": "Svaka stranica vodi ka jednom jasnom koraku: upitu ili terminu.",
+          "included": "dizajn, tekstovi, razvoj, prilagođeno telefonu, osnovni SEO, dva jezika po potrebi."
+        },
+        {
+          "title": "Rezervacije i podsjetnici",
+          "before": "Pet poruka da se dogovori jedan termin, a klijent ga ipak zaboravi.",
+          "after": "Klijent sam izabere slobodan termin, a podsjetnik stiže automatski.",
+          "included": "online kalendar, potvrda i podsjetnik mejlom ili porukom, pregled svih termina na jednom mjestu."
+        },
+        {
+          "title": "Live chat i automatski odgovori",
+          "before": "Ista pitanja svaki dan, često u kasnim satima.",
+          "after": "Posjetilac odmah dobija odgovor u chatu na sajtu. Vi odgovarate kad ste tu, a AI asistent kad niste, i prepušta vam sve što traži vašu odluku.",
+          "included": "live chat na sajtu, odgovori na česta pitanja na sajtu, mejlu i porukama, baza znanja o vašem poslu, obavještenje na telefon kad je potreban vaš odgovor."
+        },
+        {
+          "title": "Administracija i dokumenti",
+          "before": "Nedjelja uveče uz tabele i prepisivanje podataka.",
+          "after": "Podaci sami idu tamo gdje treba, a vi samo provjerite.",
+          "included": "automatsko pripremanje ponuda i dokumenata, povezivanje alata koje već koristite, svi podaci na jednom mjestu."
+        },
+        {
+          "title": "Izvještaji i predlozi",
+          "before": "Sajt i Instagram imaju statistiku, ali nemate vremena da je čitate, pa ne znate šta radi, a šta ne.",
+          "after": "Jednom sedmično ili mjesečno stiže kratka poruka: šta se promijenilo i tri stvari koje vrijedi popraviti.",
+          "included": "praćenje posjeta, upita i brzine sajta, praćenje Instagram profila (doseg, pratioci, objave koje rade), izvještaj jednostavnim jezikom na mejl, Telegram ili WhatsApp, konkretni predlozi šta popraviti."
+        },
+        {
+          "title": "Podrška i nadogradnja",
+          "before": "Sajt se napravi i zaboravi, a kad nešto treba promijeniti, nema koga da pitate.",
+          "after": "Imate osobu koja se javlja kad nešto treba.",
+          "included": "30 dana podrške poslije lansiranja, zatim mjesečno održavanje po dogovoru, uz mjesečni izvještaj sa predlozima."
+        }
+      ]
+    },
+    "how": {
+      "label": "S.04 · Kako to izgleda",
+      "titleA": "Jedan upit. Četiri koraka.",
+      "titleEm": "Vi",
+      "titleB": "ne morate ništa.",
+      "try": "Probajte i sami: pišite u chat dolje desno",
+      "steps": [
+        {
+          "title": "Upit stiže",
+          "text": "Klijent popuni formu na vašem sajtu u 23:40."
+        },
+        {
+          "title": "Odgovor odmah",
+          "text": "Za nekoliko sekundi dobija mejl: hvala, evo šta slijedi i kada."
+        },
+        {
+          "title": "Vi ste obaviješteni",
+          "text": "Na telefon vam stiže poruka sa svim detaljima."
+        },
+        {
+          "title": "Termin je u kalendaru",
+          "text": "Klijent je sam izabrao slobodan termin. Vama ostaje samo da dođete."
+        }
+      ],
+      "ui": {
+        "formLabel": "Upit · 23:40",
+        "formGo": "Pošaljite →",
+        "mailLabel": "Mejl · 23:40",
+        "mailText": "Primili smo vaš upit ✓",
+        "mailSub": "Javljamo se do sutra u 12h.",
+        "tgLabel": "Telegram",
+        "tgText": "Novi upit · Ana",
+        "tgSub": "Termin za subotu",
+        "calLabel": "Kalendar",
+        "calDay": "Sub 10:00",
+        "calWho": "· Ana M."
+      }
+    },
+    "collab": {
+      "label": "S.05 · Saradnja",
+      "titleA": "Kako izgleda raditi",
+      "titleEm": "sa mnom",
+      "sub": "Ovo je vaš brend, ne moj. Uključeni ste od prvog razgovora do lansiranja: radimo zajedno, vi odlučujete, a ja predlažem i izvodim.",
+      "youGet": "Dobijate",
+      "steps": [
+        {
+          "time": "30 min · besplatno",
+          "title": "Razgovor",
+          "text": "Pričamo o vašem poslu, ne o sajtovima.",
+          "get": "Listu mjesta gdje gubite vrijeme."
+        },
+        {
+          "time": "24–72 h",
+          "title": "Prijedlog i ponuda",
+          "text": "Šta bih napravio, koliko košta i koliko traje.",
+          "get": "Jasan plan, cijenu i rok."
+        },
+        {
+          "time": "Po fazama",
+          "title": "Dizajn i izrada",
+          "text": "Na kraju svake faze vidite rezultat i odobravate ga prije nego što idemo dalje.",
+          "get": "Bez iznenađenja na kraju."
+        },
+        {
+          "time": "30 dana uključeno",
+          "title": "Lansiranje i podrška",
+          "text": "Pokažem vam kako sve radi i ostajem na raspolaganju.",
+          "get": "Podršku 30 dana, zatim održavanje po dogovoru."
+        }
+      ],
+      "together": [
+        {
+          "label": "Vaš brend",
+          "text": "Sajt govori vašim glasom i pokazuje vaš posao, ne moj stil."
+        },
+        {
+          "label": "Vaše odluke",
+          "text": "Ja predlažem, vi birate. Ništa ne ide dalje bez vašeg odobrenja."
+        },
+        {
+          "label": "Uvijek znate gdje smo",
+          "text": "Od prvog razgovora do lansiranja znate šta se radi i šta slijedi."
+        }
+      ]
+    },
+    "works": {
+      "label": "S.06 · Radovi",
+      "title": "Radovi",
+      "actions": {
+        "study": "Pogledajte kako sam radio",
+        "hermes": "Kako sam ga napravio",
+        "demo": "Pogledajte demo",
+        "code": "Kod na GitHubu"
+      },
+      "items": [
+        {
+          "kicker": "Stambena zgrada · Nikšić",
+          "name": "Stara Varoš",
+          "text": "Deset stanova u jednoj zgradi: sajt na kojem kupac sam izabere stan i odmah pošalje upit baš za njega.",
+          "tags": "Dizajn · Kod · Tekst · Dva jezika",
+          "alt": "Sajt Stara Varoš"
+        },
+        {
+          "kicker": "Online trener",
+          "name": "Luka Glavčić",
+          "text": "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",
+          "tags": "Dizajn · Kod · Tekst",
+          "alt": "Sajt Luka Glavčić"
+        },
+        {
+          "kicker": "Moj AI tim",
+          "name": "Hermes",
+          "text": "Previše stvari za praćenje i premalo sati: sistem AI agenata koji planira, prati i javlja samo ono što je bitno.",
+          "tags": "AI agenti · Automatizacija · Kod",
+          "alt": "Hermes dashboard sa probnim podacima"
+        },
+        {
+          "kicker": "Aplikacija",
+          "name": "Generator faktura",
+          "text": "Fakture u par klikova: aplikacija koja pamti klijente i stavke i sama pravi dokument.",
+          "tags": "Next.js · Supabase · TypeScript",
+          "alt": "Aplikacija Generator faktura"
+        },
+        {
+          "kicker": "Landing stranica",
+          "name": "Mojito",
+          "text": "Landing stranica za koktel, u kojoj animacije vode priču dok se skroluje.",
+          "tags": "React · Animacije",
+          "alt": "Mojito landing stranica"
+        }
+      ]
+    },
+    "hermes": {
+      "label": "S.07 · Moj AI tim",
+      "titleA": "Moj AI tim se zove",
+      "text": "Napravio sam ga za sebe i koristim ga svaki dan: sistem AI agenata koji mi planira dan, prati učenje i javlja samo ono što je bitno. Isti princip koristim kad pravim automatizacije za vaš biznis.",
+      "textChat": "Jedan od agenata vam upravo sada može odgovoriti u chatu.",
+      "more": "Kako sam ga napravio",
+      "agents": [
+        {
+          "name": "Chief",
+          "role": "Planira dan i dijeli posao"
+        },
+        {
+          "name": "Learning",
+          "role": "Prati šta učim"
+        },
+        {
+          "name": "Accountability",
+          "role": "Drži ritam"
+        },
+        {
+          "name": "Client",
+          "role": "Uskoro: chat na ovom sajtu"
+        },
+        {
+          "name": "Research",
+          "role": "U izradi"
+        },
+        {
+          "name": "Career",
+          "role": "U izradi"
+        }
+      ],
+      "clientLive": "Odgovara vam u chatu",
+      "alt": "Hermes dashboard: ritam dana, glavni zadaci i šta čeka moje odobrenje",
+      "sample": "Prikaz sa probnim podacima",
+      "chief": "Chief: „Tri zadatka za danas su spremna. Da krenem?“"
+    },
+    "about": {
+      "label": "S.08 · O meni",
+      "titleA": "Čovjek iza",
+      "titleEm": "sistema.",
+      "paragraphs": [
+        "Ja sam Vladan Đurović iz Nikšića. Pravim sajtove i automatizacije za male biznise, od dizajna i teksta do koda i sistema koji radi iza sajta. Sve na jednom mjestu, bez pet različitih ljudi i pet različitih rokova.",
+        "Završio sam dvije godine informacionih tehnologija na PMF-u, a ostalo sam naučio sam, kroz kurseve i projekte. AI koristim svaki dan, ne da bih preskočio posao, nego da bih ga uradio brže i temeljnije.",
+        "Prije nego što počnem da dizajniram, pitam vas gdje gubite vrijeme. Tu obično počinje pravi posao."
+      ],
+      "facts": "Nikšić, Crna Gora · 2 godine IT-a na PMF-u · Next.js, TypeScript, AI",
+      "temp": "Privremeno",
+      "photos": [
+        {
+          "alt": "Vladan u Kotoru",
+          "note": "Kotor. Mjesto gdje isključim telefon."
+        },
+        {
+          "alt": "Vladan u hramu u Karnaku",
+          "note": "Stvari koje traju grade se pažljivo."
+        },
+        {
+          "alt": "Vladan se smije ispod drveta",
+          "note": "Ovako izgledam kad sistem radi sam."
+        },
+        {
+          "alt": "Vladan za računarom",
+          "note": "Ovdje nastaje Hermes."
+        },
+        {
+          "alt": "Vladan u uličici",
+          "note": "Najbolje ideje dođu daleko od ekrana."
+        }
+      ]
+    },
+    "fit": {
+      "label": "S.09 · Za koga radim",
+      "bigA": "Ne radim sa svima. Radim sa ljudima koji svoj posao shvataju",
+      "bigEm": "ozbiljno",
+      "bigB": "i žele da raste.",
+      "sub": "Svejedno je da li vam treba samo sajt, samo automatizacija ili oboje. Bitno je da želite da to bude urađeno kako treba i da ste spremni da budete dio procesa. Ako ste takvi, radimo na istoj stvari.",
+      "yesTitle": "Za vas je ako",
+      "yes": [
+        "Želite da posao bude urađen kako treba, bilo da je samo sajt ili cijeli sistem.",
+        "Spremni ste da kažete šta vam treba i gdje vam posao zapinje.",
+        "Želite da budete uključeni i da odlučujete.",
+        "Sajt vidite kao ulaganje, a ne kao trošak."
+      ],
+      "noTitle": "Nije za vas ako",
+      "no": [
+        "Tražite najjeftinije rješenje, bez obzira na rezultat.",
+        "Želite nešto gotovo do sjutra, bez razgovora.",
+        "Ne želite da učestvujete u procesu."
+      ],
+      "cta": "Prepoznajete se? Krenite od prvog pitanja →",
+      "ctaNote": "Upitnik traje manje od minute."
+    },
+    "faq": {
+      "label": "S.10 · Pitanja",
+      "title": "Česta pitanja",
+      "cols": [
+        [
+          {
+            "q": "Koliko košta?",
+            "a": "Zavisi od toga šta vam treba. Poslije razgovora od 30 minuta dobijate tačnu ponudu u roku od 24–72 sata, bez obaveze."
+          },
+          {
+            "q": "Koliko traje izrada?",
+            "a": "Jednostavan sajt traje kraće, a sajt sa automatizacijama duže. Tačan rok piše u ponudi, a o napretku znate na kraju svake faze."
+          },
+          {
+            "q": "Šta ako nemam tekstove i slike?",
+            "a": "Tekstove pišem ja, na osnovu razgovora sa vama. Za fotografije vam predložim šta da snimite, ili koristimo ono što već imate."
+          },
+          {
+            "q": "Ko održava sajt poslije?",
+            "a": "Prvih 30 dana poslije lansiranja podrška je uključena. Poslije toga se možemo dogovoriti za mjesečno održavanje, ili vam pokažem kako da manje izmjene radite sami."
+          },
+          {
+            "q": "Šta mi tačno stiže u izvještaju?",
+            "a": "Kratka poruka na mejl, Telegram ili WhatsApp, jednom sedmično ili mjesečno. U njoj su brojevi koji su bitni za vaš posao (posjete, upiti, doseg na Instagramu), šta se promijenilo od prošlog puta i tri konkretna predloga šta da popravite. Bez tabela i stranih riječi."
+          }
+        ],
+        [
+          {
+            "q": "Mogu li uzeti samo sajt ili samo automatizaciju?",
+            "a": "Da. Radim i jedno i drugo odvojeno. Automatizacija može raditi sa sajtom koji već imate, ili bez njega, uz alate koje već koristite. Zajedno daju najviše, ali vi birate."
+          },
+          {
+            "q": "Da li radite i van Crne Gore?",
+            "a": "Da. Radim na daljinu, na crnogorskom i engleskom."
+          },
+          {
+            "q": "Šta ako već imam sajt?",
+            "a": "Pogledam ga i iskreno vam kažem da li ima smisla nadograditi postojeći ili praviti novi. Automatizacije se često mogu dodati i na sajt koji već imate."
+          },
+          {
+            "q": "Ko vidi moje podatke?",
+            "a": "Pristup imamo samo vi i ja. Sistem vašu statistiku samo čita: ništa ne objavljuje i ništa ne mijenja na sajtu ni na profilu, a pristup možete ukinuti kad god želite. Kako se podaci obrađuju, gdje i koliko se čuvaju piše u kratkom ugovoru koji potpisujemo prije početka. Za Instagram je potreban profesionalni nalog (Business ili Creator)."
+          },
+          {
+            "q": "Ko mi odgovara u chatu?",
+            "a": "Ja, kad sam tu. Ako se ne javim za dva minuta, odgovara Hermes, moj AI asistent, koji zna sve o mojim uslugama. Kad nešto traži moju odluku, on meni preda razgovor.",
+            "chat": true
+          }
+        ]
+      ]
+    },
+    "contact": {
+      "label": "S.11 · Kontakt",
+      "titleA": "Šta vam oduzima",
+      "titleEm": "vrijeme?",
+      "sub": "Pet kratkih pitanja, pa kontakt. Traje manje od minute.",
+      "email": "kontakt@vladandjurovic.me",
+      "questions": [
+        {
+          "title": "Šta vam treba?",
+          "hint": "Izaberite jedno. Ne morate još znati tačno.",
+          "options": [
+            {
+              "label": "Sajt",
+              "small": "novi ili redizajn postojećeg"
+            },
+            {
+              "label": "Automatizacija",
+              "small": "poruke, termini, izvještaji, administracija"
+            },
+            {
+              "label": "Oboje",
+              "small": "sajt koji radi sa sistemom"
+            },
+            {
+              "label": "Još ne znam",
+              "small": "pomoći ću vam da odlučite"
+            }
+          ]
+        },
+        {
+          "title": "Čime se bavite?",
+          "hint": "Da znam za kakve klijente pravim rješenje.",
+          "options": [
+            {
+              "label": "Usluge sa terminima",
+              "small": "salon, ordinacija, trener, servis"
+            },
+            {
+              "label": "Prodaja",
+              "small": "radnja ili online prodaja"
+            },
+            {
+              "label": "Ugostiteljstvo i turizam",
+              "small": "restoran, smještaj, ture"
+            },
+            {
+              "label": "Nešto drugo",
+              "other": true
+            }
+          ],
+          "otherLabel": "Čime se bavite",
+          "otherPlaceholder": "Npr. knjigovodstvena agencija, autoškola, fotograf…"
+        },
+        {
+          "title": "Gdje gubite najviše vremena?",
+          "hint": "Možete izabrati više odgovora.",
+          "options": [
+            {
+              "label": "Odgovaram na ista pitanja"
+            },
+            {
+              "label": "Dogovaram termine porukama"
+            },
+            {
+              "label": "Prepisujem podatke i tabele"
+            },
+            {
+              "label": "Nemam sajt ili je zastario"
+            },
+            {
+              "label": "Ne znam šta mi na sajtu i Instagramu radi, a šta ne"
+            },
+            {
+              "label": "Nešto drugo",
+              "other": true
+            }
+          ],
+          "multi": true,
+          "otherLabel": "Gdje još gubite vrijeme",
+          "otherPlaceholder": "Npr. ručno pravim ponude, tražim podatke po mejlovima…"
+        },
+        {
+          "title": "Imate li sajt?",
+          "hint": "",
+          "options": [
+            {
+              "label": "Da, i zadovoljan sam njime"
+            },
+            {
+              "label": "Da, ali treba ga promijeniti"
+            },
+            {
+              "label": "Nemam sajt"
+            }
+          ]
+        },
+        {
+          "title": "Kada biste željeli da krenete?",
+          "hint": "",
+          "options": [
+            {
+              "label": "Što prije"
+            },
+            {
+              "label": "U narednih mjesec-dva"
+            },
+            {
+              "label": "Samo istražujem"
+            }
+          ]
+        }
+      ],
+      "describe": {
+        "title": "Opišite ukratko šta vam oduzima vrijeme",
+        "hint": "Dvije-tri rečenice su dovoljne. Ovaj korak možete i preskočiti.",
+        "placeholder": "Npr. svaki dan odgovaram na ista pitanja na Instagramu, a klijenti zaborave termine…"
+      },
+      "fields": {
+        "title": "Gdje da vam pošaljem prijedlog?",
+        "hint": "Javljam vam se u roku od 24 sata. Bez obaveze.",
+        "name": "Ime i prezime",
+        "email": "Mejl",
+        "phone": "Telefon (neobavezno)",
+        "phoneShort": "Telefon",
+        "consent": "Slažem se da Vladan Đurović čuva ove podatke radi odgovora na upit. Više u",
+        "privacy": "Politici privatnosti"
+      },
+      "errors": {
+        "pick": "Izaberite bar jedan odgovor.",
+        "other": "Upišite ukratko šta, da znam o čemu se radi.",
+        "name": "Upišite ime i prezime.",
+        "email": "Ovaj mejl ne izgleda ispravno. Provjerite ga.",
+        "consent": "Za slanje je potrebna vaša saglasnost."
+      },
+      "back": "← Nazad",
+      "next": "Dalje →",
+      "skip": "Dalje (ili preskočite) →",
+      "finish": "Pripremite upit →",
+      "tip": "Pritisnite A, B, C… ili kliknite",
+      "done": {
+        "title": "Još jedan korak.",
+        "text": "Slanje direktno sa sajta još nije uključeno. Kliknite ispod i otvoriće se vaš mejl sa svim odgovorima, a vi ga samo pošaljite.",
+        "send": "Pošaljite upit mejlom →",
+        "fallback": "Ako se mejl ne otvori, pišite na",
+        "subject": "Upit sa sajta"
+      },
+      "call": {
+        "label": "Radije razgovor?",
+        "titleA": "Zakažite",
+        "titleEm": "poziv",
+        "titleB": "od 30 minuta.",
+        "text": "Besplatno i bez obaveze. Pričamo o vašem poslu, a na kraju znate šta ima smisla raditi i koliko bi trajalo.",
+        "book": "Izaberite termin →",
+        "mail": "Predložite termin mejlom →",
+        "subject": "Poziv od 30 minuta"
+      }
     }
   }
 }
