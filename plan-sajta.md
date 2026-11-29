@@ -394,7 +394,8 @@ Početna je odobrena 28. 11. 2026.
 - **Komponente** (`components/site/`): header (sakriva se na skrol), meni preko ekrana sa pregledom i fokusom (Esc zatvara odmah), footer, prekidači teme i jezika, glatki skrol (Lenis, isključen uz „smanji pokrete“).
 - **Početna** je privremeni okvir sa sidrima; sekcije dolaze u fazi 5. `/lab` je preseljen u `app/[locale]/lab`.
 - **Provjera:** build, TypeScript i lint (osim postojećeg `BlurText.tsx` iz React Bitsa) su prošli; header, meni, tema i `/en` su provjereni u headless Chromeu.
-- **Ostalo u fazi 4:** Docker + Caddy za Hostinger, probna objava i selidba/provjera Hermesa (V+C).
+- **Docker + Caddy (29. 11. 2026):** `sajt/Dockerfile` (standalone, bez root korisnika), `server/docker-compose.yml`, `server/Caddyfile` (HTTPS, zaglavlja, probna adresa sa noindex, blok za pravi domen zakomentarisan), `server/objavi.sh` i uputstvo `server/README.md`. Standalone build je provjeren lokalno, a `/lab` u produkciji vraća 404. Docker nije probao lokalno (nema ga na računaru); prvi pravi build je na serveru.
+- **Ostalo u fazi 4:** probna objava na adresi servera (srvXXXXXX.hstgr.cloud) i selidba/provjera Hermesa i Umamija (V+C).
 | Tokeni, osnovne komponente, header, meni, footer | C |
 | Docker + Caddy konfiguracija za Hostinger VPS, probna objava na privremenoj adresi | V+C |
 | Selidba Hermesa na Hostinger VPS (sa Hetznera, ako tamo radi) + Umami na istom serveru | V+C |

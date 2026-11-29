@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+npm-debug.log*
+tsconfig.tsbuildinfo
+next-env.d.ts
+.claude
+.mcp.json
+Dockerfile
+.dockerignore
+README.md
+AGENTS.md

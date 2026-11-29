@@ -1,0 +1,43 @@
+# Sajt + Caddy na Hostinger VPS-u. Pokretanje: vidi server/README.md.
+# Hermes ima svoj docker-compose i ostaje odvojen. Ovaj fajl ga ne dira.
+
+name: vladan-sajt
+
+services:
+  sajt:
+    build:
+      context: ../sajt
+    image: vladan-sajt:latest
+    restart: unless-stopped
+    # Port se ne otvara napolje: do sajta se stiže samo kroz Caddy
+    expose:
+      - "3000"
+    networks:
+      - web
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      sajt:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Upiši SITE_ADDRESS u server/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Upiši ACME_EMAIL u server/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # sertifikati: ne brisati, inače se traže ispočetka
+      - caddy_config:/config
+    networks:
+      - web
+
+networks:
+  web:
+
+volumes:
+  caddy_data:
+  caddy_config:

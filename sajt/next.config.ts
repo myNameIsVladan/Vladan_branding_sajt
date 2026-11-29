@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
+  // Za Docker: build pravi .next/standalone sa server.js i samo potrebnim paketima (server/README.md)
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
