@@ -1,0 +1,48 @@
+# Caddy ispred svih servisa na serveru (89.116.139.39): Hermes dashboard i sajt.
+# Na serveru: /docker/caddy/Caddyfile. Poslije izmjene: docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+
+(sajt) {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	reverse_proxy sajt:3000 {
+		# Next.js šalje stranice u djelovima (streaming), pa ih Caddy prosljeđuje odmah
+		flush_interval -1
+	}
+}
+
+# Hermes dashboard. Hostingerov proxy (hCDN) dolazi na port 80 sa ovim imenom i sam radi HTTPS.
+http://upbeat-fern-964029.hostingersite.com {
+	reverse_proxy hermes:9119 {
+		header_up X-Forwarded-Proto https
+	}
+}
+
+# Probna objava sajta. Traži DNS zapis: A  proba  →  89.116.139.39 (glavni domen se ne dira).
+# Pretraživači je ne indeksiraju.
+proba.vladandjurovic.me {
+	import sajt
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+# Lansiranje: otkomentarisati tek kad Caddy radi na portu 80, pa onda usmjeriti DNS (pravilo iz CLAUDE.md).
+#
+# vladandjurovic.me {
+# 	import sajt
+# }
+#
+# www.vladandjurovic.me {
+# 	redir https://vladandjurovic.me{uri} permanent
+# }
+#
+# hermes.vladandjurovic.me {
+# 	reverse_proxy hermes:9119
+# }

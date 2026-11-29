@@ -31,7 +31,7 @@ Kod sajta je u `sajt/` (Next.js 16 + React 19, TypeScript, Tailwind 4, shadcn). 
 - Instalacija: `npm install --prefix sajt`
 - Razvoj: `npm --prefix sajt run dev` (http://localhost:3000, ili preview „sajt“ iz `.claude/launch.json`)
 - Build: `npm --prefix sajt run build`
-- Server (Docker + Caddy na Hostinger VPS-u): `server/` i uputstvo `server/README.md`. Sajt ide u produkciju kao `output: "standalone"`, a `/lab` tamo vraća 404.
+- Server (Docker + Caddy na Hostinger paketu APP 2, isti server kao Hermes, 89.116.139.39): `server/` i uputstvo `server/README.md`. Jedan zajednički Caddy za Hermes i sajt. Sajt ide u produkciju kao `output: "standalone"`, a `/lab` tamo vraća 404.
 - `/lab` je probna stranica za isprobavanje komponenti i ne ide na pravi sajt (sada `app/[locale]/lab`).
 - Struktura (faza 4, 29. 11. 2026): sve stranice su pod `app/[locale]/` (next-intl: `cnr` bez prefiksa, `en` na `/en`, `proxy.ts`, `i18n/`, `messages/`). Tokeni i stilovi komponenti su u `app/globals.css` (klase iz dizajna: `.wrap`, `.lbl`, `.btn`, `.hdr`, `.mn`…), fontovi u `app/fonts.ts`, GSAP krivulje u `lib/gsap.ts`, a header, meni i footer u `components/site/`. Svaka stranica i layout pod `[locale]` mora pozvati `setRequestLocale(locale)` (zbog `cacheComponents`).
 

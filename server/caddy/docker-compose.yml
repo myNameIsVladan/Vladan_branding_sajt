@@ -1,0 +1,32 @@
+# Zajednički Caddy za cijeli server: Hermes dashboard + sajt.
+# Na serveru živi u /docker/caddy (kopija ovog foldera). Uputstvo: server/README.md.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # sertifikati: ne brisati, inače se traže ispočetka
+      - caddy_config:/config
+    networks:
+      - hermes
+      - web
+
+networks:
+  # Mreža koju je napravio Hostingerov Hermes compose
+  hermes:
+    name: hermes-agent-microvm-nt4i_default
+    external: true
+  # Mreža sajta (pravi se jednom: docker network create web)
+  web:
+    name: web
+    external: true
+
+volumes:
+  caddy_data:
+  caddy_config:
