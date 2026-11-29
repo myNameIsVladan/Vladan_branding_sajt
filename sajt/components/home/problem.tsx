@@ -7,16 +7,17 @@ import "./problem.css";
 
 // useLayoutEffect samo u pretraživaču (na serveru ne postoji), da se početno stanje postavi prije prvog crtanja
 const useIsoLayout = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-const IN_AT = [0.15, 0.3, 0.45, 0.6]; // pragovi napretka kroz sekciju na kojima stiže svaka poruka
-const SYS_AT = 0.75; // prag na kome sistem odgovori na sve
+// Desktop: telefon je zakačen (sticky) i cijeli u ekranu dok traje priča; pragovi su napredak kroz taj dio.
+const IN_AT = [0.08, 0.2, 0.32, 0.44]; // svaka poruka stiže
+const SYS_AT = 0.58; // sistem odgovori na sve (ostatak puta se gleda gotov telefon)
 
 /*
   S.01 Problem (dizajn/pocetna.html): naslov lijevo stoji (sticky), desno pravi telefon sa porukama.
   Prekidač „Bez sistema / Sa sistemom“ pokazuje iste poruke bez odgovora i sa automatskim odgovorima.
   Animacija (dizajn/plan-animacija.md, S.01):
-  - Desktop: dok se skroluje kroz sekciju, poruke stižu jedna po jedna (pragovi 0,15 / 0,3 / 0,45 / 0,6), brojač ih broji,
-    a na 0,75 sistem odgovori na svaku redom (80 ms razmak). Na skrol nagore sve se vraća.
-  - Telefon (i uski ekrani): bez praćenja skrola; niz se odigra jednom kad je telefon 40 % u ekranu.
+  - Desktop: naslov i telefon su zakačeni (sticky) i telefon je cijeli u ekranu; dok se skroluje, poruke stižu jedna po jedna,
+    brojač ih broji, a zatim sistem odgovori na svaku redom (80 ms razmak). Na skrol nagore sve se vraća.
+  - Telefon (i uski ekrani): bez praćenja skrola; niz se odigra jednom kad je telefon 70 % u ekranu.
   - Smanji pokrete: odmah završno stanje (poruke sa odgovorima). Prekidač radi uvijek.
 */
 
@@ -55,14 +56,14 @@ export function Problem() {
         io.disconnect();
         IN_AT.forEach((_, i) => timers.push(window.setTimeout(() => setShown(i + 1), 300 + i * 500)));
         timers.push(window.setTimeout(() => setSystem(true), 300 + IN_AT.length * 500 + 300));
-      }, { threshold: 0.4 });
+      }, { threshold: 0.7 }); // niz kreće tek kad je telefon skoro cijeli u ekranu
       io.observe(phone);
       return () => { io.disconnect(); timers.forEach(clearTimeout); };
     }
     // desktop: stanje prati skrol kroz sekciju (i unazad)
     let lastN = -1, lastOn: boolean | null = null;
     const st = ScrollTrigger.create({
-      trigger: el, start: "top 70%", end: "bottom 70%",
+      trigger: el.querySelector(".wrap"), start: "top 15%", end: "bottom bottom",
       onUpdate: ({ progress: p }) => {
         const n = IN_AT.filter((x) => p >= x).length;
         if (n !== lastN) { lastN = n; setShown(n); }

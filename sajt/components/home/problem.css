@@ -1,7 +1,10 @@
 /* S.01 Problem · pravi telefon (dizajn/pocetna.html) */
-.problem { padding: 140px 0; }
-.problem .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
-.problem .sticky { position: sticky; top: 130px; }
+/* Desktop: sekcija je duža (220 % ekrana), a naslov i telefon su zakačeni, pa je telefon cijeli u ekranu
+   dok poruke stižu i sistem odgovara. Visina ekrana telefona se prilagodi nižim prozorima. */
+.problem { padding: 140px 0; --scr: min(760px, calc(100svh - 150px)); --stick: max(84px, calc((100svh - var(--scr) - 26px) / 2 + 24px)); }
+.problem .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; min-height: 220svh; }
+.problem .sticky { position: sticky; top: calc(var(--stick) + 40px); }
+.problem .device-wrap { position: sticky; top: var(--stick); }
 .problem h2 { margin-top: 18px; }
 .problem p { margin-top: 22px; max-width: 440px; font-size: 19px; line-height: 1.55; }
 .problem .muted { color: var(--muted); }
@@ -18,7 +21,7 @@
 .problem .device::before, .problem .device::after { content: ""; position: absolute; width: 4px; border-radius: 2px; background: #2c2e29; }
 .problem .device::before { left: -4px; top: 150px; height: 64px; box-shadow: 0 84px 0 #2c2e29; }
 .problem .device::after { right: -4px; top: 190px; height: 96px; }
-.problem .screen { position: relative; height: 760px; border-radius: 50px; overflow: hidden; background: #fbfaf7; color: #141414; font-family: -apple-system, "SF Pro Text", var(--font-sans); }
+.problem .screen { position: relative; height: var(--scr); border-radius: 50px; overflow: hidden; background: #fbfaf7; color: #141414; font-family: -apple-system, "SF Pro Text", var(--font-sans); }
 .problem .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 118px; height: 34px; border-radius: 20px; background: #000; z-index: 3; }
 .problem .sbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 30px 0 34px; font-weight: 650; font-size: 15px; height: 52px; }
 .problem .sbar .ic { display: flex; gap: 6px; align-items: center; }
@@ -75,7 +78,8 @@
 
 @media (max-width: 860px) {
   .problem { padding: 88px 0; }
-  .problem .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .problem .wrap { grid-template-columns: 1fr; gap: 40px; min-height: 0; }
+  .problem .device-wrap { position: static; }
   .problem .sticky { position: static; }
   .problem p { font-size: 18px; }
   .problem .device { width: min(372px, 100%); }

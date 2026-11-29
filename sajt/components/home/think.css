@@ -20,7 +20,13 @@
   .think .manifest .mw { transition: none; }
 }
 .think .sig { margin-top: 36px; height: 84px; aspect-ratio: 5431 / 1444; background: var(--ink-2);
-  -webkit-mask: url(/potpis/potpis.svg) left center / contain no-repeat; mask: url(/potpis/potpis.svg) left center / contain no-repeat; }
+  -webkit-mask: url(/potpis/potpis.svg) left center / contain no-repeat; mask: url(/potpis/potpis.svg) left center / contain no-repeat;
+  /* potpis se „piše“: otkriva se s lijeva na desno poslije markera, a na skrol nagore se brzo skloni */
+  clip-path: inset(-10% 100% -10% 0); transition: clip-path 300ms var(--ease-out); }
+.think.signed .sig { clip-path: inset(-10% 0 -10% 0); transition: clip-path 1400ms cubic-bezier(0.45, 0.05, 0.35, 1) 450ms; }
+@media (prefers-reduced-motion: reduce) {
+  .think .sig, .think.signed .sig { clip-path: none; transition: none; }
+}
 
 @media (max-width: 860px) {
   .think { padding: 88px 0; }

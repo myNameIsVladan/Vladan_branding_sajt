@@ -10,7 +10,8 @@ import "./think.css";
   - Riječi prelaze iz blijede u punu (opacity 0.22 → 1, po riječima, scrub) dok pasus prolazi od 80 % do 35 % visine ekrana.
     Mijenja se samo prozirnost, ne boja (jeftinije za crtanje).
   - Na kraju „zaposleni koji ne spava“ dobija limeta marker riječ po riječ, s lijeva na desno; na skrol nagore se gasi.
-  - Smanji pokrete: tekst pun, marker na mjestu.
+  - Poslije markera se potpis ispisuje s lijeva na desno (clip-path), kao da se piše rukom.
+  - Smanji pokrete: tekst pun, marker i potpis na mjestu.
 */
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean);
@@ -24,7 +25,7 @@ export function Think() {
       const el = root.current!;
       const p = el.querySelector<HTMLElement>(".manifest")!;
       const ws = el.querySelectorAll<HTMLElement>(".manifest .wd");
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.classList.add("lit"); return; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.classList.add("lit"); el.classList.add("signed"); return; }
       gsap.fromTo(
         ws,
         { opacity: 0.22 },
@@ -33,8 +34,8 @@ export function Think() {
           scrollTrigger: {
             trigger: p, start: "top 80%", end: "top 35%", scrub: true,
             // kad se pasus „upali“ do kraja, marker ide riječ po riječ; nagore se gasi
-            onLeave: () => p.classList.add("lit"),
-            onEnterBack: () => p.classList.remove("lit"),
+            onLeave: () => { p.classList.add("lit"); el.classList.add("signed"); },
+            onEnterBack: () => { p.classList.remove("lit"); el.classList.remove("signed"); },
           },
         },
       );
