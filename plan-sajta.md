@@ -406,6 +406,8 @@ Početna je odobrena 28. 11. 2026.
 | **Pregled** | V |
 
 ### Faza 5 · Početna stranica · U TOKU (od 29. 11. 2026)
+
+- **Urađeno 29. 11. 2026:** S.00 Hero (odobren, sa optimizacijom za Firefox i sočivom koje se samo kreće na telefonu/tabletu), S.01 Problem i S.02 Kako razmišljam. Na Vladanov zahtjev S.01 i S.02 već imaju animacije na skrol iz plana animacija; ostale sekcije se rade po fazama (animacije u fazi 10).
 | Posao | Ko |
 |---|---|
 | Sekcije S.00 do S.11, prvo bez animacija | C |

@@ -131,7 +131,8 @@
       "old": {
         "name": "Ana B.",
         "msg": "Hvala, vidimo se u petak!"
-      }
+      },
+      "unread": "{n, plural, =0 {Nema novih poruka} =1 {1 nepročitana poruka} other {# nepročitane poruke}}"
     },
     "think": {
       "label": "S.02 · Kako razmišljam",

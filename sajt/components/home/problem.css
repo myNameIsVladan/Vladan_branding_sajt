@@ -51,15 +51,26 @@
 .problem .tabs svg { width: 22px; height: 22px; display: block; margin: 0 auto 3px; }
 .problem .home-ind { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; border-radius: 3px; background: #141414; z-index: 3; }
 
-.problem .device.with .badge { display: none; }
-.problem .device.with .done { display: inline-block; }
-.problem .device.with .pv.in { display: none; }
-.problem .device.with .pv.auto { display: -webkit-box; }
+/* poruka stiže: odozdo, iz 97 %, sa prozirnošću (samo transform/opacity) */
+.problem .chat:not(.old) { transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
+.problem .chat:not(.old):not(.in) { opacity: 0; transform: translateY(16px) scale(0.97); }
+/* automatski odgovor (po poruci, redom) */
+.problem .chat.rep .badge { display: none; }
+.problem .chat.rep .done { display: inline-block; animation: problem-pop 240ms var(--ease-out); }
+.problem .chat.rep .pv.in { display: none; }
+.problem .chat.rep .pv.auto { display: -webkit-box; animation: problem-up 240ms var(--ease-out); }
+@keyframes problem-up { from { opacity: 0; transform: translateY(6px); } }
+@keyframes problem-pop { from { opacity: 0; transform: scale(0.9); } }
 .problem .device.with .notif { transform: none; opacity: 1; }
+/* brojač: novi tekst klizne nagore */
+.problem .app-h .sub { overflow: hidden; }
+.problem .app-h .sub span { display: inline-block; animation: problem-up 180ms var(--ease-out); }
 .problem .device.with .app-h .sub { color: #141414; }
 
 @media (prefers-reduced-motion: reduce) {
   .problem .notif { transition: opacity 200ms ease; transform: none; }
+  .problem .chat:not(.old) { transition: none; }
+  .problem .chat.rep .done, .problem .chat.rep .pv.auto, .problem .app-h .sub span { animation: none; }
 }
 
 @media (max-width: 860px) {

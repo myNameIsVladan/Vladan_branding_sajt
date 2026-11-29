@@ -5,6 +5,20 @@
 .think { padding: 120px 0; }
 .think .manifest { margin-top: 24px; font-weight: 750; font-stretch: 105%; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.26; letter-spacing: -0.025em; max-width: 1180px; }
 .think .manifest .dim { color: var(--dim); }
+.think .manifest .wd { display: inline-block; will-change: opacity; }
+/* marker riječ po riječ: limeta pozadina se „razvuče“ s lijeva (background-size), redom po riječima */
+.think .manifest .mw { padding: 0.02em 0 0.04em; border-radius: 0.06em;
+  background: linear-gradient(var(--lime), var(--lime)) left center / 0% 100% no-repeat;
+  transition: background-size 200ms var(--ease-out), color 200ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms); }
+/* marker pokriva i razmak do sljedeće riječi, pa je traka neprekidna kao u dizajnu */
+.think .manifest .mw:first-child { padding-left: 0.12em; margin-left: -0.04em; }
+.think .manifest .mw:last-child { padding-right: 0.12em; margin-right: -0.04em; }
+.think .manifest .mw:not(:last-child) { padding-right: 0.3em; margin-right: -0.3em; }
+.think .manifest.lit .mw { background-size: 100% 100%; color: #141414; }
+@media (prefers-reduced-motion: reduce) {
+  .think .manifest .mw { transition: none; }
+}
 .think .sig { margin-top: 36px; height: 84px; aspect-ratio: 5431 / 1444; background: var(--ink-2);
   -webkit-mask: url(/potpis/potpis.svg) left center / contain no-repeat; mask: url(/potpis/potpis.svg) left center / contain no-repeat; }
 

@@ -1,13 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ScrollTrigger } from "@/lib/gsap";
 import "./problem.css";
+
+// useLayoutEffect samo u pretraživaču (na serveru ne postoji), da se početno stanje postavi prije prvog crtanja
+const useIsoLayout = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+const IN_AT = [0.15, 0.3, 0.45, 0.6]; // pragovi napretka kroz sekciju na kojima stiže svaka poruka
+const SYS_AT = 0.75; // prag na kome sistem odgovori na sve
 
 /*
   S.01 Problem (dizajn/pocetna.html): naslov lijevo stoji (sticky), desno pravi telefon sa porukama.
   Prekidač „Bez sistema / Sa sistemom“ pokazuje iste poruke bez odgovora i sa automatskim odgovorima.
-  Poruke koje stižu dok se skroluje dolaze u fazi 10 (dizajn/plan-animacija.md, S.01).
+  Animacija (dizajn/plan-animacija.md, S.01):
+  - Desktop: dok se skroluje kroz sekciju, poruke stižu jedna po jedna (pragovi 0,15 / 0,3 / 0,45 / 0,6), brojač ih broji,
+    a na 0,75 sistem odgovori na svaku redom (80 ms razmak). Na skrol nagore sve se vraća.
+  - Telefon (i uski ekrani): bez praćenja skrola; niz se odigra jednom kad je telefon 40 % u ekranu.
+  - Smanji pokrete: odmah završno stanje (poruke sa odgovorima). Prekidač radi uvijek.
 */
 
 type Chat = { name: string; time: string; msg: string; reply: string; tag: string };
@@ -17,26 +27,71 @@ const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join("").replace
 export function Problem() {
   const t = useTranslations("Home.problem");
   const [on, setOn] = useState(false);
+  const [shown, setShown] = useState(4); // koliko je poruka stiglo (na serveru sve, bez JS-a se vidi cijeli telefon)
+  const [replied, setReplied] = useState(0); // koliko poruka je već dobilo automatski odgovor
+  const sec = useRef<HTMLElement>(null);
+  // uključi/isključi sistem; pri isključivanju se odgovori brišu odmah
+  const setSystem = (o: boolean) => { setOn(o); if (!o) setReplied(0); };
+  const dev = useRef<HTMLDivElement>(null);
+
+  // odgovori stižu redom (80 ms razmak) kad se uključi sistem; gase se odmah kad se isključi
+  useEffect(() => {
+    if (!on) return;
+    let i = 0;
+    const id = window.setInterval(() => { i++; setReplied(i); if (i >= 4) clearInterval(id); }, 80);
+    return () => clearInterval(id);
+  }, [on]);
+
+  useIsoLayout(() => {
+    const el = sec.current, phone = dev.current;
+    if (!el || !phone) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(4); setSystem(true); return; }
+    setShown(0);
+    // telefon i uski ekrani: niz jednom, kad je telefon 40 % u ekranu
+    if (innerWidth <= 860) {
+      const timers: number[] = [];
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        IN_AT.forEach((_, i) => timers.push(window.setTimeout(() => setShown(i + 1), 300 + i * 500)));
+        timers.push(window.setTimeout(() => setSystem(true), 300 + IN_AT.length * 500 + 300));
+      }, { threshold: 0.4 });
+      io.observe(phone);
+      return () => { io.disconnect(); timers.forEach(clearTimeout); };
+    }
+    // desktop: stanje prati skrol kroz sekciju (i unazad)
+    let lastN = -1, lastOn: boolean | null = null;
+    const st = ScrollTrigger.create({
+      trigger: el, start: "top 70%", end: "bottom 70%",
+      onUpdate: ({ progress: p }) => {
+        const n = IN_AT.filter((x) => p >= x).length;
+        if (n !== lastN) { lastN = n; setShown(n); }
+        const o = p >= SYS_AT;
+        if (o !== lastOn) { lastOn = o; setSystem(o); }
+      },
+    });
+    return () => st.kill();
+  }, []);
   const chats = t.raw("chats") as Chat[];
   const tabs = t.raw("tabs") as string[];
   const old = t.raw("old") as { name: string; msg: string };
 
   return (
-    <section className="problem" aria-labelledby="problem-title">
+    <section className="problem" aria-labelledby="problem-title" ref={sec}>
       <div className="wrap">
         <div className="sticky">
           <div className="lbl">{t("label")}</div>
           <h2 className="h2" id="problem-title">{t("title")}</h2>
           <p className="muted">{t("text")}</p>
           <div className="switch" role="group" aria-label={t("switchLabel")}>
-            <button type="button" className={on ? "" : "on"} aria-pressed={!on} onClick={() => setOn(false)}>{t("without")}</button>
-            <button type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => setOn(true)}>{t("with")}</button>
+            <button type="button" className={on ? "" : "on"} aria-pressed={!on} onClick={() => setSystem(false)}>{t("without")}</button>
+            <button type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => setSystem(true)}>{t("with")}</button>
           </div>
           <div className="close">{t("closeA")} <span className="mark">{t("closeB")}</span></div>
         </div>
 
         <figure className="device-wrap" aria-label={t("phoneLabel")}>
-          <div className={`device${on ? " with" : ""}`}>
+          <div className={`device${on ? " with" : ""}`} ref={dev}>
             <div className="screen">
               <div className="island" />
               <div className="sbar" aria-hidden="true">
@@ -54,12 +109,13 @@ export function Problem() {
               <div className="app-h">
                 <div className="top" aria-hidden="true"><span>{t("edit")}</span><span>✎</span></div>
                 <h3>{t("app")}</h3>
-                <div className="sub" aria-live="polite">{on ? t("subWith") : t("subWithout")}</div>
+                {/* brojač: novi tekst klizne odozdo (key = tekst, pa se animacija pokrene pri svakoj promjeni) */}
+                <div className="sub" aria-live="polite"><span key={on ? "w" : shown}>{on && replied >= 4 ? t("subWith") : t("unread", { n: shown })}</span></div>
               </div>
               <div className="search" aria-hidden="true">{t("search")}</div>
               <ul className="chats">
                 {chats.map((c, i) => (
-                  <li className="chat" key={c.name}>
+                  <li className={`chat${i < shown ? " in" : ""}${on && i < replied ? " rep" : ""}`} key={c.name}>
                     <div className="av" style={{ background: AV[i] }} aria-hidden="true">{initials(c.name)}</div>
                     <div>
                       <b>{c.name}</b>

@@ -131,7 +131,8 @@
       "old": {
         "name": "Ana B.",
         "msg": "Thanks, see you on Friday!"
-      }
+      },
+      "unread": "{n, plural, =0 {No new messages} =1 {1 unread message} other {# unread messages}}"
     },
     "think": {
       "label": "S.02 · How I think",
