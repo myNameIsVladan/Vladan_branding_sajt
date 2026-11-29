@@ -75,7 +75,10 @@ export function Hero() {
     function layout() {
       const words = hero!.querySelectorAll<HTMLElement>(".w");
       if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); hero!.classList.add("ready"); return; }
-      const H = hero!.getBoundingClientRect(), S = stage!.getBoundingClientRect();
+      const H = hero!.getBoundingClientRect();
+      const li = hero!.querySelector<HTMLElement>(".lens")!;
+      li.style.width = H.width + "px"; li.style.height = H.height + "px";
+      const S = stage!.getBoundingClientRect();
       const pad = parseFloat(getComputedStyle(hero!).getPropertyValue("--padL")) || 40;
       const sl = S.left - H.left, st = S.top - H.top, sw = S.width, sh = S.height, W = H.width;
       const g = Math.max(22, sw * 0.04);
@@ -100,42 +103,64 @@ export function Hero() {
     // ── Portret od koda: svaki znak je dio portreta, svjetlina lica = jači znak ──
     const src = new Image();
     src.src = "/images/hero-kod.png";
-    let cells: { x: number; y: number; o: number }[] = [];
+    // Svaki znak se nacrta samo jednom (atlas), a portret se slaže kopiranjem sličica (drawImage) u dijelovima
+    // po sličicama: hiljade poziva fillText su u Firefoxu zamrzavale stranicu i po nekoliko sekundi.
+    type Cell = { x: number; y: number; o: number; g: number };
+    const CHARS = [...new Set(CODE)];
+    const glyph = (ch: string) => CHARS.indexOf(ch);
+    let cells: Cell[] = [];
     let cctx: CanvasRenderingContext2D | null = null;
-    let cs = 8;
+    let atlas: HTMLCanvasElement | null = null;
+    let cs = 8, dpr = 1, buildRaf = 0;
     const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-jetbrains").trim() || "ui-monospace";
-    function drawCell(c: { x: number; y: number; o: number }, ch: string) {
+    function drawCell(c: Cell, g: number) {
+      const a = cs * dpr;
       cctx!.clearRect(c.x, c.y, cs, cs);
-      cctx!.fillStyle = `rgba(198,244,50,${c.o.toFixed(2)})`;
-      cctx!.fillText(ch, c.x, c.y);
+      cctx!.globalAlpha = c.o;
+      cctx!.drawImage(atlas!, g * a, 0, a, a, c.x, c.y, cs, cs);
     }
     function buildCode() {
+      cancelAnimationFrame(buildRaf);
       if (!src.complete || !src.naturalWidth || mobile()) return;
       const r = cv!.getBoundingClientRect();
       if (!r.width) return;
-      const dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = Math.min(2, devicePixelRatio || 1);
       cv!.width = r.width * dpr; cv!.height = r.height * dpr;
       cctx = cv!.getContext("2d");
       if (!cctx) return;
       cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cs = Math.max(5, Math.round(r.width / 112));
+      // atlas: svi znakovi u jednom redu, svaki u kvadratu cs × cs
+      atlas = document.createElement("canvas");
+      atlas.width = CHARS.length * cs * dpr; atlas.height = cs * dpr;
+      const ac = atlas.getContext("2d")!;
+      ac.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ac.font = `600 ${Math.round(cs * 1.08)}px ${mono}`;
+      ac.textBaseline = "top";
+      ac.fillStyle = "#c6f432";
+      CHARS.forEach((ch, i) => ac.fillText(ch, i * cs, 0));
+      // svjetlina portreta po ćeliji
       const cols = Math.floor(r.width / cs), rows = Math.floor(r.height / cs);
       const tmp = document.createElement("canvas"); tmp.width = cols; tmp.height = rows;
       const tc = tmp.getContext("2d")!;
       tc.drawImage(src, 0, 0, cols, rows);
       const d = tc.getImageData(0, 0, cols, rows).data;
-      cctx.font = `600 ${Math.round(cs * 1.08)}px ${mono}`;
-      cctx.textBaseline = "top";
       cells = [];
       let k = 0;
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const i = (y * cols + x) * 4, a = d[i + 3] / 255;
         if (a < 0.25) continue;
         const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
-        const c = { x: x * cs, y: y * cs, o: Math.min(1, 0.07 + Math.pow(lum, 2) * 1.9) * a };
-        cells.push(c);
-        drawCell(c, CODE[k++ % CODE.length]);
+        cells.push({ x: x * cs, y: y * cs, o: Math.min(1, 0.07 + Math.pow(lum, 2) * 1.9) * a, g: glyph(CODE[k++ % CODE.length]) });
       }
+      // crtanje u dijelovima od 2500 ćelija po sličici
+      let n = 0;
+      const step = () => {
+        const end = Math.min(cells.length, n + 2500);
+        for (; n < end; n++) drawCell(cells[n], cells[n].g);
+        buildRaf = n < cells.length ? requestAnimationFrame(step) : 0;
+      };
+      step();
     }
     src.onload = () => buildCode();
 
@@ -144,7 +169,9 @@ export function Hero() {
     let user = false, raf = 0, visible = true, sweepRaf = 0;
     // Pokret ide samo kroz transform i clip-path, direktno na elementima (bez CSS promjenljivih na roditelju,
     // koje bi pri svakoj sličici preračunavale stil cijelog heroja).
-    const lensEl = hero.querySelector<HTMLElement>(".layer.lens")!;
+    const lensWin = hero.querySelector<HTMLElement>(".lens-win")!;
+    const lensIn = hero.querySelector<HTMLElement>(".lens")!;
+    const LR = 190; // najveći poluprečnik sočiva = pola prozora
     const ringEl = hero.querySelector<HTMLElement>(".ring")!;
     const ringLbl = hero.querySelector<HTMLElement>(".ring-lbl")!;
     const par = (sel: string, kx: number, ky: number, base = "") =>
@@ -158,7 +185,10 @@ export function Hero() {
       const on = cur.r >= 1;
       if (on !== lensOn) { lensOn = on; hero!.classList.toggle("lens-off", !on); }
       if (on) {
-        lensEl.style.clipPath = `circle(${cur.r.toFixed(1)}px at ${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px)`;
+        const ox = (cur.x - LR).toFixed(1), oy = (cur.y - LR).toFixed(1);
+        lensWin.style.transform = `translate(${ox}px, ${oy}px)`;
+        lensWin.style.clipPath = `circle(${Math.min(LR, cur.r).toFixed(1)}px at ${LR}px ${LR}px)`;
+        lensIn.style.transform = `translate(${-ox}px, ${-oy}px)`;
         ringEl.style.transform = `translate(${cur.x.toFixed(1)}px, ${cur.y.toFixed(1)}px) scale(${(cur.r / 190).toFixed(4)})`;
         ringLbl.style.transform = `translate(${cur.x.toFixed(1)}px, ${(cur.y + cur.r + 10).toFixed(1)}px) translateX(-50%)`;
         ringLbl.style.opacity = Math.min(1, cur.r / 140).toFixed(2);
@@ -230,7 +260,8 @@ export function Hero() {
     // kod u portretu se mijenja dok je sočivo otvoreno
     const flicker = reduce ? 0 : window.setInterval(() => {
       if (!cells.length || cur.r < 1 || !cctx) return;
-      for (let n = 0; n < 70; n++) drawCell(cells[(Math.random() * cells.length) | 0], CODE[(Math.random() * CODE.length) | 0]);
+      if (buildRaf) return;
+      for (let n = 0; n < 70; n++) drawCell(cells[(Math.random() * cells.length) | 0], (Math.random() * CHARS.length) | 0);
     }, 90);
 
     // stalni pokret i petlja staju kad hero nije u ekranu
@@ -266,7 +297,7 @@ export function Hero() {
       cleanups.forEach((f) => f());
       io.disconnect();
       removeEventListener("resize", onResize);
-      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf);
+      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf); cancelAnimationFrame(buildRaf);
       clearInterval(flicker); clearTimeout(rt); clearTimeout(sweepT); clearTimeout(layoutT);
       src.onload = null;
     };
@@ -279,25 +310,25 @@ export function Hero() {
 
         {/* normalni pogled */}
         <div className="layer base" aria-hidden="true">
-          <div className="studio" />
           <div className="topo-wrap">
             <svg className="topo" viewBox="0 0 1600 1000" preserveAspectRatio="none">
               {TOPO.map((d) => <path key={d} d={d} />)}
             </svg>
           </div>
           <Words t={t} />
-          <div className="floor" />
           <div className="stage" ref={stageRef}>
-            <div className="shadow" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/hero-portret.webp" alt="" width={1300} height={1755} fetchPriority="high" />
+            {/* portret sa unaprijed nacrtanom sjenkom; slika zavisi od teme i širine ekrana (hero.css), pa se učitava samo jedna */}
+            <div className="portrait" />
           </div>
           <div className="fog" />
           <FrontWords t={t} />
         </div>
 
         {/* „sistem“ pogled, vidljiv samo kroz sočivo */}
-        <div className="layer lens" aria-hidden="true">
+        {/* Sočivo je mali prozor (380 × 380) koji putuje za mišem; sadržaj veličine heroja se u njemu pomjera
+            u suprotnom smjeru, pa svaki znak ostaje na svom mjestu. Isijeca se i crta samo krug, a ne cijeli ekran. */}
+        <div className="lens-win" aria-hidden="true">
+        <div className="lens">
           <pre className="codebg">{CODE_BG}</pre>
           <div className="grid" />
           <Words t={t} />
@@ -310,6 +341,7 @@ export function Hero() {
             {tags.map((tag, i) => <span key={tag} className="tag" style={TAG_POS[i]}>{tag}</span>)}
           </div>
           <FrontWords t={t} />
+        </div>
         </div>
 
         <div className="ring" aria-hidden="true" />
