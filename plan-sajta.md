@@ -381,7 +381,7 @@ Početna je odobrena 28. 11. 2026.
 | Retuš portreta DSC_0063 / uklanjanje pozadine | C |
 | **Pregled dizajna** | V |
 
-### Faza 4 · Postavka projekta · U TOKU (od 29. 11. 2026)
+### Faza 4 · Postavka projekta · ZAVRŠENA 29. 11. 2026
 | Posao | Ko |
 |---|---|
 | Next.js, TypeScript, stilovi, fontovi, jezici, GSAP/Lenis, javni repo | C |
@@ -399,13 +399,13 @@ Početna je odobrena 28. 11. 2026.
 - **Urađeno 29. 11. 2026:** DNS zapis `A proba → 89.116.139.39` (TTL 300); sajt je izgrađen i radi na serveru (`/opt/vladan-sajt`, kontejner zdrav, vidljiv samo unutar servera). Repo je privatan, pa se kod šalje sa računara skriptom `server/objavi.sh`.
 - **Probna objava radi (29. 11. 2026):** Caddy je preuzeo port 80 i 443, Hermes dashboard radi kao prije, a sajt je na https://proba.vladandjurovic.me (noindex). Rezervna kopija: `/root/backup-2026-11-29` na serveru.
 - **Umami (29. 11. 2026):** radi na https://analitika.vladandjurovic.me (isti server, baza samo interna, tajne samo na serveru), sajt šalje posjete (skripta `s.js`, bez kolačića). Lozinku je promijenio Vladan.
-- **Ostalo u fazi 4:** Vladanov pregled (faza 4 je tehnički gotova).
+- **Faza 4 je zatvorena 29. 11. 2026** (Vladan: „Da, faza 5“).
 | Tokeni, osnovne komponente, header, meni, footer | C |
 | Docker + Caddy konfiguracija za Hostinger VPS, probna objava na privremenoj adresi | V+C |
 | Selidba Hermesa na Hostinger VPS (sa Hetznera, ako tamo radi) + Umami na istom serveru | V+C |
 | **Pregled** | V |
 
-### Faza 5 · Početna stranica
+### Faza 5 · Početna stranica · U TOKU (od 29. 11. 2026)
 | Posao | Ko |
 |---|---|
 | Sekcije S.00 do S.11, prvo bez animacija | C |

@@ -34,7 +34,14 @@
     "hermesLabel": "Hermes · my AI team",
     "oMeniLabel": "About · Nikšić",
     "kontaktLabel": "Contact · 7-step questionnaire",
-    "services": ["A website that sells", "Bookings", "Live chat", "Admin work", "Reports", "Support"],
+    "services": [
+      "A website that sells",
+      "Bookings",
+      "Live chat",
+      "Admin work",
+      "Reports",
+      "Support"
+    ],
     "light": "Light",
     "dark": "Dark",
     "place": "Nikšić, Montenegro"
@@ -43,5 +50,29 @@
     "tagline": "Websites + automation for small businesses.",
     "privacy": "Privacy",
     "note": "This site is built with Next.js and the code is public on GitHub."
+  },
+  "Home": {
+    "hero": {
+      "title": "A website that works for you.",
+      "w1l": "A website",
+      "w1r": "that works",
+      "w2l": "for",
+      "w2r": "you.",
+      "meta": "S.00 · Website + automation for small businesses",
+      "lead": "I build websites and automations, separately or together. A site that takes inquiries and a system that books and replies, while you run your business.",
+      "ctaMain": "Tell me what's eating your time →",
+      "ctaCall": "Book a call",
+      "note": "Short form · reply within 24 hours",
+      "hint1": "Move your cursor over the portrait",
+      "hint2": "There's code underneath ↗",
+      "hint3": "Scroll ↓",
+      "ring": "What I'm made of",
+      "tags": [
+        "01 Inquiry",
+        "02 Auto reply",
+        "03 Notification",
+        "04 Booked ✓"
+      ]
+    }
   }
 }

@@ -1,0 +1,128 @@
+/* S.00 Hero · cinematic: portret u sredini, riječi oko njega, kursor = sočivo „sistema“ (dizajn/pocetna.html).
+   Uvodne animacije (riječi iz maske, portret izranja) dolaze u fazi 10 (dizajn/plan-animacija.md). */
+
+:root {
+  --topo: rgba(20, 20, 20, 0.13);
+  --lens-bg: #171a12;
+  --studio-a: rgba(255, 255, 252, 0.75);
+  --vignette: rgba(150, 140, 115, 0.16);
+  --cast: rgba(60, 52, 35, 0.22);
+  --grain-o: 0.18;
+  --padL: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+}
+[data-theme="dark"] {
+  --topo: rgba(243, 241, 235, 0.11);
+  --lens-bg: #07090a;
+  --studio-a: rgba(198, 244, 50, 0.07);
+  --vignette: rgba(0, 0, 0, 0.55);
+  --cast: rgba(0, 0, 0, 0.5);
+  --grain-o: 0.07;
+}
+
+.hero-sec { padding-top: var(--hdr-h); }
+.hero { position: relative; height: calc(100svh - var(--hdr-h)); min-height: 700px; max-height: 1080px; overflow: hidden; isolation: isolate; }
+.hero .layer { position: absolute; inset: 0; }
+
+.hero .topo { position: absolute; inset: -6%; width: 112%; height: 112%; transform: translate(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -18px)); }
+.hero .topo path { fill: none; stroke: var(--topo); stroke-width: 1; stroke-dasharray: 3 7; animation: hero-drift 60s linear infinite; }
+.hero .topo path:nth-child(even) { animation-duration: 85s; animation-direction: reverse; }
+@keyframes hero-drift { to { stroke-dashoffset: -600; } }
+
+.hero .meta { position: absolute; left: var(--padL); top: 28px; z-index: 6; }
+
+.hero .words { position: absolute; inset: 0; transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px)); }
+.hero .words.front { z-index: 2; transform: translate(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -12px)); }
+.hero .words.front .mark { box-shadow: 0 18px 40px -18px rgba(20, 20, 20, 0.35); }
+.hero .w { position: absolute; white-space: nowrap; font-weight: 900; font-stretch: 112%; letter-spacing: -0.04em; line-height: 1; font-size: var(--fs, 120px); color: var(--ink); }
+.hero .w em.s { font-weight: 400; letter-spacing: -0.02em; }
+.hero .w .mark { display: inline-block; line-height: 0.9; padding: 0.05em 0.1em 0.07em; margin: 0; border-radius: 0; }
+.hero .w-clip { overflow: hidden; display: inline-block; padding: 0.02em 0.04em 0.06em; margin: -0.02em -0.04em -0.06em; }
+.hero .w .in { display: inline-block; }
+
+.hero .stage { position: absolute; bottom: 0; left: 50%; height: 96%; aspect-ratio: 1300 / 1755; transform: translate(calc(-50% + var(--px, 0) * 10px), calc(var(--py, 0) * 6px)); }
+.hero .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+
+/* uklapanje: studijsko svjetlo iza figure, kontaktna sjenka, zrno preko cijele scene */
+.hero .studio { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 34% 58% at 50% 46%, var(--studio-a), transparent 70%),
+              radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, var(--vignette) 100%); }
+.hero .layer.base .stage { filter: drop-shadow(-26px 18px 46px var(--cast)); }
+[data-theme="dark"] .hero .layer.base .stage { filter: drop-shadow(0 0 1px rgba(243, 241, 235, 0.45)) drop-shadow(0 0 28px rgba(243, 241, 235, 0.08)) drop-shadow(-26px 18px 46px var(--cast)); }
+[data-theme="dark"] .hero .layer.base .stage::before { content: ""; position: absolute; left: -30%; right: -30%; top: 2%; bottom: 12%; z-index: -1;
+  background: radial-gradient(ellipse 50% 55% at 55% 42%, rgba(198, 244, 50, 0.1), rgba(243, 241, 235, 0.05) 45%, transparent 70%); }
+
+/* dno heroja: cijela scena se postepeno gubi u boju stranice */
+.hero .fog { position: absolute; left: 0; right: 0; bottom: 0; height: 38%; z-index: 1; pointer-events: none; }
+.hero .fog, .hero .layer.base .stage::after { background: linear-gradient(to bottom,
+  color-mix(in srgb, var(--paper) 0%, transparent) 0%,
+  color-mix(in srgb, var(--paper) 10%, transparent) 22%,
+  color-mix(in srgb, var(--paper) 32%, transparent) 44%,
+  color-mix(in srgb, var(--paper) 62%, transparent) 64%,
+  color-mix(in srgb, var(--paper) 88%, transparent) 82%,
+  var(--paper) 96%); }
+.hero .floor { position: absolute; left: 50%; bottom: -4%; width: 54%; height: 16%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--cast), transparent 70%); }
+.hero .grain { position: absolute; inset: -50%; z-index: 5; pointer-events: none; opacity: var(--grain-o); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: hero-grain 1.2s steps(6) infinite; }
+[data-theme="dark"] .hero .grain { mix-blend-mode: screen; }
+@keyframes hero-grain { 0% { transform: translate(0, 0) } 20% { transform: translate(-3%, 2%) } 40% { transform: translate(2%, -3%) } 60% { transform: translate(-2%, -1%) } 80% { transform: translate(3%, 3%) } 100% { transform: translate(0, 0) } }
+/* stalni pokret staje kad hero nije u ekranu */
+.hero.paused .topo path, .hero.paused .grain { animation-play-state: paused; }
+
+/* „sistem“ pogled, vidljiv samo kroz sočivo */
+.hero .lens { z-index: 4; background: var(--lens-bg); pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle max(var(--r, 0px), 1px) at var(--xp, 50%) var(--yp, 50%), #000 calc(100% - 1.5px), transparent 100%);
+          mask-image: radial-gradient(circle max(var(--r, 0px), 1px) at var(--xp, 50%) var(--yp, 50%), #000 calc(100% - 1.5px), transparent 100%); }
+.hero.lens-off .lens, .hero.lens-off .ring { visibility: hidden; }
+.hero .lens .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(198, 244, 50, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(198, 244, 50, 0.09) 1px, transparent 1px); background-size: 32px 32px; }
+.hero .lens .w { color: transparent; -webkit-text-stroke: 1.4px var(--lime); }
+.hero .lens .w .mark { background: transparent; box-shadow: inset 0 0 0 1.4px var(--lime); }
+.hero .lens .flowsys { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .lens .flowsys path { fill: none; stroke: var(--lime); stroke-width: 1.6; stroke-dasharray: 5 6; }
+.hero .lens .flowsys circle { fill: var(--lime); }
+.hero .lens .tag { position: absolute; font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #141414; background: var(--lime); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.hero .codeport { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .codebg { position: absolute; inset: 0; margin: 0; padding: 18px 24px; overflow: hidden; white-space: pre-wrap; word-break: break-all;
+  font: 500 12px/1.7 var(--font-mono); color: rgba(198, 244, 50, 0.16); }
+
+.hero .ring { position: absolute; z-index: 5; left: 0; top: 0; width: calc(var(--r, 0px) * 2); height: calc(var(--r, 0px) * 2); border-radius: 50%; pointer-events: none;
+  transform: translate(calc(var(--xp, 0px) - var(--r, 0px)), calc(var(--yp, 0px) - var(--r, 0px))); box-shadow: 0 0 0 1.5px var(--lime), 0 0 0 3px rgba(20, 20, 20, 0.55); }
+.hero .ring span { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); font: 500 10.5px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--lime); color: #141414; padding: 3px 8px; border-radius: 999px; white-space: nowrap; opacity: var(--ro, 0); }
+
+.hero .foot { position: absolute; left: var(--padL); right: var(--padL); bottom: 36px; z-index: 6; display: flex; justify-content: space-between; align-items: end; gap: 40px; pointer-events: none; }
+.hero .foot > * { pointer-events: auto; }
+.hero .foot .lead { font-size: 17px; max-width: 380px; }
+.hero .foot .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero .foot .ctas .btn { padding: 14px 20px; font-size: 15px; }
+.hero .foot .btn-s { background: var(--paper); }
+.hero .foot .note { margin-top: 12px; }
+.hero .hint { text-align: right; margin-bottom: 64px; }
+.hero .hint .lbl { display: block; }
+.hero .hint .lbl + .lbl { margin-top: 8px; }
+.hero .hint .lbl:last-child { margin-top: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .topo path, .hero .grain { animation: none; }
+}
+
+/* Telefon: riječi iznad portreta, bez sočiva i paralaksa */
+@media (max-width: 860px) {
+  .hero { height: auto; min-height: 0; max-height: none; }
+  .hero .layer.base { position: relative; inset: auto; }
+  .hero .layer.lens, .hero .ring { display: none; }
+  .hero .words { position: relative; inset: auto; transform: none; padding: 14px var(--pad) 0; }
+  .hero .meta, .hero .floor, .hero .hint { display: none; }
+  .hero .fog { height: 12%; }
+  .hero .layer.base .stage, [data-theme="dark"] .hero .layer.base .stage { filter: none; }
+  .hero .layer.base .stage::after { content: ""; position: absolute; left: -12%; right: -12%; bottom: -1px; height: 46%; pointer-events: none; }
+  .hero .w { position: static !important; display: inline-block; font-size: clamp(46px, 14.5vw, 84px) !important; }
+  .hero .w1r { margin-left: 0.18em; }
+  .hero .w2r { margin-left: 0.12em; }
+  .hero .w2l { margin-top: 0.08em; }
+  .hero .stage { position: relative; left: auto; bottom: auto; height: auto; width: 100%; margin: 12px auto 0; transform: none; }
+  .hero .foot { position: relative; left: auto; right: auto; bottom: auto; display: block; padding: 28px var(--pad) 56px; }
+  .hero .foot .ctas .btn { width: 100%; justify-content: center; }
+  .hero .foot .lead { font-size: 18px; }
+}

@@ -34,7 +34,14 @@
     "hermesLabel": "Hermes · moj AI tim",
     "oMeniLabel": "O meni · Nikšić",
     "kontaktLabel": "Kontakt · upitnik u 7 koraka",
-    "services": ["Sajt koji prodaje", "Rezervacije", "Live chat", "Administracija", "Izvještaji", "Podrška"],
+    "services": [
+      "Sajt koji prodaje",
+      "Rezervacije",
+      "Live chat",
+      "Administracija",
+      "Izvještaji",
+      "Podrška"
+    ],
     "light": "Svijetla",
     "dark": "Tamna",
     "place": "Nikšić, Crna Gora"
@@ -43,5 +50,29 @@
     "tagline": "Sajt + automatizacija za male biznise.",
     "privacy": "Privatnost",
     "note": "Ovaj sajt je napravljen u Next.js-u, a kod je javan na GitHubu."
+  },
+  "Home": {
+    "hero": {
+      "title": "Sajt koji radi umjesto vas.",
+      "w1l": "Sajt koji",
+      "w1r": "radi",
+      "w2l": "umjesto",
+      "w2r": "vas.",
+      "meta": "S.00 · Sajt + automatizacija za male biznise",
+      "lead": "Pravim sajtove i automatizacije, odvojeno ili zajedno. Sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao.",
+      "ctaMain": "Pošaljite mi šta vam oduzima vrijeme →",
+      "ctaCall": "Zakažite razgovor",
+      "note": "Kratka forma · odgovor u roku od 24 sata",
+      "hint1": "Pređite kursorom preko portreta",
+      "hint2": "Ispod je kod ↗",
+      "hint3": "Skrolujte ↓",
+      "ring": "Od čega sam napravljen",
+      "tags": [
+        "01 Upit",
+        "02 Auto odgovor",
+        "03 Obavještenje",
+        "04 Termin ✓"
+      ]
+    }
   }
 }
