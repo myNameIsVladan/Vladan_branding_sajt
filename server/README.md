@@ -15,13 +15,16 @@ internet ─► Caddy (80/443)
 | `server/caddy/` | `/docker/caddy` | zajednički Caddy (mreže `web` i Hermesova) |
 | — | `/docker/hermes-agent-microvm-nt4i` | Hermes (Hostinger), ne mijenja se osim porta 80 |
 
-## Stanje (29. 11. 2026)
+## Stanje (29. 11. 2026, 14:31 UTC)
 
-- Port 80 drži Hermes (`docker-compose.override.yml`: `80:9119`). Caddy još nije pokrenut.
-- Sajt radi u kontejneru `vladan-sajt-sajt-1` (zdrav), dostupan samo unutar servera. Caddyfile je provjeren (`caddy validate`).
-- `/docker/caddy` je pripremljen 28. 11. 2026 (samo Hermes), sa uputstvom `PREBACIVANJE.md`
-  i rezervnom kopijom u `/root/backup-2026-11-28`.
-- Domen `vladandjurovic.me` je na Hostinger DNS-u i još ne pokazuje na server.
+- **Caddy drži portove 80 i 443** (`/docker/caddy`, kontejner `caddy-caddy-1`). Hermes više nema port 80
+  (`docker-compose.override.yml`: `services: hermes: {}`).
+- Hermes dashboard radi kao prije preko `upbeat-fern-964029.hostingersite.com` (hCDN → Caddy → hermes:9119).
+- Sajt je javno na **https://proba.vladandjurovic.me** (HTTPS, `noindex`). `http://` i IP preusmjeravaju na HTTPS.
+- Rezervna kopija prije prebacivanja: `/root/backup-2026-11-29` (root iz kontejnera, stari override, stari `/docker/caddy`,
+  spisak procesa i komanda tmux sesije `vladan-branding-remote`, koja je restartom ugašena).
+- Hermes je i dalje dostupan direktno na nasumičnom portu (`32769 → 9119`) iz Hostingerovog compose fajla.
+- Domen `vladandjurovic.me` (glavni) još ne pokazuje na server.
 
 ## Prvo pokretanje (radimo zajedno, svaki korak uz tvoju potvrdu)
 
@@ -29,8 +32,8 @@ internet ─► Caddy (80/443)
 2. **Sajt:** ✅ urađeno 29. 11. 2026. Mreža `web` je napravljena, a kod je u `/opt/vladan-sajt`.
    Repo je privatan, pa se kod šalje sa računara (`sh server/objavi.sh`, vidi dolje), a ne kloniše se.
    Build traje oko minut. Sajt još nije dostupan spolja, a Hermes radi kao i prije.
-3. **Caddy:** kopirati `server/caddy/Caddyfile` i `docker-compose.yml` u `/docker/caddy`.
-4. **Prebacivanje porta 80 sa Hermesa na Caddy** po `/docker/caddy/PREBACIVANJE.md`.
+3. **Caddy:** ✅ urađeno 29. 11. 2026: `server/caddy/Caddyfile` i `docker-compose.yml` su u `/docker/caddy`.
+4. **Prebacivanje porta 80 sa Hermesa na Caddy:** ✅ urađeno 29. 11. 2026, po `/docker/caddy/PREBACIVANJE.md`.
    Restart Hermesa gasi ono što je ručno pokrenuto u kontejneru (npr. tmux), pa to prvo sačuvamo.
    Hermes je nedostupan oko minut.
 5. **Provjera:**

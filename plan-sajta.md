@@ -397,7 +397,8 @@ Početna je odobrena 28. 11. 2026.
 - **Docker + Caddy (29. 11. 2026):** `sajt/Dockerfile` (standalone, bez root korisnika), `server/docker-compose.yml`, `server/Caddyfile` (HTTPS, zaglavlja, probna adresa sa noindex, blok za pravi domen zakomentarisan), `server/objavi.sh` i uputstvo `server/README.md`. Standalone build je provjeren lokalno, a `/lab` u produkciji vraća 404. Docker nije probao lokalno (nema ga na računaru); prvi pravi build je na serveru.
 - **Server (29. 11. 2026):** nije običan VPS, nego Hostinger paket APP 2 (managed app sa Hermesom, root SSH, 89.116.139.39). Sajt ide na isti server. Jedan zajednički Caddy (`server/caddy/` → `/docker/caddy`) služi i Hermes dashboard i sajt; port 80 sada drži Hermes, a prebacivanje je opisano u `/docker/caddy/PREBACIVANJE.md`. Probna adresa: `proba.vladandjurovic.me` (novi DNS zapis, glavni domen se ne dira).
 - **Urađeno 29. 11. 2026:** DNS zapis `A proba → 89.116.139.39` (TTL 300); sajt je izgrađen i radi na serveru (`/opt/vladan-sajt`, kontejner zdrav, vidljiv samo unutar servera). Repo je privatan, pa se kod šalje sa računara skriptom `server/objavi.sh`.
-- **Ostalo u fazi 4:** pokretanje Caddyja i prebacivanje porta 80 sa Hermesa (V+C, uz potvrdu), zatim Umami.
+- **Probna objava radi (29. 11. 2026):** Caddy je preuzeo port 80 i 443, Hermes dashboard radi kao prije, a sajt je na https://proba.vladandjurovic.me (noindex). Rezervna kopija: `/root/backup-2026-11-29` na serveru.
+- **Ostalo u fazi 4:** Vladanov pregled probne objave i Umami.
 | Tokeni, osnovne komponente, header, meni, footer | C |
 | Docker + Caddy konfiguracija za Hostinger VPS, probna objava na privremenoj adresi | V+C |
 | Selidba Hermesa na Hostinger VPS (sa Hetznera, ako tamo radi) + Umami na istom serveru | V+C |
