@@ -327,7 +327,8 @@
   .ftr { padding: 90px 0 40px; border-top: 1px solid var(--line); }
   .ftr .big img { width: 100%; height: auto; }
   .ftr .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 44px; font-size: 15px; }
-  .ftr .meta a { text-decoration: underline; text-underline-offset: 3px; margin-left: 18px; }
+  .ftr .meta > span:last-child { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .ftr .meta a { text-decoration: underline; text-underline-offset: 3px; }
   .ftr .copy { margin-top: 22px; }
   .ftr .copy a { text-decoration: underline; text-underline-offset: 3px; }
 }

@@ -259,48 +259,67 @@ export function Hero() {
     }
 
     // ── Telefon i tablet (nema miša): sočivo se kreće samo ──
-    // Poslije učitavanja obiđe 4 koraka toka (Upit → Auto odgovor → Obavještenje → Termin), pa polako luta
-    // po heroju dok je hero na ekranu. Uz „smanji pokrete“ ne kreće se.
+    // Uđe sa lijeve ivice ekrana, neprekidno i glatko prođe kroz 4 koraka toka (Upit → Auto odgovor →
+    // Obavještenje → Termin) i bez zaustavljanja nastavi da luta po heroju dok je hero na ekranu.
+    // Putanja je Catmull-Rom kriva kroz tačke (bez skokova i bez stajanja), brzina je stalna.
+    // Uz „smanji pokrete“ ne kreće se.
+    type P = { x: number; y: number };
     const autoMode = !reduce && (!fine || mobile());
-    let autoT = 0, wanderRaf = 0, stepI = 0, wanderOff = 0, autoPaused = false;
-    let autoPhase: "idle" | "steps" | "wander" = "idle";
+    let autoRaf = 0, autoPaused = false, started = false;
+    let path: P[] = [], seg = 0, segStart = 0, segDur = 1000, pauseAt = 0;
     const autoR = () => Math.min(150, Math.max(70, hero.getBoundingClientRect().width * 0.2));
-    function tagPoints() {
+    const speed = () => Math.max(230, hero.getBoundingClientRect().width * 0.45); // px u sekundi
+    function tagPoints(): P[] {
       const H = hero!.getBoundingClientRect();
       return [...hero!.querySelectorAll<HTMLElement>(".lens .tag")].map((el) => {
         const r = el.getBoundingClientRect();
         return { x: r.left - H.left + r.width / 2, y: r.top - H.top + r.height / 2 };
       });
     }
-    function steps(i: number) {
-      autoPhase = "steps"; stepI = i;
-      if (!visible) { autoPaused = true; return; }
-      const pts = tagPoints();
-      if (i >= pts.length) { wander(); return; }
-      tgt.x = pts[i].x; tgt.y = pts[i].y; tgt.r = autoR();
-      if (i === 0 && cur.r < 1) { cur.x = tgt.x; cur.y = tgt.y; } // prvi put se otvara na mjestu, ne doleće
-      kick();
-      autoT = window.setTimeout(() => steps(i + 1), 1500);
+    function randomPoint(prev: P): P {
+      const H = hero!.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const p = { x: H.width * (0.14 + Math.random() * 0.72), y: H.height * (0.1 + Math.random() * 0.6) };
+        if (Math.hypot(p.x - prev.x, p.y - prev.y) > H.width * 0.3) return p;
+      }
+      return { x: H.width * (0.14 + Math.random() * 0.72), y: H.height * (0.1 + Math.random() * 0.6) };
     }
-    function wander() {
-      autoPhase = "wander";
-      const t0 = performance.now() - wanderOff, D = 16000;
-      const loop = (now: number) => {
-        if (!visible) { autoPaused = true; wanderOff = now - t0; wanderRaf = 0; return; }
-        const H = hero!.getBoundingClientRect();
-        const p = ((now - t0) % D) / D;
-        tgt.x = H.width * (0.5 + 0.36 * Math.sin(p * Math.PI * 2));
-        tgt.y = H.height * (0.38 + 0.28 * Math.sin(p * Math.PI * 4 + 1));
-        tgt.r = autoR();
-        kick();
-        wanderRaf = requestAnimationFrame(loop);
-      };
-      wanderRaf = requestAnimationFrame(loop);
+    const durOf = (a: P, b: P) => Math.max(650, (Math.hypot(b.x - a.x, b.y - a.y) / speed()) * 1000);
+    const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
+      0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+    function startAuto(now: number) {
+      const tags = tagPoints();
+      if (!tags.length) return;
+      const R = autoR();
+      const entry = { x: -R - 30, y: tags[0].y }; // van ekrana, lijevo
+      path = [entry, entry, ...tags];
+      seg = 1; segStart = now; segDur = durOf(path[1], path[2]);
+      Object.assign(cur, { x: entry.x, y: entry.y, r: R }); Object.assign(tgt, cur);
+      started = true;
+    }
+    function autoLoop(now: number) {
+      if (!visible) { autoPaused = true; pauseAt = now; autoRaf = 0; return; }
+      if (!started) startAuto(now);
+      let t = (now - segStart) / segDur;
+      while (t >= 1) {
+        segStart += segDur; seg++;
+        while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
+        if (seg > 8) { path.splice(0, seg - 2); seg = 2; } // putanja ne raste beskonačno
+        segDur = durOf(path[seg], path[seg + 1]);
+        t = (now - segStart) / segDur;
+      }
+      while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
+      const [a, b, c, d] = [path[seg - 1], path[seg], path[seg + 1], path[seg + 2]];
+      tgt.x = cr(a.x, b.x, c.x, d.x, t);
+      tgt.y = cr(a.y, b.y, c.y, d.y, t);
+      tgt.r = autoR();
+      kick();
+      autoRaf = requestAnimationFrame(autoLoop);
     }
     const resumeAuto = () => {
       if (!autoPaused) return;
       autoPaused = false;
-      if (autoPhase === "steps") steps(stepI); else if (autoPhase === "wander") wander();
+      autoRaf = requestAnimationFrame((now) => { segStart += now - pauseAt; autoLoop(now); });
     };
 
     // kod u portretu se mijenja dok je sočivo otvoreno
@@ -327,7 +346,7 @@ export function Hero() {
       if (!alive) return;
       layout();
       layoutT = window.setTimeout(() => { layout(); buildCode(); }, 300);
-      if (autoMode) sweepT = window.setTimeout(() => steps(0), 1200);
+      if (autoMode) sweepT = window.setTimeout(() => { autoRaf = requestAnimationFrame(autoLoop); }, 900);
       else if (fine && !reduce) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
     });
     set();
@@ -344,8 +363,7 @@ export function Hero() {
       cleanups.forEach((f) => f());
       io.disconnect();
       removeEventListener("resize", onResize);
-      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf); cancelAnimationFrame(buildRaf); cancelAnimationFrame(wanderRaf);
-      clearTimeout(autoT);
+      cancelAnimationFrame(raf); cancelAnimationFrame(sweepRaf); cancelAnimationFrame(buildRaf); cancelAnimationFrame(autoRaf);
       clearInterval(flicker); clearTimeout(rt); clearTimeout(sweepT); clearTimeout(layoutT);
       src.onload = null;
     };
