@@ -73,6 +73,72 @@
         "03 Obavještenje",
         "04 Termin ✓"
       ]
+    },
+    "problem": {
+      "label": "S.01 · Problem",
+      "title": "Gdje vaš biznis gubi vrijeme?",
+      "text": "Svaka poruka koja čeka do jutra može biti klijent koji ode kod onoga ko se javio prvi. A vi ne možete biti na telefonu 24 sata.",
+      "switchLabel": "Prikaz telefona",
+      "without": "Bez sistema",
+      "with": "Sa sistemom",
+      "closeA": "Sve to može da radi",
+      "closeB": "samo.",
+      "phoneLabel": "Primjer: telefon sa porukama klijenata (imena i poruke su ilustrativni)",
+      "edit": "Izmijeni",
+      "app": "Poruke",
+      "subWithout": "4 nepročitane poruke",
+      "subWith": "Sve odgovoreno · 1 novi termin",
+      "search": "Pretraga",
+      "notifTitle": "Sistem · upravo",
+      "notifText": "4 poruke su odgovorene automatski, a 1 termin je zakazan.",
+      "auto": "Automatski:",
+      "yesterday": "Juče",
+      "tabs": [
+        "Poruke",
+        "Kalendar",
+        "Podešavanja"
+      ],
+      "chats": [
+        {
+          "name": "Marija K.",
+          "time": "23:40",
+          "msg": "Dobro veče, koliko košta?",
+          "reply": "Cijena zavisi od usluge. Evo pregleda, a za ponudu ostavite broj.",
+          "tag": "✓ ODG."
+        },
+        {
+          "name": "Nikola P.",
+          "time": "23:52",
+          "msg": "Imate li slobodan termin za subotu?",
+          "reply": "Subota ima slobodno u 10:00 i 13:00. Rezervisano za 10:00 ✓",
+          "tag": "✓ TERMIN"
+        },
+        {
+          "name": "Jelena S.",
+          "time": "00:15",
+          "msg": "Da li radite nedjeljom?",
+          "reply": "Nedjeljom ne radimo, ali ponedjeljak od 8:00 je slobodan.",
+          "tag": "✓ ODG."
+        },
+        {
+          "name": "Stefan M.",
+          "time": "07:30",
+          "msg": "Javite se kad stignete, hvala.",
+          "reply": "Hvala! Upit je zabilježen, javljamo se danas do 12h.",
+          "tag": "✓ ODG."
+        }
+      ],
+      "old": {
+        "name": "Ana B.",
+        "msg": "Hvala, vidimo se u petak!"
+      }
+    },
+    "think": {
+      "label": "S.02 · Kako razmišljam",
+      "a": "Ne počinjem od boja i fontova. Počinjem od pitanja gdje vaš posao gubi vrijeme.",
+      "dim": "Sajt koji samo lijepo izgleda je trošak.",
+      "b": "Sajt koji prima upite, zakazuje i odgovara je",
+      "mark": "zaposleni koji ne spava."
     }
   }
 }

@@ -1,7 +1,9 @@
 import { setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/home/hero";
+import { Problem } from "@/components/home/problem";
+import { Think } from "@/components/home/think";
 
-// Početna (faza 5): sekcije se prenose redom iz dizajn/pocetna.html. Gotovo: S.00 Hero.
+// Početna (faza 5): sekcije se prenose redom iz dizajn/pocetna.html. Gotovo: S.00 Hero, S.01 Problem, S.02 Kako razmišljam.
 // Ostale sekcije su za sada samo sidra za meni.
 const SECTIONS = [
   { id: "usluge", label: "S.03 · Šta dobijate" },
@@ -17,6 +19,8 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   return (
     <main>
       <Hero />
+      <Problem />
+      <Think />
       {SECTIONS.map((s, i) => (
         <section
           key={s.id}

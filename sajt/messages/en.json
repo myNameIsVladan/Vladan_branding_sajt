@@ -73,6 +73,72 @@
         "03 Notification",
         "04 Booked ✓"
       ]
+    },
+    "problem": {
+      "label": "S.01 · The problem",
+      "title": "Where is your business losing time?",
+      "text": "Every message that waits until morning could be a client who goes to whoever answered first. And you can't be on your phone 24 hours a day.",
+      "switchLabel": "Phone view",
+      "without": "Without a system",
+      "with": "With a system",
+      "closeA": "All of that can run",
+      "closeB": "on its own.",
+      "phoneLabel": "Example: a phone with client messages (names and messages are illustrative)",
+      "edit": "Edit",
+      "app": "Messages",
+      "subWithout": "4 unread messages",
+      "subWith": "All answered · 1 new booking",
+      "search": "Search",
+      "notifTitle": "System · just now",
+      "notifText": "4 messages were answered automatically and 1 appointment was booked.",
+      "auto": "Auto:",
+      "yesterday": "Yesterday",
+      "tabs": [
+        "Messages",
+        "Calendar",
+        "Settings"
+      ],
+      "chats": [
+        {
+          "name": "Marija K.",
+          "time": "23:40",
+          "msg": "Good evening, how much is it?",
+          "reply": "It depends on the service. Here's an overview, and leave your number for a quote.",
+          "tag": "✓ REPLIED"
+        },
+        {
+          "name": "Nikola P.",
+          "time": "23:52",
+          "msg": "Do you have a free slot on Saturday?",
+          "reply": "Saturday is free at 10:00 and 13:00. Booked for 10:00 ✓",
+          "tag": "✓ BOOKED"
+        },
+        {
+          "name": "Jelena S.",
+          "time": "00:15",
+          "msg": "Are you open on Sundays?",
+          "reply": "We're closed on Sundays, but Monday from 8:00 is free.",
+          "tag": "✓ REPLIED"
+        },
+        {
+          "name": "Stefan M.",
+          "time": "07:30",
+          "msg": "Get back to me when you can, thanks.",
+          "reply": "Thanks! Your inquiry is noted, we'll reply today by 12:00.",
+          "tag": "✓ REPLIED"
+        }
+      ],
+      "old": {
+        "name": "Ana B.",
+        "msg": "Thanks, see you on Friday!"
+      }
+    },
+    "think": {
+      "label": "S.02 · How I think",
+      "a": "I don't start with colours and fonts. I start by asking where your business loses time.",
+      "dim": "A website that only looks nice is a cost.",
+      "b": "A website that takes inquiries, books and replies is",
+      "mark": "an employee who never sleeps."
     }
   }
 }
