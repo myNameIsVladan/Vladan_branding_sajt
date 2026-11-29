@@ -18,12 +18,12 @@ internet ─► Caddy (80/443)
 ## Stanje (29. 11. 2026, 14:31 UTC)
 
 - **Caddy drži portove 80 i 443** (`/docker/caddy`, kontejner `caddy-caddy-1`). Hermes više nema port 80
-  (`docker-compose.override.yml`: `services: hermes: {}`).
+  (`docker-compose.override.yml`: `ports: !reset []`, pa nema ni nasumičnog porta).
 - Hermes dashboard radi kao prije preko `upbeat-fern-964029.hostingersite.com` (hCDN → Caddy → hermes:9119).
 - Sajt je javno na **https://proba.vladandjurovic.me** (HTTPS, `noindex`). `http://` i IP preusmjeravaju na HTTPS.
 - Rezervna kopija prije prebacivanja: `/root/backup-2026-11-29` (root iz kontejnera, stari override, stari `/docker/caddy`,
   spisak procesa i komanda tmux sesije `vladan-branding-remote`, koja je restartom ugašena).
-- Hermes je i dalje dostupan direktno na nasumičnom portu (`32769 → 9119`) iz Hostingerovog compose fajla.
+- Hermes nema nijedan javni port (override: `ports: !reset []`, 29. 11. 2026). Do njega se stiže samo kroz Caddy.
 - Domen `vladandjurovic.me` (glavni) još ne pokazuje na server.
 
 ## Prvo pokretanje (radimo zajedno, svaki korak uz tvoju potvrdu)
@@ -43,7 +43,7 @@ internet ─► Caddy (80/443)
 **Povratak ako nešto ne valja:** vratiti override iz backupa, `docker compose down` u `/docker/caddy`,
 `docker compose up -d` za Hermes. Sajt može ostati upaljen, jer ništa ne smeta.
 
-**Rizik:** Hostinger upravlja Hermes compose fajlovima. Ako pri njihovom ažuriranju vrate `80:9119`,
+**Rizik:** Hostinger upravlja Hermes compose fajlovima. Ako pri njihovom ažuriranju vrate `80:9119` ili prepišu override,
 Hermes i Caddy će se sudariti na portu 80. Poslije svakog ažuriranja Hermesa provjeriti `docker ps`.
 
 ## Nova verzija sajta
