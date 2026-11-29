@@ -89,7 +89,7 @@ Isti nazivi u CSS-u (`--ease-out`) i u GSAP-u (`CustomEase.create("out", "0.23, 
 - **Sočivo „sistema“:** prati kursor sa kašnjenjem (lerp 0.15 po sličici), samo na mišu. Prsten „Od čega sam napravljen“ prati isto. Na telefonu sočivo ne postoji.
 - **Stalni pokret:** isprekidane linije u pozadini klize (60 s, linear), zrno filma (1,2 s, u koracima). Oba staju kad hero izađe iz ekrana.
 - **Skrol:** portret blago kasni za skrolom (`yPercent: 0 → 8`, scrub), magla na dnu ostaje.
-- **Telefon i tablet (izmjena 29. 11. 2026, Vladanov zahtjev):** isti uvod, bez zamućenja portreta i bez paralaksa. Sočivo se kreće samo: uđe sa lijeve ivice ekrana, neprekidno i glatko (Catmull-Rom putanja, stalna brzina, bez zaustavljanja) prođe kroz 4 koraka toka (01 Upit → 04 Termin) i bez prekida nastavi da luta po heroju kroz nasumične tačke dok je hero u ekranu. Važi za sve uređaje bez miša i uske ekrane.
+- **Telefon i tablet (izmjena 29. 11. 2026, Vladanov zahtjev):** isti uvod, bez zamućenja portreta i bez paralaksa. Sočivo se kreće samo: uđe sa lijeve ivice ekrana i redom ide kroz 4 koraka toka (01 Upit → 04 Termin). Između koraka je fina tranzicija (easeInOut), a na svakom koraku kratko stane (~0,75 s). Poslije četvrtog koraka sporo i neprekidno luta po heroju kroz nasumične tačke (Catmull-Rom putanja) dok je hero u ekranu. Važi za sve uređaje bez miša i uske ekrane.
 - **Smanji pokrete:** sve je odmah na mjestu, pozadina stoji, sočivo radi samo na klik i bez kašnjenja.
 
 ### S.01 · Problem (poruke koje stižu)

@@ -259,9 +259,8 @@ export function Hero() {
     }
 
     // ── Telefon i tablet (nema miša): sočivo se kreće samo ──
-    // Uđe sa lijeve ivice ekrana, neprekidno i glatko prođe kroz 4 koraka toka (Upit → Auto odgovor →
-    // Obavještenje → Termin) i bez zaustavljanja nastavi da luta po heroju dok je hero na ekranu.
-    // Putanja je Catmull-Rom kriva kroz tačke (bez skokova i bez stajanja), brzina je stalna.
+    // Uđe sa lijeve ivice ekrana, glatko prelazi sa koraka na korak toka (Upit → Auto odgovor →
+    // Obavještenje → Termin) i na svakom kratko stane, pa sporo luta po heroju dok je hero na ekranu.
     // Uz „smanji pokrete“ ne kreće se.
     type P = { x: number; y: number };
     const autoMode = !reduce && (!fine || mobile());
@@ -287,32 +286,64 @@ export function Hero() {
     const durOf = (a: P, b: P) => Math.max(650, (Math.hypot(b.x - a.x, b.y - a.y) / speed()) * 1000);
     const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
       0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+    // Faza 1 (koraci): ulazak sa lijeve ivice do koraka 01, pa redom do 04. Između koraka je fina
+    // tranzicija (easeInOut, bez skoka), a na svakom koraku sočivo kratko stane.
+    // Faza 2 (lutanje): sporo i neprekidno kroz nasumične tačke (Catmull-Rom putanja).
+    const HOLD = 750; // ms na svakom koraku
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let stepPts: P[] = [], stepI = 0, phase: "move" | "hold" | "wander" = "move";
     function startAuto(now: number) {
       const tags = tagPoints();
       if (!tags.length) return;
       const R = autoR();
       const entry = { x: -R - 30, y: tags[0].y }; // van ekrana, lijevo
-      path = [entry, entry, ...tags];
-      seg = 1; segStart = now; segDur = durOf(path[1], path[2]);
+      stepPts = [entry, ...tags];
+      stepI = 0; phase = "move";
+      segStart = now; segDur = durOf(stepPts[0], stepPts[1]) * 1.15;
       Object.assign(cur, { x: entry.x, y: entry.y, r: R }); Object.assign(tgt, cur);
       started = true;
     }
+    function startWander(now: number) {
+      const last = stepPts[stepPts.length - 1];
+      path = [last, last];
+      seg = 1; segStart = now;
+      while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
+      segDur = durOf(path[1], path[2]) / WANDER;
+      phase = "wander";
+    }
+    const WANDER = 0.4; // lutanje ide sporije od prelaza između koraka
     function autoLoop(now: number) {
       if (!visible) { autoPaused = true; pauseAt = now; autoRaf = 0; return; }
       if (!started) startAuto(now);
-      let t = (now - segStart) / segDur;
-      while (t >= 1) {
-        segStart += segDur; seg++;
-        while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
-        if (seg > 8) { path.splice(0, seg - 2); seg = 2; } // putanja ne raste beskonačno
-        segDur = durOf(path[seg], path[seg + 1]);
-        t = (now - segStart) / segDur;
-      }
-      while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
-      const [a, b, c, d] = [path[seg - 1], path[seg], path[seg + 1], path[seg + 2]];
-      tgt.x = cr(a.x, b.x, c.x, d.x, t);
-      tgt.y = cr(a.y, b.y, c.y, d.y, t);
       tgt.r = autoR();
+      if (phase === "move" || phase === "hold") {
+        let t = (now - segStart) / segDur;
+        if (phase === "move" && t >= 1) { phase = "hold"; segStart = now; segDur = HOLD; t = 0; }
+        if (phase === "hold" && t >= 1) {
+          stepI++;
+          if (stepI >= stepPts.length - 1) startWander(now);
+          else { phase = "move"; segStart = now; segDur = durOf(stepPts[stepI], stepPts[stepI + 1]) * 1.15; }
+        }
+        if (phase === "move") {
+          const a = stepPts[stepI], b = stepPts[stepI + 1], e = ease(Math.min(1, (now - segStart) / segDur));
+          tgt.x = a.x + (b.x - a.x) * e; tgt.y = a.y + (b.y - a.y) * e;
+        } else if (phase === "hold") {
+          const b = stepPts[stepI + 1]; tgt.x = b.x; tgt.y = b.y;
+        }
+      }
+      if (phase === "wander") {
+        let t = (now - segStart) / segDur;
+        while (t >= 1) {
+          segStart += segDur; seg++;
+          while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
+          if (seg > 8) { path.splice(0, seg - 2); seg = 2; } // putanja ne raste beskonačno
+          segDur = durOf(path[seg], path[seg + 1]) / WANDER;
+          t = (now - segStart) / segDur;
+        }
+        const [a, b, c, d] = [path[seg - 1], path[seg], path[seg + 1], path[seg + 2]];
+        tgt.x = cr(a.x, b.x, c.x, d.x, t);
+        tgt.y = cr(a.y, b.y, c.y, d.y, t);
+      }
       kick();
       autoRaf = requestAnimationFrame(autoLoop);
     }
