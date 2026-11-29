@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skice logoa · Vladan Đurović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F3F1EB; --ink:#141414; --lime:#C6F432; --dark:#171A12; --muted:#77746C; --line:rgba(20,20,20,.08);
+    --sans:"Inter Tight", system-ui, sans-serif; --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#E6E4DE; color:var(--ink); font-family:var(--sans); }
+  .wrap { max-width:1240px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:40px; font-weight:800; letter-spacing:-.02em; }
+  .lead { margin-top:12px; max-width:760px; font-size:17px; line-height:1.55; color:#3a3a3a; }
+  h2 { margin:64px 0 6px; font-size:28px; font-weight:800; letter-spacing:-.01em; }
+  h2 small { font-family:var(--mono); font-size:12px; font-weight:400; color:var(--muted); margin-left:10px; letter-spacing:.06em; }
+  .sub { color:#4a4a4a; font-size:15px; line-height:1.5; max-width:820px; }
+
+  .card { margin-top:20px; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 24px 48px -30px rgba(0,0,0,.35); }
+  .card-head { display:flex; justify-content:space-between; gap:16px; padding:14px 20px; font-family:var(--mono); font-size:12px; letter-spacing:.06em; border-bottom:1px solid #eee; }
+  .card-head b { font-weight:500; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; }
+  .pane { min-height:190px; display:grid; place-items:center; padding:36px 28px; position:relative;
+          background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/8) 100%; }
+  .light { background-color:var(--paper); color:var(--ink); --grid:rgba(20,20,20,.05); --stroke:var(--ink); --fill-bg:var(--paper); }
+  .dark  { background-color:var(--dark);  color:var(--paper); --grid:rgba(243,241,235,.05); --stroke:var(--paper); --fill-bg:var(--dark); }
+  .note { padding:14px 20px 18px; font-size:14px; line-height:1.5; color:#3d3d3d; border-top:1px solid #eee; }
+  .note b { color:#111; }
+
+  /* Wordmark varijante */
+  .wm { font-weight:800; letter-spacing:-.035em; line-height:.95; white-space:nowrap; }
+  .wm-1 { font-size:56px; }
+  .wm-2 { font-size:54px; }
+  .wm-2 .dot { display:inline-block; width:.2em; height:.2em; border-radius:50%; background:var(--lime); box-shadow:0 0 0 .045em var(--stroke); margin-left:.06em; vertical-align:baseline; }
+  .wm-3 { font-size:58px; }
+  .wm-3 em { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+  .wm-stack { font-size:52px; line-height:.9; }
+  .wm-stack span { display:block; }
+
+  /* Lockup: znak + ime */
+  .lockup { display:flex; align-items:center; gap:16px; }
+  .lockup svg { width:64px; height:64px; flex:none; }
+  .lockup .wm { font-size:42px; }
+
+  /* Male veličine */
+  .sizes { display:flex; align-items:end; gap:28px; padding:22px 20px; background:#fafaf8; border-top:1px solid #eee; flex-wrap:wrap; }
+  .sz { display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; color:var(--muted); }
+  .tile { display:grid; place-items:center; background:var(--dark); --stroke:var(--paper); --fill-bg:var(--dark); }
+  .tile.light-tile { background:var(--paper); --stroke:var(--ink); --fill-bg:var(--paper); box-shadow:inset 0 0 0 1px #ddd; }
+  .t16 { width:16px; height:16px; border-radius:3px; } .t16 svg { width:14px; height:14px; }
+  .t32 { width:32px; height:32px; border-radius:7px; } .t32 svg { width:26px; height:26px; }
+  .t64 { width:64px; height:64px; border-radius:14px; } .t64 svg { width:50px; height:50px; }
+  .avatar { width:72px; height:72px; border-radius:50%; } .avatar svg { width:44px; height:44px; }
+
+  /* Header u kontekstu */
+  .ctx { display:flex; justify-content:space-between; align-items:center; padding:16px 22px; background:var(--paper); border-top:1px solid #eee; font-size:13px; --stroke:var(--ink); --fill-bg:var(--paper); }
+  .ctx .lockup svg { width:28px; height:28px; } .ctx .lockup { gap:10px; } .ctx .lockup .wm { font-size:19px; letter-spacing:-.02em; }
+  .ctx .right { display:flex; align-items:center; gap:14px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .ctx .pill { font-family:var(--sans); font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; background:var(--lime); color:var(--ink); }
+  .ctx .menu { font-family:var(--sans); font-size:13px; font-weight:600; color:var(--ink); }
+
+  /* SVG stilovi znakova */
+  .s { fill:none; stroke:var(--stroke); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; }
+  .n-open { fill:var(--fill-bg); stroke:var(--stroke); stroke-width:3; }
+  .n-ink { fill:var(--stroke); }
+  .n-lime { fill:var(--lime); stroke:var(--stroke); stroke-width:2.4; }
+  .lime-bar { fill:var(--lime); stroke:var(--stroke); stroke-width:2; }
+  .disc { fill:var(--stroke); }
+  .on-disc { fill:none; stroke:var(--fill-bg); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ring { fill:var(--lime); stroke:var(--fill-bg); stroke-width:3.5; }
+
+  @media (max-width:860px) { .duo { grid-template-columns:1fr; } .wm-1,.wm-2,.wm-3,.wm-stack { font-size:38px; } .lockup .wm { font-size:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Skice logoa</h1>
+  <p class="lead">Faza 1. Prvo su prikazane tri verzije <b>samo imena</b>, a zatim <b>ime + znak</b> u tri smjera: tok/čvor, inicijali VĐ i signal. Svaka varijanta je na svijetloj i tamnoj pozadini, u malim veličinama (favicon 16 px, ikona aplikacije, profilna slika) i u headeru sajta. Ovo su skice za izbor smjera: kad izabereš, dorađujem slova, razmake i sitne detalje.</p>
+
+  <!-- ============ A. SAMO IME ============ -->
+  <h2>A · Samo ime <small>WORDMARK</small></h2>
+  <p class="sub">Ime je logo, kao kod Landa Norrisa i Patricka Tischendorfa. Font je isti kao u naslovima sajta.</p>
+
+  <div class="card">
+    <div class="card-head"><b>A1 · ČISTO</b><span>Inter Tight 800</span></div>
+    <div class="duo">
+      <div class="pane light"><span class="wm wm-1">Vladan Đurović</span></div>
+      <div class="pane dark"><span class="wm wm-1">Vladan Đurović</span></div>
+    </div>
+    <div class="note"><b>Za:</b> najjednostavnije, ozbiljno, ne zastarijeva. <b>Protiv:</b> ništa ga posebno ne izdvaja. Za favicon treba dodatni znak (npr. „VĐ“).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>A2 · SA SIGNALNOM TAČKOM</b><span>tačka = status „sistem radi“</span></div>
+    <div class="duo">
+      <div class="pane light"><span class="wm wm-2">Vladan Đurović<span class="dot"></span></span></div>
+      <div class="pane dark"><span class="wm wm-2">Vladan Đurović<span class="dot"></span></span></div>
+    </div>
+    <div class="note"><b>Za:</b> tačka u limeti je ista kao status „● Slobodan za nove projekte“ u headeru, pa se identitet ponavlja kroz sajt. Sama tačka može biti favicon. <b>Protiv:</b> tačka na kraju imena je čest motiv (Diego., trusha.).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>A3 · SANS + SERIF</b><span>Inter Tight + Instrument Serif italic</span></div>
+    <div class="duo">
+      <div class="pane light"><span class="wm wm-3">Vladan <em>Đurović</em></span></div>
+      <div class="pane dark"><span class="wm wm-3">Vladan <em>Đurović</em></span></div>
+    </div>
+    <div class="note"><b>Za:</b> isti miks kao u naslovima („Sajt koji <em style="font-family:var(--serif)">radi</em> umjesto vas“), pa je logo nastavak tipografije. Toplije i ličnije. <b>Protiv:</b> serif italic u malim veličinama gubi čitljivost.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><b>A4 · U DVA REDA</b><span>za kvadratne formate (profilna, potpis)</span></div>
+    <div class="duo">
+      <div class="pane light"><span class="wm wm-stack"><span>Vladan</span><span>Đurović<span class="dot" style="display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--lime);box-shadow:0 0 0 .045em var(--stroke);margin-left:.06em"></span></span></span></div>
+      <div class="pane dark"><span class="wm wm-stack"><span>Vladan</span><span>Đurović<span class="dot" style="display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--lime);box-shadow:0 0 0 .045em var(--stroke);margin-left:.06em"></span></span></span></div>
+    </div>
+    <div class="note">Nije zaseban logo, nego verzija A1/A2 za kvadratna mjesta: profilne slike, potpis u mejlu, OG slike.</div>
+  </div>
+
+  <!-- ============ B. IME + ZNAK ============ -->
+  <h2>B · Ime + znak <small>LOCKUP</small></h2>
+  <p class="sub">Znak živi i sam: favicon, profilna slika, potpis na radovima, ikona chata. Ime je u verziji A1, da bi se poredio samo znak.</p>
+
+  <div id="marks"></div>
+</div>
+
+<!-- Znakovi: viewBox 48×48 -->
+<template id="m-flow">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="s" d="M9 11 L24 37 L39 11"/>
+    <circle class="n-open" cx="9" cy="11" r="4.6"/>
+    <circle class="n-ink" cx="24" cy="37" r="3.6"/>
+    <circle class="n-lime" cx="39" cy="11" r="5.6"/>
+  </svg>
+</template>
+<template id="m-vd">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="s" d="M4.5 10 L13 38 L21.5 10"/>
+    <path class="s" d="M27 10 H31.5 C40 10 44 16 44 24 C44 32 40 38 31.5 38 H27 Z"/>
+    <rect class="lime-bar" x="22" y="21.4" width="13" height="5.2" rx="2.6"/>
+  </svg>
+</template>
+<template id="m-signal">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="disc" cx="22" cy="26" r="18"/>
+    <path class="on-disc" d="M14.5 18.5 L22 34 L29.5 18.5"/>
+    <circle class="ring" cx="37.5" cy="10.5" r="7"/>
+  </svg>
+</template>
+
+<script>
+  const marks = [
+    { id:'m-flow', code:'B1 · TOK / ČVOR', tag:'V nacrtan kao tok automatizacije',
+      note:'<b>Ideja:</b> slovo V nacrtano kao dijagram toka: prazan čvor (upit) → crni čvor (sistem) → limeta čvor (gotovo ✓). Isti jezik kao linije oko portreta u heroju i dijagram u S.04. <b>Za:</b> najviše priče, direktno vezan za ono što prodaješ. <b>Protiv:</b> na 16 px čvorovi se stapaju, pa favicon treba pojednostaviti (samo V + limeta tačka).' },
+    { id:'m-vd', code:'B2 · INICIJALI VĐ', tag:'crta kroz Đ u limeti',
+      note:'<b>Ideja:</b> geometrijski monogram V + Đ, a crta iz Đ je jedini limeta detalj. Slovo Đ je lokalno i rijetko, pa je prepoznatljivo i van Balkana. <b>Za:</b> klasičan, jasan potpis na radovima. <b>Protiv:</b> manje govori o automatizaciji, „samo inicijali“.' },
+    { id:'m-signal', code:'B3 · SIGNAL / STATUS', tag:'V u krugu + tačka obavještenja',
+      note:'<b>Ideja:</b> V u krugu sa limeta tačkom kao „novo obavještenje“ ili „online“ status. Prirodno postaje ikona live chata („Vladan je tu“). <b>Za:</b> najbolje radi u malim veličinama i kao avatar. <b>Protiv:</b> motiv obavještenja podsjeća na aplikacije; manje jedinstven od B1.' }
+  ];
+  const svg = id => document.getElementById(id).innerHTML;
+  const wm = '<span class="wm">Vladan Đurović</span>';
+  document.getElementById('marks').innerHTML = marks.map(m => `
+    <div class="card">
+      <div class="card-head"><b>${m.code}</b><span>${m.tag}</span></div>
+      <div class="duo">
+        <div class="pane light"><div class="lockup">${svg(m.id)}${wm}</div></div>
+        <div class="pane dark"><div class="lockup">${svg(m.id)}${wm}</div></div>
+      </div>
+      <div class="sizes">
+        <div class="sz"><div class="tile t16">${svg(m.id)}</div>16 px</div>
+        <div class="sz"><div class="tile t32">${svg(m.id)}</div>32 px</div>
+        <div class="sz"><div class="tile t64">${svg(m.id)}</div>ikona</div>
+        <div class="sz"><div class="tile light-tile t64">${svg(m.id)}</div>svijetla</div>
+        <div class="sz"><div class="tile avatar">${svg(m.id)}</div>profilna</div>
+        <div class="sz"><div class="tile light-tile avatar">${svg(m.id)}</div>profilna</div>
+      </div>
+      <div class="ctx">
+        <div class="lockup">${svg(m.id)}<span class="wm">Vladan Đurović</span></div>
+        <div class="right"><span>● NIKŠIĆ · SLOBODAN ZA NOVE PROJEKTE</span><span>CG / EN</span><span class="menu">Meni</span><span class="pill">Pošaljite upit</span></div>
+      </div>
+      <div class="note">${m.note}</div>
+    </div>`).join('');
+</script>
+</body>
+</html>

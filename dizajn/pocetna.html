@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladan Đurović · Sajt + automatizacija za male biznise</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Detaljan dizajn · faza 3 · statični prikaz (animacije dolaze u kodu, faza 10) */
+  @font-face { font-family:"Mona Sans"; src:url("../fonts/MonaSans%5Bwdth,wght%5D.ttf") format("truetype"); font-weight:200 900; font-stretch:75% 125%; font-display:swap; }
+  :root {
+    --paper:#F3F1EB; --paper-2:#EAE7DE; --ink:#141414; --ink-2:#3B3A36; --muted:#6B6860; --line:rgba(20,20,20,.10);
+    --lime:#C6F432; --dark:#171A12; --dark-2:#22261C; --on-dark:#F3F1EB; --on-dark-muted:#A3A698; --dline:rgba(243,241,235,.12);
+    --sans:"Mona Sans", system-ui, sans-serif; --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+    --wrap:1360px; --pad:40px;
+    --surface:#FFFFFF; --grid:rgba(20,20,20,.05); --topo:rgba(20,20,20,.13); --lens-bg:#171A12; --hdr-bg:rgba(243,241,235,.86); --dim:#BDBAB1; --studio-a:rgba(255,255,252,.75); --vignette:rgba(150,140,115,.16); --cast:rgba(60,52,35,.22); --grain-o:.18;
+    --padL:max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+  }
+  [data-theme="dark"] {
+    --paper:#101209; --paper-2:#1A1D15; --surface:#181B12; --ink:#F3F1EB; --ink-2:#C9C8BE; --muted:#9A9C90; --line:rgba(243,241,235,.12);
+    --dark:#1C2016; --dark-2:#262B1F; --grid:rgba(243,241,235,.045); --topo:rgba(243,241,235,.11); --lens-bg:#07090A; --hdr-bg:rgba(16,18,9,.84); --dim:#55584D; --studio-a:rgba(198,244,50,.07); --vignette:rgba(0,0,0,.55); --cast:rgba(0,0,0,.5); --grain-o:.07;
+    color-scheme:dark;
+  }
+  .logo-dark { display:none; } [data-theme="dark"] .logo-light { display:none; } [data-theme="dark"] .logo-dark { display:block; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.55; font-weight:450; -webkit-font-smoothing:antialiased; }
+  img, video { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 var(--pad); }
+  .grid-bg { background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .dark { background-color:var(--dark); color:var(--on-dark); }
+  .dark.grid-bg { background-image:linear-gradient(to right, rgba(243,241,235,.05) 1px, transparent 1px); }
+  section { padding:140px 0; position:relative; }
+
+  /* Tipografija */
+  .lbl { font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .dark .lbl { color:var(--on-dark-muted); }
+  h1, .h1 { font-weight:850; font-stretch:110%; font-size:clamp(44px, 6.6vw, 96px); line-height:1.0; letter-spacing:-.035em; }
+  h2, .h2 { font-weight:800; font-stretch:105%; font-size:clamp(34px, 4.6vw, 64px); line-height:1.04; letter-spacing:-.03em; }
+  h3 { font-weight:700; font-size:24px; line-height:1.2; letter-spacing:-.01em; }
+  em.s { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+  .mark { background:var(--lime); color:#141414; padding:.02em .12em .04em; margin:0 -.04em; border-radius:.06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .lead { font-size:20px; color:var(--ink-2); max-width:560px; }
+  .dark .lead, .dark p { color:var(--on-dark-muted); }
+  .muted { color:var(--muted); }
+
+  /* Dugmad */
+  .btn { display:inline-flex; align-items:center; gap:10px; font:650 16px var(--sans); padding:16px 24px; border-radius:999px; border:1px solid var(--ink); transition:background .18s ease-out, color .18s ease-out; cursor:pointer; }
+  .btn-p { background:var(--ink); color:var(--paper); }
+  .btn-p:hover { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .btn-s { background:transparent; }
+  .btn-s:hover { background:var(--paper-2); }
+  .dark .btn-s { border-color:var(--on-dark); }
+  .dark .btn-s:hover { background:var(--dark-2); }
+  .btn-lime { background:var(--lime); color:#141414; border-color:var(--lime); }
+  :focus-visible { outline:3px solid var(--lime); outline-offset:3px; box-shadow:0 0 0 6px var(--ink); border-radius:6px; }
+
+  /* Header */
+  header.hdr { position:sticky; top:0; z-index:40; background:var(--hdr-bg); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .hdr .wrap { display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .hdr .logo img { height:38px; width:auto; }
+  .hdr .right { display:flex; align-items:center; gap:22px; }
+  .status { display:flex; align-items:center; gap:8px; font:500 12px var(--mono); letter-spacing:.06em; color:var(--muted); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 3px rgba(198,244,50,.35), 0 0 0 1px var(--ink) inset; }
+  .lang { font:500 12px var(--mono); color:var(--muted); } .lang b { color:var(--ink); font-weight:500; }
+  .menu-btn { font:650 15px var(--sans); background:none; border:0; cursor:pointer; color:var(--ink); }
+  .theme-btn { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; display:grid; place-items:center; }
+  .theme-btn svg { width:18px; height:18px; }
+  .theme-btn .moon { display:block; } .theme-btn .sun { display:none; }
+  [data-theme="dark"] .theme-btn .moon { display:none; } [data-theme="dark"] .theme-btn .sun { display:block; }
+  .hdr .btn { padding:11px 18px; font-size:14px; }
+
+  /* S.00 Hero · cinematic: portret u sredini, riječi oko njega, kursor = sočivo „sistema" */
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .hero { position:relative; height:calc(100svh - 76px); min-height:700px; max-height:1080px; overflow:hidden; padding:0; isolation:isolate; }
+  .hero .layer { position:absolute; inset:0; }
+  .topo { position:absolute; inset:-6%; width:112%; height:112%; transform:translate(calc(var(--px,0) * -26px), calc(var(--py,0) * -18px)); }
+  .topo path { fill:none; stroke:var(--topo); stroke-width:1; stroke-dasharray:3 7; animation:drift 60s linear infinite; }
+  .topo path:nth-child(even) { animation-duration:85s; animation-direction:reverse; }
+  @keyframes drift { to { stroke-dashoffset:-600; } }
+  .hero .meta { position:absolute; left:var(--padL); top:28px; z-index:6; }
+  .words { position:absolute; inset:0; transform:translate(calc(var(--px,0) * -14px), calc(var(--py,0) * -8px)); }
+  .w { position:absolute; white-space:nowrap; font-weight:900; font-stretch:112%; letter-spacing:-.04em; line-height:1; font-size:var(--fs,120px); color:var(--ink); }
+  .w em.s { font-weight:400; letter-spacing:-.02em; }
+  .w .mark { display:inline-block; line-height:.9; padding:.05em .1em .07em; }
+  .w .in { display:inline-block; transform:translateY(110%); animation:rise 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+  .w-clip { overflow:hidden; display:inline-block; padding:.02em .04em .06em; margin:-.02em -.04em -.06em; }
+  .w1l .in { animation-delay:.25s } .w1r .in { animation-delay:.38s } .w2l .in { animation-delay:.5s } .w2r .in { animation-delay:.62s }
+  @keyframes rise { to { transform:none; } }
+  .stage { position:absolute; bottom:0; left:50%; height:96%; aspect-ratio:1300/1755; transform:translate(calc(-50% + var(--px,0) * 10px), calc(var(--py,0) * 6px)); }
+  .stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom; }
+  .photo-in { animation:emerge 1.6s cubic-bezier(.22,1,.36,1) .1s both; }
+  @keyframes emerge { from { opacity:0; transform:translateY(46px) scale(1.04); filter:blur(14px); } to { opacity:1; transform:none; filter:none; } }
+  .lens { z-index:4; background:var(--lens-bg); pointer-events:none;
+          -webkit-mask-image:radial-gradient(circle max(var(--r,0px), 1px) at var(--xp,50%) var(--yp,50%), #000 calc(100% - 1.5px), transparent 100%);
+                  mask-image:radial-gradient(circle max(var(--r,0px), 1px) at var(--xp,50%) var(--yp,50%), #000 calc(100% - 1.5px), transparent 100%); }
+  .hero.lens-off .lens, .hero.lens-off .ring { visibility:hidden; }
+  .lens .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(198,244,50,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(198,244,50,.09) 1px, transparent 1px); background-size:32px 32px; }
+  .lens .w { color:transparent; -webkit-text-stroke:1.4px var(--lime); }
+  .lens .w .mark { background:transparent; box-shadow:inset 0 0 0 1.4px var(--lime); }
+  .lens .w .in { animation:none; transform:none; }
+  .lens .flowsys path { fill:none; stroke:var(--lime); stroke-width:1.6; stroke-dasharray:5 6; }
+  .lens .flowsys circle { fill:var(--lime); }
+  .lens .tag { position:absolute; font:500 11px var(--mono); letter-spacing:.06em; color:#141414; background:var(--lime); padding:4px 9px; border-radius:999px; white-space:nowrap; }
+  .ring { position:absolute; z-index:5; left:0; top:0; width:calc(var(--r,0px) * 2); height:calc(var(--r,0px) * 2); border-radius:50%; pointer-events:none;
+          transform:translate(calc(var(--xp,0px) - var(--r,0px)), calc(var(--yp,0px) - var(--r,0px))); box-shadow:0 0 0 1.5px var(--lime), 0 0 0 3px rgba(20,20,20,.55); }
+  .ring span { position:absolute; left:50%; top:calc(100% + 10px); transform:translateX(-50%); font:500 10.5px var(--mono); letter-spacing:.08em; background:var(--lime); color:#141414; padding:3px 8px; border-radius:999px; white-space:nowrap; opacity:var(--ro,0); }
+  .hero .foot { position:absolute; left:var(--padL); right:var(--padL); bottom:36px; z-index:6; display:flex; justify-content:space-between; align-items:end; gap:40px; pointer-events:none; }
+  .hero .foot > * { pointer-events:auto; }
+  .hero .foot .lead { font-size:17px; max-width:380px; }
+  .hero .foot .ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .hero .foot .ctas .btn { padding:14px 20px; font-size:15px; }
+  .hero .foot .note { margin-top:12px; }
+  .hero .foot .btn-s { background:var(--paper); }
+  .hero .hint { text-align:right; margin-bottom:64px; }
+  /* tamna tema: reflektor iza figure i blagi obris, da se crna košulja ne izgubi u pozadini */
+  [data-theme="dark"] .hero .layer:first-of-type .stage::before { content:""; position:absolute; left:-30%; right:-30%; top:2%; bottom:12%; z-index:-1;
+      background:radial-gradient(ellipse 50% 55% at 55% 42%, rgba(198,244,50,.10), rgba(243,241,235,.05) 45%, transparent 70%); }
+  [data-theme="dark"] .hero .layer:first-of-type .stage { filter:drop-shadow(0 0 1px rgba(243,241,235,.45)) drop-shadow(0 0 28px rgba(243,241,235,.08)) drop-shadow(-26px 18px 46px var(--cast)); }
+  .hero .hint .lbl { display:block; } .hero .hint .lbl + .lbl { margin-top:8px; }
+  /* uklapanje: studijsko svjetlo iza figure, kontaktna sjenka, zrno preko cijele scene */
+  .studio { position:absolute; inset:0; pointer-events:none;
+            background:radial-gradient(ellipse 34% 58% at 50% 46%, var(--studio-a), transparent 70%),
+                       radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, var(--vignette) 100%); }
+  .hero .layer:first-of-type .stage { filter:drop-shadow(-26px 18px 46px var(--cast)); }
+  /* dno heroja: cijela scena (figura, svjetlo, vinjeta) se postepeno gubi u boju stranice, a ne samo figura */
+  .fog { position:absolute; left:0; right:0; bottom:0; height:38%; z-index:1; pointer-events:none; }
+  .fog, .hero .layer:first-of-type .stage::after { background:linear-gradient(to bottom,
+           color-mix(in srgb, var(--paper) 0%, transparent) 0%,
+           color-mix(in srgb, var(--paper) 10%, transparent) 22%,
+           color-mix(in srgb, var(--paper) 32%, transparent) 44%,
+           color-mix(in srgb, var(--paper) 62%, transparent) 64%,
+           color-mix(in srgb, var(--paper) 88%, transparent) 82%,
+           var(--paper) 96%); }
+  .floor { position:absolute; left:50%; bottom:-4%; width:54%; height:16%; transform:translateX(-50%); pointer-events:none;
+           background:radial-gradient(ellipse 50% 50% at 50% 50%, var(--cast), transparent 70%); }
+  .grain { position:absolute; inset:-50%; z-index:5; pointer-events:none; opacity:var(--grain-o); mix-blend-mode:multiply;
+           background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+           animation:grain 1.2s steps(6) infinite; }
+  [data-theme="dark"] .grain { mix-blend-mode:screen; }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+  .words.front { z-index:2; transform:translate(calc(var(--px,0) * -24px), calc(var(--py,0) * -12px)); }
+  .words.front .mark { box-shadow:0 18px 40px -18px rgba(20,20,20,.35); }
+  /* portret od koda (canvas) i kod u pozadini sočiva */
+  .codeport { position:absolute; inset:0; width:100%; height:100%; }
+  .codebg { position:absolute; inset:0; margin:0; padding:18px 24px; overflow:hidden; white-space:pre-wrap; word-break:break-all;
+            font:500 12px/1.7 var(--mono); color:rgba(198,244,50,.16); }
+  .fade-in { animation:fade .9s ease-out 1.1s both; } @keyframes fade { from { opacity:0; transform:translateY(10px); } }
+
+  /* S.01 Problem · pravi telefon */
+  .problem .wrap { display:grid; grid-template-columns:5fr 6fr; gap:64px; align-items:start; }
+  .problem .sticky { position:sticky; top:130px; }
+  .problem h2 { margin-top:18px; } .problem p { margin-top:22px; max-width:440px; }
+  .problem .close { margin-top:40px; font-size:26px; font-weight:750; letter-spacing:-.02em; }
+  .switch { display:inline-grid; grid-template-columns:1fr 1fr; background:var(--paper-2); border-radius:999px; padding:5px; margin-top:34px; }
+  .switch button { border:0; background:none; font:500 12px var(--mono); letter-spacing:.06em; padding:11px 18px; border-radius:999px; cursor:pointer; color:var(--muted); }
+  .switch button.on { background:var(--ink); color:var(--paper); }
+  .device-wrap { display:flex; justify-content:center; }
+  .device { position:relative; width:372px; padding:13px; border-radius:62px; background:linear-gradient(150deg,#3a3c37 0%,#141513 38%,#0b0c0a 70%,#2a2c27 100%);
+            box-shadow:inset 0 0 0 1.5px #55574f, inset 0 0 0 5px #0c0d0b, 0 60px 110px -50px rgba(20,20,20,.65), 0 30px 60px -40px rgba(20,20,20,.5); }
+  .device::before, .device::after { content:""; position:absolute; width:4px; border-radius:2px; background:#2c2e29; }
+  .device::before { left:-4px; top:150px; height:64px; box-shadow:0 84px 0 #2c2e29; }
+  .device::after { right:-4px; top:190px; height:96px; }
+  .screen { position:relative; height:760px; border-radius:50px; overflow:hidden; background:#FBFAF7; color:#141414; font-family:-apple-system, "SF Pro Text", var(--sans); }
+  .island { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:118px; height:34px; border-radius:20px; background:#000; z-index:3; }
+  .sbar { display:flex; justify-content:space-between; align-items:center; padding:18px 30px 0 34px; font-weight:650; font-size:15px; height:52px; }
+  .sbar .ic { display:flex; gap:6px; align-items:center; }
+  .app-h { padding:14px 20px 8px; }
+  .app-h .top { display:flex; justify-content:space-between; align-items:center; color:#6B6860; font-size:15px; }
+  .app-h h4 { font-size:32px; font-weight:750; letter-spacing:-.02em; margin-top:6px; }
+  .app-h .sub { font-size:13px; color:#6B6860; margin-top:2px; transition:color .3s; }
+  .search { margin:10px 20px 6px; background:#EFEDE6; border-radius:11px; padding:9px 12px; font-size:14px; color:#8E8B83; }
+  .chats { padding:4px 0; }
+  .chat { display:grid; grid-template-columns:48px 1fr auto; gap:12px; padding:11px 20px; align-items:center; position:relative; }
+  .chat + .chat::before { content:""; position:absolute; left:80px; right:0; top:0; border-top:1px solid #ECEAE3; }
+  .av { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:16px; color:#141414; }
+  .chat b { display:block; font-size:15.5px; font-weight:650; }
+  .chat .pv { font-size:14px; color:#6B6860; line-height:1.3; margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .chat .pv.auto { display:none; color:#3B3A36; }
+  .chat .pv.auto i { font-style:normal; font-weight:650; }
+  .chat .meta { text-align:right; font-size:12.5px; color:#8E8B83; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+  .badge { min-width:22px; height:22px; border-radius:11px; background:#141414; color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center; padding:0 6px; }
+  .device .done { display:none; font:600 11px var(--mono); letter-spacing:.04em; background:#C6F432; color:#141414; border-radius:999px; padding:3px 8px; }
+  .notif { position:absolute; left:12px; right:12px; top:56px; z-index:4; background:rgba(20,20,20,.92); color:#F3F1EB; border-radius:20px; padding:12px 14px;
+           display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:center; font-size:13px; line-height:1.35; transform:translateY(-140%); opacity:0; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .3s; }
+  .notif .ico { width:34px; height:34px; border-radius:9px; background:#C6F432; display:grid; place-items:center; color:#141414; font-weight:800; }
+  .notif b { display:block; font-size:13.5px; }
+  .tabs { position:absolute; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(3,1fr); padding:10px 0 30px; background:rgba(251,250,247,.94); border-top:1px solid #ECEAE3; font-size:11px; color:#8E8B83; text-align:center; }
+  .tabs .on { color:#141414; font-weight:650; }
+  .tabs svg { width:22px; height:22px; display:block; margin:0 auto 3px; }
+  .home-ind { position:absolute; bottom:9px; left:50%; transform:translateX(-50%); width:130px; height:5px; border-radius:3px; background:#141414; z-index:3; }
+  .device.with .badge { display:none; } .device.with .done { display:inline-block; }
+  .device.with .pv.in { display:none; } .device.with .pv.auto { display:-webkit-box; }
+  .device.with .notif { transform:none; opacity:1; }
+  .device.with .app-h .sub { color:#141414; }
+
+  /* S.02 Kako razmišljam */
+  /* S.09 Za koga radim: centralni tekst koji filtrira (samoizbor) */
+  .fit { padding:130px 0; text-align:center; }
+  .fit .fit-big { margin:26px auto 0; max-width:1040px; font-weight:850; font-stretch:108%; font-size:clamp(36px, 4.6vw, 68px); line-height:1.08; letter-spacing:-.035em; color:var(--on-dark); }
+  .fit .fit-big em.s { color:var(--lime); font-weight:400; letter-spacing:-.01em; }
+  .fit .fit-sub { margin:26px auto 0; max-width:620px; font-size:19px; line-height:1.55; }
+  .fit-cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:940px; margin:60px auto 0; text-align:left; }
+  .fit-cols > div { border:1px solid var(--dline); border-radius:18px; padding:28px; }
+  .fit-cols .yes { background:var(--dark-2); }
+  .fit-cols ul { list-style:none; margin-top:16px; }
+  .fit-cols li { position:relative; padding:12px 0 12px 32px; border-top:1px solid var(--dline); font-size:16px; color:var(--on-dark); }
+  .fit-cols li:first-child { border-top:0; }
+  .fit-cols .yes li::before { content:"✓"; position:absolute; left:0; top:11px; width:20px; height:20px; border-radius:50%; background:var(--lime); color:#141414; font:800 11px/20px var(--sans); text-align:center; }
+  .fit-cols .no li { color:var(--on-dark-muted); }
+  .fit-cols .no li::before { content:"—"; position:absolute; left:2px; top:11px; color:var(--on-dark-muted); }
+  .fit-cta { margin-top:48px; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .think { padding:120px 0; }
+  .think .manifest { margin-top:24px; font-weight:750; font-stretch:105%; font-size:clamp(30px, 3.6vw, 52px); line-height:1.26; letter-spacing:-.025em; max-width:1180px; }
+  .think .manifest .dim { color:var(--dim); }
+  .think .sig { margin-top:36px; color:var(--ink-2); }
+  .think .sig .sig-svg { display:block; height:84px; width:auto; }
+
+  /* S.03 Usluge: horizontalni skrol */
+  .services .top { display:flex; justify-content:space-between; align-items:end; gap:32px; }
+  .services h2 { margin-top:18px; max-width:820px; }
+  .modes { margin-top:34px; }
+  .modes .pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .modes button { font:600 15px var(--sans); padding:12px 18px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+  .modes button.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .modes .note { margin-top:14px; color:var(--ink-2); max-width:720px; min-height:3.1em; }
+  .kind { display:inline-block; font:500 10.5px var(--mono); letter-spacing:.08em; border:1px solid var(--line); padding:4px 9px; border-radius:999px; color:var(--muted); margin-bottom:12px; }
+  .kind.k-sajt { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .kind.k-auto { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .panel { transition:opacity .3s ease-out, transform .3s ease-out; }
+  .panel.dim { opacity:.28; transform:scale(.97); }
+  .hscroll { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:max(var(--pad), calc((100vw - var(--wrap))/2 + var(--pad))); padding:48px var(--pad) 8px max(var(--pad), calc((100vw - var(--wrap))/2 + var(--pad))); margin-top:8px; scrollbar-width:none; }
+  .hscroll::-webkit-scrollbar { display:none; }
+  .panel { flex:none; width:min(860px, 78vw); scroll-snap-align:start; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:40px; display:grid; grid-template-columns:150px 1fr; gap:28px; }
+  .panel .no { font-weight:850; font-stretch:110%; font-size:96px; line-height:.85; color:var(--paper-2); -webkit-text-stroke:1px var(--ink); }
+  .panel h3 { font-size:36px; font-weight:800; letter-spacing:-.025em; }
+  .ba { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; }
+  .ba div { border-radius:14px; padding:16px 18px; font-size:16px; line-height:1.45; }
+  .ba .b { background:var(--paper); color:var(--ink-2); }
+  .ba .a { background:var(--ink); color:var(--paper); }
+  .ba .lbl { display:block; margin-bottom:6px; }
+  .ba .a .lbl { color:var(--lime); }
+  .incl { margin-top:18px; font-size:15px; color:var(--ink-2); }
+  .progress { display:flex; align-items:center; gap:16px; margin-top:28px; }
+  .progress .track { flex:1; height:3px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .progress .fill { height:100%; width:16.67%; background:var(--ink); transition:width .2s ease-out; }
+
+  /* S.04 Kako to izgleda */
+  .how h2 { margin-top:18px; max-width:900px; }
+  .steps4 { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:64px; position:relative; }
+  .steps4::before { content:""; position:absolute; left:22px; right:22px; top:11px; border-top:1.6px dashed rgba(243,241,235,.35); }
+  .s4 .node { width:22px; height:22px; border-radius:50%; border:1.6px solid var(--on-dark); background:var(--dark); position:relative; z-index:1; }
+  .s4 .node.on { background:var(--lime); border-color:var(--lime); box-shadow:0 0 0 6px rgba(198,244,50,.15); }
+  .s4 .card { margin-top:22px; background:var(--dark-2); border:1px solid var(--dline); border-radius:16px; padding:22px; min-height:250px; display:flex; flex-direction:column; }
+  .s4 h3 { margin-top:8px; font-size:21px; color:var(--on-dark); }
+  .s4 p { margin-top:8px; font-size:15px; }
+  .ui { margin-top:auto; padding-top:18px; }
+  .ui .mini { background:var(--paper); color:var(--ink); border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.4; }
+  .ui .mini .lbl { display:block; color:var(--muted); font-size:10.5px; margin-bottom:3px; }
+  .ui .mini .fld { background:var(--paper-2); border-radius:6px; height:9px; margin-top:7px; }
+  .ui .mini .go { margin-top:9px; background:var(--ink); color:var(--paper); border-radius:999px; text-align:center; font-weight:650; padding:5px; font-size:12px; }
+  .ui .tg { background:#2A2F23; color:var(--on-dark); border-left:3px solid var(--lime); }
+  .ui .tg .lbl { color:var(--lime); }
+  .try { margin-top:44px; display:flex; align-items:center; gap:12px; font:500 13px var(--mono); letter-spacing:.06em; color:var(--on-dark-muted); }
+
+  /* S.05 Saradnja */
+  .collab h2 { margin-top:18px; }
+  .collab .sub { margin-top:18px; max-width:620px; font-size:18px; color:var(--ink-2); }
+  .together { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:56px; padding-top:26px; border-top:1px solid var(--line); }
+  .together .lbl { display:block; color:var(--ink); }
+  .together p { margin-top:8px; font-size:15px; color:var(--ink-2); max-width:330px; }
+  .try-chat { display:inline-flex; align-items:center; gap:8px; margin-top:16px; background:none; border:1px solid var(--line); border-radius:999px; padding:9px 15px; font:600 14px var(--sans); color:var(--ink); cursor:pointer; }
+  .try-chat .dot { width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 3px rgba(198,244,50,.25); }
+  .try-chat:hover { border-color:var(--ink); }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:64px; position:relative; }
+  .steps::before { content:""; position:absolute; top:15px; left:16px; right:16px; height:2px; background:linear-gradient(to right, var(--ink) 0 38%, var(--line) 38%); }
+  .step .ring { width:32px; height:32px; border-radius:50%; background:var(--paper); border:2px solid var(--ink); display:grid; place-items:center; font:500 11px var(--mono); position:relative; z-index:1; }
+  .step.done .ring { background:var(--ink); color:var(--lime); }
+  /* tamna tema: --ink je svijetla, pa limeta ne smije biti tekst na njoj */
+  [data-theme="dark"] .step.done .ring { background:var(--lime); color:#141414; border-color:var(--lime); }
+  [data-theme="dark"] .ba .a .lbl { color:#141414; opacity:.6; }
+  .step .lbl { margin-top:22px; display:block; }
+  .step h3 { margin-top:8px; }
+  .step p { margin-top:10px; font-size:16px; color:var(--ink-2); }
+  .step .get { margin-top:14px; font-size:15px; background:var(--paper-2); padding:12px 14px; border-radius:12px; }
+  .step .get b { font:500 11px var(--mono); letter-spacing:.06em; display:block; color:var(--muted); margin-bottom:3px; }
+
+  /* S.06 Radovi (prikazano završno stanje uvećanja) */
+  .works .head { display:flex; justify-content:space-between; align-items:end; }
+  .works h2 { margin-top:18px; }
+  .work { display:block; position:relative; margin-top:40px; border-radius:22px; overflow:hidden; aspect-ratio:16/9; background:var(--dark); }
+  .work img { width:100%; height:100%; object-fit:cover; object-position:top; }
+  .work .ov { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,11,8,.88) 0%, rgba(10,11,8,.15) 55%, rgba(10,11,8,0) 70%); }
+  .work .txt { position:absolute; left:44px; right:44px; bottom:40px; color:var(--on-dark); display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end; }
+  .work .no { font:500 12px var(--mono); letter-spacing:.08em; color:var(--lime); }
+  .work h3 { font-weight:850; font-stretch:110%; font-size:clamp(34px, 4.4vw, 64px); letter-spacing:-.035em; line-height:1; margin-top:10px; }
+  .work p { margin-top:12px; max-width:640px; color:#D9D8D0; font-size:18px; }
+  .work .tags { margin-top:14px; font:500 11.5px var(--mono); letter-spacing:.06em; color:var(--on-dark-muted); }
+  .work .btn { background:var(--lime); color:#141414; border-color:var(--lime); white-space:nowrap; }
+  .work .cursor { position:absolute; top:46%; left:58%; font:500 12px var(--mono); letter-spacing:.06em; background:var(--lime); color:var(--ink); border-radius:999px; padding:8px 14px; }
+  .work.ph { display:grid; place-items:center; background:var(--dark-2); }
+  .work.ph .placeholder { position:absolute; top:28px; left:32px; font:500 13px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; }
+  .zoomnote { margin-top:16px; display:flex; gap:10px; align-items:center; }
+  .zoomnote span { width:40px; height:26px; border:1px solid var(--ink); border-radius:5px; }
+  .zoomnote span:nth-child(1) { transform:scale(.55); } .zoomnote span:nth-child(2) { transform:scale(.78); }
+
+  /* S.07 Hermes */
+  .hermes .wrap { display:grid; grid-template-columns:5fr 7fr; gap:56px; align-items:center; }
+  .hermes h2 { margin-top:18px; } .hermes p { margin-top:22px; max-width:460px; }
+  .hermes .btn { margin-top:30px; }
+  .agents { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .agent { background:var(--dark-2); border:1px solid var(--dline); border-radius:14px; padding:16px; }
+  .agent .lbl { font-size:10.5px; }
+  .agent b { display:block; margin-top:8px; font-weight:700; font-size:16px; }
+  .agent.hot { background:var(--lime); color:#141414; border-color:var(--lime); } .agent.hot .lbl { color:#141414; opacity:.7; }
+  .agent.soon { opacity:.45; border-style:dashed; }
+  .editor { margin-top:14px; border:1px solid var(--dline); border-radius:14px; overflow:hidden; }
+  .editor .bar { display:flex; gap:6px; padding:10px 12px; background:var(--dark-2); border-bottom:1px solid var(--dline); }
+  .editor .bar i { width:9px; height:9px; border-radius:50%; background:#3c4233; }
+  .editor .scr { height:170px; display:grid; place-items:center; font:500 12px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; background:repeating-linear-gradient(45deg, #1d2118 0 10px, #20241b 10px 20px); }
+  .chief { margin-top:14px; display:flex; gap:10px; align-items:center; font:500 13px var(--mono); color:var(--on-dark); }
+
+  /* S.08 O meni */
+  .about .wrap { position:relative; min-height:920px; }
+  .about .text { position:relative; z-index:2; max-width:560px; margin:0 auto; padding-top:60px; }
+  .about .text p { margin-top:18px; color:var(--ink-2); }
+  .about .facts { margin-top:28px; }
+  .about .sig { margin-top:26px; color:var(--ink-2); }
+  .about .sig .sig-svg { display:block; height:64px; width:auto; }
+  .ph-card { position:absolute; background:var(--surface); padding:10px 10px 14px; border-radius:6px; box-shadow:0 20px 40px -24px rgba(20,20,20,.4); }
+  .ph-card img, .ph-card video { width:100%; height:100%; object-fit:cover; border-radius:3px; }
+  .ph-card figcaption { font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink-2); margin-top:8px; line-height:1.2; }
+  .c1 { left:0; top:20px; width:230px; transform:rotate(-4deg); } .c1 .im { height:290px; }
+  .c2 { left:30px; top:430px; width:210px; transform:rotate(3deg); } .c2 .im { height:200px; }
+  .c3 { right:10px; top:0; width:230px; transform:rotate(4deg); } .c3 .im { height:300px; }
+  .c4 { right:0; top:420px; width:260px; transform:rotate(-3deg); } .c4 .im { height:180px; }
+  .c5 { left:215px; top:690px; width:150px; transform:rotate(-2deg); } .c5 .im { height:200px; }
+  .temp { position:absolute; top:16px; left:16px; font:500 9.5px var(--mono); background:var(--lime); color:var(--ink); padding:2px 6px; border-radius:999px; }
+
+  /* S.09 Pitanja */
+  .faq h2 { margin-top:18px; }
+  .faq .cols { display:grid; grid-template-columns:1fr 1fr; gap:0 48px; margin-top:48px; }
+  details { border-top:1px solid var(--line); }
+  details:last-child { border-bottom:1px solid var(--line); }
+  summary { list-style:none; cursor:pointer; padding:24px 0; display:flex; justify-content:space-between; gap:24px; font-weight:700; font-size:20px; letter-spacing:-.01em; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-weight:400; font-size:26px; line-height:1; transition:transform .2s ease-out; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { padding:0 0 24px; color:var(--ink-2); max-width:560px; }
+
+  /* S.10 Kontakt · upitnik */
+  .contact h2 { margin-top:18px; }
+  .contact .sub { margin-top:16px; }
+  .contact .grid { display:grid; grid-template-columns:7fr 5fr; gap:48px; margin-top:48px; align-items:start; }
+  .quiz { background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:36px; min-height:520px; display:flex; flex-direction:column; }
+  .qbar { display:flex; align-items:center; gap:16px; }
+  .qbar .track { flex:1; height:4px; background:var(--paper-2); border-radius:4px; overflow:hidden; }
+  .qbar .fill { height:100%; background:var(--lime); width:14%; transition:width .4s cubic-bezier(.22,1,.36,1); box-shadow:inset 0 0 0 1px rgba(20,20,20,.15); }
+  .qstep { display:none; flex:1; flex-direction:column; animation:qin .45s cubic-bezier(.22,1,.36,1); }
+  .qstep.on { display:flex; }
+  @keyframes qin { from { opacity:0; transform:translateY(14px); } }
+  .qstep h3 { font-size:clamp(24px, 2.4vw, 32px); font-weight:800; letter-spacing:-.025em; margin-top:26px; }
+  .qstep .hint { margin-top:6px; color:var(--muted); font-size:15px; }
+  .opts { display:grid; gap:10px; margin-top:22px; }
+  .opts.two { grid-template-columns:1fr 1fr; }
+  .opt { display:grid; grid-template-columns:30px 1fr; gap:12px; align-items:center; text-align:left; font:500 16px var(--sans); color:var(--ink); background:var(--paper); border:1.5px solid transparent; border-radius:14px; padding:15px 16px; cursor:pointer; transition:border-color .15s, background .15s, transform .15s; }
+  .opt:hover { border-color:var(--ink); }
+  .opt .key { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; font:500 12px var(--mono); border:1px solid var(--line); color:var(--muted); background:var(--surface); }
+  .opt small { display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+  .opt[aria-pressed="true"] { border-color:var(--ink); background:var(--surface); box-shadow:inset 0 0 0 1px var(--ink); }
+  .opt[aria-pressed="true"] .key { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .qnav { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:26px; }
+  .qnav .back { background:none; border:0; font:600 15px var(--sans); color:var(--muted); cursor:pointer; }
+  .qnav .back[hidden] { visibility:hidden; display:inline; }
+  .qnav .tipkb { font:500 11px var(--mono); color:var(--muted); letter-spacing:.06em; }
+  .quiz textarea, .quiz input[type=text], .quiz input[type=email], .quiz input[type=tel] { width:100%; font:450 17px var(--sans); color:var(--ink); background:var(--paper); border:1.5px solid transparent; border-radius:12px; padding:15px 16px; }
+  .quiz .other { margin-top:10px; }
+  .quiz .other[hidden] { display:none; }
+  .quiz textarea { min-height:150px; resize:vertical; margin-top:22px; }
+  .quiz input:focus, .quiz textarea:focus { outline:none; border-color:var(--ink); box-shadow:0 0 0 3px var(--lime); }
+  .fields { display:grid; gap:12px; margin-top:22px; } .fields .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .fields label span { display:block; font:500 11.5px var(--mono); letter-spacing:.06em; color:var(--muted); margin-bottom:6px; text-transform:uppercase; }
+  .err { color:#B3261E; font-size:13.5px; margin-top:6px; min-height:1.2em; }
+  [data-theme="dark"] .err { color:#FF8A7A; }
+  .consent { display:flex; gap:10px; font-size:14px; color:var(--ink-2); margin-top:6px; } .consent a { text-decoration:underline; }
+  .done-list { list-style:none; margin-top:26px; } .done-list li { display:flex; gap:12px; align-items:center; padding:14px 0; border-top:1px solid var(--line); opacity:0; transform:translateY(8px); transition:opacity .4s, transform .4s; }
+  .done-list li.on { opacity:1; transform:none; } .done-list .tick { width:26px; height:26px; border-radius:50%; background:var(--lime); color:#141414; display:grid; place-items:center; font-weight:800; }
+  .whatnext { background:var(--dark); color:var(--on-dark); border-radius:20px; padding:32px; position:sticky; top:110px; }
+  .whatnext ol { list-style:none; margin-top:18px; }
+  .whatnext li { display:grid; grid-template-columns:auto 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--dline); }
+  .whatnext li .lbl { color:var(--lime); padding-top:3px; }
+  .whatnext h3 { margin-top:14px; font-size:clamp(28px, 2.6vw, 38px); font-weight:850; letter-spacing:-.03em; line-height:1.05; color:var(--on-dark); }
+  .whatnext h3 em.s { color:var(--lime); font-weight:400; letter-spacing:-.01em; }
+  .whatnext .call-p { margin-top:12px; font-size:16px; line-height:1.5; color:var(--on-dark-muted); }
+  .cal { margin-top:22px; background:var(--dark-2); border:1px solid var(--dline); border-radius:16px; padding:16px; }
+  .cal-h { display:flex; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  .cal .days, .cal .slots { display:grid; gap:6px; }
+  .cal .days { grid-template-columns:repeat(5,1fr); }
+  .cal .slots { grid-template-columns:repeat(4,1fr); margin-top:8px; }
+  .cal button { border-radius:10px; background:transparent; border:1px solid var(--dline); color:var(--on-dark); cursor:pointer; transition:border-color .15s, background .15s; }
+  .cal .days button { font:500 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:9px 0; color:var(--on-dark-muted); }
+  .cal .slots button { font:600 14px var(--sans); padding:11px 0; }
+  .cal button:hover { border-color:var(--on-dark); }
+  .cal .days button.on { background:var(--on-dark); color:#141414; border-color:var(--on-dark); }
+  .cal .slots button.on { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .whatnext .book { display:flex; width:100%; justify-content:center; margin-top:14px; padding:16px 20px; font-size:16px; }
+  .whatnext .after { margin-top:26px; padding-top:20px; border-top:1px solid var(--dline); }
+  .whatnext .after ol { margin-top:6px; }
+  .whatnext .after li { padding:10px 0; font-size:15px; border-top:0; }
+  .whatnext .chatlink { margin-top:14px; font-size:15px; color:var(--on-dark-muted); }
+  .whatnext .chatlink a { color:var(--on-dark); text-decoration:underline; text-underline-offset:3px; }
+  .demo-note { margin-top:20px; font:500 12px var(--mono); letter-spacing:.06em; color:var(--muted); }
+
+  /* Footer */
+  footer { padding:90px 0 40px; border-top:1px solid var(--line); }
+  footer .big img { width:100%; height:auto; }
+  footer .meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top:44px; font-size:15px; }
+  footer .meta a { text-decoration:underline; text-underline-offset:3px; margin-left:18px; }
+  footer .copy { margin-top:22px; }
+
+  /* Chat */
+  .chat-btn { position:fixed; right:24px; bottom:24px; z-index:50; display:flex; align-items:center; gap:10px; background:var(--ink); color:var(--paper); border:0; border-radius:999px; padding:14px 20px; font:650 15px var(--sans); cursor:pointer; box-shadow:0 20px 40px -20px rgba(0,0,0,.5); }
+  .chat-win { position:fixed; right:24px; bottom:88px; z-index:50; width:380px; background:var(--surface); border-radius:20px; overflow:hidden; box-shadow:0 30px 80px -30px rgba(0,0,0,.5); display:none; font-size:15px; }
+  .chat-win.open { display:block; }
+  .chat-win .hd { background:var(--ink); color:var(--paper); padding:16px 18px; }
+  .chat-win .hd b { display:block; font-size:16px; }
+  .chat-win .hd small { display:flex; align-items:center; gap:8px; font:500 11px var(--mono); color:#bbb; margin-top:3px; }
+  .chat-win .bd { padding:16px; height:300px; overflow:auto; background:var(--paper); }
+  .chat-win .bd .msg { background:var(--surface); }
+  .chat-win .disc { font-size:12.5px; color:var(--muted); margin:4px 0 12px; }
+  .chat-win .ft { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); }
+  .chat-win .ft input { flex:1; border:1px solid var(--line); border-radius:999px; padding:11px 14px; font:450 15px var(--sans); }
+  .chat-win .ft button { border:0; background:var(--ink); color:var(--paper); border-radius:999px; padding:0 16px; font:650 14px var(--sans); }
+
+  /* Meni preko ekrana */
+  .menu { position:fixed; inset:0; z-index:60; background:var(--dark); color:var(--on-dark); display:none; }
+  .menu.open { display:block; }
+  .menu .wrap { height:100%; display:flex; flex-direction:column; padding-top:24px; padding-bottom:32px; }
+  .menu .top { display:flex; justify-content:space-between; align-items:center; }
+  .menu .top img { height:38px; }
+  .menu .close { background:none; border:0; color:var(--on-dark); font:650 15px var(--sans); cursor:pointer; }
+  .menu nav { margin-top:auto; }
+  .menu nav a { display:flex; align-items:baseline; gap:24px; font-weight:850; font-stretch:110%; font-size:clamp(44px, 8vw, 112px); line-height:1.02; letter-spacing:-.035em; border-bottom:1px solid var(--dline); padding:8px 0; transition:transform .2s ease-out; }
+  .menu nav a small { font:500 13px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; }
+  .menu nav a:hover { transform:translateX(18px); } .menu nav a:hover small { color:var(--lime); }
+  .menu .bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:28px; font:500 12px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; }
+
+  .spec { position:fixed; left:16px; bottom:16px; z-index:45; font:500 11px var(--mono); background:var(--ink); color:var(--paper); padding:8px 12px; border-radius:999px; opacity:.85; }
+
+  /* Telefon */
+  @media (max-width:860px) {
+    :root { --pad:20px; }
+    body { font-size:16px; }
+    section { padding:88px 0; }
+    .hdr .wrap { height:64px; } .hdr .logo img { height:32px; }
+    .hdr .status, .hdr .lang, .hdr .btn { display:none; }
+    .hero { height:auto; min-height:0; max-height:none; }
+    .hero .layer:first-of-type { position:relative; inset:auto; }
+    .words { position:relative; inset:auto; transform:none; padding:14px var(--pad) 0; }
+    .hero .meta { display:none; }
+    .floor { display:none; }
+    /* telefon: magla preko dna portreta i na dnu scene; sjenka figure se gasi, jer bi bacala sjenku i na maglu */
+    .fog { height:12%; }
+    .hero .layer:first-of-type .stage, [data-theme="dark"] .hero .layer:first-of-type .stage { filter:none; }
+    .hero .layer:first-of-type .stage::after { content:""; position:absolute; left:-12%; right:-12%; bottom:-1px; height:46%; pointer-events:none; }
+    .w { position:static !important; display:inline-block; font-size:clamp(46px, 14.5vw, 84px) !important; }
+    .w1r { margin-left:.18em; } .w2r { margin-left:.12em; }
+    .w2l { margin-top:.08em; }
+    .stage { position:relative; left:auto; bottom:auto; height:auto; width:100%; margin:12px auto 0; transform:none; }
+    .hero .foot { position:relative; left:auto; right:auto; bottom:auto; display:block; padding:28px var(--pad) 56px; }
+    .hero .foot .ctas .btn { width:100%; justify-content:center; }
+    .hero .hint { display:none; }
+    .hero .wrap, .problem .wrap, .hermes .wrap, .contact .grid { grid-template-columns:1fr; gap:40px; }
+    .hero .ctas .btn { width:100%; justify-content:center; }
+    .lead { font-size:18px; }
+    .problem .sticky { position:static; }
+    .device { width:min(372px, 100%); } .screen { height:700px; }
+    .services .top { display:block; }
+    .panel { width:86vw; grid-template-columns:1fr; padding:26px; gap:10px; }
+    .panel .no { font-size:64px; }
+    .panel h3 { font-size:28px; }
+    .ba { grid-template-columns:1fr; }
+    .steps4, .steps { grid-template-columns:1fr; gap:22px; }
+    .steps4::before { left:10px; right:auto; top:0; bottom:0; border-top:0; border-left:1.6px dashed rgba(243,241,235,.35); }
+    .s4 { display:grid; grid-template-columns:22px 1fr; gap:16px; } .s4 .card { margin-top:0; min-height:0; }
+    .steps::before { display:none; }
+    .fit { padding:96px 0; }
+    .fit-cols { grid-template-columns:1fr; margin-top:44px; }
+    .fit-cols > div { padding:22px; }
+    .fit-cta .btn { width:100%; justify-content:center; }
+    .together { grid-template-columns:1fr; gap:18px; margin-top:40px; }
+    .work { aspect-ratio:4/5; } .work .txt { left:22px; right:22px; bottom:24px; grid-template-columns:1fr; }
+    .work .cursor, .zoomnote { display:none; }
+    .agents { grid-template-columns:1fr 1fr; }
+    .about .wrap { min-height:0; }
+    .about .text { padding-top:0; }
+    .collage { display:flex; gap:12px; overflow-x:auto; margin-top:36px; padding-bottom:8px; }
+    .ph-card { position:static; flex:none; transform:none !important; width:200px !important; }
+    .ph-card .im { height:240px !important; }
+    .faq .cols { grid-template-columns:1fr; }
+    .quiz { padding:24px; min-height:0; } .opts.two, .fields .row2 { grid-template-columns:1fr; } .qnav .tipkb { display:none; } .whatnext { position:static; }
+    .chat-win { right:0; bottom:0; width:100%; border-radius:20px 20px 0 0; }
+    .chat-btn { right:16px; bottom:16px; }
+    .spec { display:none; }
+  }
+  @media (min-width:861px) { .collage { display:contents; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } .dot { box-shadow:none; } }
+</style>
+</head>
+<body>
+
+<div class="spec">DIZAJN · FAZA 3 · statično (animacije u kodu)</div>
+
+<!-- Header -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Vladan Đurović, početna"><img class="logo-light" src="../logo/logo-svijetla-pozadina.svg" alt="Vladan Đurović"><img class="logo-dark" src="../logo/logo-tamna-pozadina.svg" alt="Vladan Đurović"></a>
+    <div class="right">
+      <span class="lang"><b>CG</b> / EN</span>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Promijeni temu (svijetla / tamna)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="menu-btn" onclick="menu(true)">Meni</button>
+      <a class="btn btn-lime" href="#kontakt">Pošaljite upit</a>
+    </div>
+  </div>
+</header>
+
+<!-- Meni -->
+<div class="menu" id="menu" role="dialog" aria-label="Meni">
+  <div class="wrap">
+    <div class="top"><img src="../logo/logo-tamna-pozadina.svg" alt="Vladan Đurović"><button class="close" onclick="menu(false)">Zatvori ✕</button></div>
+    <nav>
+      <a href="#usluge" onclick="menu(false)"><small>01</small>Usluge</a>
+      <a href="#radovi" onclick="menu(false)"><small>02</small>Radovi</a>
+      <a href="#hermes" onclick="menu(false)"><small>03</small>Hermes</a>
+      <a href="#o-meni" onclick="menu(false)"><small>04</small>O meni</a>
+      <a href="#kontakt" onclick="menu(false)"><small>05</small>Kontakt</a>
+    </nav>
+    <div class="bottom"><span>KONTAKT@VLADANDJUROVIC.ME · GITHUB · LINKEDIN</span><span>● SLOBODAN ZA NOVE PROJEKTE · CG / EN</span></div>
+  </div>
+</div>
+
+<main>
+<!-- S.00 Hero -->
+<section class="hero" id="hero" aria-label="Sajt koji radi umjesto vas">
+  <h1 class="sr-only">Sajt koji radi umjesto vas.</h1>
+  <!-- normalni pogled -->
+  <div class="layer" aria-hidden="true">
+    <div class="studio"></div>
+    <svg class="topo" viewBox="0 0 1600 1000" preserveAspectRatio="none"><path d="M-50 80 C 300 20, 520 150, 820 70 S 1300 0, 1600 100"/><path d="M-50 150 C 300 83, 520 220, 820 140 S 1300 75, 1600 170"/><path d="M-50 220 C 300 146, 520 290, 820 210 S 1300 150, 1600 240"/><path d="M-50 290 C 300 209, 520 360, 820 280 S 1300 225, 1600 310"/><path d="M-50 360 C 300 272, 520 430, 820 350 S 1300 300, 1600 380"/><path d="M-50 430 C 300 335, 520 500, 820 420 S 1300 375, 1600 450"/><path d="M-50 500 C 300 398, 520 570, 820 490 S 1300 450, 1600 520"/><path d="M-50 570 C 300 461, 520 640, 820 560 S 1300 525, 1600 590"/><path d="M-50 640 C 300 524, 520 710, 820 630 S 1300 600, 1600 660"/><path d="M-50 710 C 300 587, 520 780, 820 700 S 1300 675, 1600 730"/><path d="M-50 780 C 300 650, 520 850, 820 770 S 1300 750, 1600 800"/><path d="M-50 850 C 300 713, 520 920, 820 840 S 1300 825, 1600 870"/><path d="M-50 920 C 300 776, 520 990, 820 910 S 1300 900, 1600 940"/><path d="M-50 990 C 300 839, 520 1060, 820 980 S 1300 975, 1600 1010"/></svg>
+    <div class="words">
+      <div class="w w1l"><span class="w-clip"><span class="in">Sajt koji</span></span></div>
+      <div class="w w1r"><span class="w-clip"><span class="in"><em class="s">radi</em></span></span></div>
+
+    </div>
+    <div class="floor"></div>
+    <div class="stage"><img class="photo-in" src="assets/hero-portret.webp" alt=""></div>
+    <div class="fog"></div>
+    <div class="words front">
+      <div class="w w2l"><span class="w-clip"><span class="in"><span class="mark">umjesto</span></span></span></div>
+      <div class="w w2r"><span class="w-clip"><span class="in"><span class="mark">vas.</span></span></span></div>
+    </div>
+  </div>
+  <!-- „sistem" pogled, vidljiv samo kroz sočivo -->
+  <div class="layer lens" id="lens" aria-hidden="true">
+    <pre class="codebg">const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+const upit = await forma.primi();
+posalji(potvrda, upit.mejl);
+telegram.javi('Novi upit: ' + upit.ime);
+kalendar.zakazi(upit.termin);   // ✓
+if (!vlasnik.online) hermes.odgovori(upit);
+export default function Sajt() { return <RadiUmjestoVas /> }
+</pre>
+    <div class="grid"></div>
+    <div class="words">
+      <div class="w w1l"><span class="w-clip"><span class="in">Sajt koji</span></span></div>
+      <div class="w w1r"><span class="w-clip"><span class="in"><em class="s">radi</em></span></span></div>
+
+    </div>
+    <div class="stage"><canvas class="codeport" id="codeport"></canvas><svg class="flowsys" viewBox="0 0 1300 1755" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M120 360 C 330 200, 640 330, 900 260 S 1240 520, 1150 760 S 520 900, 300 1100 S 760 1420, 1180 1330"/><circle cx="120" cy="360" r="11"/><circle cx="900" cy="260" r="11"/><circle cx="1150" cy="760" r="11"/><circle cx="300" cy="1100" r="11"/></svg><span class="tag" style="left:2%;top:16%">01 UPIT</span><span class="tag" style="left:62%;top:10%">02 AUTO ODGOVOR</span><span class="tag" style="left:74%;top:40%">03 OBAVJEŠTENJE</span><span class="tag" style="left:12%;top:66%">04 TERMIN ✓</span></div>
+    <div class="words front">
+      <div class="w w2l"><span class="w-clip"><span class="in"><span class="mark">umjesto</span></span></span></div>
+      <div class="w w2r"><span class="w-clip"><span class="in"><span class="mark">vas.</span></span></span></div>
+    </div>
+  </div>
+  <div class="ring" id="ring" aria-hidden="true"><span>OD ČEGA SAM NAPRAVLJEN</span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="meta lbl fade-in">S.00 · Sajt + automatizacija za male biznise</div>
+  <div class="foot">
+    <div class="fade-in">
+      <p class="lead">Pravim sajtove i automatizacije, odvojeno ili zajedno. Sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao.</p>
+      <div class="ctas"><a class="btn btn-p" href="#kontakt">Pošaljite mi šta vam oduzima vrijeme →</a><a class="btn btn-s" href="#kontakt">Zakažite razgovor</a></div>
+      <div class="lbl note">Kratka forma · odgovor u roku od 24 sata</div>
+    </div>
+    <div class="hint fade-in"><span class="lbl">Pređite kursorom preko portreta</span><span class="lbl">Ispod je kod ↗</span><span class="lbl" style="margin-top:22px">Skrolujte ↓</span></div>
+  </div>
+</section>
+
+<!-- S.01 Problem -->
+<section class="problem">
+  <div class="wrap">
+    <div class="sticky">
+      <div class="lbl">S.01 · Problem</div>
+      <h2>Gdje vaš biznis gubi vrijeme?</h2>
+      <p class="muted">Svaka poruka koja čeka do jutra može biti klijent koji ode kod onoga ko se javio prvi. A vi ne možete biti na telefonu 24 sata.</p>
+      <div class="switch" role="group" aria-label="Prikaz telefona"><button class="on" onclick="sys(false)">BEZ SISTEMA</button><button onclick="sys(true)">SA SISTEMOM</button></div>
+      <div class="close">Sve to može da radi <span class="mark">samo.</span></div>
+    </div>
+    <div class="device-wrap"><div class="device" id="phone">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="sbar"><span>07:42</span><span class="ic">
+          <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#141414"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#141414"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#141414"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#141414"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.4 1.4a4.5 4.5 0 0 0-6.4 0zM1 4.4a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z" fill="#141414"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#141414" opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2" fill="#141414"/><rect x="25" y="4.5" width="1.6" height="4" rx=".8" fill="#141414" opacity=".4"/></svg></span></div>
+        <div class="notif"><span class="ico">✓</span><span><b>Sistem · upravo</b>4 poruke su odgovorene automatski, a 1 termin je zakazan.</span></div>
+        <div class="app-h"><div class="top"><span>Izmijeni</span><span>✎</span></div><h4>Poruke</h4><div class="sub" id="subcount">4 nepročitane poruke</div></div>
+        <div class="search">Pretraga</div>
+        <div class="chats">
+          <div class="chat"><div class="av" style="background:#E9D9C7">MK</div><div><b>Marija K.</b><div class="pv in">Dobro veče, koliko košta?</div><div class="pv auto"><i>Automatski:</i> Cijena zavisi od usluge. Evo pregleda, a za ponudu ostavite broj.</div></div><div class="meta">23:40<span class="badge">1</span><span class="done">✓ ODG.</span></div></div>
+          <div class="chat"><div class="av" style="background:#D6E2CC">NP</div><div><b>Nikola P.</b><div class="pv in">Imate li slobodan termin za subotu?</div><div class="pv auto"><i>Automatski:</i> Subota ima slobodno u 10:00 i 13:00. Rezervisano za 10:00 ✓</div></div><div class="meta">23:52<span class="badge">1</span><span class="done">✓ TERMIN</span></div></div>
+          <div class="chat"><div class="av" style="background:#DCD7EA">JS</div><div><b>Jelena S.</b><div class="pv in">Da li radite nedjeljom?</div><div class="pv auto"><i>Automatski:</i> Nedjeljom ne radimo, ali ponedjeljak od 8:00 je slobodan.</div></div><div class="meta">00:15<span class="badge">1</span><span class="done">✓ ODG.</span></div></div>
+          <div class="chat"><div class="av" style="background:#F1E3B8">SM</div><div><b>Stefan M.</b><div class="pv in">Javite se kad stignete, hvala.</div><div class="pv auto"><i>Automatski:</i> Hvala! Upit je zabilježen, javljamo se danas do 12h.</div></div><div class="meta">07:30<span class="badge">1</span><span class="done">✓ ODG.</span></div></div>
+          <div class="chat" style="opacity:.55"><div class="av" style="background:#E4E1D8">AB</div><div><b>Ana B.</b><div class="pv">Hvala, vidimo se u petak!</div></div><div class="meta">Juče</div></div>
+        </div>
+        <div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Poruke</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kalendar</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Podešavanja</span></div>
+        <div class="home-ind"></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- S.02 Kako razmišljam -->
+<section class="think grid-bg">
+  <div class="wrap">
+    <div class="lbl">S.02 · Kako razmišljam</div>
+    <p class="manifest">Ne počinjem od boja i fontova. Počinjem od pitanja gdje vaš posao gubi vrijeme. <span class="dim">Sajt koji samo lijepo izgleda je trošak.</span> Sajt koji prima upite, zakazuje i odgovara je <span class="mark">zaposleni koji ne spava.</span></p>
+    <div class="sig"><svg class="sig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-35 -111 5431 1444" role="img" aria-label="Vladan Đurović"><title>Vladan Đurović</title><path fill="currentColor" d="M200.7 1067.3Q178.7 1068.8 164.2 1047.8Q149.7 1026.7 142.2 998.2Q134.7 969.7 133.3 949.7Q131.4 922.8 133.4 893.6Q135.4 864.3 141.2 832.9Q151.8 770.0 171.7 703.4Q191.6 636.9 218.9 568.8Q231.7 535.8 245.1 505.8Q258.6 475.8 272.6 447.8Q299.7 390.7 324.3 348.4Q348.9 306.1 365.5 284.9Q369.2 280.6 372.5 276.9Q375.7 273.1 379.6 270.9Q357.7 274.4 332.2 282.2Q254.7 306.7 182.9 354.8Q146.6 379.4 120.6 409.3Q61.1 475.6 65.8 543.4Q66.5 553.4 69.8 564.2Q73.0 575.0 88.3 578.9L89.4 579.9Q94.5 581.5 94.9 587.5Q95.5 595.5 85.5 596.2Q74.6 596.9 53.5 589.9Q32.5 582.8 14.8 566.0Q-3.0 549.2 -4.9 521.3Q-8.1 475.4 15.4 438.7Q59.7 370.4 159.6 322.3Q182.0 312.8 203.4 303.7Q224.8 294.7 245.4 287.3Q279.6 274.9 312.1 266.6Q344.6 258.3 357.5 256.4Q375.3 253.1 393.6 249.3Q411.9 245.6 431.8 244.2Q487.7 240.3 489.3 263.2Q490.5 280.2 467.1 303.8Q452.1 318.9 431.4 352.5Q410.6 385.0 387.1 428.7Q363.6 472.5 339.9 521.2L295.5 616.6Q274.7 663.1 258.4 702.4Q242.1 741.6 233.8 766.2Q221.3 803.2 212.3 846.9Q203.4 890.7 198.5 929.1Q193.7 967.5 195.2 988.5Q197.9 1027.4 206.9 1026.8Q212.8 1026.3 220.6 1008.8Q241.4 961.2 277.5 898.0Q313.7 834.8 358.9 763.5Q405.0 692.1 456.9 617.3Q508.8 542.5 560.1 472.8Q781.3 167.6 1035.4 87.7Q1064.9 79.6 1088.8 77.9Q1115.8 76.0 1132.1 80.4Q1148.4 84.8 1148.8 89.8Q1149.6 100.7 1106.7 103.7Q1071.7 106.2 1031.0 125.1Q949.4 162.9 851.2 248.9Q827.6 269.6 805.0 290.7Q782.4 311.9 760.0 335.5Q714.1 381.8 674.7 427.7Q635.3 473.5 605.2 515.7Q551.3 590.7 497.9 665.6Q444.5 740.5 398.1 807.9Q352.6 874.2 316.8 928.8Q281.0 983.5 263.3 1016.8Q237.6 1064.7 200.7 1067.3ZM631.1 1087.3Q606.2 1089.1 591.3 1070.5Q576.5 1052.0 574.2 1018.1Q573.6 1010.1 573.9 1000.1Q574.2 990.0 575.5 979.9Q586.0 887.0 613.4 783.8Q640.8 680.6 685.7 577.3Q658.4 588.2 635.2 593.8Q612.0 599.5 593.1 600.8Q571.1 602.3 560.8 597.5Q550.4 592.7 550.1 587.7Q549.4 577.8 569.3 576.4Q574.3 576.0 579.3 576.2Q584.4 576.3 588.3 576.0Q633.2 572.9 700.2 541.2Q750.7 432.4 810.5 340.5Q870.2 248.6 936.5 178.8Q963.6 150.8 990.2 136.4Q1016.7 122.1 1038.7 120.5Q1064.6 118.7 1083.3 134.9Q1102.0 151.2 1104.5 188.1Q1105.9 208.0 1098.6 231.6Q1077.2 298.3 1005.8 367.4Q988.0 384.7 969.1 401.1Q950.2 417.4 931.2 432.8Q891.2 463.6 847.6 491.8Q804.0 519.9 761.3 540.9Q701.7 663.4 669.6 777.9Q635.3 903.6 639.4 990.5Q642.2 1030.4 660.1 1029.1Q666.1 1028.7 672.9 1025.2Q679.7 1021.8 689.4 1017.1Q718.0 997.0 738.7 976.5Q759.3 956.1 779.5 929.6Q786.8 920.0 798.3 904.2Q809.7 888.4 823.3 868.4Q839.7 845.2 857.5 819.9Q875.3 794.6 890.9 773.4Q909.1 748.1 927.5 724.7Q931.2 719.5 936.2 719.1Q948.1 718.3 949.1 731.3Q949.5 738.2 944.0 744.7Q934.0 759.4 922.6 775.2Q911.1 791.1 901.1 804.8Q895.6 812.2 879.5 833.9Q863.5 855.5 842.5 885.1Q823.3 911.5 802.8 940.5Q782.3 969.5 764.8 992.8Q747.4 1016.0 736.3 1028.8Q686.0 1083.5 631.1 1087.3ZM1019.9 167.9Q961.5 221.2 899.8 306.7Q838.1 392.2 784.3 496.2Q829.5 469.0 875.6 433.2Q921.7 397.4 962.0 357.5Q1002.3 317.5 1030.6 277.0Q1058.8 236.4 1068.3 199.7Q1071.4 187.4 1070.6 176.4Q1068.9 151.5 1049.0 152.9Q1035.0 153.9 1019.9 167.9ZM1146.8 878.8Q1126.9 880.2 1113.4 866.1Q1099.8 852.0 1098.0 825.1Q1096.6 806.2 1101.1 783.8Q1102.5 775.7 1109.6 755.6Q1116.8 735.6 1124.3 715.0Q1127.0 709.8 1128.6 704.7Q1102.4 744.6 1069.5 776.5Q1036.6 808.3 997.7 811.1Q963.8 812.4 948.6 796.0Q933.4 779.5 931.6 754.5Q929.7 726.6 939.8 692.8Q950.0 659.0 963.2 633.0Q986.3 590.3 1021.0 548.3Q1055.6 506.3 1096.7 477.3Q1137.8 448.4 1176.7 445.7Q1220.6 442.6 1258.5 469.0Q1268.0 475.4 1272.0 483.1Q1276.1 490.9 1276.5 496.9Q1277.1 505.8 1272.6 512.2Q1268.0 518.5 1261.0 519.0Q1250.0 519.8 1242.9 504.2Q1235.8 487.7 1225.3 481.4Q1214.8 475.1 1202.9 475.9Q1178.9 477.6 1149.5 501.7Q1120.1 525.8 1092.4 559.8Q1060.0 597.2 1036.4 640.4Q1012.9 683.7 1001.3 718.6Q990.4 748.4 991.4 763.4Q992.4 777.4 1003.3 776.6Q1018.3 775.5 1047.5 748.4Q1068.3 729.9 1091.8 701.2Q1115.4 672.5 1136.4 644.0Q1157.5 615.4 1169.4 599.6Q1173.8 591.2 1177.8 583.9Q1181.8 576.6 1185.5 571.4Q1195.4 555.7 1218.3 554.0Q1233.3 553.0 1244.3 559.3Q1255.2 565.5 1251.1 577.8Q1248.4 583.0 1244.1 592.8Q1239.8 602.7 1233.8 617.1Q1222.5 642.0 1208.8 675.0Q1195.0 708.0 1183.0 737.0Q1171.0 765.9 1165.1 782.3Q1152.3 813.3 1153.2 826.3Q1153.8 835.2 1160.8 834.7Q1163.8 834.5 1168.1 832.2Q1172.5 829.9 1178.3 826.5Q1195.5 815.3 1215.2 795.9Q1234.9 776.4 1256.9 746.8Q1267.1 735.1 1275.3 724.0Q1283.6 712.9 1290.9 702.4Q1293.5 697.2 1298.5 696.8Q1310.5 696.0 1311.4 709.9Q1311.9 716.9 1307.3 722.3Q1297.3 737.0 1287.2 750.7Q1277.2 764.5 1266.1 778.3Q1256.0 792.0 1245.5 805.8Q1234.9 819.5 1222.7 831.4Q1202.3 854.9 1182.5 866.3Q1162.8 877.7 1146.8 878.8ZM1476.0 998.2Q1454.0 999.7 1437.4 984.3Q1420.8 968.9 1421.6 937.8Q1423.4 905.6 1437.9 855.0Q1452.4 804.3 1474.1 741.7Q1456.1 772.0 1433.5 799.6Q1410.9 827.3 1385.1 845.6Q1359.3 864.0 1331.4 865.9Q1269.5 870.2 1265.4 811.4Q1265.1 807.4 1264.9 803.4Q1264.6 799.4 1265.3 795.4Q1266.5 770.2 1277.3 737.4Q1288.0 704.6 1296.9 687.9Q1320.0 645.2 1354.6 603.2Q1389.3 561.1 1429.8 532.2Q1470.4 503.3 1510.3 500.6Q1535.3 498.8 1559.9 507.1Q1579.6 458.6 1599.6 415.1Q1619.6 371.6 1636.4 339.4Q1665.3 280.2 1691.1 247.8Q1716.9 215.4 1743.5 200.6Q1770.0 185.7 1798.6 179.7L1804.2 187.3Q1743.3 276.8 1697.1 361.7Q1650.9 446.6 1608.6 543.8Q1609.8 546.7 1610.2 552.7Q1611.4 569.7 1596.6 573.7Q1587.1 595.4 1573.5 629.5Q1559.8 663.5 1545.1 704.6Q1530.5 745.7 1516.9 788.3Q1503.3 830.8 1494.9 867.5Q1489.6 892.9 1486.2 908.2Q1482.8 923.5 1483.3 931.5Q1484.6 950.4 1525.3 900.5L1568.7 847.3Q1578.9 835.6 1586.2 826.0Q1593.6 816.5 1598.1 810.2L1666.0 719.2Q1675.1 706.6 1684.3 694.4Q1693.4 682.2 1701.7 670.6Q1705.3 665.4 1711.3 664.9Q1722.3 664.2 1723.1 676.1Q1723.5 682.1 1718.1 690.5Q1709.1 705.2 1697.7 721.0Q1686.2 736.9 1676.2 750.6Q1673.4 753.8 1660.6 771.7Q1647.8 789.7 1630.6 815.4Q1613.3 841.2 1595.2 869.0Q1577.1 896.9 1561.7 920.0Q1546.3 943.1 1538.1 955.7Q1525.5 975.6 1508.7 986.3Q1491.9 997.0 1476.0 998.2ZM1337.0 831.4Q1352.0 830.4 1381.1 803.3Q1401.0 785.9 1425.5 756.6Q1450.0 727.3 1471.6 698.7Q1493.1 670.2 1503.0 654.4Q1512.0 624.7 1523.9 594.3Q1535.8 563.9 1548.6 532.0Q1545.5 531.2 1542.5 530.9Q1539.5 530.6 1536.5 530.8Q1511.6 532.5 1481.3 558.2Q1451.0 583.9 1426.1 614.7Q1395.5 650.9 1370.5 693.8Q1345.4 736.6 1333.9 773.5Q1323.9 802.3 1325.0 818.2Q1326.0 832.2 1337.0 831.4ZM1921.9 824.6Q1902.0 826.0 1888.5 811.9Q1875.0 797.8 1873.1 770.9Q1871.7 752.0 1876.2 729.6Q1877.6 721.5 1884.8 701.4Q1891.9 681.4 1899.5 660.8Q1902.1 655.6 1903.7 650.5Q1877.5 690.4 1844.6 722.3Q1811.8 754.1 1772.8 756.9Q1738.9 758.2 1723.7 741.8Q1708.5 725.3 1706.7 700.3Q1704.8 672.4 1715.0 638.6Q1725.1 604.8 1738.3 578.8Q1761.4 536.1 1796.1 494.1Q1830.7 452.1 1871.8 423.1Q1912.9 394.2 1951.8 391.5Q1995.7 388.4 2033.6 414.8Q2043.1 421.2 2047.1 428.9Q2051.2 436.7 2051.6 442.7Q2052.2 451.6 2047.7 458.0Q2043.1 464.3 2036.1 464.8Q2025.1 465.6 2018.0 450.0Q2010.9 433.5 2000.4 427.2Q1989.9 420.9 1978.0 421.7Q1954.0 423.4 1924.6 447.5Q1895.2 471.6 1867.6 505.6Q1835.1 543.0 1811.5 586.2Q1788.0 629.5 1776.4 664.4Q1765.5 694.2 1766.5 709.2Q1767.5 723.2 1778.5 722.4Q1793.4 721.3 1822.6 694.2Q1843.4 675.7 1866.9 647.0Q1890.5 618.3 1911.5 589.8Q1932.6 561.2 1944.5 545.4Q1948.9 537.0 1952.9 529.7Q1956.9 522.4 1960.6 517.2Q1970.5 501.5 1993.5 499.8Q2008.4 498.8 2019.4 505.1Q2030.3 511.3 2026.2 523.6Q2023.5 528.8 2019.2 538.6Q2014.9 548.5 2008.9 562.9Q1997.6 587.8 1983.9 620.8Q1970.1 653.8 1958.1 682.8Q1946.1 711.7 1940.2 728.1Q1927.4 759.1 1928.3 772.1Q1928.9 781.0 1935.9 780.5Q1938.9 780.3 1943.2 778.0Q1947.6 775.7 1953.4 772.3Q1970.6 761.1 1990.3 741.7Q2010.0 722.2 2032.0 692.6Q2042.2 680.9 2050.4 669.8Q2058.7 658.7 2066.0 648.1Q2068.6 643.0 2073.6 642.6Q2085.6 641.8 2086.6 655.7Q2087.0 662.7 2082.4 668.1Q2072.4 682.8 2062.3 696.5Q2052.3 710.3 2041.2 724.1Q2031.1 737.8 2020.6 751.6Q2010.0 765.3 1997.8 777.2Q1977.4 800.7 1957.6 812.1Q1937.9 823.5 1921.9 824.6ZM2275.9 796.9Q2239.9 799.4 2236.5 750.5Q2234.2 716.6 2251.0 670.8Q2267.9 625.0 2287.7 579.5Q2304.8 537.2 2318.8 500.2Q2332.7 463.1 2331.0 439.2Q2329.4 415.2 2316.4 416.1Q2306.4 416.8 2290.3 430.0Q2273.3 444.2 2252.3 474.7L2235.0 499.0Q2231.4 505.3 2227.3 511.6Q2223.3 517.9 2218.6 523.2Q2193.3 562.1 2166.7 604.5Q2140.1 647.0 2119.0 682.5Q2097.9 718.1 2087.4 739.9Q2078.8 759.5 2063.8 760.6Q2053.8 761.3 2046.3 753.3Q2038.7 745.3 2037.7 731.3Q2037.2 723.3 2039.5 714.2Q2056.9 675.9 2072.1 634.7Q2087.2 593.5 2101.4 552.4Q2113.1 518.6 2125.3 486.1Q2137.6 453.7 2149.6 424.8Q2157.4 407.2 2178.4 391.7Q2199.3 376.2 2217.3 374.9Q2237.2 373.5 2238.3 388.5Q2239.1 399.5 2230.2 416.1Q2217.8 439.1 2197.1 480.1Q2176.4 521.1 2159.0 559.4Q2167.2 546.8 2177.1 531.6Q2187.1 516.4 2198.9 499.5L2228.2 459.4Q2254.7 422.4 2281.5 404.0Q2308.3 385.6 2336.2 383.7Q2385.1 380.2 2388.2 425.1Q2390.1 452.1 2380.9 478.8Q2371.8 505.5 2365.8 520.9Q2327.6 619.8 2311.3 680.1Q2295.0 740.4 2304.9 739.7Q2314.9 739.0 2335.4 723.0Q2355.8 707.1 2384.9 679.0Q2399.8 662.9 2414.6 644.8Q2429.4 626.7 2444.9 605.6Q2451.4 597.1 2457.3 596.7Q2464.3 596.2 2465.1 607.2Q2465.9 618.2 2459.6 629.6Q2454.4 640.0 2442.0 657.4Q2429.7 674.8 2416.8 690.8Q2371.6 747.1 2317.9 780.9Q2309.2 786.5 2302.9 789.5Q2296.6 792.4 2291.7 793.8Q2287.8 795.0 2284.3 795.8Q2280.8 796.5 2275.9 796.9ZM2784.4 872.6Q2758.4 874.4 2755.9 838.5Q2755.4 831.5 2755.9 823.5Q2756.3 815.4 2757.7 806.3Q2761.7 777.9 2772.8 735.1Q2783.8 692.2 2798.6 646.0Q2789.7 647.7 2781.7 648.2Q2773.7 648.8 2766.8 649.3Q2720.9 652.5 2720.1 598.4Q2728.2 599.8 2742.8 599.8Q2757.3 599.8 2776.2 598.5Q2786.2 597.8 2796.7 597.1Q2807.2 596.3 2817.1 594.6Q2826.3 568.9 2835.1 544.7Q2844.0 520.6 2852.6 500.9Q2862.0 477.2 2874.6 442.2Q2887.2 407.3 2900.4 367.3Q2913.7 327.2 2925.0 289.4Q2936.4 251.5 2942.3 221.0Q2923.6 268.4 2899.7 306.7Q2875.8 344.9 2848.2 379.9Q2831.5 400.1 2807.3 426.9Q2783.2 453.6 2755.4 479.6Q2727.6 505.6 2700.8 523.1Q2673.9 540.5 2652.0 542.0Q2579.2 547.1 2567.2 490.8L2566.7 482.8Q2565.6 467.9 2572.5 465.4Q2574.4 464.2 2576.4 464.1Q2585.4 463.5 2586.3 476.4Q2586.9 485.4 2590.0 494.2Q2593.1 503.0 2603.1 502.3Q2614.1 501.6 2641.0 492.7Q2668.0 483.8 2699.6 462.5Q2750.3 428.9 2802.0 371.6Q2853.6 314.4 2906.3 236.5Q2916.3 221.8 2923.7 205.7Q2931.1 189.7 2938.0 173.2Q2947.3 149.5 2957.0 130.2Q2966.7 111.0 2979.3 105.1Q2987.0 100.6 2997.0 99.9Q3014.0 98.7 3023.9 112.0Q3033.9 125.4 3035.6 150.3Q3036.0 155.3 3036.4 161.3Q3036.8 167.3 3035.3 174.4Q3033.3 188.6 3023.3 218.3Q3014.3 247.0 3000.4 285.1Q2986.5 323.1 2969.5 365.4L2936.0 446.0Q2925.6 468.8 2915.4 495.5Q2906.0 518.2 2896.5 540.0Q2886.9 561.7 2880.8 574.1L2876.6 586.4L2882.6 586.0Q2903.9 532.4 2928.3 479.1Q2952.6 425.8 2979.2 375.8Q3016.6 308.0 3047.6 256.7Q3078.6 205.4 3109.2 171.2Q3170.6 101.8 3239.4 97.0Q3289.3 93.5 3329.2 119.2Q3369.1 145.0 3394.0 193.9Q3419.0 242.8 3423.7 309.6Q3425.8 339.5 3422.4 369.9Q3419.0 400.2 3410.0 429.9Q3375.4 551.6 3278.7 658.6Q3255.3 683.3 3230.9 706.5Q3206.4 729.8 3178.8 749.8Q3061.4 835.2 2949.7 843.0Q2909.8 845.8 2882.1 836.2Q2854.3 826.6 2845.9 820.2Q2835.2 810.9 2834.7 803.9L2834.6 802.9Q2825.5 829.6 2813.4 850.5Q2801.3 871.4 2784.4 872.6ZM2853.5 800.6Q2861.9 805.0 2884.0 806.5Q2906.2 807.9 2937.1 805.8Q2982.0 802.6 3028.4 777.8Q3074.8 753.0 3119.2 715.3Q3163.7 677.6 3199.8 634.5Q3235.9 591.4 3260.1 550.6Q3309.3 466.0 3332.7 392.2Q3356.1 318.4 3352.1 261.5Q3347.7 198.6 3321.0 166.9Q3294.2 135.2 3245.3 138.6Q3217.4 140.6 3187.4 163.7Q3157.5 186.9 3132.0 217.2Q3106.6 247.6 3090.2 271.8Q3043.2 345.2 2997.5 422.1Q2951.7 499.0 2914.4 581.8Q2923.4 581.2 2931.4 580.6Q2939.4 580.1 2946.4 580.6Q2978.5 580.3 2985.7 597.4Q2992.9 614.4 2994.0 630.4L2985.2 634.0Q2984.0 631.1 2959.7 626.8Q2954.5 625.1 2947.1 625.6Q2939.6 626.2 2931.6 626.7Q2923.6 627.3 2913.6 628.0Q2903.7 628.7 2891.8 631.5Q2883.4 654.1 2875.0 677.3Q2866.6 700.4 2858.3 725.1Q2855.8 732.3 2852.9 741.0Q2850.0 749.7 2847.7 759.9Q2845.3 769.1 2842.5 778.8Q2839.7 788.5 2836.3 797.8Q2838.2 796.6 2840.2 796.5Q2845.2 796.2 2853.5 800.6ZM2787.8 835.3Q2789.6 833.1 2793.0 823.4Q2796.3 813.6 2800.4 800.3Q2802.9 793.1 2805.8 784.9Q2808.7 776.6 2811.3 769.5Q2821.4 742.7 2834.0 708.2Q2846.7 673.8 2861.0 635.7Q2860.1 636.7 2856.1 637.0Q2849.4 655.5 2838.0 685.4Q2826.5 715.3 2815.2 747.1Q2803.9 779.0 2796.1 803.1Q2788.2 827.2 2786.6 833.3Q2786.1 839.4 2785.2 841.4Q2784.4 843.5 2785.2 841.4Q2786.0 838.4 2787.8 835.3ZM3622.7 704.7Q3579.8 707.7 3576.1 654.8Q3573.5 617.9 3590.2 554.6Q3573.1 582.9 3551.5 611.4Q3530.0 640.0 3508.3 659.6Q3486.6 679.1 3466.6 680.5Q3435.7 682.7 3422.8 662.5Q3409.8 642.4 3408.0 616.5Q3406.8 599.5 3408.2 583.4Q3409.6 567.2 3412.8 555.0Q3428.1 501.8 3453.1 443.9Q3478.1 386.0 3509.4 331.2Q3540.6 276.4 3572.9 236.0Q3597.0 208.3 3612.0 207.2Q3622.0 206.5 3622.7 217.5Q3623.3 225.5 3617.3 240.4Q3611.3 255.4 3598.6 273.3Q3588.5 287.1 3572.0 322.8Q3555.4 358.5 3537.0 402.9Q3518.5 447.3 3502.1 491.6Q3485.6 535.8 3474.9 568.7Q3461.4 605.7 3462.9 627.7Q3464.3 646.6 3476.2 645.8Q3494.2 644.5 3523.5 604.4Q3530.8 593.8 3544.8 572.8Q3558.9 551.8 3574.7 526.6Q3590.5 501.4 3604.8 476.9Q3619.1 452.3 3627.0 435.7L3647.0 393.2Q3651.3 381.9 3666.2 373.4Q3681.1 364.8 3697.1 363.7Q3711.1 362.7 3712.0 376.7Q3712.9 388.6 3709.2 400.9Q3705.6 413.2 3698.6 427.7Q3686.3 452.6 3674.1 486.1Q3661.9 519.5 3654.0 550.1Q3646.1 580.8 3644.5 599.9Q3643.2 610.0 3642.8 618.6Q3642.4 627.1 3642.9 635.1Q3643.5 644.1 3644.8 648.0Q3647.4 656.9 3651.4 656.6Q3655.4 656.3 3659.2 653.0Q3676.5 641.8 3696.1 622.4Q3715.8 603.0 3737.8 573.3Q3748.0 561.6 3755.8 550.5Q3763.5 539.5 3770.8 528.9Q3773.5 523.7 3779.4 523.3Q3791.4 522.5 3792.4 536.4Q3792.8 542.4 3787.2 548.8Q3778.2 562.5 3767.6 576.3Q3757.0 590.0 3747.0 604.8Q3726.8 631.3 3703.6 657.9Q3686.0 678.2 3663.8 690.8Q3641.7 703.4 3622.7 704.7ZM3856.7 853.7Q3793.8 858.1 3789.6 797.3Q3788.4 780.3 3792.8 758.0Q3799.4 722.4 3816.0 681.2Q3832.7 639.9 3846.1 615.9Q3856.8 597.1 3867.4 577.3Q3878.1 557.5 3889.6 536.7L3933.1 455.4Q3944.5 432.6 3943.2 413.6Q3941.7 391.7 3923.9 381.9L3909.3 373.9L3901.0 369.5L3891.3 388.2Q3885.1 400.6 3878.9 411.1Q3859.9 441.5 3835.4 478.3Q3810.9 515.1 3788.2 548.8Q3765.5 582.4 3749.9 602.6Q3745.3 607.9 3740.3 608.3Q3735.3 608.6 3730.5 604.4Q3725.7 600.3 3725.3 595.3Q3725.1 591.3 3728.8 587.0Q3764.6 540.4 3797.8 492.0Q3831.0 443.5 3857.3 389.6L3866.9 369.8L3876.7 351.1Q3868.2 344.7 3860.8 331.7Q3853.3 318.7 3852.5 306.7Q3851.9 297.7 3855.4 290.5Q3858.9 283.2 3868.8 281.5L3870.8 281.4Q3884.8 280.4 3894.7 293.7Q3906.7 306.9 3909.3 344.8Q3922.9 352.9 3936.2 357.0Q3949.5 361.1 3960.8 364.3Q3981.2 369.9 3996.3 377.8Q4011.4 385.8 4013.2 410.7Q4013.4 414.7 4013.3 420.3Q4013.2 425.8 4012.6 430.8Q4010.0 451.1 3996.5 480.6Q3983.0 510.1 3965.2 541.9Q3947.4 573.7 3930.3 602.0Q3924.9 610.4 3920.4 618.2Q3915.9 626.0 3911.5 634.4Q3835.4 779.0 3845.8 813.4Q3848.3 819.2 3855.2 818.8Q3870.2 817.7 3890.3 804.3Q3919.1 785.2 3943.6 763.0Q3968.1 740.7 3994.0 709.8Q4012.6 689.5 4041.9 650.3Q4071.3 611.2 4099.8 574.1Q4104.3 566.8 4109.3 560.4Q4114.4 554.0 4119.0 547.7Q4126.1 535.2 4137.2 522.4L4155.7 499.0Q4159.3 493.8 4164.3 493.4Q4175.3 492.6 4176.1 504.6Q4176.5 510.6 4171.1 519.0Q4162.1 533.7 4150.7 549.5Q4139.2 565.3 4129.2 579.1Q4120.0 591.7 4109.5 605.5Q4098.9 619.3 4088.9 634.0Q4057.8 676.3 4024.8 720.2Q3991.8 764.1 3961.9 795.3Q3940.3 816.8 3916.0 834.1Q3891.6 851.3 3856.7 853.7ZM4238.3 662.7Q4201.4 665.2 4175.8 635.9Q4150.2 606.7 4147.0 560.8Q4144.3 522.9 4153.9 488.1Q4173.2 420.6 4225.0 357.8Q4262.1 315.1 4303.8 287.7Q4345.5 260.2 4379.4 257.8Q4408.3 255.8 4426.8 269.5Q4445.3 283.3 4446.8 304.2Q4447.4 313.2 4443.3 326.5Q4454.4 326.8 4464.4 326.6Q4474.4 326.4 4484.4 325.7Q4504.3 324.3 4523.6 320.9Q4542.9 317.6 4560.6 312.3L4565.6 312.0Q4578.6 311.1 4579.2 320.0Q4579.7 327.0 4568.1 332.8Q4558.4 337.5 4536.2 343.1Q4514.0 348.7 4488.8 352.9Q4463.5 357.2 4443.6 358.6Q4436.6 359.1 4431.1 359.5Q4425.6 359.8 4421.6 359.1L4417.7 361.4Q4428.8 376.7 4430.8 405.6Q4433.6 445.5 4417.1 489.3Q4400.6 533.0 4371.8 571.6Q4342.9 610.2 4307.5 635.3Q4272.2 660.3 4238.3 662.7ZM4244.9 628.1Q4270.8 626.3 4294.4 605.6Q4318.1 584.9 4336.8 552.5Q4355.6 520.1 4367.6 483.2Q4379.5 446.3 4381.2 413.1Q4381.8 407.0 4381.4 401.5Q4381.0 396.0 4380.8 392.1Q4379.7 377.1 4376.1 368.3L4374.1 368.5Q4360.9 366.4 4354.7 363.3Q4348.5 360.2 4342.0 354.7L4341.0 353.7Q4336.7 350.0 4336.0 346.6Q4335.2 343.1 4334.9 339.1Q4334.3 330.1 4340.9 324.2Q4347.5 318.2 4357.6 319.5L4408.1 325.0Q4415.0 308.5 4414.4 299.5Q4413.0 279.5 4382.1 281.7Q4355.1 283.6 4325.6 313.2Q4296.1 342.8 4270.5 385.2Q4244.9 427.6 4226.7 469.0Q4218.2 489.6 4213.2 518.6Q4208.2 547.5 4210.0 573.4Q4211.7 597.4 4220.3 613.3Q4228.9 629.2 4244.9 628.1ZM4514.6 729.5Q4455.8 733.7 4450.9 664.8Q4448.5 629.9 4459.3 583.5Q4470.1 537.2 4490.2 487.7Q4510.3 438.1 4535.7 392.7Q4561.1 347.4 4586.9 315.5Q4605.5 295.1 4631.5 293.3Q4643.4 292.5 4652.8 296.8Q4662.1 301.2 4662.7 310.2Q4663.4 319.2 4654.1 329.8Q4646.7 338.4 4633.6 359.8Q4620.6 381.3 4604.9 408.5Q4589.3 435.6 4575.2 462.7Q4561.0 489.7 4551.4 510.4Q4527.3 566.3 4513.6 614.8Q4500.0 663.4 4501.6 686.3Q4502.8 703.3 4511.7 702.7Q4540.7 700.7 4572.8 673.3Q4597.4 651.6 4621.7 611.8Q4645.9 572.0 4668.0 522.3Q4690.1 472.7 4707.0 419.9Q4723.8 367.1 4732.5 318.8Q4741.2 270.6 4738.6 234.7Q4737.0 211.8 4734.8 193.4Q4732.5 175.0 4726.4 159.4L4729.0 154.2Q4731.9 152.0 4734.8 150.8Q4737.7 149.6 4741.7 149.3Q4760.6 148.0 4778.4 172.8Q4796.2 197.6 4798.6 231.5Q4806.9 351.2 4737.1 499.5Q4707.4 562.7 4669.5 615.0Q4631.6 667.2 4592.6 698.0Q4553.5 726.8 4514.6 729.5ZM4999.6 167.3Q4986.6 168.2 4977.0 160.4Q4967.5 152.5 4966.6 139.6Q4965.4 122.6 4976.5 109.8Q4987.6 97.0 5003.6 95.9Q5019.6 94.8 5028.8 105.1Q5038.1 115.5 5037.1 130.6Q5034.2 145.9 5023.9 156.1Q5013.5 166.4 4999.6 167.3ZM4868.5 614.6Q4840.5 616.5 4824.8 599.1Q4809.0 581.6 4806.7 548.7Q4805.7 533.8 4807.4 515.6Q4809.9 494.4 4819.3 464.1Q4828.8 433.9 4841.6 402.9Q4854.5 372.0 4865.0 350.2Q4874.7 330.5 4888.3 303.9Q4902.0 277.4 4910.7 258.8Q4917.8 245.2 4920.6 242.0Q4926.6 227.6 4945.0 217.8Q4963.3 208.0 4979.3 206.9Q5000.2 205.4 5001.1 218.4Q5001.6 224.3 4996.2 233.7Q4979.4 266.0 4956.8 308.2Q4934.2 350.3 4913.2 394.9Q4892.3 439.5 4879.5 479.0Q4866.8 518.5 4868.6 545.4Q4870.6 573.3 4891.5 571.9Q4905.5 570.9 4924.4 554.5Q4943.3 538.2 4960.9 517.9Q4978.6 497.6 4987.8 485.9L5006.3 463.6Q5010.9 458.3 5014.5 452.5Q5018.1 446.7 5021.8 441.5Q5024.4 436.3 5029.4 435.9Q5041.4 435.1 5042.3 449.0Q5042.8 456.0 5038.2 461.4Q5028.2 476.1 5018.1 489.8Q5008.1 503.6 4997.0 517.4Q4981.4 538.5 4961.9 560.4Q4942.4 582.3 4919.4 597.5Q4896.4 612.6 4868.5 614.6ZM5101.0 628.4Q5061.1 631.2 5037.4 608.3Q5013.8 585.4 5010.6 539.5Q5008.5 510.6 5013.6 475.1Q5018.6 439.7 5027.8 405.5Q5036.9 371.2 5047.3 348.5Q5064.4 305.2 5089.3 260.8Q5114.3 216.5 5144.7 178.7Q5175.2 141.0 5208.6 116.6Q5241.9 92.3 5275.9 89.9Q5304.8 87.9 5323.8 108.6Q5342.8 129.3 5344.8 158.2Q5346.8 187.2 5330.7 214.4Q5316.5 240.4 5302.4 253.9Q5288.3 267.4 5280.3 268.0Q5272.3 268.6 5271.5 257.6Q5271.2 252.6 5272.6 244.5Q5274.1 236.4 5277.4 226.1Q5280.7 216.8 5285.1 201.0Q5289.5 185.2 5293.3 166.9Q5297.0 148.5 5295.1 135.6Q5275.9 134.0 5252.6 152.2Q5229.4 170.3 5206.3 198.5Q5183.2 226.7 5163.3 258.1Q5143.5 289.6 5131.3 316.5Q5121.7 336.2 5110.7 366.1Q5099.8 395.9 5091.0 427.6Q5082.1 459.3 5077.0 485.7Q5074.1 502.0 5073.1 515.6Q5072.0 529.2 5072.8 540.1Q5076.0 587.0 5110.0 584.7Q5192.8 578.9 5285.1 466.1Q5305.5 442.7 5319.0 420.7Q5321.7 415.5 5326.7 415.1Q5338.6 414.3 5339.6 428.3Q5340.1 435.2 5335.5 440.6L5295.2 495.5Q5275.1 523.0 5243.6 552.8Q5212.1 582.5 5175.0 604.2Q5137.9 625.8 5101.0 628.4ZM5245.4 41.9Q5238.4 42.4 5238.0 36.4Q5237.5 28.4 5245.8 18.8Q5254.2 10.2 5262.5 -0.4Q5270.8 -11.0 5279.0 -22.6Q5290.0 -37.4 5301.1 -51.2Q5312.1 -65.0 5321.5 -74.7Q5327.1 -80.1 5335.1 -80.7Q5339.1 -80.9 5352.1 -74.3Q5365.1 -67.7 5365.8 -57.8Q5366.1 -53.8 5355.8 -42.5Q5345.6 -31.3 5330.4 -18.2Q5315.3 -5.1 5301.1 5.9Q5286.8 16.9 5280.1 21.4L5262.8 32.6L5252.3 39.4Q5247.4 41.7 5245.4 41.9Z"/><path fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" d="M289.8 1302.9 C1262.5 1039.9 3336.2 855.9 5318.4 853.8"/></svg></div>
+  </div>
+</section>
+
+<!-- S.03 Šta dobijate -->
+<section class="services" id="usluge" style="padding-bottom:110px">
+  <div class="wrap top">
+    <div><div class="lbl">S.03 · Šta dobijate</div><h2>Jedan čovjek. <em class="s">Šest</em> stvari koje vam skidaju posao.</h2></div>
+    <div class="lbl">Skrolujte →</div>
+  </div>
+  <div class="wrap modes">
+    <div class="pills" role="group" aria-label="Šta vam treba">
+      <button class="on" data-mode="all">Sve</button><button data-mode="sajt">Samo sajt</button><button data-mode="auto">Samo automatizacija</button><button data-mode="both">Sajt + automatizacija</button>
+    </div>
+    <p class="note" id="modenote">Radim sajtove i automatizacije, odvojeno ili zajedno. Izaberite šta vas zanima.</p>
+  </div>
+  <div class="hscroll" id="hs">
+    <article class="panel" data-kind="sajt"><div class="no">01</div><div><span class="kind k-sajt">SAJT</span><h3>Sajt koji prodaje</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Sajt postoji, ali posjetilac ne zna šta da uradi kad dođe na njega.</div><div class="a"><span class="lbl">Poslije</span>Svaka stranica vodi ka jednom jasnom koraku: upitu ili terminu.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>dizajn, tekstovi, razvoj, prilagođeno telefonu, osnovni SEO, dva jezika po potrebi.</p></div></article>
+    <article class="panel" data-kind="auto"><div class="no">02</div><div><span class="kind k-auto">AUTOMATIZACIJA</span><h3>Rezervacije i podsjetnici</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Pet poruka da se dogovori jedan termin, a klijent ga ipak zaboravi.</div><div class="a"><span class="lbl">Poslije</span>Klijent sam izabere slobodan termin, a podsjetnik stiže automatski.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>online kalendar, potvrda i podsjetnik mejlom ili porukom, pregled svih termina na jednom mjestu.</p></div></article>
+    <article class="panel" data-kind="auto"><div class="no">03</div><div><span class="kind k-auto">AUTOMATIZACIJA</span><h3>Live chat i automatski odgovori</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Ista pitanja svaki dan, često u kasnim satima.</div><div class="a"><span class="lbl">Poslije</span>Posjetilac odmah dobija odgovor u chatu na sajtu. Vi odgovarate kad ste tu, a AI asistent kad niste, i prepušta vam sve što traži vašu odluku.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>live chat na sajtu, odgovori na česta pitanja na sajtu, mejlu i porukama, baza znanja o vašem poslu, obavještenje na telefon kad je potreban vaš odgovor.</p>
+      <button class="try-chat" type="button" onclick="chat(true)"><span class="dot"></span>Isprobajte: chat na ovom sajtu radi isto →</button></div></article>
+    <article class="panel" data-kind="auto"><div class="no">04</div><div><span class="kind k-auto">AUTOMATIZACIJA</span><h3>Administracija i dokumenti</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Nedjelja uveče uz tabele i prepisivanje podataka.</div><div class="a"><span class="lbl">Poslije</span>Podaci sami idu tamo gdje treba, a vi samo provjerite.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>automatsko pripremanje ponuda i dokumenata, povezivanje alata koje već koristite, svi podaci na jednom mjestu.</p></div></article>
+    <article class="panel" data-kind="auto"><div class="no">05</div><div><span class="kind k-auto">AUTOMATIZACIJA</span><h3>Izvještaji i predlozi</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Sajt i Instagram imaju statistiku, ali nemate vremena da je čitate, pa ne znate šta radi, a šta ne.</div><div class="a"><span class="lbl">Poslije</span>Jednom sedmično ili mjesečno stiže kratka poruka: šta se promijenilo i tri stvari koje vrijedi popraviti.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>praćenje posjeta, upita i brzine sajta, praćenje Instagram profila (doseg, pratioci, objave koje rade), izvještaj jednostavnim jezikom na mejl, Telegram ili WhatsApp, konkretni predlozi šta popraviti.</p></div></article>
+    <article class="panel" data-kind="all"><div class="no">06</div><div><span class="kind k-all">UZ SVE</span><h3>Podrška i nadogradnja</h3>
+      <div class="ba"><div class="b"><span class="lbl">Prije</span>Sajt se napravi i zaboravi, a kad nešto treba promijeniti, nema koga da pitate.</div><div class="a"><span class="lbl">Poslije</span>Imate osobu koja se javlja kad nešto treba.</div></div>
+      <p class="incl"><span class="lbl">Uključeno · </span>30 dana podrške poslije lansiranja, zatim mjesečno održavanje po dogovoru, uz mjesečni izvještaj sa predlozima.</p></div></article>
+  </div>
+  <div class="wrap progress"><span class="lbl" id="pnum">1 / 6</span><div class="track"><div class="fill" id="pfill"></div></div></div>
+</section>
+
+<!-- S.04 Kako to izgleda -->
+<section class="how dark grid-bg">
+  <div class="wrap">
+    <div class="lbl">S.04 · Kako to izgleda</div>
+    <h2>Jedan upit. Četiri koraka. <em class="s">Vi</em> ne morate ništa.</h2>
+    <div class="steps4">
+      <div class="s4"><div class="node on"></div><div class="card"><span class="lbl">01</span><h3>Upit stiže</h3><p>Klijent popuni formu na vašem sajtu u 23:40.</p>
+        <div class="ui"><div class="mini"><span class="lbl">Upit · 23:40</span><div class="fld"></div><div class="fld" style="width:70%"></div><div class="go">Pošaljite →</div></div></div></div></div>
+      <div class="s4"><div class="node on"></div><div class="card"><span class="lbl">02</span><h3>Odgovor odmah</h3><p>Za nekoliko sekundi dobija mejl: hvala, evo šta slijedi i kada.</p>
+        <div class="ui"><div class="mini"><span class="lbl">Mejl · 23:40</span><b>Primili smo vaš upit ✓</b><br>Javljamo se do sutra u 12h.</div></div></div></div>
+      <div class="s4"><div class="node on"></div><div class="card"><span class="lbl">03</span><h3>Vi ste obaviješteni</h3><p>Na telefon vam stiže poruka sa svim detaljima.</p>
+        <div class="ui"><div class="mini tg"><span class="lbl">Telegram</span><b>Novi upit · Ana</b><br>Termin za subotu</div></div></div></div>
+      <div class="s4"><div class="node"></div><div class="card"><span class="lbl">04</span><h3>Termin je u kalendaru</h3><p>Klijent je sam izabrao slobodan termin. Vama ostaje samo da dođete.</p>
+        <div class="ui"><div class="mini"><span class="lbl">Kalendar</span><b>Sub 10:00</b> · Ana M.</div></div></div></div>
+    </div>
+    <div class="try"><span class="dot"></span>PROBAJTE I SAMI: PIŠITE U CHAT DOLJE DESNO</div>
+  </div>
+</section>
+
+<!-- S.05 Saradnja -->
+<section class="collab">
+  <div class="wrap">
+    <div class="lbl">S.05 · Saradnja</div>
+    <h2>Kako izgleda raditi <em class="s">sa mnom</em></h2>
+    <p class="sub">Ovo je vaš brend, ne moj. Uključeni ste od prvog razgovora do lansiranja: radimo zajedno, vi odlučujete, a ja predlažem i izvodim.</p>
+    <div class="steps">
+      <div class="step done"><div class="ring">01</div><span class="lbl">30 min · besplatno</span><h3>Razgovor</h3><p>Pričamo o vašem poslu, ne o sajtovima.</p><div class="get"><b>DOBIJATE</b>Listu mjesta gdje gubite vrijeme.</div></div>
+      <div class="step"><div class="ring">02</div><span class="lbl">24–72 h</span><h3>Prijedlog i ponuda</h3><p>Šta bih napravio, koliko košta i koliko traje.</p><div class="get"><b>DOBIJATE</b>Jasan plan, cijenu i rok.</div></div>
+      <div class="step"><div class="ring">03</div><span class="lbl">Po fazama</span><h3>Dizajn i izrada</h3><p>Na kraju svake faze vidite rezultat i odobravate ga prije nego što idemo dalje.</p><div class="get"><b>DOBIJATE</b>Bez iznenađenja na kraju.</div></div>
+      <div class="step"><div class="ring">04</div><span class="lbl">30 dana uključeno</span><h3>Lansiranje i podrška</h3><p>Pokažem vam kako sve radi i ostajem na raspolaganju.</p><div class="get"><b>DOBIJATE</b>Podršku 30 dana, zatim održavanje po dogovoru.</div></div>
+    </div>
+    <div class="together">
+      <div><span class="lbl">Vaš brend</span><p>Sajt govori vašim glasom i pokazuje vaš posao, ne moj stil.</p></div>
+      <div><span class="lbl">Vaše odluke</span><p>Ja predlažem, vi birate. Ništa ne ide dalje bez vašeg odobrenja.</p></div>
+      <div><span class="lbl">Uvijek znate gdje smo</span><p>Od prvog razgovora do lansiranja znate šta se radi i šta slijedi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- S.06 Radovi -->
+<section class="works" id="radovi" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head"><div><div class="lbl">S.06 · Radovi</div><h2>Radovi</h2></div>
+      <div class="zoomnote lbl"><span></span><span></span><span></span>&nbsp;Na sajtu: kartica raste do punog ekrana dok skrolujete</div></div>
+
+    <a class="work" href="studija-stara-varos.html"><img src="assets/rad-stara-varos.jpg" alt="Sajt Stara Varoš"><div class="ov"></div><span class="cursor">POGLEDAJ</span>
+      <div class="txt"><div><span class="no">01 · STAMBENA ZGRADA · NIKŠIĆ</span><h3>Stara Varoš</h3><p>Deset stanova u jednoj zgradi: sajt na kojem kupac sam izabere stan i odmah pošalje upit baš za njega.</p><div class="tags">DIZAJN · KOD · TEKST · DVA JEZIKA</div></div><span class="btn">Pogledajte kako sam radio →</span></div></a>
+
+    <a class="work" href="studija-luka-glavcic.html"><img src="assets/rad-luka.jpg" alt="Sajt Luka Glavčić"><div class="ov"></div>
+      <div class="txt"><div><span class="no">02 · ONLINE TRENER</span><h3>Luka Glavčić</h3><p>Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.</p><div class="tags">DIZAJN · KOD · TEKST</div></div><span class="btn">Pogledajte kako sam radio →</span></div></a>
+
+    <a class="work" href="hermes.html"><img src="assets/hm-dash-pregled.jpg" alt="Hermes dashboard"><div class="ov"></div>
+      <div class="txt"><div><span class="no">03 · MOJ AI TIM</span><h3>Hermes</h3><p>Previše stvari za praćenje i premalo sati: sistem AI agenata koji planira, prati i javlja samo ono što je bitno.</p><div class="tags">AI AGENTI · AUTOMATIZACIJA · KOD</div></div><span class="btn">Kako sam ga napravio →</span></div></a>
+
+    <a class="work" href="#"><img src="assets/rad-generator.jpg" alt="Generator faktura"><div class="ov"></div>
+      <div class="txt"><div><span class="no">04 · APLIKACIJA</span><h3>Generator faktura</h3><p>Fakture u par klikova: aplikacija koja pamti klijente i stavke i sama pravi dokument.</p><div class="tags">NEXT.JS · SUPABASE · TYPESCRIPT</div></div><span class="btn">Probajte demo ↗</span></div></a>
+
+    <a class="work" href="#"><img src="assets/rad-mojito.jpg" alt="Mojito landing stranica"><div class="ov"></div>
+      <div class="txt"><div><span class="no">05 · LANDING STRANICA</span><h3>Mojito</h3><p>Landing stranica za koktel, u kojoj animacije vode priču dok se skroluje.</p><div class="tags">REACT · ANIMACIJE</div></div><span class="btn">Pogledajte demo ↗</span></div></a>
+  </div>
+</section>
+
+<!-- S.07 Hermes -->
+<section class="hermes dark grid-bg" id="hermes">
+  <div class="wrap">
+    <div>
+      <div class="lbl">S.07 · Moj AI tim</div>
+      <h2>Moj AI tim se zove <em class="s">Hermes.</em></h2>
+      <p>Napravio sam ga za sebe i koristim ga svaki dan: sistem AI agenata koji mi planira dan, prati učenje i javlja samo ono što je bitno. Isti princip koristim kad pravim automatizacije za vaš biznis. Jedan od agenata vam upravo sada može odgovoriti u chatu.</p>
+      <a class="btn btn-s" href="hermes.html">Kako sam ga napravio →</a>
+    </div>
+    <div>
+      <div class="agents">
+        <div class="agent"><span class="lbl">Chief</span><b>Planira dan i dijeli posao</b></div>
+        <div class="agent"><span class="lbl">Learning</span><b>Prati šta učim</b></div>
+        <div class="agent"><span class="lbl">Accountability</span><b>Drži ritam</b></div>
+        <div class="agent hot"><span class="lbl">Client</span><b>Odgovara vam u chatu</b></div>
+        <div class="agent soon"><span class="lbl">Research</span><b>U izradi</b></div>
+        <div class="agent soon"><span class="lbl">Career</span><b>U izradi</b></div>
+      </div>
+      <div class="editor"><div class="bar"><i></i><i></i><i></i></div><img src="assets/hm-dash-pregled.jpg" alt="Hermes dashboard: ritam dana, glavni zadaci i šta čeka moje odobrenje" style="display:block;width:100%;height:auto"></div>
+      <div class="chief"><span class="dot"></span>Chief: „Tri zadatka za danas su spremna. Da krenem?“</div>
+    </div>
+  </div>
+</section>
+
+<!-- S.08 O meni -->
+<section class="about" id="o-meni">
+  <div class="wrap">
+    <div class="collage">
+      <figure class="ph-card c1"><div class="im"><img src="assets/kolaz-kotor.jpg" alt="Vladan u Kotoru"></div><figcaption>Kotor. Mjesto gdje isključim telefon.</figcaption></figure>
+      <figure class="ph-card c2"><div class="im"><video src="assets/kolaz-karnak-video.mp4" autoplay muted loop playsinline></video></div><figcaption>Stvari koje traju grade se pažljivo.</figcaption></figure>
+      <figure class="ph-card c3"><div class="im"><img src="assets/kolaz-drvo.jpg" alt="Vladan se smije"></div><figcaption>Ovako izgledam kad sistem radi sam.</figcaption></figure>
+      <figure class="ph-card c4"><span class="temp">PRIVREMENO</span><div class="im"><img src="assets/kolaz-za-radom-privremeno.jpg" alt="Vladan za računarom"></div><figcaption>Ovdje nastaje Hermes.</figcaption></figure>
+      <figure class="ph-card c5"><div class="im"><img src="assets/kolaz-ulica.jpg" alt="Vladan u uličici"></div><figcaption>Najbolje ideje dođu daleko od ekrana.</figcaption></figure>
+    </div>
+    <div class="text">
+      <div class="lbl">S.08 · O meni</div>
+      <h2 style="margin-top:18px">Čovjek iza <em class="s">sistema.</em></h2>
+      <p>Ja sam Vladan Đurović iz Nikšića. Pravim sajtove i automatizacije za male biznise, od dizajna i teksta do koda i sistema koji radi iza sajta. Sve na jednom mjestu, bez pet različitih ljudi i pet različitih rokova.</p>
+      <p>Završio sam dvije godine informacionih tehnologija na PMF-u, a ostalo sam naučio sam, kroz kurseve i projekte. AI koristim svaki dan, ne da bih preskočio posao, nego da bih ga uradio brže i temeljnije.</p>
+      <p>Prije nego što počnem da dizajniram, pitam vas gdje gubite vrijeme. Tu obično počinje pravi posao.</p>
+      <div class="sig"><svg class="sig-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-35 47 2530 1296" role="img" aria-label="Vladan"><title>Vladan</title><path fill="currentColor" d="M200.7 1067.3Q178.7 1068.8 164.2 1047.8Q149.7 1026.7 142.2 998.2Q134.7 969.7 133.3 949.7Q131.4 922.8 133.4 893.6Q135.4 864.3 141.2 832.9Q151.8 770.0 171.7 703.4Q191.6 636.9 218.9 568.8Q231.7 535.8 245.1 505.8Q258.6 475.8 272.6 447.8Q299.7 390.7 324.3 348.4Q348.9 306.1 365.5 284.9Q369.2 280.6 372.5 276.9Q375.7 273.1 379.6 270.9Q357.7 274.4 332.2 282.2Q254.7 306.7 182.9 354.8Q146.6 379.4 120.6 409.3Q61.1 475.6 65.8 543.4Q66.5 553.4 69.8 564.2Q73.0 575.0 88.3 578.9L89.4 579.9Q94.5 581.5 94.9 587.5Q95.5 595.5 85.5 596.2Q74.6 596.9 53.5 589.9Q32.5 582.8 14.8 566.0Q-3.0 549.2 -4.9 521.3Q-8.1 475.4 15.4 438.7Q59.7 370.4 159.6 322.3Q182.0 312.8 203.4 303.7Q224.8 294.7 245.4 287.3Q279.6 274.9 312.1 266.6Q344.6 258.3 357.5 256.4Q375.3 253.1 393.6 249.3Q411.9 245.6 431.8 244.2Q487.7 240.3 489.3 263.2Q490.5 280.2 467.1 303.8Q452.1 318.9 431.4 352.5Q410.6 385.0 387.1 428.7Q363.6 472.5 339.9 521.2L295.5 616.6Q274.7 663.1 258.4 702.4Q242.1 741.6 233.8 766.2Q221.3 803.2 212.3 846.9Q203.4 890.7 198.5 929.1Q193.7 967.5 195.2 988.5Q197.9 1027.4 206.9 1026.8Q212.8 1026.3 220.6 1008.8Q241.4 961.2 277.5 898.0Q313.7 834.8 358.9 763.5Q405.0 692.1 456.9 617.3Q508.8 542.5 560.1 472.8Q781.3 167.6 1035.4 87.7Q1064.9 79.6 1088.8 77.9Q1115.8 76.0 1132.1 80.4Q1148.4 84.8 1148.8 89.8Q1149.6 100.7 1106.7 103.7Q1071.7 106.2 1031.0 125.1Q949.4 162.9 851.2 248.9Q827.6 269.6 805.0 290.7Q782.4 311.9 760.0 335.5Q714.1 381.8 674.7 427.7Q635.3 473.5 605.2 515.7Q551.3 590.7 497.9 665.6Q444.5 740.5 398.1 807.9Q352.6 874.2 316.8 928.8Q281.0 983.5 263.3 1016.8Q237.6 1064.7 200.7 1067.3ZM631.1 1087.3Q606.2 1089.1 591.3 1070.5Q576.5 1052.0 574.2 1018.1Q573.6 1010.1 573.9 1000.1Q574.2 990.0 575.5 979.9Q586.0 887.0 613.4 783.8Q640.8 680.6 685.7 577.3Q658.4 588.2 635.2 593.8Q612.0 599.5 593.1 600.8Q571.1 602.3 560.8 597.5Q550.4 592.7 550.1 587.7Q549.4 577.8 569.3 576.4Q574.3 576.0 579.3 576.2Q584.4 576.3 588.3 576.0Q633.2 572.9 700.2 541.2Q750.7 432.4 810.5 340.5Q870.2 248.6 936.5 178.8Q963.6 150.8 990.2 136.4Q1016.7 122.1 1038.7 120.5Q1064.6 118.7 1083.3 134.9Q1102.0 151.2 1104.5 188.1Q1105.9 208.0 1098.6 231.6Q1077.2 298.3 1005.8 367.4Q988.0 384.7 969.1 401.1Q950.2 417.4 931.2 432.8Q891.2 463.6 847.6 491.8Q804.0 519.9 761.3 540.9Q701.7 663.4 669.6 777.9Q635.3 903.6 639.4 990.5Q642.2 1030.4 660.1 1029.1Q666.1 1028.7 672.9 1025.2Q679.7 1021.8 689.4 1017.1Q718.0 997.0 738.7 976.5Q759.3 956.1 779.5 929.6Q786.8 920.0 798.3 904.2Q809.7 888.4 823.3 868.4Q839.7 845.2 857.5 819.9Q875.3 794.6 890.9 773.4Q909.1 748.1 927.5 724.7Q931.2 719.5 936.2 719.1Q948.1 718.3 949.1 731.3Q949.5 738.2 944.0 744.7Q934.0 759.4 922.6 775.2Q911.1 791.1 901.1 804.8Q895.6 812.2 879.5 833.9Q863.5 855.5 842.5 885.1Q823.3 911.5 802.8 940.5Q782.3 969.5 764.8 992.8Q747.4 1016.0 736.3 1028.8Q686.0 1083.5 631.1 1087.3ZM1019.9 167.9Q961.5 221.2 899.8 306.7Q838.1 392.2 784.3 496.2Q829.5 469.0 875.6 433.2Q921.7 397.4 962.0 357.5Q1002.3 317.5 1030.6 277.0Q1058.8 236.4 1068.3 199.7Q1071.4 187.4 1070.6 176.4Q1068.9 151.5 1049.0 152.9Q1035.0 153.9 1019.9 167.9ZM1146.8 878.8Q1126.9 880.2 1113.4 866.1Q1099.8 852.0 1098.0 825.1Q1096.6 806.2 1101.1 783.8Q1102.5 775.7 1109.6 755.6Q1116.8 735.6 1124.3 715.0Q1127.0 709.8 1128.6 704.7Q1102.4 744.6 1069.5 776.5Q1036.6 808.3 997.7 811.1Q963.8 812.4 948.6 796.0Q933.4 779.5 931.6 754.5Q929.7 726.6 939.8 692.8Q950.0 659.0 963.2 633.0Q986.3 590.3 1021.0 548.3Q1055.6 506.3 1096.7 477.3Q1137.8 448.4 1176.7 445.7Q1220.6 442.6 1258.5 469.0Q1268.0 475.4 1272.0 483.1Q1276.1 490.9 1276.5 496.9Q1277.1 505.8 1272.6 512.2Q1268.0 518.5 1261.0 519.0Q1250.0 519.8 1242.9 504.2Q1235.8 487.7 1225.3 481.4Q1214.8 475.1 1202.9 475.9Q1178.9 477.6 1149.5 501.7Q1120.1 525.8 1092.4 559.8Q1060.0 597.2 1036.4 640.4Q1012.9 683.7 1001.3 718.6Q990.4 748.4 991.4 763.4Q992.4 777.4 1003.3 776.6Q1018.3 775.5 1047.5 748.4Q1068.3 729.9 1091.8 701.2Q1115.4 672.5 1136.4 644.0Q1157.5 615.4 1169.4 599.6Q1173.8 591.2 1177.8 583.9Q1181.8 576.6 1185.5 571.4Q1195.4 555.7 1218.3 554.0Q1233.3 553.0 1244.3 559.3Q1255.2 565.5 1251.1 577.8Q1248.4 583.0 1244.1 592.8Q1239.8 602.7 1233.8 617.1Q1222.5 642.0 1208.8 675.0Q1195.0 708.0 1183.0 737.0Q1171.0 765.9 1165.1 782.3Q1152.3 813.3 1153.2 826.3Q1153.8 835.2 1160.8 834.7Q1163.8 834.5 1168.1 832.2Q1172.5 829.9 1178.3 826.5Q1195.5 815.3 1215.2 795.9Q1234.9 776.4 1256.9 746.8Q1267.1 735.1 1275.3 724.0Q1283.6 712.9 1290.9 702.4Q1293.5 697.2 1298.5 696.8Q1310.5 696.0 1311.4 709.9Q1311.9 716.9 1307.3 722.3Q1297.3 737.0 1287.2 750.7Q1277.2 764.5 1266.1 778.3Q1256.0 792.0 1245.5 805.8Q1234.9 819.5 1222.7 831.4Q1202.3 854.9 1182.5 866.3Q1162.8 877.7 1146.8 878.8ZM1476.0 998.2Q1454.0 999.7 1437.4 984.3Q1420.8 968.9 1421.6 937.8Q1423.4 905.6 1437.9 855.0Q1452.4 804.3 1474.1 741.7Q1456.1 772.0 1433.5 799.6Q1410.9 827.3 1385.1 845.6Q1359.3 864.0 1331.4 865.9Q1269.5 870.2 1265.4 811.4Q1265.1 807.4 1264.9 803.4Q1264.6 799.4 1265.3 795.4Q1266.5 770.2 1277.3 737.4Q1288.0 704.6 1296.9 687.9Q1320.0 645.2 1354.6 603.2Q1389.3 561.1 1429.8 532.2Q1470.4 503.3 1510.3 500.6Q1535.3 498.8 1559.9 507.1Q1579.6 458.6 1599.6 415.1Q1619.6 371.6 1636.4 339.4Q1665.3 280.2 1691.1 247.8Q1716.9 215.4 1743.5 200.6Q1770.0 185.7 1798.6 179.7L1804.2 187.3Q1743.3 276.8 1697.1 361.7Q1650.9 446.6 1608.6 543.8Q1609.8 546.7 1610.2 552.7Q1611.4 569.7 1596.6 573.7Q1587.1 595.4 1573.5 629.5Q1559.8 663.5 1545.1 704.6Q1530.5 745.7 1516.9 788.3Q1503.3 830.8 1494.9 867.5Q1489.6 892.9 1486.2 908.2Q1482.8 923.5 1483.3 931.5Q1484.6 950.4 1525.3 900.5L1568.7 847.3Q1578.9 835.6 1586.2 826.0Q1593.6 816.5 1598.1 810.2L1666.0 719.2Q1675.1 706.6 1684.3 694.4Q1693.4 682.2 1701.7 670.6Q1705.3 665.4 1711.3 664.9Q1722.3 664.2 1723.1 676.1Q1723.5 682.1 1718.1 690.5Q1709.1 705.2 1697.7 721.0Q1686.2 736.9 1676.2 750.6Q1673.4 753.8 1660.6 771.7Q1647.8 789.7 1630.6 815.4Q1613.3 841.2 1595.2 869.0Q1577.1 896.9 1561.7 920.0Q1546.3 943.1 1538.1 955.7Q1525.5 975.6 1508.7 986.3Q1491.9 997.0 1476.0 998.2ZM1337.0 831.4Q1352.0 830.4 1381.1 803.3Q1401.0 785.9 1425.5 756.6Q1450.0 727.3 1471.6 698.7Q1493.1 670.2 1503.0 654.4Q1512.0 624.7 1523.9 594.3Q1535.8 563.9 1548.6 532.0Q1545.5 531.2 1542.5 530.9Q1539.5 530.6 1536.5 530.8Q1511.6 532.5 1481.3 558.2Q1451.0 583.9 1426.1 614.7Q1395.5 650.9 1370.5 693.8Q1345.4 736.6 1333.9 773.5Q1323.9 802.3 1325.0 818.2Q1326.0 832.2 1337.0 831.4ZM1921.9 824.6Q1902.0 826.0 1888.5 811.9Q1875.0 797.8 1873.1 770.9Q1871.7 752.0 1876.2 729.6Q1877.6 721.5 1884.8 701.4Q1891.9 681.4 1899.5 660.8Q1902.1 655.6 1903.7 650.5Q1877.5 690.4 1844.6 722.3Q1811.8 754.1 1772.8 756.9Q1738.9 758.2 1723.7 741.8Q1708.5 725.3 1706.7 700.3Q1704.8 672.4 1715.0 638.6Q1725.1 604.8 1738.3 578.8Q1761.4 536.1 1796.1 494.1Q1830.7 452.1 1871.8 423.1Q1912.9 394.2 1951.8 391.5Q1995.7 388.4 2033.6 414.8Q2043.1 421.2 2047.1 428.9Q2051.2 436.7 2051.6 442.7Q2052.2 451.6 2047.7 458.0Q2043.1 464.3 2036.1 464.8Q2025.1 465.6 2018.0 450.0Q2010.9 433.5 2000.4 427.2Q1989.9 420.9 1978.0 421.7Q1954.0 423.4 1924.6 447.5Q1895.2 471.6 1867.6 505.6Q1835.1 543.0 1811.5 586.2Q1788.0 629.5 1776.4 664.4Q1765.5 694.2 1766.5 709.2Q1767.5 723.2 1778.5 722.4Q1793.4 721.3 1822.6 694.2Q1843.4 675.7 1866.9 647.0Q1890.5 618.3 1911.5 589.8Q1932.6 561.2 1944.5 545.4Q1948.9 537.0 1952.9 529.7Q1956.9 522.4 1960.6 517.2Q1970.5 501.5 1993.5 499.8Q2008.4 498.8 2019.4 505.1Q2030.3 511.3 2026.2 523.6Q2023.5 528.8 2019.2 538.6Q2014.9 548.5 2008.9 562.9Q1997.6 587.8 1983.9 620.8Q1970.1 653.8 1958.1 682.8Q1946.1 711.7 1940.2 728.1Q1927.4 759.1 1928.3 772.1Q1928.9 781.0 1935.9 780.5Q1938.9 780.3 1943.2 778.0Q1947.6 775.7 1953.4 772.3Q1970.6 761.1 1990.3 741.7Q2010.0 722.2 2032.0 692.6Q2042.2 680.9 2050.4 669.8Q2058.7 658.7 2066.0 648.1Q2068.6 643.0 2073.6 642.6Q2085.6 641.8 2086.6 655.7Q2087.0 662.7 2082.4 668.1Q2072.4 682.8 2062.3 696.5Q2052.3 710.3 2041.2 724.1Q2031.1 737.8 2020.6 751.6Q2010.0 765.3 1997.8 777.2Q1977.4 800.7 1957.6 812.1Q1937.9 823.5 1921.9 824.6ZM2275.9 796.9Q2239.9 799.4 2236.5 750.5Q2234.2 716.6 2251.0 670.8Q2267.9 625.0 2287.7 579.5Q2304.8 537.2 2318.8 500.2Q2332.7 463.1 2331.0 439.2Q2329.4 415.2 2316.4 416.1Q2306.4 416.8 2290.3 430.0Q2273.3 444.2 2252.3 474.7L2235.0 499.0Q2231.4 505.3 2227.3 511.6Q2223.3 517.9 2218.6 523.2Q2193.3 562.1 2166.7 604.5Q2140.1 647.0 2119.0 682.5Q2097.9 718.1 2087.4 739.9Q2078.8 759.5 2063.8 760.6Q2053.8 761.3 2046.3 753.3Q2038.7 745.3 2037.7 731.3Q2037.2 723.3 2039.5 714.2Q2056.9 675.9 2072.1 634.7Q2087.2 593.5 2101.4 552.4Q2113.1 518.6 2125.3 486.1Q2137.6 453.7 2149.6 424.8Q2157.4 407.2 2178.4 391.7Q2199.3 376.2 2217.3 374.9Q2237.2 373.5 2238.3 388.5Q2239.1 399.5 2230.2 416.1Q2217.8 439.1 2197.1 480.1Q2176.4 521.1 2159.0 559.4Q2167.2 546.8 2177.1 531.6Q2187.1 516.4 2198.9 499.5L2228.2 459.4Q2254.7 422.4 2281.5 404.0Q2308.3 385.6 2336.2 383.7Q2385.1 380.2 2388.2 425.1Q2390.1 452.1 2380.9 478.8Q2371.8 505.5 2365.8 520.9Q2327.6 619.8 2311.3 680.1Q2295.0 740.4 2304.9 739.7Q2314.9 739.0 2335.4 723.0Q2355.8 707.1 2384.9 679.0Q2399.8 662.9 2414.6 644.8Q2429.4 626.7 2444.9 605.6Q2451.4 597.1 2457.3 596.7Q2464.3 596.2 2465.1 607.2Q2465.9 618.2 2459.6 629.6Q2454.4 640.0 2442.0 657.4Q2429.7 674.8 2416.8 690.8Q2371.6 747.1 2317.9 780.9Q2309.2 786.5 2302.9 789.5Q2296.6 792.4 2291.7 793.8Q2287.8 795.0 2284.3 795.8Q2280.8 796.5 2275.9 796.9Z"/><path fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" d="M146.0 1312.9 C581.2 1087.6 1523.2 982.7 2430.3 1055.7"/></svg></div>
+      <div class="lbl facts">Nikšić, Crna Gora · 2 godine IT-a na PMF-u · Next.js, TypeScript, AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- S.09 Za koga radim -->
+<section class="fit dark grid-bg" id="za-koga">
+  <div class="wrap">
+    <div class="lbl">S.09 · Za koga radim</div>
+    <p class="fit-big">Ne radim sa svima. Radim sa ljudima koji svoj posao shvataju <em class="s">ozbiljno</em> i žele da raste.</p>
+    <p class="fit-sub">Svejedno je da li vam treba samo sajt, samo automatizacija ili oboje. Bitno je da želite da to bude urađeno kako treba i da ste spremni da budete dio procesa. Ako ste takvi, radimo na istoj stvari.</p>
+    <div class="fit-cols">
+      <div class="yes"><span class="lbl">Za vas je ako</span>
+        <ul><li>Želite da posao bude urađen kako treba, bilo da je samo sajt ili cijeli sistem.</li><li>Spremni ste da kažete šta vam treba i gdje vam posao zapinje.</li><li>Želite da budete uključeni i da odlučujete.</li><li>Sajt vidite kao ulaganje, a ne kao trošak.</li></ul></div>
+      <div class="no"><span class="lbl">Nije za vas ako</span>
+        <ul><li>Tražite najjeftinije rješenje, bez obzira na rezultat.</li><li>Želite nešto gotovo do sjutra, bez razgovora.</li><li>Ne želite da učestvujete u procesu.</li></ul></div>
+    </div>
+    <div class="fit-cta"><a class="btn btn-lime" href="#kontakt">Prepoznajete se? Krenite od prvog pitanja →</a><span class="lbl">Upitnik traje manje od minute.</span></div>
+  </div>
+</section>
+
+<!-- S.10 Pitanja -->
+<section class="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="lbl">S.10 · Pitanja</div>
+    <h2>Česta pitanja</h2>
+    <div class="cols">
+      <div>
+        <details open><summary>Koliko košta?</summary><p>Zavisi od toga šta vam treba. Poslije razgovora od 30 minuta dobijate tačnu ponudu u roku od 24–72 sata, bez obaveze.</p></details>
+        <details><summary>Koliko traje izrada?</summary><p>Jednostavan sajt traje kraće, a sajt sa automatizacijama duže. Tačan rok piše u ponudi, a o napretku znate na kraju svake faze.</p></details>
+        <details><summary>Šta ako nemam tekstove i slike?</summary><p>Tekstove pišem ja, na osnovu razgovora sa vama. Za fotografije vam predložim šta da snimite, ili koristimo ono što već imate.</p></details>
+        <details><summary>Ko održava sajt poslije?</summary><p>Prvih 30 dana poslije lansiranja podrška je uključena. Poslije toga se možemo dogovoriti za mjesečno održavanje, ili vam pokažem kako da manje izmjene radite sami.</p></details>
+        <details><summary>Šta mi tačno stiže u izvještaju?</summary><p>Kratka poruka na mejl, Telegram ili WhatsApp, jednom sedmično ili mjesečno. U njoj su brojevi koji su bitni za vaš posao (posjete, upiti, doseg na Instagramu), šta se promijenilo od prošlog puta i tri konkretna predloga šta da popravite. Bez tabela i stranih riječi.</p></details>
+      </div>
+      <div>
+        <details><summary>Mogu li uzeti samo sajt ili samo automatizaciju?</summary><p>Da. Radim i jedno i drugo odvojeno. Automatizacija može raditi sa sajtom koji već imate, ili bez njega, uz alate koje već koristite. Zajedno daju najviše, ali vi birate.</p></details>
+        <details><summary>Da li radite i van Crne Gore?</summary><p>Da. Radim na daljinu, na crnogorskom i engleskom.</p></details>
+        <details><summary>Šta ako već imam sajt?</summary><p>Pogledam ga i iskreno vam kažem da li ima smisla nadograditi postojeći ili praviti novi. Automatizacije se često mogu dodati i na sajt koji već imate.</p></details>
+        <details><summary>Ko vidi moje podatke?</summary><p>Pristup imamo samo vi i ja. Sistem vašu statistiku samo čita: ništa ne objavljuje i ništa ne mijenja na sajtu ni na profilu, a pristup možete ukinuti kad god želite. Kako se podaci obrađuju, gdje i koliko se čuvaju piše u kratkom ugovoru koji potpisujemo prije početka. Za Instagram je potreban profesionalni nalog (Business ili Creator).</p></details>
+        <details><summary>Ko mi odgovara u chatu?</summary><p>Ja, kad sam tu. Ako se ne javim za dva minuta, odgovara Hermes, moj AI asistent, koji zna sve o mojim uslugama. Kad nešto traži moju odluku, on meni preda razgovor.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S.11 Kontakt -->
+<section class="contact grid-bg" id="kontakt">
+  <div class="wrap">
+    <div class="lbl">S.11 · Kontakt</div>
+    <h2>Šta vam oduzima <em class="s">vrijeme?</em></h2>
+    <p class="lead sub">Pet kratkih pitanja, pa kontakt. Traje manje od minute.</p>
+    <div class="grid">
+      <div class="quiz" id="quiz" aria-live="polite">
+        <div class="qbar"><span class="lbl" id="qnum">1 / 7</span><div class="track"><div class="fill" id="qfill"></div></div></div>
+          <div class="qstep on" data-step="1" data-name="q1"><h3>Šta vam treba?</h3><p class="hint">Izaberite jedno. Ne morate još znati tačno.</p><div class="opts two"><button class="opt" type="button" data-v="Sajt"><span class="key">A</span><span>Sajt<small>novi ili redizajn postojećeg</small></span></button><button class="opt" type="button" data-v="Automatizacija"><span class="key">B</span><span>Automatizacija<small>poruke, termini, izvještaji, administracija</small></span></button><button class="opt" type="button" data-v="Oboje"><span class="key">C</span><span>Oboje<small>sajt koji radi sa sistemom</small></span></button><button class="opt" type="button" data-v="Još ne znam"><span class="key">D</span><span>Još ne znam<small>pomoći ću vam da odlučite</small></span></button></div></div>
+          <div class="qstep" data-step="2" data-name="q2"><h3>Čime se bavite?</h3><p class="hint">Da znam za kakve klijente pravim rješenje.</p><div class="opts two"><button class="opt" type="button" data-v="Usluge sa terminima"><span class="key">A</span><span>Usluge sa terminima<small>salon, ordinacija, trener, servis</small></span></button><button class="opt" type="button" data-v="Prodaja"><span class="key">B</span><span>Prodaja<small>radnja ili online prodaja</small></span></button><button class="opt" type="button" data-v="Ugostiteljstvo i turizam"><span class="key">C</span><span>Ugostiteljstvo i turizam<small>restoran, smještaj, ture</small></span></button><button class="opt" type="button" data-v="Nešto drugo" data-other="1"><span class="key">D</span><span>Nešto drugo</span></button></div>
+            <div class="other" hidden><input type="text" placeholder="Npr. knjigovodstvena agencija, autoškola, fotograf…" aria-label="Čime se bavite"></div></div>
+          <div class="qstep" data-step="3" data-name="q3" data-multi="1"><h3>Gdje gubite najviše vremena?</h3><p class="hint">Možete izabrati više odgovora.</p><div class="opts"><button class="opt" type="button" data-v="Odgovaram na ista pitanja"><span class="key">A</span><span>Odgovaram na ista pitanja</span></button><button class="opt" type="button" data-v="Dogovaram termine porukama"><span class="key">B</span><span>Dogovaram termine porukama</span></button><button class="opt" type="button" data-v="Prepisujem podatke i tabele"><span class="key">C</span><span>Prepisujem podatke i tabele</span></button><button class="opt" type="button" data-v="Nemam sajt ili je zastario"><span class="key">D</span><span>Nemam sajt ili je zastario</span></button><button class="opt" type="button" data-v="Ne znam šta mi na sajtu i Instagramu radi"><span class="key">E</span><span>Ne znam šta mi na sajtu i Instagramu radi, a šta ne</span></button><button class="opt" type="button" data-v="Nešto drugo" data-other="1"><span class="key">F</span><span>Nešto drugo</span></button></div>
+            <div class="other" hidden><input type="text" placeholder="Npr. ručno pravim ponude, tražim podatke po mejlovima…" aria-label="Gdje još gubite vrijeme"></div></div>
+          <div class="qstep" data-step="4" data-name="q4"><h3>Imate li sajt?</h3><p class="hint"></p><div class="opts"><button class="opt" type="button" data-v="Da, i zadovoljan sam njime"><span class="key">A</span><span>Da, i zadovoljan sam njime</span></button><button class="opt" type="button" data-v="Da, ali treba ga promijeniti"><span class="key">B</span><span>Da, ali treba ga promijeniti</span></button><button class="opt" type="button" data-v="Nemam sajt"><span class="key">C</span><span>Nemam sajt</span></button></div></div>
+          <div class="qstep" data-step="5" data-name="q5"><h3>Kada biste željeli da krenete?</h3><p class="hint"></p><div class="opts"><button class="opt" type="button" data-v="Što prije"><span class="key">A</span><span>Što prije</span></button><button class="opt" type="button" data-v="U narednih mjesec-dva"><span class="key">B</span><span>U narednih mjesec-dva</span></button><button class="opt" type="button" data-v="Samo istražujem"><span class="key">C</span><span>Samo istražujem</span></button></div></div>
+          <div class="qstep" data-step="6" data-name="opis"><h3>Opišite ukratko šta vam oduzima vrijeme</h3><p class="hint">Dvije-tri rečenice su dovoljne. Ovaj korak možete i preskočiti.</p>
+            <textarea id="qopis" placeholder="Npr. svaki dan odgovaram na ista pitanja na Instagramu, a klijenti zaborave termine…"></textarea></div>
+          <div class="qstep" data-step="7" data-name="kontakt"><h3>Gdje da vam pošaljem prijedlog?</h3><p class="hint">Javljam vam se u roku od 24 sata. Bez obaveze.</p>
+            <div class="fields">
+              <div class="row2"><label><span>Ime i prezime *</span><input type="text" id="qime" autocomplete="name"></label><label><span>Mejl *</span><input type="email" id="qmejl" autocomplete="email"></label></div>
+              <label><span>Telefon (neobavezno)</span><input type="tel" id="qtel" autocomplete="tel"></label>
+              <label class="consent"><input type="checkbox" id="qok"> <span>Slažem se da Vladan Đurović čuva ove podatke radi odgovora na upit. Više u <a href="privatnost.html">Politici privatnosti</a>.</span></label>
+              <div class="err" id="qerr"></div>
+            </div></div>
+          <div class="qstep" data-step="8" data-name="hvala"><h3>Hvala! <em class="s">Primio</em> sam vaš upit.</h3><p class="hint">Upravo ste vidjeli automatizaciju na djelu:</p>
+            <ul class="done-list"><li><span class="tick">✓</span>Potvrda je poslata na vaš mejl</li><li><span class="tick">✓</span>Vladan je obaviješten</li><li><span class="tick">✓</span>Upit je zabilježen</li></ul>
+            <p class="hint" style="margin-top:18px">Javljam vam se u roku od 24 sata sa prijedlogom.</p></div>
+        <div class="qnav"><button class="back" type="button" id="qback" hidden>← Nazad</button><span class="tipkb" id="qtip">Pritisnite A, B, C… ili kliknite</span><button class="btn btn-p" type="button" id="qnext">Dalje →</button></div>
+      </div>
+      <aside class="whatnext">
+        <div class="lbl">Radije razgovor?</div>
+        <h3>Zakažite <em class="s">poziv</em> od 30 minuta.</h3>
+        <p class="call-p">Besplatno i bez obaveze. Pričamo o vašem poslu, a na kraju znate šta ima smisla raditi i koliko bi trajalo.</p>
+        <!-- Na sajtu je ovo Cal.com sa stvarnim slobodnim terminima; ovdje su termini samo primjer izgleda. -->
+        <div class="cal" id="cal">
+          <div class="cal-h"><span class="lbl">Izaberite termin</span><span class="lbl">30 min · video poziv</span></div>
+          <div class="days"><button type="button">Pon</button><button type="button" class="on">Uto</button><button type="button">Sri</button><button type="button">Čet</button><button type="button">Pet</button></div>
+          <div class="slots"><button type="button">10:00</button><button type="button">11:30</button><button type="button">14:00</button><button type="button">16:30</button></div>
+        </div>
+        <a class="btn btn-lime book" id="book" href="#">Izaberite termin →</a>
+        <div class="after">
+          <div class="lbl">Ako pošaljete upitnik</div>
+          <ol>
+            <li><span class="lbl">Odmah</span><span>Potvrda stiže na vaš mejl, a ja dobijam obavještenje.</span></li>
+            <li><span class="lbl">24 h</span><span>Odgovor sa prijedlogom kako bih to riješio. Bez obaveze.</span></li>
+          </ol>
+        </div>
+        <p class="chatlink">Kratko pitanje? <a href="#" onclick="chat(true);return false">Pišite u chat →</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big"><img class="logo-light" src="../logo/logo-jedan-red-svijetla-pozadina.svg" alt="Vladan Đurović"><img class="logo-dark" src="../logo/logo-jedan-red-tamna-pozadina.svg" alt="Vladan Đurović"></div>
+    <div class="meta"><span>Sajt + automatizacija za male biznise.</span><span><a href="mailto:kontakt@vladandjurovic.me">kontakt@vladandjurovic.me</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">CG / EN</a></span></div>
+    <div class="lbl copy">© 2026 Vladan Đurović · <a href="privatnost.html">Privatnost</a> · Ovaj sajt je napravljen u Next.js-u, a kod je javan na GitHubu.</div>
+  </div>
+</footer>
+
+<!-- Chat -->
+<div class="chat-win" id="chatwin" role="dialog" aria-label="Chat">
+  <div class="hd"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div>
+  <div class="bd">
+    <div class="msg">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+    <div class="disc">Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. On zna sve o mojim uslugama i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga. <a href="privatnost.html"><u>Privatnost</u></a></div>
+  </div>
+  <div class="ft"><input placeholder="Napišite poruku…" aria-label="Poruka"><button>Pošalji</button></div>
+</div>
+<button class="chat-btn" onclick="chat()"><span class="dot"></span>Pitajte me</button>
+
+<script>
+  function menu(o){ document.getElementById('menu').classList.toggle('open', o); }
+  function chat(o){ const w=document.getElementById('chatwin'); w.classList.toggle('open', o===undefined ? !w.classList.contains('open') : o); }
+  function sys(on){
+    const p=document.getElementById('phone'), b=document.querySelectorAll('.switch button');
+    p.classList.toggle('with', on); b[0].classList.toggle('on', !on); b[1].classList.toggle('on', on);
+    document.getElementById('subcount').textContent = on ? 'Sve odgovoreno · 1 novi termin' : '4 nepročitane poruke';
+  }
+  // Usluge: sajt, automatizacija ili oboje
+  const NOTES={all:'Radim sajtove i automatizacije, odvojeno ili zajedno. Izaberite šta vas zanima.',
+    sajt:'Samo sajt: novi sajt ili redizajn postojećeg, napravljen tako da posjetilac pošalje upit ili zakaže termin.',
+    auto:'Samo automatizacija: radi sa sajtom koji već imate ili bez njega, uz alate koje već koristite (mejl, kalendar, forme, tabele, Instagram).',
+    both:'Sajt + automatizacija: najviše vrijednosti. Sajt dovodi upite, a sistem ih sam prima, odgovara i zakazuje.'};
+  document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.dataset.mode; document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b));
+    document.getElementById('modenote').textContent=NOTES[m];
+    let first=null; document.querySelectorAll('.panel').forEach(p=>{ const k=p.dataset.kind, show= m==='all'||m==='both'||k==='all'||k===m; p.classList.toggle('dim',!show); if(show&&!first) first=p; });
+    if(first){ const hs=document.getElementById('hs'); hs.scrollTo({left:first.offsetLeft-hs.offsetLeft-parseFloat(getComputedStyle(hs).paddingLeft), behavior:'smooth'}); }
+  }));
+  // Upitnik
+  (function(){
+    const q=document.getElementById('quiz'); if(!q) return;
+    const steps=[...q.querySelectorAll('.qstep')], total=7, ans={};
+    let cur=1;
+    const nextB=document.getElementById('qnext'), backB=document.getElementById('qback');
+    function show(n){
+      cur=n; steps.forEach(s=>s.classList.toggle('on', +s.dataset.step===n));
+      document.getElementById('qnum').textContent = n>total ? '✓' : n+' / '+total;
+      document.getElementById('qfill').style.width = Math.min(100, (n/total)*100)+'%';
+      backB.hidden = n===1 || n>total;
+      nextB.style.display = n>total ? 'none' : '';
+      nextB.textContent = n===total ? 'Pošaljite upit →' : (n===6 ? 'Dalje (ili preskočite) →' : 'Dalje →');
+      document.getElementById('qtip').style.visibility = n<=5 ? 'visible' : 'hidden';
+    }
+    q.querySelectorAll('.qstep[data-name^="q"]').forEach(st=>{
+      const multi=!!st.dataset.multi, name=st.dataset.name;
+      st.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+        if(multi){ o.setAttribute('aria-pressed', o.getAttribute('aria-pressed')==='true'?'false':'true'); ans[name]=[...st.querySelectorAll('.opt[aria-pressed="true"]')].map(x=>x.dataset.v); }
+        else { st.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed', x===o?'true':'false')); ans[name]=[o.dataset.v]; }
+        // "Nešto drugo": otvara polje za upis, bez automatskog prelaza na sljedeći korak
+        const box=st.querySelector('.other'), otherOn=!!st.querySelector('.opt[data-other][aria-pressed="true"]');
+        if(box){ box.hidden=!otherOn; if(otherOn && o.dataset.other) setTimeout(()=>box.querySelector('input').focus(), 50); }
+        if(!multi && !o.dataset.other) setTimeout(()=>show(cur+1), 260);
+      }));
+      const box=st.querySelector('.other');
+      if(box) box.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); nextB.click(); } });
+    });
+    nextB.addEventListener('click',()=>{
+      if(cur<=5 && !(ans['q'+cur]||[]).length){ q.querySelector('.qstep.on .hint').textContent='Izaberite bar jedan odgovor.'; return; }
+      const st=q.querySelector('.qstep.on'), box=st.querySelector('.other');
+      if(box && !box.hidden){ const v=box.querySelector('input').value.trim();
+        if(!v){ st.querySelector('.hint').textContent='Upišite ukratko šta, da znam o čemu se radi.'; box.querySelector('input').focus(); return; }
+        ans[st.dataset.name]=[...st.querySelectorAll('.opt[aria-pressed="true"]')].map(x=>x.dataset.other?'Nešto drugo: '+v:x.dataset.v); }
+      if(cur===total){
+        const ime=document.getElementById('qime').value.trim(), mejl=document.getElementById('qmejl').value.trim(), ok=document.getElementById('qok').checked, e=document.getElementById('qerr');
+        if(!ime){ e.textContent='Upišite ime i prezime.'; return; }
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mejl)){ e.textContent='Ovaj mejl ne izgleda ispravno. Provjerite ga.'; return; }
+        if(!ok){ e.textContent='Za slanje je potrebna vaša saglasnost.'; return; }
+        e.textContent=''; show(8); q.querySelectorAll('.done-list li').forEach((li,i)=>setTimeout(()=>li.classList.add('on'), 300+i*600)); return;
+      }
+      show(cur+1);
+    });
+    backB.addEventListener('click',()=>show(Math.max(1,cur-1)));
+    q.addEventListener('keydown',e=>{ if(cur>5 || e.target.tagName==='TEXTAREA' || e.target.tagName==='INPUT') return; const i=e.key.toUpperCase().charCodeAt(0)-65; const o=q.querySelectorAll('.qstep.on .opt')[i]; if(o && e.key.length===1){ o.click(); } });
+    q.tabIndex=-1; show(1);
+  })();
+  // Zakazivanje (u dizajnu samo prikaz; na sajtu Cal.com)
+  (function(){
+    const cal=document.getElementById('cal'), book=document.getElementById('book'); if(!cal) return;
+    let day='Uto', slot='';
+    const upd=()=>{ book.textContent = slot ? 'Zakažite: '+day+' u '+slot+' →' : 'Izaberite termin →'; };
+    cal.querySelectorAll('.days button').forEach(b=>b.addEventListener('click',()=>{ cal.querySelectorAll('.days button').forEach(x=>x.classList.toggle('on',x===b)); day=b.textContent; upd(); }));
+    cal.querySelectorAll('.slots button').forEach(b=>b.addEventListener('click',()=>{ cal.querySelectorAll('.slots button').forEach(x=>x.classList.toggle('on',x===b)); slot=b.textContent; upd(); }));
+  })();
+  const hs=document.getElementById('hs');
+  hs.addEventListener('scroll',()=>{ const max=hs.scrollWidth-hs.clientWidth; const r=max?hs.scrollLeft/max:0; const n=Math.min(6,1+Math.round(r*5));
+    document.getElementById('pfill').style.width=(n/6*100)+'%'; document.getElementById('pnum').textContent=n+' / 6'; });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ menu(false); chat(false); } });
+  // Tema
+  function toggleTheme(){ const r=document.documentElement; r.dataset.theme = r.dataset.theme==='dark' ? 'light' : 'dark'; localStorage.setItem('tema', r.dataset.theme); }
+
+  // Hero: riječi oko portreta + paralaks + sočivo „sistema"
+  (function(){
+    const hero=document.getElementById('hero'); if(!hero) return;
+    const stage=hero.querySelector('.layer .stage');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse=matchMedia('(pointer: coarse)').matches;
+    // gdje su glava i ramena na izdvojenom portretu (udio širine/visine slike)
+    const HEAD={l:.405,r:.70,y:.215}, BODY={l:.235,r:.895,y:.565};
+    function layout(){
+      const words=hero.querySelectorAll('.w');
+      if(innerWidth<=860){ words.forEach(w=>{w.style.cssText='';}); return; }
+      const H=hero.getBoundingClientRect(), S=stage.getBoundingClientRect();
+      const pad=parseFloat(getComputedStyle(hero).getPropertyValue('--padL'))||40;
+      const sl=S.left-H.left, st=S.top-H.top, sw=S.width, sh=S.height, W=H.width;
+      const g=Math.max(22, sw*.04);
+      const ov=sw*.07; // drugi red ulazi preko ivica tijela (stoji ispred figure)
+      const hl=sl+HEAD.l*sw-g, hr=sl+HEAD.r*sw+g, bl=sl+BODY.l*sw+ov, br=sl+BODY.r*sw-ov;
+      // izmjeri riječi na 100px pa nađi najveću veličinu koja staje
+      hero.style.setProperty('--fs','100px');
+      const first=hero.querySelector('.layer:first-of-type');
+      const m=k=>first.querySelector(k).getBoundingClientRect().width;
+      const fit=Math.min((hl-pad)/m('.w1l'), (W-pad-hr)/m('.w1r'), (bl-pad)/m('.w2l'), (W-pad-br)/m('.w2r'))*100;
+      const fs=Math.max(54, Math.min(168, fit));
+      hero.style.setProperty('--fs', fs+'px');
+      const y1=st+HEAD.y*sh-fs*.55, y2=st+BODY.y*sh-fs*.52;
+      hero.querySelectorAll('.w1l').forEach(e=>{e.style.right=(W-hl)+'px'; e.style.top=y1+'px';});
+      hero.querySelectorAll('.w1r').forEach(e=>{e.style.left=hr+'px'; e.style.top=y1+'px';});
+      hero.querySelectorAll('.w2l').forEach(e=>{e.style.right=(W-bl)+'px'; e.style.top=y2+'px';});
+      hero.querySelectorAll('.w2r').forEach(e=>{e.style.left=br+'px'; e.style.top=y2+'px';});
+    }
+    // stanje sočiva i paralaksa (glatko praćenje)
+    const cur={x:0,y:0,r:0,px:0,py:0}, tgt={x:0,y:0,r:0,px:0,py:0};
+    let user=false, auto=null;
+    function set(){ const s=hero.style; s.setProperty('--xp',cur.x+'px'); s.setProperty('--yp',cur.y+'px'); s.setProperty('--r',cur.r+'px');
+      s.setProperty('--ro', Math.min(1,cur.r/140).toFixed(2)); s.setProperty('--px',cur.px.toFixed(3)); s.setProperty('--py',cur.py.toFixed(3)); hero.classList.toggle('lens-off', cur.r<1); }
+    function tick(){ const k=reduce?1:.14; for(const p in cur){ cur[p]+= (tgt[p]-cur[p])*(p==='r'?.12:k); } set(); requestAnimationFrame(tick); }
+    function overStage(x,y){ const H=hero.getBoundingClientRect(), S=stage.getBoundingClientRect(); return x>S.left-H.left+S.width*.15 && x<S.right-H.left-S.width*.08 && y>S.top-H.top+S.height*.08; }
+    hero.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch') return;
+      user=true; if(auto){cancelAnimationFrame(auto); auto=null;}
+      const H=hero.getBoundingClientRect(); const x=e.clientX-H.left, y=e.clientY-H.top;
+      tgt.x=x; tgt.y=y; tgt.r=overStage(x,y)?190:120;
+      if(!reduce){ tgt.px=(x/H.width-.5)*2; tgt.py=(y/H.height-.5)*2; }
+    });
+    hero.addEventListener('pointerleave',()=>{ tgt.r=0; tgt.px=0; tgt.py=0; });
+    hero.addEventListener('touchmove',e=>{ const t=e.touches[0], H=hero.getBoundingClientRect(); user=true; tgt.x=t.clientX-H.left; tgt.y=t.clientY-H.top; tgt.r=130; },{passive:true});
+    // filmski nagovještaj: sočivo jednom pređe preko lica
+    function sweep(loop){
+      const t0=performance.now(), D=loop?9000:1900;
+      (function step(t){
+        if(user && !loop) return;
+        const H=hero.getBoundingClientRect(), S=stage.getBoundingClientRect();
+        const p=((t-t0)%D)/D, sl=S.left-H.left, st=S.top-H.top;
+        if(loop){ const Hw=H.width, Hh=H.height; tgt.x=Hw*(.5+.36*Math.sin(p*Math.PI*2)); tgt.y=st+S.height*(.38+.26*Math.sin(p*Math.PI*4+1)); tgt.r=Math.max(52, Math.min(78, Hw*.15)); }
+        else { tgt.x=sl+S.width*(.25+.6*p); tgt.y=st+S.height*(.22+.03*Math.sin(p*Math.PI)); tgt.r= p<.15? 170*(p/.15) : p>.82? 170*(1-(p-.82)/.18) : 170; }
+        if(loop || p<.999) auto=requestAnimationFrame(step); else { tgt.r=0; auto=null; }
+      })(t0);
+    }
+    // Portret od koda: svaki znak je dio portreta, svjetlina lica = jači znak
+    const cv=document.getElementById('codeport'), src=new Image(); src.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAEpCAYAAAD4ckyfAACeCElEQVR42u39eZxkdXkvjr/PVqf2pfd1enZmgWFfhmXYBBFXMKCoXI3Rn4kmollv8o3CJPcm1+TG4I1XI0SNiEpARYkbgiOjAo4MM8DMwAyz995dXVVd+3aW3x/Uc+7TnzmnetTANHrO6zWv6e6qOnWqzuf5PNv7eb8B//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP//AP/3hZD8n/Cn7j7qV0++23AwDuuOMOW5Iku/WYBMBu/fMP//CPl2njlAFAlmUAwO233y77X9epO1T/K3h1HmQ4W7dulQCYsizjsssu6+vp6UkMDAzgv/23/1Y755xzRgOBgNVsNvtjsdjrt2/f/rWzzjqrfNNNNyk33XQTAGDfvn321q1bRc8n+Z7QDyl/6w/btqU77rhD2rp1KwBY9Pc/+7M/O+3555//RE9Pz+nz8/MJy7JQLpfrgUDg6QsvvHDs/PPPP+fDH/7w5tNOO+2b3/nOd/5MkqQj4rlvuukmZcOGDY7x3X777fIdd9xhA4AkOcvEN0Lf4H47DO3mm2+WH3jgAZMM4N577z13YGDghn379uEb3/jG63RdPyeTyaBcLiObzSIcDqPZbKJYLOI1r3kNXve611nf+ta35GazefRP//RP/239+vXPz87Oak8//fSh3//9399tGMb/i0FlGZZlLfjdtm1YlkUGb/l3xTe439RDJm9m27b8uc997sof/vCHb04mkzfG4/FBXdexd+9eVKtVq6+vD0ePHpWi0SiCwSAURbEty7L37dsnDQ8PyyMjI9aaNWvkiYkJ6LqO4eFhHD58OB+NRretW7fu0UKh8NzY2Ng5hw8f3nzbbbf90xVXXDH65je/WX3ooYckAA0AaQpnfaPzDe43zqtJL8Vy1tzc3NBXv/rVdx0/fnxzoVC47tChQwFFUWDbtlmtVqEoijQ1NSXH43EcPHgQZ599Nur1Oubn5zE4OIjNmzfjiSeewJo1a1CtVi3DMKAoilwoFOxmsykdOXIE/f396Ovrax47dkwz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'; // ugrađeno (data URI), da canvas radi i kad se skica otvori sa diska
+    const CODE="const upit=await forma.primi();posalji(potvrda,upit.mejl);telegram.javi(upit);kalendar.zakazi(upit.termin);hermes.odgovori();<Sajt radi={true}/>vladandjurovic.me//";
+    let cells=[], cctx=null, cs=8;
+    function buildCode(){
+      if(!src.complete || !cv) return;
+      const r=cv.getBoundingClientRect(); if(!r.width) return;
+      const dpr=Math.min(2, devicePixelRatio||1); cv.width=r.width*dpr; cv.height=r.height*dpr;
+      cctx=cv.getContext('2d'); cctx.setTransform(dpr,0,0,dpr,0,0);
+      cs=Math.max(5, Math.round(r.width/112));
+      const cols=Math.floor(r.width/cs), rows=Math.floor(r.height/cs);
+      const t=document.createElement('canvas'); t.width=cols; t.height=rows; const tc=t.getContext('2d');
+      tc.drawImage(src,0,0,cols,rows); const d=tc.getImageData(0,0,cols,rows).data;
+      cctx.font='600 '+Math.round(cs*1.08)+'px "JetBrains Mono", ui-monospace, monospace'; cctx.textBaseline='top';
+      cells=[]; let k=0;
+      for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){
+        const i=(y*cols+x)*4, a=d[i+3]/255; if(a<.25) continue;
+        const lum=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255;
+        const o=Math.min(1, .07+Math.pow(lum,2)*1.9)*a;
+        cells.push({x:x*cs, y:y*cs, o}); drawCell(cells[cells.length-1], CODE[k++ % CODE.length]);
+      }
+    }
+    function drawCell(c,ch){ cctx.clearRect(c.x,c.y,cs,cs); cctx.fillStyle='rgba(198,244,50,'+c.o.toFixed(2)+')'; cctx.fillText(ch,c.x,c.y); }
+    src.onload=()=>buildCode();
+    if(!reduce) setInterval(()=>{ if(!cells.length || cur.r<1) return; for(let n=0;n<70;n++){ const c=cells[(Math.random()*cells.length)|0]; drawCell(c, CODE[(Math.random()*CODE.length)|0]); } }, 90);
+    addEventListener('resize',()=>{ clearTimeout(buildCode.t); buildCode.t=setTimeout(buildCode,200); });
+    window.__hero=(x,y,r)=>{ user=true; for(const o of [cur,tgt]){ o.x=x; o.y=y; o.r=r; } set(); }; // za testove
+    addEventListener('resize',layout);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{ layout(); setTimeout(()=>{ layout(); buildCode(); },300); });
+    set(); requestAnimationFrame(tick);
+    if(!reduce) setTimeout(()=>{ if(!user) sweep(coarse || innerWidth<=860); }, 1700);
+  })();
+
+</script>
+</body>
+</html>

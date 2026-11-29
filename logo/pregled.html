@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<title>Logo · finalni fajlovi · Vladan Đurović</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#E6E4DE; font-family:system-ui, sans-serif; color:#141414; padding:32px; }
+  h1 { font-size:22px; margin-bottom:6px; } p { font-size:13px; color:#555; margin-bottom:20px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .box { border-radius:14px; padding:48px; display:grid; place-items:center; min-height:260px; position:relative; }
+  .box span { position:absolute; left:14px; top:10px; font:12px ui-monospace, monospace; opacity:.6; }
+  .light { background:#F3F1EB; } .dark { background:#171A12; color:#F3F1EB; }
+  .box img.two { width:340px; } .box img.one { width:520px; }
+  .icons { display:flex; gap:24px; align-items:end; background:#fafaf8; border-radius:14px; padding:24px; }
+  .icons div { display:flex; flex-direction:column; align-items:center; gap:6px; font:11px ui-monospace, monospace; color:#777; }
+</style>
+</head>
+<body>
+  <h1>Logo G0 · finalni fajlovi</h1>
+  <p>Slova su pretvorena u oblike (Mona Sans 850, širina 110 %), pa logo ne zavisi od instaliranog fonta.</p>
+  <div class="row">
+    <div class="box light"><span>logo-svijetla-pozadina.svg</span><img class="two" src="logo-svijetla-pozadina.svg" alt=""></div>
+    <div class="box dark"><span>logo-tamna-pozadina.svg</span><img class="two" src="logo-tamna-pozadina.svg" alt=""></div>
+  </div>
+  <div class="row">
+    <div class="box light"><span>logo-jedan-red-svijetla-pozadina.svg</span><img class="one" src="logo-jedan-red-svijetla-pozadina.svg" alt=""></div>
+    <div class="box dark"><span>logo-jedan-red-tamna-pozadina.svg</span><img class="one" src="logo-jedan-red-tamna-pozadina.svg" alt=""></div>
+  </div>
+  <div class="icons">
+    <div><img src="favicon-16.png" width="16" height="16" alt="">16</div>
+    <div><img src="favicon-32.png" width="32" height="32" alt="">32</div>
+    <div><img src="favicon-48.png" width="48" height="48" alt="">48</div>
+    <div><img src="apple-touch-icon.png" width="90" height="90" alt="">apple-touch (180)</div>
+    <div><img src="icon-192.png" width="96" height="96" alt="">192</div>
+    <div><img src="favicon.svg" width="128" height="128" alt="">favicon.svg</div>
+    <div><img src="favicon-svijetli.svg" width="128" height="128" alt="">favicon-svijetli.svg</div>
+  </div>
+</body>
+</html>

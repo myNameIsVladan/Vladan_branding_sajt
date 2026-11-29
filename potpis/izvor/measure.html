@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8">
+<style>@font-face{font-family:BB;src:url("../../fonts/BirthstoneBounce-Medium.ttf")}
+span{font-family:BB;font-size:1000px;white-space:pre;line-height:1}</style>
+<span id="a">Vladan Đurović</span><span id="b">Vladan</span><pre id="out"></pre>
+<script>
+document.fonts.load('1000px BB').then(()=>{
+  const res={};
+  for(const id of ['a','b']){
+    const el=document.getElementById(id), t=el.firstChild, x0=el.getBoundingClientRect().left, r=document.createRange(), xs=[];
+    for(let i=0;i<t.length;i++){ r.setStart(t,i); r.setEnd(t,i+1); xs.push(r.getBoundingClientRect().left-x0); }
+    res[el.textContent]=xs;
+  }
+  document.getElementById('out').textContent=JSON.stringify(res);
+});
+</script>

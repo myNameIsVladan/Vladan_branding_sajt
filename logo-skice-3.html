@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skice logoa 3 · ime u dva reda i boje · Vladan Đurović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F3F1EB; --ink:#141414; --lime:#C6F432; --dark:#171A12; --gray:#8B887F; --gray-d:#8E9184;
+    --sans:"Mona Sans", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#E6E4DE; color:var(--ink); font-family:var(--sans); }
+  .wrap { max-width:1240px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:40px; font-weight:850; font-stretch:110%; letter-spacing:-.025em; }
+  .lead { margin-top:12px; max-width:820px; font-size:17px; line-height:1.55; color:#3a3a3a; }
+  h2 { margin:64px 0 6px; font-size:28px; font-weight:850; letter-spacing:-.01em; }
+  h2 small { font-family:var(--mono); font-size:12px; font-weight:400; color:#77746C; margin-left:10px; letter-spacing:.06em; }
+  .sub { color:#4a4a4a; font-size:15px; line-height:1.5; max-width:820px; }
+
+  .card { margin-top:20px; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 24px 48px -30px rgba(0,0,0,.35); }
+  .card-head { display:flex; justify-content:space-between; gap:16px; padding:14px 20px; font-family:var(--mono); font-size:12px; letter-spacing:.06em; border-bottom:1px solid #eee; }
+  .card-head b { font-weight:500; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; }
+  .pane { min-height:240px; display:grid; place-items:center; padding:40px 28px;
+          background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/8) 100%; }
+  .light { background-color:var(--paper); --grid:rgba(20,20,20,.05); --base:var(--ink); --soft:var(--gray); }
+  .dark  { background-color:var(--dark); --grid:rgba(243,241,235,.05); --base:var(--paper); --soft:var(--gray-d); }
+  .note { padding:14px 20px 18px; font-size:14px; line-height:1.5; color:#3d3d3d; border-top:1px solid #eee; }
+  .note b { color:#111; }
+
+  /* Osnova: ime u dva reda */
+  .st { font-family:var(--sans); font-weight:850; font-stretch:110%; letter-spacing:-.035em; line-height:.88; font-size:64px; color:var(--base); }
+  .st .l { display:block; white-space:nowrap; width:max-content; }
+  .st.left { text-align:left; }
+  .st.offset .l2 { margin-left:.9em; }
+  .st.right { text-align:right; } .st.right .l { margin-left:auto; }
+  .st.wide { font-stretch:125%; font-weight:800; font-size:54px; }
+  .st.upper { text-transform:uppercase; font-stretch:75%; font-weight:900; font-size:76px; letter-spacing:-.005em; line-height:.84; }
+
+  /* Boje po redovima: klase se kombinuju na .l1 i .l2 */
+  .c-base { color:var(--base); }
+  .c-soft { color:var(--soft); }
+  .c-lime-text { color:var(--lime); }
+  .c-lime-mark { background:var(--lime); color:var(--ink); padding:0 .1em .02em; margin-left:-.1em; border-radius:.06em; }
+  .c-outline { color:transparent; -webkit-text-stroke:1.6px var(--base); }
+  .c-ink-on-lime-block { background:var(--lime); color:var(--ink); padding:.04em .12em .06em; margin-left:-.12em; }
+
+  /* Male veličine */
+  .sizes { display:flex; align-items:center; gap:28px; padding:20px; background:#fafaf8; border-top:1px solid #eee; flex-wrap:wrap; }
+  .sz { display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; color:#77746C; }
+  .hdr { display:flex; align-items:center; justify-content:space-between; gap:24px; width:420px; padding:12px 16px; border-radius:10px; }
+  .hdr .st { font-size:17px; letter-spacing:-.02em; }
+  .hdr .meta { font-family:var(--mono); font-size:10px; }
+  .hdr.light .meta { color:#77746C; } .hdr.dark .meta { color:#9A9C90; }
+  .fav { display:grid; place-items:center; font-family:var(--sans); font-weight:900; font-stretch:100%; letter-spacing:-.06em; }
+  .fav.f16 { width:16px; height:16px; border-radius:3px; font-size:8.5px; }
+  .fav.f32 { width:32px; height:32px; border-radius:7px; font-size:15px; }
+  .fav.f64 { width:64px; height:64px; border-radius:14px; font-size:29px; }
+  .fav.dk { background:var(--dark); color:var(--paper); } .fav.dk b { color:var(--lime); font-weight:900; }
+  .fav.lt { background:var(--paper); color:var(--ink); box-shadow:inset 0 0 0 1px #ddd; } .fav.lt b { background:var(--lime); color:var(--ink); font-weight:900; padding:0 .06em; border-radius:.1em; }
+
+  @media (max-width:860px) { .duo { grid-template-columns:1fr; } .st { font-size:46px; } .st.upper { font-size:56px; } .hdr { width:100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Skice logoa 3 · samo ime, u dva reda</h1>
+  <p class="lead">Odluka: <b>logo je samo ime i prezime</b> (bez znaka), u fontu Mona Sans. Prvo su prikazani rasporedi u dva reda, a zatim boje imena i prezimena. Pravilo palete i ovdje važi: limeta može biti boja slova samo na tamnoj pozadini, a na svijetloj je samo podloga. Otvori u Chromeu da se font prikaže kako treba.</p>
+
+  <h2>E · Raspored u dva reda <small>JEDNA BOJA</small></h2>
+  <p class="sub">Isto ime, četiri različita poravnanja i širine.</p>
+  <div id="layouts"></div>
+
+  <h2>F · Boje imena i prezimena <small>NA RASPOREDU E1</small></h2>
+  <p class="sub">Svaka kombinacija ima svoju verziju za svijetlu i tamnu pozadinu. Ispod su header (malo) i favicon. Kad nema znaka, favicon postaju inicijali VĐ u istim bojama.</p>
+  <div id="colors"></div>
+</div>
+
+<script>
+  const stack = (cls, c1, c2) =>
+    `<div class="st ${cls}"><span class="l l1 ${c1||''}">Vladan</span><span class="l l2 ${c2||''}">Đurović</span></div>`;
+
+  const layouts = [
+    { code:'E1 · LIJEVO PORAVNATO', tag:'850 · širina 110 %', cls:'left',
+      note:'<b>Osnovni raspored.</b> Jednostavan, čitljiv, prirodan za header u lijevom uglu. Na njemu su urađene sve kombinacije boja ispod.' },
+    { code:'E2 · BLOK JEDNAKE ŠIRINE', tag:'oba reda iste širine', cls:'left justify',
+      note:'<b>Ime i prezime iste širine</b>, pa logo postaje kompaktan pravougaonik, kao pečat. Veličina „Vladan“ se automatski podešava da se poravna sa „Đurović“. Najjači kao grafički znak (footer, profilna, OG slike).' },
+    { code:'E3 · POMJERENO PREZIME', tag:'prezime uvučeno udesno', cls:'offset',
+      note:'<b>Prezime je uvučeno</b>, pa logo dobija pokret, kao stepenik ili tok koji ide dalje. Dinamičnije, sa malo karaktera bez dodatnih elemenata.' },
+    { code:'E4 · USKI, VELIKA SLOVA', tag:'900 · širina 75 %', cls:'upper left justify',
+      note:'<b>Poster verzija</b> u duhu Landa Norrisa: visoka uska velika slova, oba reda iste širine. Najsnažnije i najsportskije. U headeru je malo, pa djeluje najbolje u velikim veličinama.' },
+  ];
+
+  const colors = [
+    { code:'F1 · JEDNOBOJNO', tag:'referenca', l:['c-base','c-base'], d:['c-base','c-base'],
+      fav:'VĐ', note:'Sve u jednoj boji. Najmirnije i najozbiljnije. Prepoznatljivost nosi font, a ne boja.' },
+    { code:'F2 · PREZIME SIVO', tag:'ime jako, prezime tiho', l:['c-base','c-soft'], d:['c-base','c-soft'],
+      fav:'VĐ', note:'<b>„Vladan“ dominira, „Đurović“ je tiši.</b> Toplije i ličnije, kao kad se predstaviš imenom. Hijerarhija je jasna i u malim veličinama.' },
+    { code:'F3 · IME SIVO', tag:'ime tiho, prezime jako', l:['c-soft','c-base'], d:['c-soft','c-base'],
+      fav:'VĐ', note:'<b>Prezime nosi težinu</b>, a „Đ“ je najupečatljivije slovo. Ozbiljnije i „poslovnije“ od F2.' },
+    { code:'F4 · PREZIME U LIMETI', tag:'svijetlo: limeta podloga · tamno: limeta slova', l:['c-base','c-lime-mark'], d:['c-base','c-lime-text'],
+      fav:'V<b>Đ</b>', note:'<b>Najviše identiteta.</b> Na svijetloj pozadini prezime je na limeta traci (kao marker u naslovima sajta), a na tamnoj su sama slova u limeti. Odmah se vezuje za paletu A. Rizik: na svijetloj pozadini traka je jak element, pa treba paziti da logo ne „viče“.' },
+    { code:'F5 · IME U LIMETI', tag:'svijetlo: limeta podloga · tamno: limeta slova', l:['c-lime-mark','c-base'], d:['c-lime-text','c-base'],
+      fav:'<b>V</b>Đ', note:'Isto kao F4, ali je naglašeno ime. Ličnije („Vladan“), a prezime daje težinu ispod.' },
+    { code:'F6 · PREZIME KONTURA', tag:'ime puno, prezime samo obrub', l:['c-base','c-outline'], d:['c-base','c-outline'],
+      fav:'VĐ', note:'<b>Prezime samo kao obrub slova</b>, bez boje. Grafički i moderno, bez dodatne boje. Rizik: kontura se gubi u malim veličinama, pa header i favicon koriste punu verziju.' },
+  ];
+
+  document.getElementById('layouts').innerHTML = layouts.map(x => `
+    <div class="card">
+      <div class="card-head"><b>${x.code}</b><span>${x.tag}</span></div>
+      <div class="duo"><div class="pane light">${stack(x.cls)}</div><div class="pane dark">${stack(x.cls)}</div></div>
+      <div class="note">${x.note}</div>
+    </div>`).join('');
+
+  document.getElementById('colors').innerHTML = colors.map(x => `
+    <div class="card">
+      <div class="card-head"><b>${x.code}</b><span>${x.tag}</span></div>
+      <div class="duo">
+        <div class="pane light">${stack('left', ...x.l)}</div>
+        <div class="pane dark">${stack('left', ...x.d)}</div>
+      </div>
+      <div class="sizes">
+        <div class="sz"><div class="hdr light">${stack('left', ...x.l)}<span class="meta">MENI · CG/EN</span></div>header</div>
+        <div class="sz"><div class="hdr dark">${stack('left', ...x.d)}<span class="meta">MENI · CG/EN</span></div>header (tamno)</div>
+        <div class="sz"><div class="fav f16 dk"><span>${x.fav}</span></div>16 px</div>
+        <div class="sz"><div class="fav f32 dk"><span>${x.fav}</span></div>32 px</div>
+        <div class="sz"><div class="fav f64 dk"><span>${x.fav}</span></div>ikona</div>
+        <div class="sz"><div class="fav f64 lt"><span>${x.fav}</span></div>svijetla</div>
+      </div>
+      <div class="note">${x.note}</div>
+    </div>`).join('');
+
+  // E2 i E4: oba reda iste širine (podesi veličinu kraćeg reda kad se font učita)
+  function fit() {
+    document.querySelectorAll('.st.justify').forEach(st => {
+      const lines = [...st.querySelectorAll('.l')];
+      lines.forEach(l => l.style.fontSize = '');
+      const w = lines.map(l => l.getBoundingClientRect().width);
+      const target = Math.max(...w);
+      lines.forEach((l, i) => {
+        const base = parseFloat(getComputedStyle(l).fontSize);
+        l.style.fontSize = (base * target / w[i]) + 'px';
+      });
+    });
+  }
+  document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

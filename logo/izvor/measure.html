@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family:"MonaLocal"; src:url("mona.ttf") format("truetype"); font-weight:200 900; font-stretch:75% 125%; }
+</style></head><body><pre id="out">pending</pre><script>
+(async () => {
+  await document.fonts.load('850 100px "MonaLocal"');
+  function measure(text, wght, wdth, ls) {
+    const el = document.createElement('span');
+    el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;font-family:"MonaLocal";font-size:1000px;font-variation-settings:"wght" ${wght},"wdth" ${wdth};letter-spacing:${ls}em;font-kerning:normal;line-height:1`;
+    el.textContent = text; document.body.appendChild(el);
+    const base = el.getBoundingClientRect().left, node = el.firstChild, xs = [];
+    for (let i = 0; i < text.length; i++) { const r = document.createRange(); r.setStart(node, i); r.setEnd(node, i+1); xs.push(+(r.getBoundingClientRect().left - base).toFixed(2)); }
+    const w = +el.getBoundingClientRect().width.toFixed(2); el.remove(); return { text, xs, width: w };
+  }
+  const res = { loaded: document.fonts.check('850 20px "MonaLocal"'),
+    l1: measure('Vladan', 850, 110, -0.035), l2: measure('Đurović', 850, 110, -0.035),
+    one: measure('Vladan Đurović', 850, 110, -0.035), fav: measure('VĐ', 900, 100, -0.06) };
+  document.getElementById('out').textContent = 'RESULT' + JSON.stringify(res) + 'END';
+})();
+</script></body></html>

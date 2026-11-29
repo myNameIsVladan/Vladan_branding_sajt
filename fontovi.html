@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fontovi za ime · Vladan Đurović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;800&family=Mona+Sans:wdth,wght@75..125,400..900&family=Space+Grotesk:wght@400;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Syne:wght@400;800&family=Unbounded:wght@400;700&family=Schibsted+Grotesk:wght@400;800&family=Familjen+Grotesk:wght@400;700&family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Space+Mono:wght@400;700&family=Instrument+Sans:wght@400;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F3F1EB; --ink:#141414; --lime:#C6F432; --dark:#171A12; --muted:#77746C; --mono:"JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#E6E4DE; color:var(--ink); font-family:"Inter Tight", system-ui, sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:40px; font-weight:800; letter-spacing:-.02em; }
+  .lead { margin-top:12px; max-width:800px; font-size:17px; line-height:1.55; color:#3a3a3a; }
+  .legend { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; }
+  .legend span { background:#fff; padding:6px 10px; border-radius:999px; }
+  h2 { margin:56px 0 4px; font-size:26px; font-weight:800; letter-spacing:-.01em; }
+  h2 small { font-family:var(--mono); font-size:12px; font-weight:400; color:var(--muted); margin-left:10px; letter-spacing:.06em; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 24px 48px -32px rgba(0,0,0,.35); display:flex; flex-direction:column; }
+  .head { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; font-family:var(--mono); font-size:12px; letter-spacing:.05em; border-bottom:1px solid #eee; }
+  .head b { font-weight:500; }
+  .head .id { background:var(--ink); color:var(--lime); padding:3px 8px; border-radius:6px; }
+  .stage { background:var(--paper); padding:34px 24px 26px; min-height:150px; display:grid; place-items:center;
+           background-image:linear-gradient(to right, rgba(20,20,20,.05) 1px, transparent 1px); background-size:calc(100%/8) 100%; }
+  .wm { font-size:50px; line-height:1; white-space:nowrap; color:var(--ink); }
+  .strip { display:grid; grid-template-columns:1.1fr .9fr; }
+  .darkbox { background:var(--dark); color:var(--paper); padding:16px 18px; display:flex; align-items:center; }
+  .darkbox .wm { font-size:26px; color:var(--paper); }
+  .sample { padding:14px 18px; background:#fafaf8; border-left:1px solid #eee; }
+  .sample .h { font-size:24px; line-height:1.05; }
+  .sample .h em { font-family:"Instrument Serif", serif; font-style:italic; font-weight:400; }
+  .diacr { font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:6px; letter-spacing:.04em; }
+  .diacr span { color:var(--ink); }
+  .note { padding:12px 18px 16px; font-size:13.5px; line-height:1.5; color:#3d3d3d; border-top:1px solid #eee; flex:1; }
+  .note b { color:#111; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } .wm { font-size:38px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fontovi za ime</h1>
+  <p class="lead">Dvanaest kandidata za ispis imena u logou. Za svaki font vidiš: ime na svijetloj pozadini, ime na tamnoj pozadini u maloj veličini, naslov sajta sa serif akcentom (da vidiš kako se slaže sa ostatkom sajta) i provjeru slova č ć š ž đ. Svi fontovi su besplatni (Google Fonts) i podržavaju naša slova. Font za logo može biti drugačiji od fonta za tekst na sajtu.</p>
+  <div class="legend"><span>NEUTRALNI · 01–04</span><span>SA KARAKTEROM · 05–08</span><span>ŠIROKI / USKI · 09–10</span><span>SERIF I MONO · 11–12</span></div>
+  <div id="groups"></div>
+</div>
+
+<script>
+  const F = [
+    { g:'Neutralni groteskni', s:'čisti, ozbiljni, bezvremenski' },
+    { g:'Sa karakterom', s:'prepoznatljivi detalji u slovima' },
+    { g:'Široki i uski', s:'display, za ogromne naslove' },
+    { g:'Serif i mono', s:'lični ili tehnički ton' },
+  ];
+  const fonts = [
+    // 0 neutralni
+    { grp:0, id:'01', name:'Inter Tight', meta:'800 · trenutni', css:"font-family:'Inter Tight';font-weight:800;letter-spacing:-.035em",
+      note:'<b>Trenutni izbor.</b> Siguran, odlično čitljiv, ali ga koristi pola interneta, pa ime ne izgleda „tvoje“.' },
+    { grp:0, id:'02', name:'Schibsted Grotesk', meta:'800', css:"font-family:'Schibsted Grotesk';font-weight:800;letter-spacing:-.03em",
+      note:'Novinarski grotesk (pravljen za skandinavske medije). Malo topliji i „ozbiljniji“ od Intera, sa jasnim Đ.' },
+    { grp:0, id:'03', name:'Instrument Sans', meta:'700', css:"font-family:'Instrument Sans';font-weight:700;letter-spacing:-.03em",
+      note:'Sestra Instrument Serifa koji već koristimo za akcente, pa par sans + serif dolazi iz iste porodice. Uzak, elegantan.' },
+    { grp:0, id:'04', name:'Mona Sans', meta:'850 · wdth 110', css:"font-family:'Mona Sans';font-weight:850;font-stretch:110%;letter-spacing:-.03em",
+      note:'GitHubov font (Lando koristi isti). Može se širiti i suziti, pa jedan font pokriva i logo i naslove. Moderan i tehnološki.' },
+    // 1 karakter
+    { grp:1, id:'05', name:'Space Grotesk', meta:'700', css:"font-family:'Space Grotesk';font-weight:700;letter-spacing:-.035em",
+      note:'Grotesk koji je nastao iz mono fonta, pa ima tehničke detalje (j, ć, r). Vezuje se za kod i automatizaciju. Vrlo popularan u tech svijetu.' },
+    { grp:1, id:'06', name:'Bricolage Grotesque', meta:'800 · opsz 96', css:"font-family:'Bricolage Grotesque';font-weight:800;font-variation-settings:'opsz' 96;letter-spacing:-.035em",
+      note:'Najviše karaktera u grupi: blago „mastiljavi“ uglovi u krupnim veličinama. Topao, ljudski, rijetko viđen. Dobro za „čovjeka iza sistema“.' },
+    { grp:1, id:'07', name:'Familjen Grotesk', meta:'700', css:"font-family:'Familjen Grotesk';font-weight:700;letter-spacing:-.03em",
+      note:'Kompaktan, prijateljski, sa izraženim zaobljenjima. Djeluje pristupačno, što je dobro za male biznise.' },
+    { grp:1, id:'08', name:'Syne', meta:'800', css:"font-family:'Syne';font-weight:800;letter-spacing:-.02em",
+      note:'Umjetnički, širok u debelom rezu, sa neobičnim oblicima. Upečatljiv, ali bliži dizajn studiju nego partneru za biznis.' },
+    // 2 siroki/uski
+    { grp:2, id:'09', name:'Unbounded', meta:'700', css:"font-family:'Unbounded';font-weight:700;letter-spacing:-.04em",
+      note:'Širok i zaobljen, futuristički. Ime postaje grafički blok. Odličan za ogroman natpis u footeru, ali zahtjevan za dužu upotrebu.' },
+    { grp:2, id:'10', name:'Anton', meta:'400 · uski', css:"font-family:'Anton';font-weight:400;letter-spacing:.005em;text-transform:uppercase",
+      note:'Uski, visoki, velikim slovima. U duhu Landa Norrisa (uski bold + serif). Snažan, sportski, „poster“ energija.' },
+    // 3 serif/mono
+    { grp:3, id:'11', name:'Fraunces', meta:'italic 700 · opsz 144', css:"font-family:'Fraunces';font-style:italic;font-weight:700;font-variation-settings:'opsz' 144;letter-spacing:-.02em",
+      note:'Ekspresivan serif, lično i editorijalno, kao potpis. Kontrast sajtu koji je inače groteskni. Rizik: manje „tech“.' },
+    { grp:3, id:'12', name:'Space Mono', meta:'700', css:"font-family:'Space Mono';font-weight:700;letter-spacing:-.04em",
+      note:'Mono font kao ime: „čovjek koji piše kod“. Vrlo tehnički, slaže se sa mono oznakama na sajtu. Rizik: hladnije za vlasnike malih biznisa.' },
+  ];
+  const card = f => `
+    <div class="card">
+      <div class="head"><span><span class="id">${f.id}</span> &nbsp;<b>${f.name}</b></span><span>${f.meta}</span></div>
+      <div class="stage"><span class="wm" style="${f.css}">Vladan Đurović</span></div>
+      <div class="strip">
+        <div class="darkbox"><span class="wm" style="${f.css}">Vladan Đurović</span></div>
+        <div class="sample"><div class="h" style="${f.css}">Sajt koji <em>radi</em> umjesto vas.</div>
+          <div class="diacr">PROVJERA: <span style="${f.css};letter-spacing:.02em">č ć š ž đ Č Ć Š Ž Đ</span></div></div>
+      </div>
+      <div class="note">${f.note}</div>
+    </div>`;
+  document.getElementById('groups').innerHTML = F.map((g, i) =>
+    `<h2>${g.g}<small>${g.s.toUpperCase()}</small></h2><div class="grid">${fonts.filter(f => f.grp === i).map(card).join('')}</div>`
+  ).join('');
+</script>
+</body>
+</html>

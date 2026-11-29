@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sajt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "sajt", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

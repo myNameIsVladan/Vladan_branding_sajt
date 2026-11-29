@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meni i chat · Vladan Đurović</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("tema");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Faza 3 · komponente: header, meni preko ekrana, chat prozor (sva stanja) */
+  @font-face { font-family:"Mona Sans"; src:url("../fonts/MonaSans%5Bwdth,wght%5D.ttf") format("truetype"); font-weight:200 900; font-stretch:75% 125%; font-display:swap; }
+  :root {
+    --paper:#F3F1EB; --paper-2:#EAE7DE; --ink:#141414; --ink-2:#3B3A36; --muted:#6B6860; --line:rgba(20,20,20,.10);
+    --lime:#C6F432; --dark:#171A12; --dark-2:#22261C; --dark-3:#2C3125; --on-dark:#F3F1EB; --on-dark-muted:#A3A698; --dline:rgba(243,241,235,.12);
+    --sans:"Mona Sans", system-ui, sans-serif; --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+    --wrap:1360px; --pad:40px; --surface:#FFFFFF; --grid:rgba(20,20,20,.05); --hdr-bg:rgba(243,241,235,.86);
+    --shadow:0 30px 80px -30px rgba(20,20,20,.45), 0 2px 6px rgba(20,20,20,.06);
+  }
+  [data-theme="dark"] {
+    --paper:#101209; --paper-2:#1A1D15; --surface:#181B12; --ink:#F3F1EB; --ink-2:#C9C8BE; --muted:#9A9C90; --line:rgba(243,241,235,.12);
+    --dark:#1C2016; --dark-2:#262B1F; --dark-3:#30362A; --grid:rgba(243,241,235,.045); --hdr-bg:rgba(16,18,9,.84);
+    --shadow:0 30px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(243,241,235,.06);
+    color-scheme:dark;
+  }
+  .logo-dark { display:none; } [data-theme="dark"] .logo-light { display:none; } [data-theme="dark"] .logo-dark { display:block; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.55; font-weight:450; -webkit-font-smoothing:antialiased; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  button, input, textarea { font:inherit; color:inherit; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 var(--pad); }
+  .grid-bg { background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .lbl { font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h1 { font-weight:850; font-stretch:110%; font-size:clamp(44px, 6.6vw, 96px); line-height:1.0; letter-spacing:-.035em; }
+  h2 { font-weight:800; font-stretch:105%; font-size:clamp(30px, 3.4vw, 48px); line-height:1.06; letter-spacing:-.03em; }
+  em.s { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+  .lead { font-size:20px; color:var(--ink-2); max-width:640px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; font:650 16px var(--sans); padding:15px 22px; border-radius:999px; border:1px solid var(--ink); cursor:pointer; transition:background .18s ease-out, color .18s ease-out, border-color .18s ease-out; }
+  .btn-p { background:var(--ink); color:var(--paper); }
+  .btn-p:hover { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .btn-s { background:transparent; } .btn-s:hover { background:var(--paper-2); }
+  .btn-lime { background:var(--lime); color:#141414; border-color:var(--lime); }
+  .btn-lime:hover { background:#D4FA5C; border-color:#D4FA5C; }
+  :focus-visible { outline:3px solid var(--lime); outline-offset:3px; box-shadow:0 0 0 6px var(--ink); border-radius:6px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 3px rgba(198,244,50,.3); flex:none; }
+  .dot.ring { background:transparent; box-shadow:inset 0 0 0 2px var(--lime); }
+
+  /* ───────── HEADER ───────── */
+  .hdr { display:flex; align-items:center; justify-content:space-between; height:84px; padding:0 var(--pad); transition:height .25s ease-out, background .25s ease-out, transform .35s cubic-bezier(.23,1,.32,1); }
+  .hdr .logo img { height:40px; width:auto; transition:height .25s ease-out; }
+  .hdr .right { display:flex; align-items:center; gap:10px; }
+  .hdr .lang { font:500 12px var(--mono); color:var(--muted); margin-right:8px; letter-spacing:.04em; } .hdr .lang b { color:var(--ink); font-weight:500; }
+  .icon-btn { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:transparent; display:grid; place-items:center; cursor:pointer; color:var(--ink); transition:border-color .18s, background .18s; }
+  .icon-btn:hover { border-color:var(--ink); }
+  .icon-btn svg { width:18px; height:18px; }
+  .icon-btn .sun { display:none; } [data-theme="dark"] .icon-btn .sun { display:block; } [data-theme="dark"] .icon-btn .moon { display:none; }
+  .menu-btn { height:44px; display:inline-flex; align-items:center; gap:10px; padding:0 18px 0 16px; border-radius:999px; border:1px solid var(--line); background:transparent; font:650 15px var(--sans); cursor:pointer; transition:border-color .18s; }
+  .menu-btn:hover { border-color:var(--ink); }
+  .burger { width:16px; height:10px; position:relative; }
+  .burger::before, .burger::after { content:""; position:absolute; left:0; right:0; height:1.8px; background:currentColor; border-radius:2px; transition:transform .25s ease-out, top .25s ease-out; }
+  .burger::before { top:0; } .burger::after { top:8px; }
+  .menu-btn:hover .burger::after { transform:scaleX(.6); transform-origin:left; }
+  .hdr .btn { padding:11px 18px; font-size:15px; }
+  .hdr.scrolled { height:64px; background:var(--hdr-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 1px 0 var(--line); }
+  .hdr.scrolled .logo img { height:32px; }
+  .hdr.hidden { transform:translateY(-100%); }
+  /* živi header ove stranice */
+  .site-hdr { position:sticky; top:0; z-index:40; }
+
+  /* ───────── PLOČA (prikaz stanja) ───────── */
+  .intro { padding:72px 0 40px; }
+  .intro .lead { margin-top:22px; }
+  .intro .how { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .blk { padding:88px 0 0; }
+  .blk:last-of-type { padding-bottom:120px; }
+  .blk-hd { display:grid; grid-template-columns:120px 1fr; gap:24px; align-items:start; padding-top:28px; border-top:1px solid var(--line); margin-bottom:40px; }
+  .blk-hd .no { font:500 13px var(--mono); color:var(--muted); letter-spacing:.06em; padding-top:10px; }
+  .blk-hd p { color:var(--ink-2); max-width:640px; margin-top:12px; font-size:17px; }
+  .frames { display:grid; gap:40px 32px; }
+  .frames.c2 { grid-template-columns:1fr 1fr; }
+  .frames.c3 { grid-template-columns:repeat(3, 1fr); }
+  .fig { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .cap { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:15px; color:var(--ink-2); line-height:1.45; }
+  .cap .k { font:500 11px var(--mono); letter-spacing:.08em; color:var(--paper); background:var(--ink); border-radius:999px; padding:3px 9px; align-self:start; margin-top:2px; }
+  .cap b { color:var(--ink); font-weight:650; }
+  .frame { position:relative; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--paper); }
+  .frame.page { background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .ghost { position:absolute; left:40px; right:40px; display:flex; flex-direction:column; gap:12px; }
+  .ghost i { display:block; height:12px; border-radius:6px; background:var(--line); }
+  .ghost i.h { height:46px; width:72%; border-radius:10px; background:color-mix(in srgb, var(--ink) 12%, transparent); }
+  .ghost i.h2 { height:46px; width:48%; border-radius:10px; background:color-mix(in srgb, var(--ink) 12%, transparent); }
+
+  /* ───────── MENI ───────── */
+  .mn { background:var(--dark); color:var(--on-dark); display:flex; flex-direction:column; padding:22px var(--pad) 28px; }
+  .mn .top { display:flex; justify-content:space-between; align-items:center; height:44px; }
+  .mn .top img { height:40px; width:auto; }
+  .mn .top .right { display:flex; align-items:center; gap:10px; }
+  .mn .lang { font:500 12px var(--mono); color:var(--on-dark-muted); margin-right:8px; letter-spacing:.04em; } .mn .lang b { color:var(--on-dark); font-weight:500; }
+  .mn .icon-btn { border-color:var(--dline); color:var(--on-dark); } .mn .icon-btn:hover { border-color:var(--on-dark); }
+  .mn .close { height:44px; display:inline-flex; align-items:center; gap:10px; padding:0 18px 0 16px; border-radius:999px; border:1px solid var(--dline); background:transparent; color:var(--on-dark); font:650 15px var(--sans); cursor:pointer; }
+  .mn .close:hover { border-color:var(--on-dark); }
+  .mn .close .x { width:14px; height:14px; position:relative; }
+  .mn .close .x::before, .mn .close .x::after { content:""; position:absolute; left:0; right:0; top:6px; height:1.8px; background:currentColor; border-radius:2px; transform:rotate(45deg); }
+  .mn .close .x::after { transform:rotate(-45deg); }
+  .mn .body { flex:1; display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(0, 1fr); gap:56px; align-items:end; margin-top:32px; }
+  .mn nav { display:flex; flex-direction:column; }
+  .mn nav a { position:relative; display:grid; grid-template-columns:56px 1fr auto; align-items:baseline; gap:12px; padding:6px 0 8px; border-bottom:1px solid var(--dline); overflow:hidden; transition:opacity .25s ease-out; }
+  .mn nav a:first-child { border-top:1px solid var(--dline); }
+  .mn nav .no { font:500 13px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; transition:color .2s; }
+  .mn nav .t { display:block; font-weight:850; font-stretch:110%; font-size:clamp(44px, 6.4vw, 96px); line-height:1.04; letter-spacing:-.035em; transition:transform .35s cubic-bezier(.23,1,.32,1); }
+  .mn nav .go { font:500 12px var(--mono); letter-spacing:.06em; color:var(--lime); opacity:0; transform:translateX(-10px); transition:opacity .2s, transform .3s cubic-bezier(.23,1,.32,1); align-self:center; }
+  .mn nav .cur { font:500 11px var(--mono); letter-spacing:.08em; color:var(--lime); align-self:center; display:flex; align-items:center; gap:8px; }
+  .mn nav:hover a, .mn nav.demo-hover a { opacity:.32; }
+  .mn nav a:hover, .mn nav a.hov { opacity:1 !important; }
+  .mn nav a:hover .t, .mn nav a.hov .t { transform:translateX(18px); }
+  .mn nav a:hover .no, .mn nav a.hov .no { color:var(--lime); }
+  .mn nav a:hover .go, .mn nav a.hov .go { opacity:1; transform:none; }
+  .mn aside { display:flex; flex-direction:column; gap:20px; padding-bottom:4px; }
+  .pv-box { position:relative; aspect-ratio:16/10; border-radius:16px; overflow:hidden; background:var(--dark-2); border:1px solid var(--dline); }
+  .pv-box .p { position:absolute; inset:0; opacity:0; transition:opacity .3s ease-out; padding:18px; display:flex; flex-direction:column; }
+  .pv-box[data-show="usluge"] .p-usluge, .pv-box[data-show="radovi"] .p-radovi, .pv-box[data-show="hermes"] .p-hermes, .pv-box[data-show="o-meni"] .p-o-meni, .pv-box[data-show="kontakt"] .p-kontakt, .pv-box[data-show="none"] .p-none { opacity:1; }
+  .pv-box .pl { font:500 11px var(--mono); letter-spacing:.08em; color:var(--on-dark-muted); text-transform:uppercase; }
+  .pv-box .p-none { justify-content:flex-end; }
+  .pv-box .p-none b { font-weight:750; font-size:22px; line-height:1.2; letter-spacing:-.01em; margin-top:8px; display:block; }
+  .pv-box .svc { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:15px; }
+  .pv-box .svc span { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid var(--dline); }
+  .pv-box .svc span em { font:500 11px var(--mono); font-style:normal; color:var(--lime); padding-top:4px; }
+  .pv-box .works { margin-top:auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; height:72%; }
+  .pv-box .works div { border-radius:10px; background-size:cover; background-position:center top; position:relative; }
+  .pv-box .works div span { position:absolute; left:8px; bottom:8px; font:500 10px var(--mono); letter-spacing:.06em; background:rgba(23,26,18,.82); color:var(--on-dark); padding:3px 7px; border-radius:999px; }
+  .pv-box .hm { margin-top:auto; display:grid; gap:8px; }
+  .pv-box .hm .chief { justify-self:center; padding:7px 14px; border-radius:10px; background:var(--lime); color:#141414; font-weight:700; font-size:14px; }
+  .pv-box .hm .row { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; }
+  .pv-box .hm .row span { padding:7px 4px; text-align:center; border-radius:8px; border:1px solid var(--dline); font:500 10.5px var(--mono); color:var(--on-dark); }
+  .pv-box .hm .row span.soon { border-style:dashed; color:var(--on-dark-muted); }
+  .pv-box .hm .row span.hot { border-color:var(--lime); }
+  .pv-box .p-img { padding:0; }
+  .pv-box .p-img img { width:100%; height:100%; object-fit:cover; }
+  .pv-box .p-img .pl { position:absolute; left:14px; top:14px; background:rgba(23,26,18,.82); color:var(--on-dark); padding:4px 9px; border-radius:999px; }
+  .mn .cta { border-top:1px solid var(--dline); padding-top:20px; }
+  .mn .cta p { font-size:16px; color:var(--on-dark-muted); }
+  .mn .cta p b { color:var(--on-dark); font-weight:650; }
+  .mn .cta .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .mn .cta .btn-s { border-color:var(--dline); color:var(--on-dark); } .mn .cta .btn-s:hover { background:var(--dark-2); border-color:var(--on-dark); }
+  .mn .bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid var(--dline); font:500 12px var(--mono); color:var(--on-dark-muted); letter-spacing:.06em; }
+  .mn .bottom a { color:var(--on-dark); } .mn .bottom a:hover { color:var(--lime); }
+  .mn .bottom .links { display:flex; gap:22px; flex-wrap:wrap; }
+  /* telefon */
+  .mn.ph { padding:14px 20px 22px; }
+  .mn.ph .top { height:40px; } .mn.ph .top img { height:32px; }
+  .mn.ph .close { height:40px; padding:0 14px; font-size:14px; }
+  .mn.ph nav .t { font-size:44px; }
+  .mn.ph nav a { grid-template-columns:36px 1fr auto; padding:4px 0 6px; }
+  .mn.ph nav .no { font-size:11px; }
+  .mn.ph .ph-cta { margin-top:22px; display:grid; gap:10px; }
+  .mn.ph .ph-cta .btn { width:100%; }
+  .mn.ph .ph-cta .btn-s { border-color:var(--dline); color:var(--on-dark); }
+  .mn.ph .set { display:flex; gap:10px; margin-top:22px; }
+  .seg { display:inline-flex; border:1px solid var(--dline); border-radius:999px; padding:3px; font:500 12px var(--mono); letter-spacing:.04em; }
+  .seg span { padding:7px 12px; border-radius:999px; color:var(--on-dark-muted); }
+  .seg span.on { background:var(--on-dark); color:#141414; }
+  .mn.ph .bottom { margin-top:18px; font-size:11px; }
+
+  /* živi meni (overlay) */
+  .mn-live { position:fixed; inset:0; z-index:80; visibility:hidden; clip-path:inset(0 0 100% 0); transition:clip-path .55s cubic-bezier(.77,0,.175,1), visibility 0s .55s; overflow:auto; }
+  .mn-live.open { visibility:visible; clip-path:inset(0 0 0 0); transition:clip-path .6s cubic-bezier(.77,0,.175,1), visibility 0s; }
+  .mn-live .mn { min-height:100%; }
+  .mn-live nav .t { transform:translateY(105%); }
+  .mn-live.open nav .t { transform:none; transition:transform .7s cubic-bezier(.23,1,.32,1); }
+  .mn-live.open nav a:nth-child(1) .t { transition-delay:.18s } .mn-live.open nav a:nth-child(2) .t { transition-delay:.24s } .mn-live.open nav a:nth-child(3) .t { transition-delay:.30s } .mn-live.open nav a:nth-child(4) .t { transition-delay:.36s } .mn-live.open nav a:nth-child(5) .t { transition-delay:.42s }
+  .mn-live.open nav a:hover .t { transform:translateX(18px); transition-delay:0s; transition-duration:.35s; }
+  .mn-live aside, .mn-live .bottom { opacity:0; transform:translateY(12px); transition:opacity .3s, transform .3s; }
+  .mn-live.open aside, .mn-live.open .bottom { opacity:1; transform:none; transition:opacity .5s .45s, transform .6s .45s cubic-bezier(.23,1,.32,1); }
+
+  /* ───────── CHAT ───────── */
+  .av { display:block; width:40px; height:40px; border-radius:50%; position:relative; flex:none; }
+  #lv-av { display:flex; flex:none; }
+  .av img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+  .av .st { position:absolute; right:-1px; bottom:-1px; width:12px; height:12px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 2.5px var(--dark); }
+  .hm-mark { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#2C3125; color:var(--lime); font-weight:850; font-stretch:110%; font-size:17px; letter-spacing:-.02em; flex:none; box-shadow:inset 0 0 0 1.5px rgba(198,244,50,.45); }
+  .stack { display:flex; align-items:center; }
+  .stack .av { width:34px; height:34px; filter:grayscale(1); opacity:.7; }
+  .stack .hm-mark { margin-left:-12px; box-shadow:inset 0 0 0 1.5px rgba(198,244,50,.45), 0 0 0 2.5px var(--dark); }
+
+  .cw { width:400px; height:620px; display:flex; flex-direction:column; background:var(--paper); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); font-size:15px; line-height:1.45; }
+  .cw-hd { background:var(--dark); color:var(--on-dark); padding:14px 12px 14px 16px; display:flex; align-items:center; gap:12px; flex:none; }
+  .cw-hd .who { flex:1; min-width:0; }
+  .cw-hd b { display:block; font-size:16px; font-weight:700; letter-spacing:-.005em; }
+  .cw-hd small { display:flex; align-items:center; gap:7px; font:500 10.5px var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--on-dark-muted); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cw-hd small i { display:block; letter-spacing:.03em; font-style:normal; color:rgba(163,166,152,.75); margin-top:2px; }
+  .cw-hd small:has(i) { align-items:flex-start; } .cw-hd small:has(i) .dot { margin-top:3px; }
+  .cw-hd small .dot { width:7px; height:7px; box-shadow:0 0 0 2.5px rgba(198,244,50,.22); }
+  .cw-hd small .dot.ring { box-shadow:inset 0 0 0 1.6px var(--lime); }
+  .cw-hd .ctl { display:flex; gap:6px; }
+  .cw-hd .ctl button { width:34px; height:34px; border-radius:50%; border:0; background:rgba(243,241,235,.08); color:var(--on-dark); cursor:pointer; display:grid; place-items:center; }
+  .cw-hd .ctl button:hover { background:rgba(243,241,235,.16); }
+  .cw-hd .ctl svg { width:14px; height:14px; }
+  .cw-wait { flex:none; background:var(--dark-2); color:var(--on-dark-muted); font:500 10.5px var(--mono); letter-spacing:.05em; text-transform:uppercase; padding:8px 16px 9px; position:relative; display:flex; justify-content:space-between; gap:10px; }
+  .cw-wait[hidden] { display:none; }
+  .cw-wait b { color:var(--on-dark); font-weight:500; }
+  .cw-wait .bar { position:absolute; left:0; bottom:0; height:2px; background:var(--lime); }
+  .cw-bd { flex:1; overflow-y:auto; padding:18px 16px 14px; display:flex; flex-direction:column; gap:6px; scroll-behavior:smooth; }
+  .m { max-width:84%; padding:10px 14px; border-radius:18px; overflow-wrap:anywhere; }
+  .m.in { align-self:flex-start; background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:6px; }
+  .m.out { align-self:flex-end; background:var(--ink); color:var(--paper); border-bottom-right-radius:6px; }
+  .m.hm { border-left:3px solid var(--lime); }
+  .m + .m.in, .m + .m.out { margin-top:0; }
+  .from { font:500 10px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px 4px; display:flex; align-items:center; gap:6px; }
+  .from:first-child { margin-top:0; }
+  .from .ai { background:var(--lime); color:#141414; border-radius:4px; padding:1px 5px; font-size:9.5px; }
+  .tick { align-self:flex-end; font:500 10px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:2px 4px 4px 0; display:flex; gap:6px; align-items:center; }
+  .tick .ok { color:var(--ink); }
+  .sys { align-self:stretch; display:flex; align-items:center; gap:10px; margin:14px 0 8px; font:500 10px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .sys::before, .sys::after { content:""; flex:1; border-top:1px solid var(--line); }
+  .sys .dot { width:6px; height:6px; box-shadow:none; }
+  .disc { display:flex; gap:10px; margin:8px 0 4px; padding:12px; border-radius:14px; background:var(--paper-2); font-size:13px; line-height:1.45; color:var(--ink-2); }
+  .disc .hm-mark { width:26px; height:26px; font-size:11.5px; }
+  .disc a { text-decoration:underline; text-underline-offset:2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 2px; }
+  .chips.end { justify-content:flex-end; }
+  .chip { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:7px 12px; font-size:13.5px; font-weight:550; cursor:pointer; transition:border-color .15s, background .15s; }
+  .chip:hover { border-color:var(--ink); }
+  .chip.t { font:500 12px var(--mono); letter-spacing:.02em; }
+  .chip.sel { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .typing { align-self:flex-start; display:flex; gap:4px; padding:13px 14px; background:var(--surface); border:1px solid var(--line); border-radius:18px; border-bottom-left-radius:6px; }
+  .typing i { width:6px; height:6px; border-radius:50%; background:var(--muted); animation:tp 1.1s infinite ease-in-out; }
+  .typing i:nth-child(2) { animation-delay:.15s } .typing i:nth-child(3) { animation-delay:.3s }
+  @keyframes tp { 0%,60%,100% { transform:none; opacity:.45 } 30% { transform:translateY(-3px); opacity:1 } }
+  .card { align-self:flex-start; width:84%; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; margin-top:4px; }
+  .card label { display:block; font:500 10px var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .card .row { display:flex; gap:6px; }
+  .card input { flex:1; min-width:0; border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:9px 13px; font-size:14px; }
+  .card button { border:0; background:var(--ink); color:var(--paper); border-radius:999px; padding:0 14px; font:650 13.5px var(--sans); cursor:pointer; }
+  .card .done { display:flex; gap:8px; align-items:center; font-size:14px; }
+  .card .done .ok { width:20px; height:20px; border-radius:50%; background:var(--lime); color:#141414; display:grid; place-items:center; font-size:12px; font-weight:800; }
+  .cw-ft { flex:none; border-top:1px solid var(--line); background:var(--surface); padding:10px 10px 8px 14px; }
+  .cw-ft .row { display:flex; align-items:flex-end; gap:8px; }
+  .cw-ft textarea { flex:1; resize:none; border:0; background:transparent; outline:none; padding:9px 0; font-size:15px; line-height:1.4; height:40px; max-height:110px; }
+  .cw-ft textarea:focus-visible { outline:none; box-shadow:none; }
+  .cw-ft:focus-within { box-shadow:inset 0 2px 0 var(--lime); }
+  .cw-ft textarea::placeholder { color:var(--muted); }
+  .send { width:40px; height:40px; border-radius:50%; border:0; background:var(--paper-2); color:var(--muted); display:grid; place-items:center; cursor:pointer; flex:none; transition:background .15s, color .15s; }
+  .send svg { width:16px; height:16px; }
+  .send.on { background:var(--lime); color:#141414; }
+  .cw-ft .note { font:500 9.5px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  .cw-ft .note a { text-decoration:underline; text-underline-offset:2px; }
+
+  /* dugme za chat */
+  .launch { display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 22px 0 8px; border-radius:999px; border:0; background:var(--ink); color:var(--paper); font:650 15px var(--sans); cursor:pointer; box-shadow:0 18px 40px -18px rgba(20,20,20,.6); position:relative; transition:transform .2s ease-out; }
+  .launch:hover { transform:translateY(-2px); }
+  .launch .av { width:40px; height:40px; }
+  .launch .av .st { box-shadow:0 0 0 2.5px var(--ink); }
+  .launch .hm-mark { box-shadow:inset 0 0 0 1.5px rgba(198,244,50,.45); }
+  [data-theme="dark"] .launch .hm-mark { background:#2C3125; }
+  .launch .badge { position:absolute; top:-4px; right:-4px; min-width:22px; height:22px; border-radius:999px; background:var(--lime); color:#141414; font:700 12px var(--sans); display:grid; place-items:center; padding:0 6px; box-shadow:0 0 0 3px var(--paper); }
+  .launch.x { width:56px; padding:0; justify-content:center; }
+  .launch.x svg { width:18px; height:18px; }
+  .peek { width:300px; background:var(--surface); border:1px solid var(--line); border-radius:18px; border-bottom-right-radius:6px; padding:12px 14px; box-shadow:var(--shadow); font-size:14.5px; line-height:1.45; position:relative; }
+  .peek .from { margin:0 0 4px; }
+  .peek .cl { position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:50%; border:0; background:var(--paper-2); color:var(--muted); font-size:11px; cursor:pointer; }
+  .ldemo { height:300px; display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; gap:12px; padding:24px; }
+
+  /* telefon: okvir uređaja */
+  .phone { width:390px; height:800px; border-radius:44px; border:10px solid #0E0F0B; background:var(--paper); overflow:hidden; position:relative; box-shadow:var(--shadow); margin:0 auto; }
+  .phone .notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:110px; height:30px; border-radius:20px; background:#0E0F0B; z-index:5; }
+  .phone .scr { position:absolute; inset:0; padding-top:44px; display:flex; flex-direction:column; }
+  .phone .mn { flex:1; }
+  .phone .hdr { height:60px; padding:0 16px; }
+  .phone .hdr .logo img { height:30px; }
+  .phone .hdr .icon-btn { width:40px; height:40px; }
+  .phone .hdr .menu-btn { height:40px; padding:0 14px; font-size:14px; }
+  .phone .cw { width:100%; height:auto; flex:1; border-radius:0; box-shadow:none; }
+  .phone .cw-hd { padding-top:22px; }
+  .phone .grab { position:absolute; top:51px; left:50%; transform:translateX(-50%); width:36px; height:4px; border-radius:4px; background:rgba(243,241,235,.3); z-index:3; }
+  .phone .launch { position:absolute; right:14px; bottom:22px; height:52px; padding:0 18px 0 6px; font-size:14.5px; }
+  .phone .stickycta { position:absolute; left:14px; right:84px; bottom:22px; }
+
+  /* živi chat */
+  .cw-live { position:fixed; right:24px; bottom:96px; z-index:70; transform-origin:100% 100%; opacity:0; transform:translateY(14px) scale(.96); pointer-events:none; visibility:hidden; transition:opacity .2s ease-out, transform .25s cubic-bezier(.23,1,.32,1), visibility 0s .25s; }
+  .cw-live.open { opacity:1; transform:none; pointer-events:auto; visibility:visible; transition:opacity .2s ease-out, transform .3s cubic-bezier(.23,1,.32,1), visibility 0s; }
+  .launch-live { position:fixed; right:24px; bottom:24px; z-index:71; }
+  .peek-live { position:fixed; right:24px; bottom:96px; z-index:70; display:none; }
+  .peek-live.show { display:block; animation:pk .35s cubic-bezier(.23,1,.32,1); }
+  @keyframes pk { from { opacity:0; transform:translateY(10px) } }
+  .m.new, .from.new, .sys.new, .tick.new, .chips.new, .card.new, .typing.new { animation:mi .28s cubic-bezier(.23,1,.32,1) both; }
+  @keyframes mi { from { opacity:0; transform:translateY(8px) } }
+
+  .rules { display:grid; grid-template-columns:repeat(3, 1fr); gap:0 32px; }
+  .rules > div { border-top:1px solid var(--line); padding:20px 0 28px; }
+  .rules h3 { font:500 12px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+  .rules ul { list-style:none; display:grid; gap:10px; font-size:16px; color:var(--ink-2); }
+  .rules li { padding-left:18px; position:relative; }
+  .rules li::before { content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:2px; background:var(--ink); }
+  .demo-btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+
+  @media (max-width:1100px) {
+    .frames.c3 { grid-template-columns:1fr 1fr; }
+    .rules { grid-template-columns:1fr; }
+  }
+  @media (max-width:860px) {
+    :root { --pad:20px; }
+    body { font-size:16px; }
+    .site-hdr.hdr { height:64px; } .site-hdr .logo img { height:32px; }
+    .site-hdr .lang, .site-hdr .btn { display:none; }
+    .site-hdr .menu-btn { height:40px; padding:0 14px; font-size:14px; } .site-hdr .icon-btn { width:40px; height:40px; }
+    .blk-hd { grid-template-columns:1fr; gap:6px; }
+    .frames.c2, .frames.c3 { grid-template-columns:1fr; }
+    .hide-ph { display:none !important; }
+    .frame .hdr .lang, .frame .hdr .btn { display:none; }
+    .cw { width:100%; }
+    .frame .cw { width:auto; }
+    .phone { transform:scale(.86); transform-origin:top center; margin-bottom:-110px; }
+    .mn .body { grid-template-columns:1fr; gap:28px; }
+    .mn-live .mn aside .pv-box { display:none; }
+    .mn-live nav .t { font-size:44px; }
+    .mn-live nav a { grid-template-columns:36px 1fr auto; }
+    .cw-live { right:0; left:0; bottom:0; top:0; }
+    .cw-live .cw { width:100%; height:100%; border-radius:0; }
+    .launch-live { right:16px; bottom:16px; }
+    .launch-live.hidden-ph { display:none; }
+    .peek-live { right:16px; left:16px; bottom:84px; } .peek-live .peek { width:auto; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-delay:0s !important; }
+    .mn-live { clip-path:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Živi header ove stranice (skrolujte: sakrije se nadolje, vrati se nagore) -->
+<header class="hdr site-hdr" id="hdr">
+  <a class="logo" href="pocetna.html" aria-label="Vladan Đurović, početna"><img class="logo-light" src="../logo/logo-svijetla-pozadina.svg" alt="Vladan Đurović"><img class="logo-dark" src="../logo/logo-tamna-pozadina.svg" alt="Vladan Đurović"></a>
+  <div class="right">
+    <span class="lang"><b>CG</b> / EN</span>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="Promijeni temu (svijetla / tamna)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="menu-btn" onclick="menu(true)" aria-expanded="false" aria-controls="mnlive" id="menubtn"><span class="burger"></span>Meni</button>
+    <a class="btn btn-lime" href="pocetna.html#kontakt">Pošaljite upit</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap intro">
+  <span class="lbl">Dizajn · faza 3 · komponente</span>
+  <h1 style="margin-top:14px">Meni i <em class="s">chat.</em></h1>
+  <p class="lead">Header, meni preko cijelog ekrana i chat prozor, u svim stanjima. Stranica radi i uživo: otvorite meni gore desno, a chat dolje desno ima demo razgovora.</p>
+  <div class="how"><button class="btn btn-p" onclick="menu(true)">Otvori meni</button><button class="btn btn-s" onclick="runDemo('vladan')">Demo: Vladan odgovori</button><button class="btn btn-s" onclick="runDemo('hermes')">Demo: Hermes preuzme</button></div>
+</div>
+
+<!-- 01 HEADER -->
+<section class="blk"><div class="wrap">
+  <div class="blk-hd"><span class="no">01 · HEADER</span><div><h2>Header se <em class="s">skloni</em> kad čitate.</h2><p>Na vrhu stranice je providan i visok. Pri skrolu nadolje se sakrije, a čim skrolujete nagore vrati se, niži i sa zamućenom pozadinom. Dugme za upit je uvijek na dohvat.</p></div></div>
+  <div class="frames">
+    <div class="fig">
+      <div class="frame page" style="height:200px">
+        <div class="hdr"><a class="logo"><img class="logo-light" src="../logo/logo-svijetla-pozadina.svg" alt=""><img class="logo-dark" src="../logo/logo-tamna-pozadina.svg" alt=""></a><div class="right"><span class="lang"><b>CG</b> / EN</span><span class="icon-btn"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="menu-btn"><span class="burger"></span>Meni</span><span class="btn btn-lime">Pošaljite upit</span></div></div>
+        <div class="ghost" style="top:118px"><i class="h"></i></div>
+      </div>
+      <div class="cap"><span class="k">A</span><span><b>Vrh stranice.</b> Bez pozadine i linije, visina 84 px. Header leži na heroju.</span></div>
+    </div>
+    <div class="fig">
+      <div class="frame page" style="height:200px">
+        <div class="ghost" style="top:22px"><i style="width:40%"></i><i style="width:64%"></i><i class="h2"></i><i style="width:58%"></i><i style="width:70%"></i><i style="width:52%"></i></div>
+        <div class="hdr scrolled" style="position:absolute;left:0;right:0;top:0"><a class="logo"><img class="logo-light" src="../logo/logo-svijetla-pozadina.svg" alt=""><img class="logo-dark" src="../logo/logo-tamna-pozadina.svg" alt=""></a><div class="right"><span class="lang"><b>CG</b> / EN</span><span class="icon-btn"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="menu-btn"><span class="burger"></span>Meni</span><span class="btn btn-lime">Pošaljite upit</span></div></div>
+      </div>
+      <div class="cap"><span class="k">B</span><span><b>Poslije skrola nagore.</b> Visina 64 px, logo manji, zamućena pozadina i tanka linija. Pri skrolu nadolje header klizne gore i nestane (0,35 s).</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 MENI -->
+<section class="blk"><div class="wrap">
+  <div class="blk-hd"><span class="no">02 · MENI</span><div><h2>Meni preko <em class="s">cijelog</em> ekrana.</h2><p>Tamni panel klizne odozgo, a linkovi izlaze red po red. Kad pređete mišem preko linka, ostali se utišaju, a desno se pojavi pregled onoga što vas čeka. Ispod pregleda je poziv: upit, razgovor ili chat.</p></div></div>
+  <div class="fig">
+    <div class="frame" style="border:0">
+      <div class="mn" style="height:780px">
+        <div class="top"><img src="../logo/logo-tamna-pozadina.svg" alt=""><div class="right"><span class="lang"><b>CG</b> / EN</span><span class="icon-btn"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="close"><span class="x"></span>Zatvori</span></div></div>
+        <div class="body">
+          <nav class="demo-hover">
+            <a><span class="no">01</span><span class="t">Usluge</span><span class="go">→</span></a>
+            <a class="hov"><span class="no">02</span><span class="t">Radovi</span><span class="go">POGLEDAJTE →</span></a>
+            <a><span class="no">03</span><span class="t">Hermes</span><span class="go">→</span></a>
+            <a><span class="no">04</span><span class="t">O meni</span><span class="go">→</span></a>
+            <a><span class="no">05</span><span class="t">Kontakt</span><span class="go">→</span></a>
+          </nav>
+          <aside>
+            <div class="pv-box" data-show="radovi">
+              <div class="p p-radovi"><span class="pl">Radovi · 3 studije slučaja</span><div class="works"><div style="background-image:url(assets/rad-stara-varos.jpg)"><span>STARA VAROŠ</span></div><div style="background-image:url(assets/rad-luka.jpg)"><span>LUKA GLAVČIĆ</span></div><div style="background-image:url(assets/rad-generator.jpg)"><span>GENERATOR</span></div></div></div>
+            </div>
+            <div class="cta"><p><b>Imate posao koji vam oduzima vrijeme?</b> Opišite ga, javljam se u roku od 24 sata.</p><div class="btns"><span class="btn btn-lime">Pošaljite upit →</span><span class="btn btn-s">Zakažite razgovor</span></div></div>
+          </aside>
+        </div>
+        <div class="bottom"><span class="links"><a>KONTAKT@VLADANDJUROVIC.ME</a><a>GITHUB ↗</a><a>LINKEDIN ↗</a></span><span>NIKŠIĆ, CRNA GORA · © 2026</span></div>
+      </div>
+    </div>
+    <div class="cap"><span class="k">C</span><span><b>Otvoren meni, miš na „Radovi“.</b> Broj i strelica postaju limeta, a ostali linkovi su utišani. Nema statusa „slobodan za projekte“, kao ni u headeru.</span></div>
+  </div>
+
+  <div class="frames c3" style="margin-top:48px">
+    <div class="fig"><div class="frame" style="border:0"><div class="mn" style="padding:18px"><div class="pv-box" data-show="usluge"><div class="p p-usluge"><span class="pl">Usluge · sajt, automatizacija ili oboje</span><div class="svc"><span><em>01</em>Sajt koji prodaje</span><span><em>02</em>Rezervacije</span><span><em>03</em>Live chat</span><span><em>04</em>Administracija</span><span><em>05</em>Izvještaji</span><span><em>06</em>Podrška</span></div></div></div></div></div><div class="cap"><span class="k">D</span><span><b>Pregled „Usluge“:</b> šest usluga ukratko.</span></div></div>
+    <div class="fig"><div class="frame" style="border:0"><div class="mn" style="padding:18px"><div class="pv-box" data-show="hermes"><div class="p p-hermes"><span class="pl">Hermes · moj AI tim</span><div class="hm"><span class="chief">Chief</span><div class="row"><span>Learning</span><span>Accountab.</span><span class="hot">Client</span><span class="soon">Research</span><span class="soon">Career</span></div></div></div></div></div></div><div class="cap"><span class="k">E</span><span><b>Pregled „Hermes“:</b> mali dijagram agenata, Client je istaknut.</span></div></div>
+    <div class="fig"><div class="frame" style="border:0"><div class="mn" style="padding:18px"><div class="pv-box" data-show="o-meni"><div class="p p-o-meni p-img"><img src="assets/kolaz-kotor.jpg" alt=""><span class="pl">O meni · Nikšić</span></div></div></div></div><div class="cap"><span class="k">F</span><span><b>Pregled „O meni“ i „Kontakt“:</b> fotografija iz kolaža, odnosno upitnik. Bez miša se prikazuje poziv za upit.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 03 TELEFON: HEADER I MENI -->
+<section class="blk"><div class="wrap">
+  <div class="blk-hd"><span class="no">03 · TELEFON</span><div><h2>Na telefonu: logo, tema i <em class="s">meni.</em></h2><p>Dugme za upit prelazi u meni, odmah ispod linkova, preko cijele širine. Tu su i jezik i tema, da ih palac lako dohvati.</p></div></div>
+  <div class="frames c3">
+    <div class="fig">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="hdr"><a class="logo"><img class="logo-light" src="../logo/logo-svijetla-pozadina.svg" alt=""><img class="logo-dark" src="../logo/logo-tamna-pozadina.svg" alt=""></a><div class="right"><span class="icon-btn"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="menu-btn"><span class="burger"></span>Meni</span></div></div>
+        <div class="ghost" style="top:140px;left:20px;right:20px"><i class="h"></i><i class="h2"></i><i style="width:80%;margin-top:14px"></i><i style="width:66%"></i><i style="width:74%"></i></div>
+        <button class="launch"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span>Pitajte me</button>
+      </div></div>
+      <div class="cap"><span class="k">G</span><span><b>Header na telefonu.</b> Visina 60 px, logo, tema i meni. Dugme za chat je dolje desno.</span></div>
+    </div>
+    <div class="fig">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="mn ph">
+          <div class="top"><img src="../logo/logo-tamna-pozadina.svg" alt=""><span class="close"><span class="x"></span>Zatvori</span></div>
+          <nav style="margin-top:auto">
+            <a><span class="no">01</span><span class="t">Usluge</span></a>
+            <a><span class="no">02</span><span class="t">Radovi</span><span class="cur"><span class="dot"></span>OVDJE STE</span></a>
+            <a><span class="no">03</span><span class="t">Hermes</span></a>
+            <a><span class="no">04</span><span class="t">O meni</span></a>
+            <a><span class="no">05</span><span class="t">Kontakt</span></a>
+          </nav>
+          <div class="ph-cta"><span class="btn btn-lime">Pošaljite upit →</span><span class="btn btn-s">Pitajte me u chatu</span></div>
+          <div class="set"><span class="seg"><span class="on">CG</span><span>EN</span></span><span class="seg"><span class="on">Svijetla</span><span>Tamna</span></span></div>
+          <div class="bottom"><span class="links"><a>KONTAKT@VLADANDJUROVIC.ME</a><a>GITHUB ↗</a><a>LINKEDIN ↗</a></span></div>
+        </div>
+      </div></div>
+      <div class="cap"><span class="k">H</span><span><b>Meni na telefonu, na stranici rada.</b> „Ovdje ste“ označava sekciju u kojoj je posjetilac. Linkovi su pri dnu, gdje palac lako stigne.</span></div>
+    </div>
+    <div class="fig">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="grab"></div>
+        <div class="cw">
+          <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div><div class="ctl"><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5"/></svg></button></div></div>
+          <div class="cw-bd">
+            <div class="from">Vladan</div>
+            <div class="m in">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+            <div class="disc"><span class="hm-mark">H</span><span>Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. On zna sve o mojim uslugama i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga. <a>Privatnost</a></span></div>
+            <div class="chips"><span class="chip">Koliko košta sajt?</span><span class="chip">Koliko traje izrada?</span><span class="chip">Radite li samo automatizacije?</span></div>
+          </div>
+          <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+        </div>
+      </div></div>
+      <div class="cap"><span class="k">I</span><span><b>Chat na telefonu.</b> Otvara se preko cijelog ekrana, a zatvara strelicom nadolje ili povlačenjem.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 DUGME ZA CHAT -->
+<section class="blk"><div class="wrap">
+  <div class="blk-hd"><span class="no">04 · DUGME</span><div><h2>Lice, a ne <em class="s">ikonica.</em></h2><p>Dugme za chat nosi moju fotografiju, pa je jasno ko odgovara. Kad nisam tu, ispred fotografije stoji Hermes. Nema iskačućih poruka dok posjetilac sam ne piše.</p></div></div>
+  <div class="frames c3">
+    <div class="fig"><div class="frame page ldemo"><button class="launch"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span>Pitajte me</button></div><div class="cap"><span class="k">J</span><span><b>Vladan je tu.</b> Limeta tačka na fotografiji.</span></div></div>
+    <div class="fig"><div class="frame page ldemo"><button class="launch"><span class="stack"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""></span><span class="hm-mark">H</span></span>Pitajte me</button></div><div class="cap"><span class="k">K</span><span><b>Odgovara Hermes.</b> Vladan je van mreže ili nije odgovorio za 2 minuta. Fotografija je siva, a ispred nje je Hermes.</span></div></div>
+    <div class="fig"><div class="frame page ldemo"><div class="peek"><div class="from">Vladan · upravo</div>Da, to radim: sajt sa rezervacijama i podsjetnicima gostima. Koliko stolova imate?<button class="cl" aria-label="Zatvori">✕</button></div><button class="launch"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span>Pitajte me<span class="badge">1</span></button></div><div class="cap"><span class="k">L</span><span><b>Odgovor stigao, a prozor je zatvoren.</b> Kratak pregled poruke i broj nepročitanih. Samo kad je posjetilac već pisao.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 05 CHAT PROZOR -->
+<section class="blk" id="chat-stanja"><div class="wrap">
+  <div class="blk-hd"><span class="no">05 · CHAT</span><div><h2>Ko vam odgovara, <em class="s">uvijek</em> piše.</h2><p>Posjetilac u svakom trenutku vidi da li piše sa mnom ili sa Hermesom, koliko čeka i šta se dalje dešava. Isti prozor je i primjer usluge „Live chat i automatski odgovori“.</p>
+    <div class="demo-btns"><button class="btn btn-p" onclick="runDemo('vladan')">Demo: Vladan odgovori</button><button class="btn btn-s" onclick="runDemo('hermes')">Demo: Hermes preuzme</button></div></div></div>
+
+  <div class="frames c3">
+    <!-- 1 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from">Vladan</div>
+        <div class="m in">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+        <div class="disc"><span class="hm-mark">H</span><span>Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. On zna sve o mojim uslugama i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga. <a>Privatnost</a></span></div>
+        <div class="chips"><span class="chip">Koliko košta sajt?</span><span class="chip">Koliko traje izrada?</span><span class="chip">Radite li samo automatizacije?</span></div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">1</span><span><b>Prvo otvaranje.</b> Pozdrav, napomena o Hermesu i tri brza pitanja za početak.</span></div></div>
+
+    <!-- 2 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-wait"><span>Vladan je obaviješten</span><span>Hermes preuzima za <b>1:42</b></span><span class="bar" style="width:15%"></span></div>
+      <div class="cw-bd">
+        <div class="from">Vladan</div>
+        <div class="m in">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:02</div>
+        <div class="m out">Zdravo, imam mali restoran. Treba mi sajt sa rezervacijama. Da li to radite?</div>
+        <div class="tick"><span class="ok">✓✓</span>Poslato · Vladan je obaviješten</div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">2</span><span><b>Čeka se Vladan.</b> Traka ispod zaglavlja odbrojava 2 minuta, a linija se puni limetom. Posjetilac zna šta slijedi.</span></div></div>
+
+    <!-- 3 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu · piše…</small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:02</div>
+        <div class="m out">Zdravo, imam mali restoran. Treba mi sajt sa rezervacijama. Da li to radite?</div>
+        <div class="tick"><span class="ok">✓✓</span>Pročitano</div>
+        <div class="from">Vladan · 14:03</div>
+        <div class="m in">Zdravo! Da, to radim: sajt na kojem gost sam izabere termin, a vi dobijete obavještenje.</div>
+        <div class="m in">Koliko stolova imate i kako sada primate rezervacije?</div>
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:04</div>
+        <div class="m out">12 stolova, sve ide preko telefona.</div>
+        <div class="typing" aria-label="Vladan piše"><i></i><i></i><i></i></div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">3</span><span><b>Vladan odgovara.</b> Odbrojavanje nestaje čim odgovorim (iz Telegrama ili dashboarda). „Piše…“ je u zaglavlju i u razgovoru.</span></div></div>
+
+    <!-- 4 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="stack"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""></span><span class="hm-mark">H</span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot ring"></span><span>Odgovara Hermes<i>Vladan se javlja uskoro</i></span></small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:02</div>
+        <div class="m out">Zdravo, imam mali restoran. Treba mi sajt sa rezervacijama. Da li to radite?</div>
+        <div class="tick"><span class="ok">✓✓</span>Poslato · Vladan je obaviješten</div>
+        <div class="sys"><span class="dot ring"></span>Hermes je preuzeo razgovor · 14:04</div>
+        <div class="from">Hermes <span class="ai">AI</span></div>
+        <div class="m in hm">Zdravo, ja sam Hermes, Vladanov AI asistent. Vladan je trenutno zauzet, pa vam odgovaram ja. Javio sam mu da ste pisali.</div>
+        <div class="m in hm">Da, Vladan pravi sajtove sa rezervacijama: gost izabere termin na sajtu, vi dobijete obavještenje, a gostu dan ranije stiže podsjetnik.</div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">4</span><span><b>Hermes preuzima.</b> Sistemska linija kaže kad, zaglavlje mijenja status, a Hermesove poruke imaju oznaku AI i limeta rub.</span></div></div>
+
+    <!-- 5 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="stack"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""></span><span class="hm-mark">H</span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot ring"></span><span>Odgovara Hermes<i>Vladan se javlja uskoro</i></span></small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:06</div>
+        <div class="m out">Koliko bi to koštalo? Ima li popusta ako platim odmah?</div>
+        <div class="from">Hermes <span class="ai">AI</span></div>
+        <div class="m in hm">To je pitanje za Vladana, pa sam mu ga proslijedio. Da li želite da ostavite mejl, da vam odgovori i ako zatvorite ovaj prozor?</div>
+        <div class="card"><label for="em5">Vaš mejl</label><div class="row"><input id="em5" placeholder="ime@primjer.com"><button>Pošalji</button></div></div>
+        <div class="m in hm" style="margin-top:6px">Najbrže je da o tome popričate sa Vladanom. Slobodni termini za razgovor od 30 minuta:</div>
+        <div class="chips"><span class="chip t">UTO 2. 12. · 10:00</span><span class="chip t">UTO 2. 12. · 14:30</span><span class="chip t">SRI 3. 12. · 11:00</span><span class="chip">Drugi termin →</span></div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">5</span><span><b>Hermes predaje meni.</b> Cijena, popust i sve van baze znanja idu meni. Mejl se ostavlja u samom chatu, a termini (Cal.com) su dugmad.</span></div></div>
+
+    <!-- 6 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="chips end"><span class="chip t sel">UTO 2. 12. · 10:00</span></div>
+        <div class="from">Hermes <span class="ai">AI</span></div>
+        <div class="m in hm">Zapisao sam: utorak 2. 12. u 10:00. Potvrda i link za razgovor stižu na vaš mejl.</div>
+        <div class="card"><div class="done"><span class="ok">✓</span>Termin je rezervisan · potvrda je poslata</div></div>
+        <div class="sys"><span class="dot"></span>Vladan se uključio u razgovor · 14:09</div>
+        <div class="from">Vladan</div>
+        <div class="m in">Evo me! Pročitao sam razgovor sa Hermesom. O cijeni ćemo u utorak, kad vidim šta tačno treba restoranu.</div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">6</span><span><b>Vladan preuzima od Hermesa.</b> Sistemska linija i zaglavlje se vraćaju na „Vladan je tu“. Mogu se uključiti u bilo kom trenutku.</span></div></div>
+
+    <!-- 7 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="stack"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""></span><span class="hm-mark">H</span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot ring"></span><span>Odgovara Hermes<i>Vladan odgovara do pon. 10:00</i></span></small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from">Hermes <span class="ai">AI</span></div>
+        <div class="m in hm">Zdravo, ja sam Hermes, Vladanov AI asistent. Vladan je van mreže do ponedjeljka u 10:00, a ja vam mogu odgovoriti odmah.</div>
+        <div class="disc"><span class="hm-mark">H</span><span>Hermes zna sve o uslugama, a sve što traži Vladanovu odluku ostavlja njemu. <a>Privatnost</a></span></div>
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 23:41</div>
+        <div class="m out">Hvala, javiće mi se on. Ostavio sam mejl.</div>
+        <div class="from">Hermes <span class="ai">AI</span></div>
+        <div class="m in hm">Hvala na poruci! Ako ste ostavili mejl, odgovor stiže i tamo.</div>
+        <div class="sys">Razgovor je sačuvan</div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div></div>
+    </div><div class="cap"><span class="k">7</span><span><b>Van mreže.</b> Hermes odgovara od prve poruke, bez čekanja, a zaglavlje kaže do kad odgovaram ja.</span></div></div>
+
+    <!-- 8 -->
+    <div class="fig"><div class="cw">
+      <div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div><div class="ctl"><button aria-label="Umanji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+      <div class="cw-bd">
+        <div class="from">Vladan</div>
+        <div class="m in">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+        <div class="from" style="align-self:flex-end;margin-right:4px">Vi · 14:02</div>
+        <div class="m out">Može li samo automatizacija, bez novog sajta? Imamo sajt, ali odgovaramo na iste poruke svaki dan.</div>
+      </div>
+      <div class="cw-ft"><div class="row"><textarea rows="1" aria-label="Poruka">I da li radi preko Instagrama?</textarea><button class="send on" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div><div class="note">Enter šalje · Shift + Enter novi red</div></div>
+    </div><div class="cap"><span class="k">8</span><span><b>Kucanje.</b> Polje raste do 4 reda, a dugme za slanje postaje limeta tek kad ima teksta.</span></div></div>
+
+    <!-- 9 -->
+    <div class="fig"><div class="frame page" style="height:620px;display:flex;align-items:flex-end;justify-content:flex-end;padding:24px;border-radius:22px">
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px">
+        <div class="cw" style="width:330px;height:auto"><div class="cw-hd"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span><div class="who"><b>Vladan Đurović</b><small><span class="dot"></span>Vladan je tu</small></div></div><div class="cw-bd" style="padding:14px"><div class="m in" style="max-width:100%">Veza je prekinuta. Poruka će biti poslata čim se veza vrati.</div><div class="tick" style="margin-top:6px"><span>↻</span>Šalje se ponovo…</div></div></div>
+        <button class="launch x" aria-label="Zatvori chat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </div><div class="cap"><span class="k">9</span><span><b>Bez veze i dugme dok je chat otvoren.</b> Poruka se ne gubi, nego čeka vezu. Dugme dolje desno postaje ✕.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 06 PRAVILA -->
+<section class="blk"><div class="wrap">
+  <div class="blk-hd"><span class="no">06 · PRAVILA</span><div><h2>Kako se <em class="s">ponašaju.</em></h2><p>Ono što se ne vidi na slici, a ide u kod (faza 4 i faza 8).</p></div></div>
+  <div class="rules">
+    <div><h3>Header i meni</h3><ul>
+      <li>Header se sakrije poslije 120 px skrola nadolje i vrati na prvi skrol nagore.</li>
+      <li>Meni: panel 0,6 s, linkovi kasne po 0,06 s. Zatvaranje klikom traje 0,45 s, a Esc zatvara odmah.</li>
+      <li>Esc zatvara, fokus ostaje u meniju dok je otvoren, a poslije se vraća na dugme „Meni“.</li>
+      <li>Dok je meni otvoren, stranica ispod se ne skroluje, a dugme za chat se sakrije.</li>
+      <li>„Ovdje ste“ prati sekciju ili stranicu na kojoj je posjetilac.</li>
+    </ul></div>
+    <div><h3>Chat</h3><ul>
+      <li>Prozor se otvara iz ugla dugmeta (0,3 s), a fokus ide u polje za poruku.</li>
+      <li>Nove poruke čita čitač ekrana (aria-live), Esc zatvara prozor.</li>
+      <li>Razgovor ostaje sačuvan kad se prozor zatvori ili kad posjetilac pređe na drugu stranicu.</li>
+      <li>Odbrojavanje od 2 minuta kreće tek kad posjetilac pošalje prvu poruku.</li>
+      <li>Bez iskačućih poruka i zvukova dok posjetilac ne piše.</li>
+    </ul></div>
+    <div><h3>Hermes</h3><ul>
+      <li>Svaka Hermesova poruka ima oznaku AI. Posjetilac nikad ne misli da piše sa mnom.</li>
+      <li>Cijene, popusti, rokovi i sve van baze znanja idu meni, uz ponudu da ostavi mejl ili zakaže razgovor.</li>
+      <li>Kad se uključim, sistemska linija to kaže, a Hermes prestaje da odgovara.</li>
+      <li>Uz „smanji pokrete“ nema animacija, samo promjena stanja.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<!-- ŽIVI MENI -->
+<div class="mn-live" id="mnlive" role="dialog" aria-modal="true" aria-label="Meni">
+  <div class="mn">
+    <div class="top"><img src="../logo/logo-tamna-pozadina.svg" alt="Vladan Đurović"><div class="right"><span class="lang hide-ph"><b>CG</b> / EN</span><button class="icon-btn hide-ph" onclick="toggleTheme()" aria-label="Promijeni temu"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="close" onclick="menu(false)"><span class="x"></span>Zatvori</button></div></div>
+    <div class="body">
+      <nav id="mnnav">
+        <a href="pocetna.html#usluge" data-p="usluge"><span class="no">01</span><span class="t">Usluge</span><span class="go">POGLEDAJTE →</span></a>
+        <a href="pocetna.html#radovi" data-p="radovi"><span class="no">02</span><span class="t">Radovi</span><span class="go">POGLEDAJTE →</span></a>
+        <a href="hermes.html" data-p="hermes"><span class="no">03</span><span class="t">Hermes</span><span class="go">POGLEDAJTE →</span></a>
+        <a href="pocetna.html#o-meni" data-p="o-meni"><span class="no">04</span><span class="t">O meni</span><span class="go">POGLEDAJTE →</span></a>
+        <a href="pocetna.html#kontakt" data-p="kontakt"><span class="no">05</span><span class="t">Kontakt</span><span class="go">POGLEDAJTE →</span></a>
+      </nav>
+      <aside>
+        <div class="pv-box" id="pvbox" data-show="none">
+          <div class="p p-none"><span class="pl">Sajt + automatizacija za male biznise</span><b>Sajt koji radi umjesto vas, i sistem koji odgovara, zakazuje i javlja.</b></div>
+          <div class="p p-usluge"><span class="pl">Usluge · sajt, automatizacija ili oboje</span><div class="svc"><span><em>01</em>Sajt koji prodaje</span><span><em>02</em>Rezervacije</span><span><em>03</em>Live chat</span><span><em>04</em>Administracija</span><span><em>05</em>Izvještaji</span><span><em>06</em>Podrška</span></div></div>
+          <div class="p p-radovi"><span class="pl">Radovi · 3 studije slučaja</span><div class="works"><div style="background-image:url(assets/rad-stara-varos.jpg)"><span>STARA VAROŠ</span></div><div style="background-image:url(assets/rad-luka.jpg)"><span>LUKA GLAVČIĆ</span></div><div style="background-image:url(assets/rad-generator.jpg)"><span>GENERATOR</span></div></div></div>
+          <div class="p p-hermes"><span class="pl">Hermes · moj AI tim</span><div class="hm"><span class="chief">Chief</span><div class="row"><span>Learning</span><span>Accountab.</span><span class="hot">Client</span><span class="soon">Research</span><span class="soon">Career</span></div></div></div>
+          <div class="p p-o-meni p-img"><img src="assets/kolaz-kotor.jpg" alt=""><span class="pl">O meni · Nikšić</span></div>
+          <div class="p p-kontakt p-img"><img src="kontakt-upitnik.jpg" alt="" style="object-position:center top"><span class="pl">Kontakt · upitnik u 7 koraka</span></div>
+        </div>
+        <div class="cta"><p><b>Imate posao koji vam oduzima vrijeme?</b> Opišite ga, javljam se u roku od 24 sata.</p><div class="btns"><a class="btn btn-lime" href="pocetna.html#kontakt">Pošaljite upit →</a><button class="btn btn-s" onclick="menu(false);chat(true)">Pitajte me u chatu</button></div></div>
+      </aside>
+    </div>
+    <div class="bottom"><span class="links"><a href="mailto:kontakt@vladandjurovic.me">KONTAKT@VLADANDJUROVIC.ME</a><a href="#">GITHUB ↗</a><a href="#">LINKEDIN ↗</a></span><span>NIKŠIĆ, CRNA GORA · © 2026 · <a href="privatnost.html">PRIVATNOST</a></span></div>
+  </div>
+</div>
+
+<!-- ŽIVI CHAT -->
+<div class="cw-live" id="cwlive">
+  <div class="cw" role="dialog" aria-label="Chat sa Vladanom">
+    <div class="cw-hd"><span id="lv-av"></span><div class="who"><b>Vladan Đurović</b><small id="lv-st"></small></div><div class="ctl"><button aria-label="Umanji" onclick="chat(false)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button><button aria-label="Zatvori" onclick="chat(false)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></div>
+    <div class="cw-wait" id="lv-wait" hidden><span>Vladan je obaviješten</span><span id="lv-wait-t">Hermes preuzima za <b>2:00</b></span><span class="bar" id="lv-bar" style="width:0"></span></div>
+    <div class="cw-bd" id="lv-bd" role="log" aria-live="polite"></div>
+    <div class="cw-ft"><form class="row" id="lv-form"><textarea id="lv-in" placeholder="Napišite poruku…" rows="1" aria-label="Poruka"></textarea><button class="send" id="lv-send" aria-label="Pošalji"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></form><div class="note">Demo · 2 minuta čekanja traju 6 sekundi</div></div>
+  </div>
+</div>
+<div class="peek-live" id="peek"><div class="peek"><div class="from" id="peek-from">Vladan · upravo</div><span id="peek-t"></span><button class="cl" aria-label="Zatvori" onclick="peek(false)">✕</button></div></div>
+<button class="launch launch-live" id="launch" onclick="chat()" aria-expanded="false" aria-controls="cwlive"></button>
+
+<script>
+  function toggleTheme(){ const r=document.documentElement; r.dataset.theme = r.dataset.theme==='dark' ? 'light' : 'dark'; localStorage.setItem('tema', r.dataset.theme); }
+
+  /* header: skrol */
+  (function(){ const h=document.getElementById('hdr'); let last=scrollY;
+    addEventListener('scroll',()=>{ const y=scrollY; h.classList.toggle('scrolled', y>40); if(y>120 && y>last+4) h.classList.add('hidden'); else if(y<last-4 || y<120) h.classList.remove('hidden'); last=y; },{passive:true}); })();
+
+  /* meni */
+  const mn=document.getElementById('mnlive'), mbtn=document.getElementById('menubtn'), launchEl=document.getElementById('launch');
+  function menu(o){ mn.classList.toggle('open',o); mbtn.setAttribute('aria-expanded',o); document.body.style.overflow=o?'hidden':''; launchEl.style.visibility=o?'hidden':'';
+    if(o) setTimeout(()=>mn.querySelector('.close').focus(),350); else mbtn.focus(); }
+  const pv=document.getElementById('pvbox');
+  document.querySelectorAll('#mnnav a').forEach(a=>{ a.addEventListener('mouseenter',()=>pv.dataset.show=a.dataset.p); a.addEventListener('focus',()=>pv.dataset.show=a.dataset.p); });
+  document.getElementById('mnnav').addEventListener('mouseleave',()=>pv.dataset.show='none');
+  mn.addEventListener('keydown',e=>{ if(e.key!=='Tab') return; const f=[...mn.querySelectorAll('a,button')].filter(x=>x.offsetParent); const i=f.indexOf(document.activeElement);
+    if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); } });
+
+  /* chat */
+  const AV_V='<span class="av"><img src="assets/avatar-vladan.jpg" alt=""><span class="st"></span></span>';
+  const AV_H='<span class="stack"><span class="av"><img src="assets/avatar-vladan.jpg" alt=""></span><span class="hm-mark">H</span></span>';
+  const cw=document.getElementById('cwlive'), bd=document.getElementById('lv-bd'), inp=document.getElementById('lv-in'), sendB=document.getElementById('lv-send');
+  let mode='vladan', timers=[], cd=null, started=false;
+  function setMode(m){ mode=m; document.getElementById('lv-av').innerHTML = m==='vladan'?AV_V:AV_H;
+    document.getElementById('lv-st').innerHTML = m==='vladan' ? '<span class="dot"></span>Vladan je tu' : '<span class="dot ring"></span><span>Odgovara Hermes<i>Vladan se javlja uskoro</i></span>';
+    setLaunch(); }
+  function setLaunch(){ const open=cw.classList.contains('open');
+    launchEl.classList.toggle('x',open);
+    launchEl.innerHTML = open ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg>' : (mode==='vladan'?AV_V:AV_H)+'Pitajte me'+(unread?'<span class="badge">'+unread+'</span>':'');
+    launchEl.setAttribute('aria-label', open?'Zatvori chat':'Otvori chat'); launchEl.setAttribute('aria-expanded',open);
+    launchEl.classList.toggle('hidden-ph',open); }
+  let unread=0;
+  function chat(o){ const open = o===undefined ? !cw.classList.contains('open') : o; cw.classList.toggle('open',open); if(open){ unread=0; peek(false); setTimeout(()=>inp.focus(),300); if(!started) reset(); } setLaunch(); }
+  function peek(o,txt,from){ const p=document.getElementById('peek'); if(o){ document.getElementById('peek-t').textContent=txt; document.getElementById('peek-from').textContent=from+' · upravo'; } p.classList.toggle('show',!!o); }
+  function now(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function add(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); const n=t.content.firstChild; n.classList.add('new'); bd.appendChild(n); bd.scrollTop=bd.scrollHeight; return n; }
+  let lastFrom='';
+  function say(who, text){ const lbl = who==='vladan'?'Vladan':(who==='hermes'?'Hermes <span class="ai">AI</span>':'Vi · '+now());
+    if(lastFrom!==who) add('<div class="from"'+(who==='me'?' style="align-self:flex-end;margin-right:4px"':'')+'>'+lbl+'</div>');
+    lastFrom=who; add('<div class="m '+(who==='me'?'out':'in')+(who==='hermes'?' hm':'')+'">'+text+'</div>');
+    if(who!=='me' && !cw.classList.contains('open')){ unread++; setLaunch(); peek(true, text.replace(/<[^>]+>/g,''), who==='vladan'?'Vladan':'Hermes'); } }
+  function sys(text, ring){ lastFrom=''; add('<div class="sys"><span class="dot'+(ring?' ring':'')+'"></span>'+text+' · '+now()+'</div>'); }
+  function typing(on){ const t=bd.querySelector('.typing'); if(t) t.remove(); if(on) add('<div class="typing"><i></i><i></i><i></i></div>');
+    const st=document.getElementById('lv-st'); if(mode==='vladan') st.innerHTML='<span class="dot"></span>Vladan je tu'+(on?' · piše…':''); }
+  function at(ms,fn){ timers.push(setTimeout(fn,ms)); }
+  function clearAll(){ timers.forEach(clearTimeout); timers=[]; clearInterval(cd); cd=null; document.getElementById('lv-wait').hidden=true; }
+  function reset(){ clearAll(); started=true; bd.innerHTML=''; lastFrom=''; setMode('vladan');
+    say('vladan','Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.');
+    add('<div class="disc"><span class="hm-mark">H</span><span>Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. On zna sve o mojim uslugama i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga. <a href="privatnost.html">Privatnost</a></span></div>');
+    const c=add('<div class="chips"><button class="chip">Koliko košta sajt?</button><button class="chip">Koliko traje izrada?</button><button class="chip">Radite li samo automatizacije?</button></div>');
+    c.querySelectorAll('button').forEach(b=>b.onclick=()=>{ c.remove(); userSend(b.textContent); }); }
+  function countdown(onEnd){ const w=document.getElementById('lv-wait'), t=document.getElementById('lv-wait-t'), bar=document.getElementById('lv-bar'); w.hidden=false; let s=120;
+    const tick=()=>{ t.innerHTML='Hermes preuzima za <b>'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</b>'; bar.style.width=((120-s)/120*100)+'%'; };
+    tick(); cd=setInterval(()=>{ s-=1; tick(); if(s<=0){ clearInterval(cd); cd=null; w.hidden=true; onEnd&&onEnd(); } },50); }
+  function stopCountdown(){ clearInterval(cd); cd=null; document.getElementById('lv-wait').hidden=true; }
+  let pending=null;
+  function userSend(text){ say('me', text); add('<div class="tick"><span class="ok">✓✓</span>Poslato'+(mode==='vladan'?' · Vladan je obaviješten':'')+'</div>');
+    if(mode==='vladan' && !cd && pending===null) { if(script==='vladan') vladanReplies(text); else countdown(()=>hermesTakes(text)); }
+    else if(mode==='hermes') hermesAnswer(text); }
+  let script='hermes';
+  function vladanReplies(){ script='hermes'; countdown(()=>{}); at(1700,()=>{ stopCountdown(); typing(true); });
+    at(3600,()=>{ typing(false); say('vladan','Zdravo! Da, to radim: sajt na kojem gost sam izabere termin, a vi dobijete obavještenje.'); });
+    at(4600,()=>{ typing(true); }); at(6200,()=>{ typing(false); say('vladan','Koliko stolova imate i kako sada primate rezervacije?'); }); }
+  function hermesTakes(text){ setMode('hermes'); sys('Hermes je preuzeo razgovor',true);
+    at(500,()=>typing(true)); at(1700,()=>{ typing(false); say('hermes','Zdravo, ja sam Hermes, Vladanov AI asistent. Vladan je trenutno zauzet, pa vam odgovaram ja. Javio sam mu da ste pisali.'); });
+    at(2300,()=>typing(true)); at(3700,()=>{ typing(false); hermesAnswer(text,true); }); }
+  function hermesAnswer(text, first){ const q=text.toLowerCase();
+    const go=()=>{ typing(false);
+      if(/košt|cijen|cena|popust|plat/.test(q)){ say('hermes','Cijena zavisi od toga šta vam treba. Vladan pošalje tačnu ponudu u roku od 24–72 sata nakon kratkog razgovora. Da zakažemo?'); slots(); }
+      else if(/traj|rok|brzo/.test(q)){ say('hermes','Zavisi od obima. Tačan rok Vladan daje poslije kratkog razgovora od 30 minuta. Slobodni termini:'); slots(); }
+      else if(/automat|instagram|samo/.test(q)){ say('hermes','Da, Vladan radi i samo automatizacije, bez novog sajta: odgovore na česta pitanja, rezervacije i podsjetnike, izvještaje.'); }
+      else if(/restoran|rezerv/.test(q)){ say('hermes','Da, Vladan pravi sajtove sa rezervacijama: gost izabere termin na sajtu, vi dobijete obavještenje, a gostu dan ranije stiže podsjetnik.'); }
+      else { say('hermes','To je pitanje za Vladana, pa sam mu ga proslijedio. Da li želite da ostavite mejl, da vam odgovori i ako zatvorite ovaj prozor?'); mailCard(); } };
+    if(first) go(); else { at(400,()=>typing(true)); at(1600,go); } }
+  function slots(){ const c=add('<div class="chips"><button class="chip t">UTO 2. 12. · 10:00</button><button class="chip t">UTO 2. 12. · 14:30</button><button class="chip t">SRI 3. 12. · 11:00</button><button class="chip">Drugi termin →</button></div>');
+    c.querySelectorAll('button').forEach(b=>b.onclick=()=>{ c.remove(); lastFrom='';
+      if(b.textContent.startsWith('Drugi')){ say('me','Drugi termin'); at(400,()=>typing(true)); at(1500,()=>{ typing(false); say('hermes','Kalendar sa svim terminima je ovdje: <u>zakažite razgovor</u>. Ili ostavite mejl, pa vam Vladan predloži termin.'); mailCard(); }); return; }
+      add('<div class="chips end"><span class="chip t sel">'+b.textContent+'</span></div>'); lastFrom='me';
+      at(400,()=>typing(true)); at(1500,()=>{ typing(false); say('hermes','Zapisao sam: '+b.textContent.replace('UTO','utorak').replace('SRI','srijeda').replace(' · ',' u ')+'. Ostavite mejl, da vam potvrda i link za razgovor stignu tamo.'); mailCard(true); }); }); }
+  function mailCard(booked){ const c=add('<form class="card"><label for="lv-em">Vaš mejl</label><div class="row"><input id="lv-em" type="email" placeholder="ime@primjer.com" autocomplete="off"><button>Pošalji</button></div></form>');
+    c.onsubmit=e=>{ e.preventDefault(); c.innerHTML='<div class="done"><span class="ok">✓</span>'+(booked?'Termin je rezervisan · potvrda je poslata':'Mejl je sačuvan · odgovor stiže i tamo')+'</div>'; lastFrom='';
+      at(1600,()=>{ sys('Vladan se uključio u razgovor'); setMode('vladan'); });
+      at(2400,()=>typing(true)); at(4000,()=>{ typing(false); say('vladan', booked?'Evo me! Pročitao sam razgovor sa Hermesom. Vidimo se u terminu, a do tada slobodno pišite ovdje.':'Evo me! Pročitao sam razgovor sa Hermesom. Odgovaram vam ovdje i na mejl.'); }); }; }
+  function runDemo(which){ script=which; chat(true); reset();
+    const msg = which==='vladan' ? 'Zdravo, imam mali restoran. Treba mi sajt sa rezervacijama. Da li to radite?' : 'Koliko bi koštao sajt sa rezervacijama za restoran?';
+    bd.querySelector('.chips')?.remove(); typeInto(msg, ()=>{ inp.value=''; syncSend(); userSend(msg); }); }
+  function typeInto(msg, done){ let i=0; inp.value=''; const iv=setInterval(()=>{ inp.value=msg.slice(0,++i); syncSend(); if(i>=msg.length){ clearInterval(iv); setTimeout(done,350); } },28); timers.push(iv); }
+  function syncSend(){ sendB.classList.toggle('on', inp.value.trim().length>0); inp.style.height='40px'; inp.style.height=Math.min(inp.scrollHeight,110)+'px'; }
+  inp.addEventListener('input',syncSend);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); document.getElementById('lv-form').requestSubmit(); } });
+  document.getElementById('lv-form').addEventListener('submit',e=>{ e.preventDefault(); const v=inp.value.trim(); if(!v) return; bd.querySelectorAll('.chips:not(.end)').forEach(c=>{ if(c.querySelector('button')) c.remove(); }); inp.value=''; syncSend(); userSend(v); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const t=mn.classList.contains('open') ? mn : cw; t.style.transition='none'; t.querySelectorAll('*').forEach(x=>x.style.transition='none'); if(t===mn) menu(false); else chat(false); requestAnimationFrame(()=>requestAnimationFrame(()=>{ t.style.transition=''; t.querySelectorAll('*').forEach(x=>x.style.transition=''); })); } });
+  setMode('vladan');
+  document.querySelectorAll('.fig .cw-bd').forEach(b=>b.scrollTop=b.scrollHeight);
+</script>
+</body>
+</html>

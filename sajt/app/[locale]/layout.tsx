@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing, htmlLang } from "@/i18n/routing";
+import { THEME_SCRIPT } from "@/lib/site";
+import { mona, instrument, jetbrains } from "../fonts";
+import { Header } from "@/components/site/header";
+import { Footer } from "@/components/site/footer";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+import "../globals.css";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    metadataBase: new URL("https://vladandjurovic.me"),
+    alternates: { languages: { "sr-Latn-ME": "/", en: "/en" } },
+  };
+}
+
+export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  return (
+    <html
+      lang={htmlLang[locale]}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${mona.variable} ${instrument.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        {/* Tema se postavlja prije prvog crtanja, da tamna tema ne trepne (preventing-flash-before-hydration) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <NextIntlClientProvider>
+          <SmoothScroll />
+          <Header />
+          {children}
+          <Footer />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

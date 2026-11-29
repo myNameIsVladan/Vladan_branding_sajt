@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palete za poređenje · Vladan Đurović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root {
+    --sans: "Inter Tight", system-ui, sans-serif;
+    --serif: "Instrument Serif", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: #e6e4de; color: #141414; }
+
+  /* Navigacija */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    padding: 12px 24px; background: rgba(20,20,20,.92); backdrop-filter: blur(8px);
+    font-family: var(--mono); font-size: 12px; color: #bbb;
+  }
+  .nav strong { color: #fff; font-weight: 500; margin-right: 8px; }
+  .nav a {
+    color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  .nav a:hover { background: rgba(255,255,255,.1); }
+  .nav .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  .intro { max-width: 980px; margin: 48px auto 24px; padding: 0 24px; }
+  .intro h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; }
+  .intro p { margin-top: 12px; font-size: 17px; line-height: 1.55; max-width: 720px; color: #3a3a3a; }
+
+  /* Jedan uzorak palete */
+  .palette { max-width: 1280px; margin: 40px auto 72px; padding: 0 24px; }
+  .palette-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  .palette-head h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
+  .palette-head h2 span { font-family: var(--mono); font-size: 13px; font-weight: 400; color: #666; margin-left: 10px; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; background: #fff; padding: 6px 10px 6px 6px; border-radius: 8px; }
+  .sw i { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(0,0,0,.12); }
+
+  .frame {
+    background: var(--bg); color: var(--ink);
+    border-radius: 18px; overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.35);
+    position: relative;
+  }
+  /* mreža tankih linija kao tehnički crtež */
+  .hero {
+    position: relative; padding: 28px 40px 48px;
+    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
+  .logo { font-family: var(--sans); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .status { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--signal-dot); box-shadow: 0 0 0 4px var(--signal-soft); }
+
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; margin-top: 56px; }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+  .label b { color: var(--ink); font-weight: 500; }
+  h3.headline { margin-top: 18px; font-size: clamp(44px, 6.2vw, 92px); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; }
+  h3.headline em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 .12em; border-radius: .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .sub { margin-top: 22px; font-size: 18px; line-height: 1.5; max-width: 520px; color: var(--ink-2); }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn { font-family: var(--sans); font-size: 15px; font-weight: 600; padding: 14px 20px; border-radius: 999px; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-ink); }
+  .btn-secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-line); }
+  .note { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* portret + sistem */
+  .portrait { position: relative; aspect-ratio: 4/5; border-radius: 14px; background: var(--photo); overflow: hidden; }
+  .portrait .ph { position: absolute; inset: 0; display: grid; place-items: end center; }
+  .portrait .silhouette { width: 62%; aspect-ratio: 1/1.25; background: var(--photo-shape); border-radius: 50% 50% 16% 16% / 40% 40% 12% 12%; margin-bottom: -6%; }
+  .portrait .head { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--photo-shape); }
+  .portrait .cap { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 11px; color: var(--photo-cap); }
+  .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portrait .flow-line { fill: none; stroke: var(--flow); stroke-width: 1.4; stroke-dasharray: 4 5; }
+  .portrait .node { fill: var(--bg); stroke: var(--flow); stroke-width: 1.4; }
+  .portrait .node-hot { fill: var(--signal-dot); }
+  .portrait .tag rect { fill: var(--tag-bg); }
+  .portrait .tag text { font-family: var(--mono); font-size: 10.5px; fill: var(--tag-ink); letter-spacing: .04em; }
+
+  /* tamna sekcija: AI tim */
+  .dark { background: var(--dark); color: var(--dark-ink); padding: 40px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+  .dark h4 { font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .dark h4 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--dark-accent); }
+  .dark p { margin-top: 12px; color: var(--dark-muted); line-height: 1.5; }
+  .dark .label { color: var(--dark-muted); }
+  .agents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .agent { border: 1px solid var(--dark-line); border-radius: 12px; padding: 14px; font-size: 14px; }
+  .agent .r { font-family: var(--mono); font-size: 10.5px; color: var(--dark-muted); letter-spacing: .06em; }
+  .agent .n { margin-top: 8px; font-weight: 700; }
+  .agent.on { background: var(--dark-chip); color: var(--dark-chip-ink); border-color: transparent; }
+  .agent.on .r { color: inherit; opacity: .7; }
+  .chat { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--dark-muted); border-top: 1px dashed var(--dark-line); padding-top: 12px; margin-top: 4px; }
+  .chat .pulse { background: var(--dark-accent); box-shadow: 0 0 0 4px var(--dark-accent-soft); }
+
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; font-size: 14.5px; line-height: 1.5; }
+  .verdict div { background: #fff; border-radius: 12px; padding: 16px 18px; }
+  .verdict h5 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; color: #777; margin-bottom: 6px; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .dark { grid-template-columns: 1fr; }
+    .hero { padding: 24px; }
+    .verdict { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Palete ===== */
+  .p-lime-light {
+    --bg:#F3F1EB; --ink:#141414; --ink-2:#3B3A36; --muted:#77746C; --line:rgba(20,20,20,.06); --ink-line:rgba(20,20,20,.25);
+    --signal-dot:#9BCB0E; --signal-soft:rgba(198,244,50,.45);
+    --mark-bg:#C6F432; --mark-ink:#141414;
+    --btn-bg:#141414; --btn-ink:#F3F1EB;
+    --photo:#DEDBD2; --photo-shape:#C9C5BA; --photo-cap:#77746C;
+    --flow:#141414; --tag-bg:#C6F432; --tag-ink:#141414;
+    --dark:#171A12; --dark-ink:#F3F1EB; --dark-muted:#9A9C90; --dark-line:rgba(243,241,235,.14);
+    --dark-accent:#C6F432; --dark-accent-soft:rgba(198,244,50,.2); --dark-chip:#C6F432; --dark-chip-ink:#141414;
+  }
+  .p-lime-dark {
+    --bg:#16180F; --ink:#F1F0E8; --ink-2:#C9C8BE; --muted:#8E8F83; --line:rgba(241,240,232,.05); --ink-line:rgba(241,240,232,.3);
+    --signal-dot:#C6F432; --signal-soft:rgba(198,244,50,.2);
+    --mark-bg:transparent; --mark-ink:#C6F432;
+    --btn-bg:#C6F432; --btn-ink:#141414;
+    --photo:#23261B; --photo-shape:#30342A; --photo-cap:#8E8F83;
+    --flow:#C6F432; --tag-bg:#C6F432; --tag-ink:#141414;
+    --dark:#F1F0E8; --dark-ink:#141414; --dark-muted:#5E5C55; --dark-line:rgba(20,20,20,.14);
+    --dark-accent:#4E6B00; --dark-accent-soft:rgba(78,107,0,.18); --dark-chip:#141414; --dark-chip-ink:#C6F432;
+  }
+  .p-orange {
+    --bg:#F3F1EB; --ink:#141414; --ink-2:#3B3A36; --muted:#77746C; --line:rgba(20,20,20,.06); --ink-line:rgba(20,20,20,.25);
+    --signal-dot:#FF5A1F; --signal-soft:rgba(255,90,31,.2);
+    --mark-bg:transparent; --mark-ink:#E04A12;
+    --btn-bg:#FF5A1F; --btn-ink:#141414;
+    --photo:#DEDBD2; --photo-shape:#C9C5BA; --photo-cap:#77746C;
+    --flow:#141414; --tag-bg:#FF5A1F; --tag-ink:#141414;
+    --dark:#121411; --dark-ink:#F3F1EB; --dark-muted:#9A9C90; --dark-line:rgba(243,241,235,.14);
+    --dark-accent:#FF7A45; --dark-accent-soft:rgba(255,90,31,.25); --dark-chip:#FF5A1F; --dark-chip-ink:#141414;
+  }
+  .p-blue {
+    --bg:#F3F2EE; --ink:#11131A; --ink-2:#3A3C45; --muted:#74767F; --line:rgba(17,19,26,.06); --ink-line:rgba(17,19,26,.25);
+    --signal-dot:#2F5BFF; --signal-soft:rgba(47,91,255,.18);
+    --mark-bg:transparent; --mark-ink:#2F5BFF;
+    --btn-bg:#2F5BFF; --btn-ink:#FFFFFF;
+    --photo:#DCDCE0; --photo-shape:#C5C6CE; --photo-cap:#74767F;
+    --flow:#11131A; --tag-bg:#2F5BFF; --tag-ink:#FFFFFF;
+    --dark:#0E1018; --dark-ink:#F3F2EE; --dark-muted:#9496A3; --dark-line:rgba(243,242,238,.14);
+    --dark-accent:#7D97FF; --dark-accent-soft:rgba(47,91,255,.3); --dark-chip:#2F5BFF; --dark-chip-ink:#FFFFFF;
+  }
+  .p-green {
+    --bg:#F2F0E9; --ink:#141714; --ink-2:#3A3E3A; --muted:#757870; --line:rgba(20,23,20,.06); --ink-line:rgba(20,23,20,.25);
+    --signal-dot:#1F5C45; --signal-soft:rgba(31,92,69,.18);
+    --mark-bg:transparent; --mark-ink:#1F5C45;
+    --btn-bg:#1F5C45; --btn-ink:#F2F0E9;
+    --photo:#DAD9D0; --photo-shape:#C3C3B8; --photo-cap:#757870;
+    --flow:#141714; --tag-bg:#1F5C45; --tag-ink:#F2F0E9;
+    --dark:#0F2A20; --dark-ink:#F2F0E9; --dark-muted:#9DB0A6; --dark-line:rgba(242,240,233,.14);
+    --dark-accent:#8FD3B0; --dark-accent-soft:rgba(143,211,176,.2); --dark-chip:#F2F0E9; --dark-chip-ink:#0F2A20;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <strong>PALETE</strong>
+  <a href="#a"><span class="dot" style="background:#C6F432"></span>A · Limeta, svijetla baza</a>
+  <a href="#b"><span class="dot" style="background:#C6F432;box-shadow:0 0 0 2px #16180F"></span>B · Limeta, tamna baza</a>
+  <a href="#c"><span class="dot" style="background:#FF5A1F"></span>C · Narandžasta</a>
+  <a href="#d"><span class="dot" style="background:#2F5BFF"></span>D · Električna plava</a>
+  <a href="#e"><span class="dot" style="background:#1F5C45"></span>E · Tamno zelena</a>
+</nav>
+
+<header class="intro">
+  <h1>Pet paleta, isti sadržaj</h1>
+  <p>Svaki uzorak prikazuje isti hero i istu tamnu sekciju (AI tim), da bi se vidjela samo razlika u boji. Tipografija je ista u svim varijantama: Inter Tight za naslove, Instrument Serif italic za akcente i JetBrains Mono za oznake. Siva figura je privremeno mjesto za tvoj portret.</p>
+</header>
+
+<!-- Šablon sadržaja se ponavlja za svaku paletu -->
+<template id="tpl">
+  <div class="frame">
+    <section class="hero">
+      <div class="topbar">
+        <span class="logo">Vladan Đurović</span>
+        <span class="status"><span class="pulse"></span>NIKŠIĆ · SLOBODAN ZA NOVE PROJEKTE</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="label">S.00 · <b>SAJT + AUTOMATIZACIJA</b> ZA MALE BIZNISE</div>
+          <h3 class="headline">Sajt koji <em>radi</em> <span class="mark">umjesto vas.</span></h3>
+          <p class="sub">Dizajn, kod i automatizacije na jednom mjestu. Sajt koji prima upite, zakazuje termine i odgovara klijentima, dok vi radite svoj posao.</p>
+          <div class="ctas">
+            <button class="btn btn-primary">Pošaljite mi šta vam oduzima vrijeme →</button>
+            <button class="btn btn-secondary">Zakažite razgovor od 30 min</button>
+          </div>
+          <p class="note">Kratka forma · bez obaveze</p>
+        </div>
+        <div class="portrait">
+          <div class="ph"><div class="silhouette"></div></div>
+          <div class="head"></div>
+          <span class="cap">[ tvoj portret ]</span>
+          <svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M40 90 C 140 60, 200 140, 300 110 S 370 230, 330 290 S 150 330, 90 400 S 220 470, 340 450"/>
+            <circle class="node node-hot" cx="40" cy="90" r="6"/>
+            <circle class="node" cx="300" cy="110" r="6"/>
+            <circle class="node" cx="330" cy="290" r="6"/>
+            <circle class="node node-hot" cx="90" cy="400" r="6"/>
+            <circle class="node" cx="340" cy="450" r="6"/>
+            <g class="tag" transform="translate(52,62)"><rect width="76" height="20" rx="10"/><text x="10" y="14">01 UPIT</text></g>
+            <g class="tag" transform="translate(222,78)"><rect width="128" height="20" rx="10"/><text x="10" y="14">02 AUTO ODGOVOR</text></g>
+            <g class="tag" transform="translate(226,258)"><rect width="134" height="20" rx="10"/><text x="10" y="14">03 OBAVJEŠTENJE</text></g>
+            <g class="tag" transform="translate(104,370)"><rect width="104" height="20" rx="10"/><text x="10" y="14">04 TERMIN ✓</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="dark">
+      <div>
+        <div class="label">S.09 · MOJ AI TIM</div>
+        <h4>Moj AI tim se zove <em>Hermes.</em></h4>
+        <p>Sistem AI agenata koji sam napravio za sebe. Isti princip primjenjujem na vaš biznis.</p>
+      </div>
+      <div class="agents">
+        <div class="agent on"><div class="r">CHIEF</div><div class="n">Planira dan</div></div>
+        <div class="agent"><div class="r">LEARNING</div><div class="n">Prati učenje</div></div>
+        <div class="agent"><div class="r">ACCOUNTABILITY</div><div class="n">Drži ritam</div></div>
+        <div class="chat"><span class="pulse"></span>Chief: „Tri zadatka za danas su spremna. Da krenem?“</div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<section class="palette" id="a">
+  <div class="palette-head">
+    <h2>A · Limeta, svijetla baza <span>tvoj izbor</span></h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F3F1EB"></i>#F3F1EB</div>
+      <div class="sw"><i style="background:#141414"></i>#141414</div>
+      <div class="sw"><i style="background:#C6F432"></i>#C6F432</div>
+      <div class="sw"><i style="background:#171A12"></i>#171A12</div>
+    </div>
+  </div>
+  <div class="slot p-lime-light"></div>
+  <div class="verdict">
+    <div><h5>RADI DOBRO</h5>Limeta kao marker iza riječi i u tamnim sekcijama. Svježe i upadljivo, a pozadina ostaje topla i čitljiva.</div>
+    <div><h5>PAZITI</h5>Limeta se na svijetloj pozadini ne smije koristiti kao boja teksta (kontrast je oko 1,3:1). Ide samo kao podloga, uz tamni tekst preko nje.</div>
+  </div>
+</section>
+
+<section class="palette" id="b">
+  <div class="palette-head">
+    <h2>B · Limeta, tamna baza <span>najjači utisak</span></h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#16180F"></i>#16180F</div>
+      <div class="sw"><i style="background:#F1F0E8"></i>#F1F0E8</div>
+      <div class="sw"><i style="background:#C6F432"></i>#C6F432</div>
+    </div>
+  </div>
+  <div class="slot p-lime-dark"></div>
+  <div class="verdict">
+    <div><h5>RADI DOBRO</h5>Limeta ovdje najjače svijetli i može biti i boja teksta. Djeluje tehnološki i samouvjereno.</div>
+    <div><h5>PAZITI</h5>Ovo je najbliže sajtu Landa Norrisa. Tamna baza je hladnija za vlasnike malih biznisa, pa bi je trebalo smjenjivati sa svijetlim sekcijama.</div>
+  </div>
+</section>
+
+<section class="palette" id="c">
+  <div class="palette-head">
+    <h2>C · Narandžasta <span>signal / notifikacija</span></h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F3F1EB"></i>#F3F1EB</div>
+      <div class="sw"><i style="background:#141414"></i>#141414</div>
+      <div class="sw"><i style="background:#FF5A1F"></i>#FF5A1F</div>
+      <div class="sw"><i style="background:#121411"></i>#121411</div>
+    </div>
+  </div>
+  <div class="slot p-orange"></div>
+  <div class="verdict">
+    <div><h5>RADI DOBRO</h5>Toplo i energično. Značenje „stiglo je nešto novo“ prirodno se veže za automatizaciju upita.</div>
+    <div><h5>PAZITI</h5>Na dugmetu ide tamni tekst, ne bijeli (bijeli ima kontrast samo oko 3:1). Za tekst se koristi tamnija nijansa #E04A12.</div>
+  </div>
+</section>
+
+<section class="palette" id="d">
+  <div class="palette-head">
+    <h2>D · Električna plava <span>tehnički, pouzdan</span></h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F3F2EE"></i>#F3F2EE</div>
+      <div class="sw"><i style="background:#11131A"></i>#11131A</div>
+      <div class="sw"><i style="background:#2F5BFF"></i>#2F5BFF</div>
+      <div class="sw"><i style="background:#0E1018"></i>#0E1018</div>
+    </div>
+  </div>
+  <div class="slot p-blue"></div>
+  <div class="verdict">
+    <div><h5>RADI DOBRO</h5>Najbolja čitljivost: plava radi i kao tekst i kao dugme sa bijelim slovima. Ulijeva povjerenje.</div>
+    <div><h5>PAZITI</h5>Plava je najčešća boja u tech svijetu, pa se najmanje izdvaja.</div>
+  </div>
+</section>
+
+<section class="palette" id="e">
+  <div class="palette-head">
+    <h2>E · Tamno zelena <span>smireno, premium</span></h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#F2F0E9"></i>#F2F0E9</div>
+      <div class="sw"><i style="background:#141714"></i>#141714</div>
+      <div class="sw"><i style="background:#1F5C45"></i>#1F5C45</div>
+      <div class="sw"><i style="background:#0F2A20"></i>#0F2A20</div>
+    </div>
+  </div>
+  <div class="slot p-green"></div>
+  <div class="verdict">
+    <div><h5>RADI DOBRO</h5>Ozbiljno, mirno i čitljivo. Dobro se slaže sa ostalim bojama i djeluje premium.</div>
+    <div><h5>PAZITI</h5>Najmanje upadljiva varijanta. Signal „nešto se desilo“ je slabiji nego kod narandžaste ili limete.</div>
+  </div>
+</section>
+
+<script>
+  const tpl = document.getElementById('tpl');
+  document.querySelectorAll('.slot').forEach(slot => slot.appendChild(tpl.content.cloneNode(true)));
+</script>
+</body>
+</html>

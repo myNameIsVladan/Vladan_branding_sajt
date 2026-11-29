@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "cd /d sajt && npx shadcn@latest mcp"
+      ]
+    },
+    "shaders": {
+      "type": "http",
+      "url": "https://shaders.com/mcp"
+    },
+    "hostinger": {
+      "type": "http",
+      "url": "https://mcp.hostinger.com"
+    }
+  }
+}

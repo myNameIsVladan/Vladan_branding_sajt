@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Žičani okviri · vladandjurovic.me</title>
+<style>
+  /* Žičani okviri: namjerno sivi i bez stila. Ovdje se odlučuje RASPORED, ne izgled. */
+  :root { --bg:#ECEBE7; --frame:#FBFBFA; --line:#C9C7C0; --mute:#9A978F; --ink:#2A2A28; --dark:#3A3B36; --darkline:#5B5C55; --note:#C6F432;
+          --sans: system-ui, "Segoe UI", sans-serif; --mono: ui-monospace, Consolas, monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--sans); }
+  .top { position:sticky; top:0; z-index:20; background:#2A2A28; color:#eee; padding:10px 20px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font:12px var(--mono); }
+  .top b { color:var(--note); margin-right:8px; }
+  .top a { color:#eee; text-decoration:none; padding:5px 10px; border:1px solid #555; border-radius:999px; }
+  .intro { max-width:1100px; margin:36px auto 0; padding:0 24px; }
+  .intro h1 { font-size:30px; } .intro p { margin-top:8px; color:#555; line-height:1.5; max-width:860px; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; font:12px var(--mono); }
+  .legend span { background:#fff; padding:5px 10px; border-radius:999px; }
+
+  .page { padding:40px 24px 20px; }
+  .page > h2 { max-width:1520px; margin:0 auto 14px; font-size:22px; display:flex; gap:12px; align-items:baseline; }
+  .page > h2 small { font:12px var(--mono); color:#777; }
+  .row { display:flex; gap:28px; align-items:flex-start; max-width:1520px; margin:0 auto; overflow-x:auto; padding-bottom:12px; }
+  .dev { flex:none; }
+  .dev .cap { font:11px var(--mono); color:#777; margin-bottom:6px; }
+  .desk { width:1100px; } .mob { width:340px; }
+  .screen { background:var(--frame); border:1px solid var(--line); border-radius:12px; overflow:hidden; position:relative;
+            background-image:linear-gradient(to right, rgba(0,0,0,.035) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .mob .screen { border-radius:26px; background-size:calc(100%/4) 100%; }
+
+  /* Gradivni blokovi */
+  .sec { position:relative; padding:44px 48px; border-top:1px dashed var(--line); }
+  .mob .sec { padding:30px 18px; }
+  .sec.dark { background:var(--dark); color:#eee; border-top-color:var(--darkline);
+              background-image:linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px); background-size:calc(100%/12) 100%; }
+  .tag { position:absolute; top:10px; left:12px; font:10.5px var(--mono); color:var(--mute); letter-spacing:.06em; }
+  .dark .tag { color:#aaa; }
+  .note { display:inline-block; background:var(--note); color:#111; font:10.5px/1.35 var(--mono); padding:4px 8px; border-radius:6px; margin:2px 4px 2px 0; }
+  .notes { position:absolute; top:8px; right:10px; text-align:right; max-width:46%; z-index:3; }
+  .mob .notes { position:static; text-align:left; max-width:none; margin-bottom:10px; }
+  .lbl { font:11px var(--mono); color:var(--mute); letter-spacing:.08em; }
+  .dark .lbl { color:#aaa; }
+  .h1 { font-size:58px; font-weight:800; line-height:1.02; letter-spacing:-.03em; }
+  .h2 { font-size:38px; font-weight:800; line-height:1.05; letter-spacing:-.02em; }
+  .h3 { font-size:20px; font-weight:700; }
+  .mob .h1 { font-size:36px; } .mob .h2 { font-size:26px; }
+  em.s { font-family:Georgia, serif; font-weight:400; }
+  .mark { background:#d9d7cf; padding:0 .1em; }
+  .bars span { display:block; height:9px; background:#dcdad3; border-radius:4px; margin:8px 0; }
+  .dark .bars span { background:#55574f; }
+  .bars span:nth-child(2) { width:92%; } .bars span:nth-child(3) { width:78%; } .bars span:nth-child(4) { width:60%; }
+  .btn { display:inline-block; border:1.5px solid var(--ink); border-radius:999px; padding:9px 16px; font-size:13px; font-weight:600; margin:4px 6px 4px 0; }
+  .btn.p { background:var(--ink); color:#fff; }
+  .dark .btn { border-color:#eee; } .dark .btn.p { background:#eee; color:#222; }
+  .ph { background:repeating-linear-gradient(45deg, #e4e2db 0 8px, #eceae4 8px 16px); border:1px solid var(--line); border-radius:8px; display:grid; place-items:center; font:11px var(--mono); color:#888; text-align:center; padding:8px; }
+  .dark .ph { background:repeating-linear-gradient(45deg, #474840 0 8px, #4f5048 8px 16px); border-color:#5b5c55; color:#bbb; }
+  .box { border:1.5px solid var(--line); border-radius:10px; padding:14px; background:rgba(255,255,255,.5); }
+  .dark .box { border-color:var(--darkline); background:rgba(255,255,255,.04); }
+  .grid { display:grid; gap:16px; }
+  .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:repeat(3,1fr); } .g4 { grid-template-columns:repeat(4,1fr); }
+  .g75 { grid-template-columns:7fr 5fr; } .g57 { grid-template-columns:5fr 7fr; } .g48 { grid-template-columns:4fr 8fr; }
+  .mob .grid { grid-template-columns:1fr !important; }
+  .num { font:800 56px/1 var(--sans); color:#cfccc4; }
+  .mono { font:11px var(--mono); color:var(--mute); }
+  .center { text-align:center; } .mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+  /* Header */
+  .hdr { display:flex; justify-content:space-between; align-items:center; padding:16px 28px; border-bottom:1px solid var(--line); background:rgba(251,251,250,.9); }
+  .mob .hdr { padding:12px 16px; }
+  .logo { font-weight:800; line-height:.9; font-size:16px; letter-spacing:-.02em; }
+  .logo span { display:block; } .logo span + span { background:#d9d7cf; width:max-content; padding:0 3px; margin-left:-3px; }
+  .hdr .r { display:flex; gap:14px; align-items:center; font:11px var(--mono); color:#777; }
+  .chip { border:1.5px solid var(--ink); border-radius:999px; padding:6px 12px; font:600 12px var(--sans); color:var(--ink); }
+  .chip.p { background:var(--ink); color:#fff; }
+
+  /* Hero portret sa tokom */
+  .portrait { aspect-ratio:4/5; position:relative; }
+  .portrait svg { position:absolute; inset:0; width:100%; height:100%; }
+  .flowtag { position:absolute; font:10px var(--mono); background:#fff; border:1px solid #bbb; border-radius:999px; padding:2px 8px; }
+
+  /* Telefon u sekciji Problem */
+  .phone { width:250px; margin-left:auto; border:2px solid #bbb; border-radius:28px; padding:16px 12px; background:#fff; }
+  .mob .phone { margin:0 auto; width:240px; }
+  .msg { background:#eceae4; border-radius:12px 12px 12px 3px; padding:7px 10px; font-size:12px; margin:7px 0; max-width:85%; }
+  .msg i { display:block; font:10px var(--mono); color:#888; font-style:normal; }
+  .msg.r { background:#dfe9c4; margin-left:auto; border-radius:12px 12px 3px 12px; }
+  .counter { text-align:center; font:11px var(--mono); margin-top:8px; }
+  .toggle { display:flex; border:1px solid #bbb; border-radius:999px; font:10px var(--mono); margin-bottom:10px; overflow:hidden; }
+  .toggle span { flex:1; text-align:center; padding:4px; } .toggle span.on { background:var(--ink); color:#fff; }
+
+  /* Horizontalni skrol usluga */
+  .hs { display:flex; gap:16px; overflow:hidden; }
+  .panel { flex:none; width:78%; border:1.5px solid var(--line); border-radius:12px; padding:22px; background:rgba(255,255,255,.6); }
+  .panel.ghost { width:18%; opacity:.45; }
+  .progress { height:4px; background:#ddd; border-radius:4px; margin-top:16px; position:relative; }
+  .progress::after { content:""; position:absolute; left:0; top:0; bottom:0; width:20%; background:var(--ink); border-radius:4px; }
+
+  /* Dijagram */
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; position:relative; }
+  .flow .node { width:14px; height:14px; border-radius:50%; border:2px solid #ddd; margin:0 auto 8px; }
+  .flow .node.on { background:var(--note); border-color:var(--note); }
+  .flowline { position:absolute; left:12%; right:12%; top:6px; border-top:2px dashed #777; z-index:0; }
+
+  /* Saradnja */
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; position:relative; }
+  .steps::before { content:""; position:absolute; top:12px; left:4%; right:4%; border-top:2px solid var(--line); }
+  .step .dot { width:24px; height:24px; border-radius:50%; background:var(--frame); border:2px solid var(--ink); position:relative; z-index:1; margin-bottom:12px; }
+  .mob .steps { grid-template-columns:1fr; } .mob .steps::before { display:none; }
+
+  /* Radovi: uvećanje */
+  .zoom { display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:14px; align-items:center; }
+  .zoom .st { border:1.5px dashed var(--line); border-radius:10px; aspect-ratio:16/10; display:grid; place-items:center; }
+
+  /* Kolaž */
+  .collage { position:relative; height:420px; }
+  .collage .ph { position:absolute; }
+  .mob .collage { height:auto; display:flex; gap:10px; overflow:hidden; }
+  .mob .collage .ph { position:static; flex:none; width:120px; height:150px; }
+
+  /* Pitanja */
+  .acc { border-top:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; font-weight:600; font-size:14px; }
+  .dark .acc { border-color:var(--darkline); }
+
+  /* Forma */
+  .field { border:1.5px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; color:#888; margin-bottom:10px; background:#fff; }
+  .field.big { height:90px; }
+  .checks { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .checks span { border:1px solid #bbb; border-radius:999px; padding:4px 10px; font-size:11px; }
+
+  /* Footer */
+  .giant { font-weight:800; font-size:110px; line-height:.85; letter-spacing:-.04em; color:#d6d4cc; }
+  .mob .giant { font-size:44px; }
+
+  /* Chat dugme */
+  .chatbtn { position:absolute; right:16px; bottom:16px; background:var(--ink); color:#fff; border-radius:999px; padding:9px 14px; font:600 12px var(--sans); z-index:5; }
+  .chatbtn::before { content:"● "; color:var(--note); }
+
+  /* Meni i chat prozori */
+  .overlay { background:#2A2A28; color:#eee; padding:30px 40px; min-height:520px; position:relative; }
+  .mob .overlay { padding:24px 18px; min-height:600px; }
+  .menu-link { font-size:64px; font-weight:800; letter-spacing:-.03em; line-height:1.05; border-bottom:1px solid #444; padding:6px 0; display:flex; gap:20px; align-items:baseline; }
+  .menu-link small { font:12px var(--mono); color:#999; }
+  .mob .menu-link { font-size:34px; }
+  .chatwin { width:340px; border:1.5px solid #bbb; border-radius:16px; background:#fff; overflow:hidden; font-size:12px; }
+  .chatwin .hd { background:var(--ink); color:#fff; padding:10px 12px; font:11px var(--mono); }
+  .chatwin .hd b { font:600 13px var(--sans); display:block; }
+  .chatwin .bd { padding:12px; min-height:240px; }
+  .chatwin .ft { border-top:1px solid #ddd; padding:10px 12px; color:#999; display:flex; justify-content:space-between; }
+  .sys { font:10.5px var(--mono); color:#888; text-align:center; margin:8px 0; }
+  .small { font-size:11px; color:#777; line-height:1.4; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <b>ŽIČANI OKVIRI</b>
+  <a href="#home">Početna</a><a href="#case">Studija slučaja</a><a href="#hermes">/hermes</a><a href="#hvala">/hvala</a><a href="#e404">404</a><a href="#priv">/privatnost</a><a href="#menu">Meni</a><a href="#chat">Chat</a>
+</div>
+
+<div class="intro">
+  <h1>Žičani okviri · faza 3</h1>
+  <p>Raspored svih stranica, za desktop (1440 px, prikazano umanjeno) i telefon (375 px). Ovdje se odlučuje <b>šta gdje stoji i kako se ponaša</b>, a ne boje i fontovi: ovo je namjerno sivo. Naslovi su pravi tekstovi iz faze 2, a sivi redovi su ostali tekst. Limeta oznake opisuju ponašanje i animacije.</p>
+  <div class="legend"><span>▨ slika / video</span><span>▬ tekst</span><span style="background:#C6F432">oznaka ponašanja</span><span>S.xx = sekcija iz plana</span></div>
+</div>
+
+<!-- ======================= POČETNA ======================= -->
+<section class="page" id="home">
+  <h2>Početna <small>/ · 11 sekcija + footer</small></h2>
+  <div class="row">
+
+    <!-- DESKTOP -->
+    <div class="dev desk"><div class="cap">DESKTOP · 1440 px</div>
+    <div class="screen">
+      <div class="hdr"><div class="logo"><span>Vladan</span><span>Đurović</span></div>
+        <div class="r"><span>● NIKŠIĆ · SLOBODAN ZA NOVE PROJEKTE</span><span>CG / EN</span><span class="chip">Meni</span><span class="chip p">Pošaljite upit</span></div></div>
+
+      <div class="sec" style="padding-top:56px"><span class="tag">S.00 · HERO</span>
+        <div class="notes"><span class="note">naslov: red po red iz maske</span><span class="note">linija toka se iscrta, oznake iskaču</span><span class="note">portret: blag paralaks</span><span class="note">header se sakrije pri skrolu nadolje</span></div>
+        <div class="grid g75" style="align-items:center">
+          <div><div class="lbl">S.00 · SAJT + AUTOMATIZACIJA ZA MALE BIZNISE</div>
+            <div class="h1 mt12">Sajt koji <em class="s">radi</em><br><span class="mark">umjesto vas.</span></div>
+            <div class="bars mt16" style="max-width:460px"><span></span><span></span></div>
+            <div class="mt16"><span class="btn p">Pošaljite mi šta vam oduzima vrijeme →</span><span class="btn">Zakažite razgovor od 30 min</span></div>
+            <div class="mono mt8">Kratka forma · odgovor u roku od 24 sata</div></div>
+          <div class="portrait"><div class="ph" style="position:absolute;inset:0">PORTRET DSC_0063<br>(retuš / bez pozadine)</div>
+            <svg viewBox="0 0 100 125" preserveAspectRatio="none"><path d="M8 18 C35 10 50 32 78 26 S92 58 82 72 S38 80 22 100 S60 118 88 112" fill="none" stroke="#555" stroke-width=".6" stroke-dasharray="2 2"/></svg>
+            <span class="flowtag" style="left:4%;top:10%">01 UPIT</span><span class="flowtag" style="right:2%;top:17%">02 AUTO ODGOVOR</span><span class="flowtag" style="right:6%;top:54%">03 OBAVJEŠTENJE</span><span class="flowtag" style="left:14%;top:76%">04 TERMIN ✓</span></div>
+        </div>
+      </div>
+
+      <div class="sec"><span class="tag">S.01 · PROBLEM</span>
+        <div class="notes"><span class="note">naslov lijevo STICKY</span><span class="note">poruke stižu dok se skroluje, brojač raste</span><span class="note">na kraju: prekidač → odgovori sa ✓, brojač 0</span></div>
+        <div class="grid g57" style="align-items:start">
+          <div style="padding-top:20px"><div class="lbl">S.01 · PROBLEM</div><div class="h2 mt12">Gdje vaš biznis gubi vrijeme?</div><div class="bars mt16"><span></span><span></span><span></span></div>
+            <div class="h3 mt24">Sve to može da radi samo.</div></div>
+          <div class="phone"><div class="toggle"><span class="on">BEZ SISTEMA</span><span>SA SISTEMOM</span></div>
+            <div class="msg"><i>23:40</i>Dobro veče, koliko košta?</div><div class="msg"><i>23:52</i>Imate li slobodan termin za subotu?</div>
+            <div class="msg"><i>00:15</i>Da li radite nedjeljom?</div><div class="msg"><i>07:30</i>Javite se kad stignete, hvala.</div>
+            <div class="msg r">Subota ima slobodno u 10:00 i 13:00 ✓</div>
+            <div class="counter">4 BEZ ODGOVORA → 0</div></div>
+        </div>
+      </div>
+
+      <div class="sec" style="padding:64px 48px"><span class="tag">S.02 · KAKO RAZMIŠLJAM</span>
+        <div class="notes"><span class="note">riječi iz sive u crnu dok se skroluje</span><span class="note">marker na „zaposleni koji ne spava“</span></div>
+        <div class="lbl">S.02 · KAKO RAZMIŠLJAM</div>
+        <div class="h2 mt12" style="max-width:920px;font-size:34px;line-height:1.2">Ne počinjem od boja i fontova. Počinjem od pitanja gdje vaš posao gubi vrijeme. Sajt koji samo lijepo izgleda je trošak. Sajt koji prima upite, zakazuje i odgovara je <span class="mark">zaposleni koji ne spava.</span></div>
+        <div class="ph mt16" style="width:160px;height:50px">POTPIS</div>
+      </div>
+
+      <div class="sec"><span class="tag">S.03 · ŠTA DOBIJATE</span>
+        <div class="notes"><span class="note">PIN · horizontalni skrol: 5 panela prolazi vodoravno</span><span class="note">traka napretka 1/5 … 5/5</span><span class="note">WOW #2</span></div>
+        <div class="lbl">S.03 · ŠTA DOBIJATE</div><div class="h2 mt12">Jedan čovjek. <em class="s">Pet</em> stvari koje vam skidaju posao.</div>
+        <div class="hs mt24">
+          <div class="panel"><div class="grid g48"><div class="num">01</div><div><div class="h3" style="font-size:28px">Sajt koji prodaje</div>
+            <div class="grid g2 mt12"><div class="box"><div class="mono">PRIJE</div><div class="bars"><span></span><span></span></div></div><div class="box"><div class="mono">POSLIJE</div><div class="bars"><span></span><span></span></div></div></div>
+            <div class="mono mt12">UKLJUČENO</div><div class="bars"><span></span><span></span></div></div></div></div>
+          <div class="panel ghost"><div class="num">02</div><div class="h3">Rezervacije…</div></div>
+        </div>
+        <div class="progress"></div><div class="mono mt8">1 / 5</div>
+      </div>
+
+      <div class="sec dark"><span class="tag">S.04 · KAKO TO IZGLEDA</span>
+        <div class="notes"><span class="note">BEZ kačenja: dijagram se crta prateći skrol</span><span class="note">čvorovi se pale u limeti, kartice iskaču</span></div>
+        <div class="lbl">S.04 · KAKO TO IZGLEDA</div><div class="h2 mt12">Jedan upit. Četiri koraka. <em class="s">Vi</em> ne morate ništa.</div>
+        <div class="flow mt24"><div class="flowline"></div>
+          <div><div class="node on"></div><div class="box"><div class="mono">01</div><b>Upit stiže</b><div class="ph mt8" style="height:70px">forma</div></div></div>
+          <div><div class="node on"></div><div class="box"><div class="mono">02</div><b>Odgovor odmah</b><div class="ph mt8" style="height:70px">mejl ✓</div></div></div>
+          <div><div class="node"></div><div class="box"><div class="mono">03</div><b>Vi ste obaviješteni</b><div class="ph mt8" style="height:70px">Telegram</div></div></div>
+          <div><div class="node"></div><div class="box"><div class="mono">04</div><b>Termin je u kalendaru</b><div class="ph mt8" style="height:70px">kalendar</div></div></div>
+        </div>
+        <div class="mono mt16" style="color:#ccc">→ Probajte i sami: pišite u chat dolje desno.</div>
+      </div>
+
+      <div class="sec"><span class="tag">S.05 · SARADNJA</span>
+        <div class="notes"><span class="note">linija se popunjava s lijeva na desno</span></div>
+        <div class="lbl">S.05 · SARADNJA</div><div class="h2 mt12">Kako izgleda raditi sa mnom</div>
+        <div class="steps mt24">
+          <div class="step"><div class="dot"></div><div class="mono">30 MIN · BESPLATNO</div><div class="h3 mt8">01 Razgovor</div><div class="bars"><span></span><span></span></div><div class="mono">DOBIJATE ▸ lista mjesta…</div></div>
+          <div class="step"><div class="dot"></div><div class="mono">24–72 H</div><div class="h3 mt8">02 Prijedlog i ponuda</div><div class="bars"><span></span><span></span></div><div class="mono">DOBIJATE ▸ plan, cijena, rok</div></div>
+          <div class="step"><div class="dot"></div><div class="mono">PO FAZAMA</div><div class="h3 mt8">03 Dizajn i izrada</div><div class="bars"><span></span><span></span></div><div class="mono">DOBIJATE ▸ bez iznenađenja</div></div>
+          <div class="step"><div class="dot"></div><div class="mono">30 DANA UKLJUČENO</div><div class="h3 mt8">04 Lansiranje i podrška</div><div class="bars"><span></span><span></span></div><div class="mono">DOBIJATE ▸ podrška 30 dana</div></div>
+        </div>
+      </div>
+
+      <div class="sec"><span class="tag">S.06 · RADOVI</span>
+        <div class="notes"><span class="note">PIN · svaki rad raste od kartice do punog ekrana</span><span class="note">tekst se pojavi kad je slika puna</span><span class="note">kursor: oznaka „Pogledaj“</span><span class="note">WOW #3 · 5 radova</span></div>
+        <div class="lbl">S.06 · RADOVI</div><div class="h2 mt12">Radovi</div>
+        <div class="zoom mt24">
+          <div class="st"><div class="ph" style="width:45%;height:45%">rad</div></div>
+          <div class="st"><div class="ph" style="width:75%;height:75%">rad</div></div>
+          <div class="st" style="border-style:solid"><div class="ph" style="width:100%;height:100%;border-radius:10px">PUN EKRAN · slika / video<br><br><b style="font:800 22px var(--sans);color:#555">Stara Varoš</b><br>rečenica problema · oznake · Pogledajte kako sam radio →</div></div>
+        </div>
+        <div class="mono mt12">KORAK 1 → 2 → 3 · redom: Stara Varoš · Luka Glavčić · Hermes · Generator faktura · Mojito</div>
+      </div>
+
+      <div class="sec dark"><span class="tag">S.07 · HERMES</span>
+        <div class="notes"><span class="note">poruka agenta se „otkuca“</span><span class="note">kartice ulaze redom</span></div>
+        <div class="grid g2" style="align-items:center">
+          <div><div class="lbl">S.07 · MOJ AI TIM</div><div class="h2 mt12">Moj AI tim se zove <em class="s">Hermes.</em></div><div class="bars mt16"><span></span><span></span><span></span></div><span class="btn mt12">Kako sam ga napravio →</span></div>
+          <div><div class="grid g3"><div class="box"><div class="mono">CHIEF</div><b>Planira dan</b></div><div class="box"><div class="mono">LEARNING</div><b>Prati učenje</b></div><div class="box"><div class="mono">ACCOUNTABILITY</div><b>Drži ritam</b></div>
+            <div class="box"><div class="mono">CLIENT</div><b>Odgovara u chatu</b></div><div class="box" style="opacity:.5"><div class="mono">RESEARCH</div><b>u izradi</b></div><div class="box" style="opacity:.5"><div class="mono">CAREER</div><b>u izradi</b></div></div>
+            <div class="ph mt12" style="height:120px">DASHBOARD u okviru „editora“</div>
+            <div class="mono mt8" style="color:#ccc">● Chief: „Tri zadatka za danas su spremna. Da krenem?“</div></div>
+        </div>
+      </div>
+
+      <div class="sec"><span class="tag">S.08 · O MENI</span>
+        <div class="notes"><span class="note">fotografije razbacane, blag paralaks</span><span class="note">bilješke rukopisom uz fotografije</span></div>
+        <div class="collage">
+          <div class="ph" style="left:0;top:20px;width:170px;height:210px">Kotor</div>
+          <div class="ph" style="left:30px;top:250px;width:150px;height:150px">VIDEO Karnak<br>(petlja)</div>
+          <div class="ph" style="right:0;top:0;width:160px;height:200px">osmijeh, drvo</div>
+          <div class="ph" style="right:40px;top:230px;width:180px;height:140px">za radom</div>
+          <div class="ph" style="left:200px;top:330px;width:120px;height:90px">uličica</div>
+          <div style="position:absolute;left:250px;right:250px;top:30px">
+            <div class="lbl">S.08 · O MENI</div><div class="h2 mt12">Čovjek iza <em class="s">sistema.</em></div>
+            <div class="bars mt16"><span></span><span></span><span></span><span></span></div><div class="bars"><span></span><span></span></div>
+            <div class="ph mt12" style="position:static;width:140px;height:44px">POTPIS</div>
+            <div class="mono mt12">NIKŠIĆ, CRNA GORA · 2 GODINE IT-A NA PMF-U · NEXT.JS, TYPESCRIPT, AI</div></div>
+        </div>
+      </div>
+
+      <div class="sec"><span class="tag">S.09 · PITANJA</span>
+        <div class="lbl">S.09 · PITANJA</div><div class="h2 mt12">Česta pitanja</div>
+        <div class="grid g2 mt16"><div><div class="acc">Koliko košta? <span>+</span></div><div class="acc">Koliko traje izrada? <span>+</span></div><div class="acc">Šta ako nemam tekstove i slike? <span>+</span></div><div class="acc">Ko održava sajt poslije? <span>+</span></div></div>
+          <div><div class="acc">Da li radite i van Crne Gore? <span>+</span></div><div class="acc">Šta ako već imam sajt? <span>+</span></div><div class="acc">Ko mi odgovara u chatu? <span>+</span></div></div></div>
+      </div>
+
+      <div class="sec"><span class="tag">S.10 · KONTAKT</span>
+        <div class="notes"><span class="note">poslije slanja → /hvala sa „živim“ štikliranjem</span></div>
+        <div class="lbl">S.10 · KONTAKT</div><div class="h2 mt12">Šta vam oduzima <em class="s">vrijeme?</em></div>
+        <div class="grid g75 mt16">
+          <div><div class="grid g2"><div class="field">Ime i prezime *</div><div class="field">Mejl *</div></div><div class="field">Telefon (neobavezno)</div>
+            <div class="checks"><span>Sajt</span><span>Rezervacije i podsjetnici</span><span>Automatski odgovori</span><span>Administracija i izvještaji</span><span>Još ne znam</span></div>
+            <div class="field big">Opišite problem *</div><div class="small">☐ Slažem se da Vladan Đurović čuva ove podatke… Politika privatnosti</div><span class="btn p mt12">Pošaljite upit →</span></div>
+          <div class="box"><div class="mono">ŠTA SE DEŠAVA KAD POŠALJETE</div>
+            <div class="mt8"><b>ODMAH</b> · potvrda na vaš mejl</div><div class="mt8"><b>ODMAH</b> · ja dobijam obavještenje</div><div class="mt8"><b>U ROKU OD 24 H</b> · prijedlog rješenja</div>
+            <div class="mono mt16">RADIJE DRUGAČIJE?</div><div class="mt8">Zakažite razgovor →</div><div>Chat dolje desno</div><div>kontakt@vladandjurovic.me</div></div>
+        </div>
+      </div>
+
+      <div class="sec" style="padding-bottom:28px"><span class="tag">FOOTER</span>
+        <div class="giant">Vladan<br>Đurović</div>
+        <div class="grid g2 mt16"><div class="bars"><span style="width:50%"></span></div><div class="mono" style="text-align:right">kontakt@ · GitHub · LinkedIn · CG / EN</div></div>
+        <div class="mono mt12">© 2026 Vladan Đurović · Privatnost · Napravljeno u Next.js-u, kod je javan na GitHubu</div>
+      </div>
+      <div class="chatbtn">Pitajte me</div>
+    </div></div>
+
+    <!-- MOBILNI -->
+    <div class="dev mob"><div class="cap">TELEFON · 375 px</div>
+    <div class="screen">
+      <div class="hdr"><div class="logo"><span>Vladan</span><span>Đurović</span></div><span class="chip">Meni</span></div>
+      <div class="sec"><span class="tag">S.00</span><div class="lbl mt8">SAJT + AUTOMATIZACIJA</div><div class="h1 mt8">Sajt koji <em class="s">radi</em> <span class="mark">umjesto vas.</span></div><div class="bars mt12"><span></span><span></span></div>
+        <span class="btn p" style="display:block;text-align:center">Pošaljite mi šta vam oduzima vrijeme →</span><span class="btn" style="display:block;text-align:center">Zakažite razgovor</span>
+        <div class="ph mt12" style="height:300px">PORTRET + linije toka</div></div>
+      <div class="sec"><span class="tag">S.01</span><div class="notes"><span class="note">bez kačenja: poruke stižu kad sekcija uđe u ekran</span></div><div class="h2">Gdje vaš biznis gubi vrijeme?</div><div class="bars"><span></span><span></span></div><div class="phone mt12"><div class="msg"><i>23:40</i>Koliko košta?</div><div class="msg"><i>23:52</i>Termin za subotu?</div><div class="counter">4 BEZ ODGOVORA</div></div></div>
+      <div class="sec"><span class="tag">S.02</span><div class="h2" style="font-size:22px;line-height:1.25">Ne počinjem od boja i fontova… <span class="mark">zaposleni koji ne spava.</span></div></div>
+      <div class="sec"><span class="tag">S.03</span><div class="notes"><span class="note">bez kačenja: prevlačenje prstom + tačkice</span></div><div class="h2">Pet stvari koje vam skidaju posao</div><div class="panel mt12" style="width:100%"><div class="num">01</div><b>Sajt koji prodaje</b><div class="bars"><span></span><span></span></div></div><div class="mono center mt8">● ○ ○ ○ ○</div></div>
+      <div class="sec dark"><span class="tag">S.04</span><div class="h2">Jedan upit. Četiri koraka.</div><div class="mt12"><div class="box">01 Upit stiže</div><div class="box mt8">02 Odgovor odmah</div><div class="box mt8">03 Obaviješteni ste</div><div class="box mt8">04 Termin ✓</div></div></div>
+      <div class="sec"><span class="tag">S.05</span><div class="h2">Kako izgleda raditi sa mnom</div><div class="steps mt12"><div class="step"><b>01 Razgovor</b><div class="mono">30 min</div></div><div class="step"><b>02 Ponuda</b><div class="mono">24–72 h</div></div><div class="step"><b>03 Izrada</b></div><div class="step"><b>04 Podrška</b><div class="mono">30 dana</div></div></div></div>
+      <div class="sec"><span class="tag">S.06</span><div class="notes"><span class="note">bez kačenja: kartica se blago uveća pri ulasku</span></div><div class="h2">Radovi</div><div class="ph mt12" style="height:200px">Stara Varoš</div><div class="bars"><span></span></div><div class="ph mt12" style="height:200px">Luka Glavčić</div><div class="mono mt8">+ Hermes · Generator · Mojito</div></div>
+      <div class="sec dark"><span class="tag">S.07</span><div class="h2">Moj AI tim se zove Hermes.</div><div class="notes mt12"><span class="note">kartice agenata: vodoravno prevlačenje</span></div><div style="display:flex;gap:8px;overflow:hidden"><div class="box" style="flex:none;width:130px">CHIEF</div><div class="box" style="flex:none;width:130px">LEARNING</div><div class="box" style="flex:none;width:60px">…</div></div></div>
+      <div class="sec"><span class="tag">S.08</span><div class="h2">Čovjek iza sistema.</div><div class="bars mt12"><span></span><span></span><span></span></div><div class="collage mt12"><div class="ph">Kotor</div><div class="ph">video</div><div class="ph">drvo</div></div></div>
+      <div class="sec"><span class="tag">S.09</span><div class="h2">Česta pitanja</div><div class="acc">Koliko košta? <span>+</span></div><div class="acc">Koliko traje? <span>+</span></div><div class="acc">… <span>+</span></div></div>
+      <div class="sec"><span class="tag">S.10</span><div class="h2">Šta vam oduzima vrijeme?</div><div class="field mt12">Ime i prezime *</div><div class="field">Mejl *</div><div class="checks"><span>Sajt</span><span>Rezervacije</span><span>…</span></div><div class="field big">Opišite problem *</div><span class="btn p" style="display:block;text-align:center">Pošaljite upit →</span><div class="box mt12 small">Šta se dešava kad pošaljete: odmah potvrda · odmah obavještenje · 24 h odgovor</div></div>
+      <div class="sec"><span class="tag">FOOTER</span><div class="giant">Vladan<br>Đurović</div><div class="mono mt12">kontakt@ · GitHub · LinkedIn</div></div>
+      <div class="chatbtn" style="position:sticky;margin:0 12px 12px auto;width:max-content;display:block">Pitajte me</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= STUDIJA SLUČAJA ======================= -->
+<section class="page" id="case">
+  <h2>Studija slučaja <small>/radovi/stara-varos · isti šablon i za /radovi/fitness-coaching</small></h2>
+  <div class="row">
+    <div class="dev desk"><div class="cap">DESKTOP</div><div class="screen">
+      <div class="hdr"><div class="logo"><span>Vladan</span><span>Đurović</span></div><div class="r"><span>← Radovi</span><span class="chip">Meni</span><span class="chip p">Pošaljite upit</span></div></div>
+      <div class="sec"><span class="tag">HERO</span><div class="notes"><span class="note">ulaz: zavjesa u limeti sa „STARA VAROŠ“</span></div>
+        <div class="lbl">RAD 01 · STAMBENA ZGRADA · NIKŠIĆ</div><div class="h1 mt12" style="font-size:84px">Stara <em class="s">Varoš</em></div>
+        <div class="grid g75 mt16"><div class="bars"><span></span><span></span></div><div class="mono">ULOGA: DIZAJN · KOD · TEKST · DVA JEZIKA<br>GODINA: 2026<br><u>Pogledajte sajt ↗</u></div></div>
+        <div class="ph mt24" style="height:340px">GLAVNI VIZUAL · preko cijele širine (slika ili video sajta)</div></div>
+      <div class="sec"><span class="tag">POLAZNA SITUACIJA</span><div class="grid g48"><div class="lbl">POLAZNA SITUACIJA</div><div class="bars" style="font-size:20px"><span></span><span></span><span></span><span></span></div></div></div>
+      <div class="sec"><span class="tag">KLJUČNE ODLUKE</span><div class="lbl">KLJUČNE ODLUKE</div>
+        <div class="grid g2 mt16"><div class="box"><div class="num" style="font-size:36px">01</div><b>Zgrada kao meni</b><div class="bars"><span></span><span></span></div></div><div class="box"><div class="num" style="font-size:36px">02</div><b>Sve o stanu na jednom mjestu</b><div class="bars"><span></span><span></span></div></div>
+          <div class="box"><div class="num" style="font-size:36px">03</div><b>Upit vezan za konkretan stan</b><div class="bars"><span></span><span></span></div></div><div class="box"><div class="num" style="font-size:36px">04</div><b>Dva jezika</b><div class="bars"><span></span><span></span></div></div></div></div>
+      <div class="sec"><span class="tag">PRIKAZ</span><div class="notes"><span class="note">snimci se puštaju kad uđu u ekran, bez zvuka</span></div>
+        <div class="grid g75"><div class="ph" style="height:260px">DESKTOP snimak</div><div class="ph" style="height:260px">TELEFON snimak</div></div>
+        <div class="grid g3 mt16"><div class="ph" style="height:120px">detalj</div><div class="ph" style="height:120px">detalj</div><div class="ph" style="height:120px">detalj</div></div></div>
+      <div class="sec dark"><span class="tag">AUTOMATIZACIJA</span><div class="lbl">ŠTA BI AUTOMATIZACIJA DODALA</div>
+        <div class="flow mt16"><div class="flowline"></div><div><div class="node on"></div><div class="box small" style="color:#ddd">Upit za stan 4.02</div></div><div><div class="node on"></div><div class="box small" style="color:#ddd">Planovi stižu kupcu</div></div><div><div class="node"></div><div class="box small" style="color:#ddd">Poruka prodaji</div></div><div><div class="node"></div><div class="box small" style="color:#ddd">Razgledanje u kalendaru</div></div></div>
+        <div class="mono mt12" style="color:#bbb">(predlog nadogradnje)</div></div>
+      <div class="sec"><span class="tag">ŠTA SE MJERI</span><div class="grid g48"><div class="lbl">ŠTA SE MJERI</div><div class="bars"><span></span><span></span></div></div></div>
+      <div class="sec"><span class="tag">SLJEDEĆI RAD</span><div class="notes"><span class="note">cijeli blok je link, slika se uvećava na hover</span></div>
+        <div class="grid g2" style="align-items:center"><div><div class="mono">SLJEDEĆI RAD</div><div class="h2 mt8">Luka Glavčić · online trener →</div></div><div class="ph" style="height:150px">slika sljedećeg rada</div></div>
+        <div class="box mt24 center"><b>Šta vam oduzima vrijeme?</b> &nbsp; <span class="btn p">Pošaljite upit →</span></div></div>
+      <div class="sec"><span class="tag">FOOTER</span><div class="giant" style="font-size:60px">Vladan Đurović</div></div>
+      <div class="chatbtn">Pitajte me</div>
+    </div></div>
+    <div class="dev mob"><div class="cap">TELEFON</div><div class="screen">
+      <div class="hdr"><div class="logo"><span>Vladan</span><span>Đurović</span></div><span class="chip">Meni</span></div>
+      <div class="sec"><div class="lbl">RAD 01 · NIKŠIĆ</div><div class="h1 mt8">Stara <em class="s">Varoš</em></div><div class="bars"><span></span><span></span></div><div class="mono">DIZAJN · KOD · TEKST</div><div class="ph mt12" style="height:200px">glavni vizual</div></div>
+      <div class="sec"><div class="lbl">POLAZNA SITUACIJA</div><div class="bars"><span></span><span></span><span></span></div></div>
+      <div class="sec"><div class="lbl">KLJUČNE ODLUKE</div><div class="box mt8"><b>01</b> Zgrada kao meni</div><div class="box mt8"><b>02</b> Sve o stanu…</div><div class="box mt8"><b>03</b> Upit za stan</div><div class="box mt8"><b>04</b> Dva jezika</div></div>
+      <div class="sec"><div class="ph" style="height:260px">snimak telefona</div></div>
+      <div class="sec dark"><div class="lbl">AUTOMATIZACIJA</div><div class="box mt8 small" style="color:#ddd">Upit → planovi → poruka → kalendar</div></div>
+      <div class="sec"><div class="mono">SLJEDEĆI RAD</div><div class="h2 mt8">Luka Glavčić →</div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= HERMES ======================= -->
+<section class="page" id="hermes">
+  <h2>/hermes <small>isti šablon kao studija slučaja, sa dijagramom agenata</small></h2>
+  <div class="row">
+    <div class="dev desk"><div class="cap">DESKTOP</div><div class="screen">
+      <div class="hdr"><div class="logo"><span>Vladan</span><span>Đurović</span></div><div class="r"><span>← Radovi</span><span class="chip">Meni</span><span class="chip p">Pošaljite upit</span></div></div>
+      <div class="sec dark"><span class="tag">HERO (tamni)</span><div class="lbl">RAD 03 · MOJ AI TIM</div><div class="h1 mt12">Hermes: AI tim koji <em class="s">radi</em> za mene</div><div class="bars mt16" style="max-width:600px"><span></span></div><div class="mono mt12" style="color:#ccc">STATUS: FAZA 1 RADI SVAKI DAN · FAZA 2 U IZRADI</div><div class="ph mt24" style="height:260px">DASHBOARD u okviru „editora“</div></div>
+      <div class="sec"><span class="tag">ZAŠTO</span><div class="grid g48"><div class="lbl">ZAŠTO SAM GA NAPRAVIO</div><div class="bars"><span></span><span></span><span></span></div></div></div>
+      <div class="sec"><span class="tag">KAKO RADI</span><div class="notes"><span class="note">dijagram: veze se crtaju redom, faza 2 isprekidano</span></div><div class="lbl">KAKO RADI</div>
+        <div class="center mt16"><div class="box" style="display:inline-block;padding:12px 30px"><b>Chief</b><div class="mono">planira · dijeli · provjerava</div></div></div>
+        <div class="grid g3 mt16"><div class="box center">Learning</div><div class="box center">Accountability</div><div class="box center">Client</div><div class="box center" style="border-style:dashed">Research · faza 2</div><div class="box center" style="border-style:dashed">Career · faza 2</div><div class="box center"><b>Dashboard + Telegram</b></div></div></div>
+      <div class="sec"><span class="tag">KLJUČNE ODLUKE</span><div class="lbl">KLJUČNE ODLUKE</div><div class="grid g3 mt12"><div class="box">01 Jedan šef, više specijalista</div><div class="box">02 Odobrenja za važne korake</div><div class="box">03 Kontrola troška</div><div class="box">04 Telegram</div><div class="box">05 68 testova</div></div></div>
+      <div class="sec"><span class="tag">TEHNOLOGIJE + PRIKAZ</span><div class="mono">TYPESCRIPT · NODE · HONO · REACT · SUPABASE · DRIZZLE · CLAUDE API · GRAMMY · DOCKER</div><div class="grid g2 mt16"><div class="ph" style="height:160px">screenshot</div><div class="ph" style="height:160px">Telegram poruka</div></div></div>
+      <div class="sec"><span class="tag">ZA VAŠ BIZNIS</span><div class="grid g2" style="align-items:center"><div><div class="h2">Šta iz ovoga mogu napraviti za vaš biznis</div><div class="bars"><span></span><span></span></div></div><div class="center"><span class="btn p">Pošaljite mi šta vam oduzima vrijeme →</span></div></div></div>
+      <div class="chatbtn">Pitajte me</div>
+    </div></div>
+    <div class="dev mob"><div class="cap">TELEFON</div><div class="screen">
+      <div class="sec dark"><div class="h1" style="font-size:30px">Hermes: AI tim koji radi za mene</div><div class="ph mt12" style="height:160px">dashboard</div></div>
+      <div class="sec"><div class="lbl">KAKO RADI</div><div class="box mt8 center"><b>Chief</b></div><div class="box mt8">Learning</div><div class="box mt8">Accountability</div><div class="box mt8">Client</div><div class="box mt8" style="border-style:dashed">Research · Career</div></div>
+      <div class="sec"><span class="btn p" style="display:block;text-align:center">Pošaljite upit →</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= SITNE STRANICE ======================= -->
+<section class="page" id="hvala">
+  <h2>/hvala · 404 · /privatnost <small>kratke stranice, isti header i footer</small></h2>
+  <div class="row">
+    <div class="dev" style="width:520px"><div class="cap">/HVALA · DESKTOP</div><div class="screen">
+      <div class="sec" style="padding:40px"><div class="notes"><span class="note">stavke se štikliraju redom, ~0,6 s razmaka</span></div>
+        <div class="lbl">UPIT JE STIGAO</div><div class="h2 mt12">Hvala, Ana. <em class="s">Primio</em> sam vaš upit.</div>
+        <div class="box mt16"><div>✓ Potvrda je poslata na ana@…</div><div class="mt8">✓ Vladan je obaviješten</div><div class="mt8">✓ Upit je zabilježen</div></div>
+        <div class="bars mt12"><span></span></div><div class="box mt12 small">Upravo ste vidjeli automatizaciju na djelu…</div>
+        <span class="btn p mt12">Nazad na početnu</span><span class="btn">Zakažite razgovor</span></div></div></div>
+    <div class="dev" id="e404" style="width:520px"><div class="cap">404 · DESKTOP</div><div class="screen">
+      <div class="sec" style="padding:40px;min-height:330px"><div class="lbl">404 · STRANICA NE POSTOJI</div><div class="h1 mt12" style="font-size:52px">Ova stranica se <em class="s">izgubila.</em></div><div class="bars mt16"><span></span></div><span class="btn p mt12">Nazad na početnu</span>
+        <div class="ph mt16" style="height:70px">linija toka koja se prekida (mali vizual)</div></div></div></div>
+    <div class="dev" id="priv" style="width:420px"><div class="cap">/PRIVATNOST · DESKTOP</div><div class="screen">
+      <div class="sec" style="padding:36px"><div class="lbl">AŽURIRANO: …</div><div class="h2 mt8">Privatnost</div><div class="box mt12 small">Ukratko: čuvam samo ono što pošaljete…</div>
+        <div class="mono mt16">SADRŽAJ (sticky lijevo na desktopu)</div><div class="small">Ko je odgovoran · Koje podatke · AI asistent · Obrađivači · Koliko dugo · Vaša prava · Kolačići</div>
+        <div class="bars mt12"><span></span><span></span><span></span><span></span></div><div class="ph mt8" style="height:60px">tabela obrađivača</div></div></div></div>
+  </div>
+</section>
+
+<!-- ======================= MENI ======================= -->
+<section class="page" id="menu">
+  <h2>Meni preko cijelog ekrana <small>otvara se na dugme „Meni“</small></h2>
+  <div class="row">
+    <div class="dev desk"><div class="cap">DESKTOP · MENI OTVOREN</div><div class="screen"><div class="overlay">
+      <div class="notes"><span class="note">panel klizne odozgo</span><span class="note">linkovi red po red iz maske</span><span class="note">hover: link se pomjeri udesno, broj u limeti</span><span class="note">Esc zatvara</span></div>
+      <div style="display:flex;justify-content:space-between;font:11px var(--mono);color:#aaa"><span>VLADAN ĐUROVIĆ</span><span>Zatvori ✕</span></div>
+      <div class="mt24"><div class="menu-link"><small>01</small>Usluge</div><div class="menu-link"><small>02</small>Radovi</div><div class="menu-link"><small>03</small>Hermes</div><div class="menu-link"><small>04</small>O meni</div><div class="menu-link"><small>05</small>Kontakt</div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:24px;font:11px var(--mono);color:#aaa"><span>kontakt@vladandjurovic.me · GitHub · LinkedIn</span><span>● Slobodan za nove projekte · CG / EN</span></div>
+    </div></div></div>
+    <div class="dev mob"><div class="cap">TELEFON · MENI OTVOREN</div><div class="screen"><div class="overlay">
+      <div style="display:flex;justify-content:space-between;font:11px var(--mono);color:#aaa"><span>MENI</span><span>✕</span></div>
+      <div class="mt16"><div class="menu-link"><small>01</small>Usluge</div><div class="menu-link"><small>02</small>Radovi</div><div class="menu-link"><small>03</small>Hermes</div><div class="menu-link"><small>04</small>O meni</div><div class="menu-link"><small>05</small>Kontakt</div></div>
+      <div class="btn p mt24" style="display:block;text-align:center;background:#eee;color:#222">Pošaljite upit →</div>
+      <div class="mono mt16" style="color:#aaa">● Slobodan za nove projekte<br>CG / EN · GitHub · LinkedIn</div>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ======================= CHAT ======================= -->
+<section class="page" id="chat">
+  <h2>Live chat <small>tri stanja · desktop: prozor dolje desno · telefon: preko cijelog ekrana</small></h2>
+  <div class="row">
+    <div class="dev"><div class="cap">1 · VLADAN JE TU</div><div class="chatwin">
+      <div class="hd"><b>Vladan Đurović</b>● Vladan je tu</div>
+      <div class="bd"><div class="msg">Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.</div>
+        <div class="small" style="margin:6px 0 10px">Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent… Privatnost</div>
+        <div class="msg r">Treba mi sajt za salon, sa rezervacijama.</div></div>
+      <div class="ft"><span>Napišite poruku…</span><b>Pošalji</b></div></div></div>
+    <div class="dev"><div class="cap">2 · HERMES PREUZIMA (POSLIJE 2 MIN)</div><div class="chatwin">
+      <div class="hd"><b>Hermes · AI asistent</b>● Odgovara Hermes · Vladan se javlja uskoro</div>
+      <div class="bd"><div class="msg r">Koliko košta sajt sa rezervacijama?</div><div class="sys">— Hermes je preuzeo razgovor —</div>
+        <div class="msg">Zdravo, ja sam Hermes, Vladanov AI asistent… Cijena zavisi od toga šta vam treba. Da zakažemo razgovor?</div>
+        <div class="checks mt8"><span>Pon 10:00</span><span>Pon 14:00</span><span>Uto 11:00</span></div></div>
+      <div class="ft"><span>Napišite poruku…</span><b>Pošalji</b></div></div></div>
+    <div class="dev"><div class="cap">3 · PREDAJA VLADANU</div><div class="chatwin">
+      <div class="hd"><b>Vladan Đurović</b>● Vladan je tu</div>
+      <div class="bd"><div class="msg r">Da li možete popust ako uzmem i održavanje?</div><div class="msg">To je pitanje za Vladana, pa sam mu ga proslijedio. Da li želite da ostavite mejl?</div>
+        <div class="sys">— Vladan se uključio u razgovor —</div><div class="msg">Zdravo, ovdje Vladan…</div></div>
+      <div class="ft"><span>Napišite poruku…</span><b>Pošalji</b></div></div></div>
+    <div class="dev"><div class="cap">DUGME (ZATVORENO)</div><div class="box" style="width:240px">
+      <div class="notes" style="position:static;text-align:left;max-width:none"><span class="note">dugme se blago pomjeri kad stigne poruka</span><span class="note">tačka: Vladan online / Hermes</span></div>
+      <div class="chatbtn" style="position:static;display:inline-block;margin-top:8px">Pitajte me</div>
+      <div class="small mt12">Na telefonu je dugme iznad donje ivice, a chat se otvara preko cijelog ekrana.</div></div></div>
+  </div>
+</section>
+
+<div style="height:60px"></div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "Meta": {
+    "title": "Vladan Đurović · Websites + automation for small businesses",
+    "description": "I build websites and automations for small businesses: a site that takes inquiries and a system that books and replies while you do your work."
+  },
+  "Header": {
+    "home": "Vladan Đurović, home",
+    "menu": "Menu",
+    "close": "Close",
+    "inquiry": "Send an inquiry",
+    "theme": "Switch theme (light / dark)",
+    "language": "Language"
+  },
+  "Nav": {
+    "usluge": "Services",
+    "radovi": "Work",
+    "hermes": "Hermes",
+    "oMeni": "About",
+    "kontakt": "Contact",
+    "view": "Take a look →",
+    "here": "You are here"
+  },
+  "Menu": {
+    "label": "Menu",
+    "ctaTitle": "Is something eating up your time?",
+    "ctaText": "Describe it and I'll get back to you within 24 hours.",
+    "ctaInquiry": "Send an inquiry →",
+    "ctaCall": "Book a call",
+    "ctaChat": "Ask me in the chat",
+    "noneLabel": "Websites + automation for small businesses",
+    "noneText": "A website that works for you, and a system that replies, books and keeps you posted.",
+    "uslugeLabel": "Services · website, automation or both",
+    "radoviLabel": "Work · 3 case studies",
+    "hermesLabel": "Hermes · my AI team",
+    "oMeniLabel": "About · Nikšić",
+    "kontaktLabel": "Contact · 7-step questionnaire",
+    "services": ["A website that sells", "Bookings", "Live chat", "Admin work", "Reports", "Support"],
+    "light": "Light",
+    "dark": "Dark",
+    "place": "Nikšić, Montenegro"
+  },
+  "Footer": {
+    "tagline": "Websites + automation for small businesses.",
+    "privacy": "Privacy",
+    "note": "This site is built with Next.js and the code is public on GitHub."
+  }
+}

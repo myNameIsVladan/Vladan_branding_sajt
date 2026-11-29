@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sr-ME">
+<head>
+<meta charset="utf-8">
+<title>Potpis · skice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Qwigley&family=Birthstone+Bounce:wght@500&family=Whisper&family=Comforter+Brush&family=Moon+Dance&family=Caveat:wght@500&family=JetBrains+Mono:wght@400&display=block&subset=latin-ext" rel="stylesheet">
+<style>
+  @font-face { font-family: "Mona Sans"; src: url("fonts/MonaSans[wdth,wght].ttf"); font-weight: 200 900; font-stretch: 75% 125%; }
+  :root { --paper:#F3F1EB; --ink:#141414; --lime:#C6F432; --dark:#171A12; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Mona Sans", system-ui, sans-serif; padding:48px; }
+  h1 { font-size:40px; font-weight:850; margin:0 0 6px; letter-spacing:-.01em; }
+  .sub { font-size:16px; max-width:760px; line-height:1.5; margin:0 0 36px; color:#3a3a3a; }
+  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .card { border:1px solid #d9d6cc; border-radius:14px; overflow:hidden; background:#fff8; }
+  .head { display:flex; justify-content:space-between; align-items:baseline; padding:14px 18px; border-bottom:1px solid #e3e0d6;
+          font-family:"JetBrains Mono", monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
+  .head b { font-weight:400; }
+  .row { display:grid; grid-template-columns:1.25fr 1fr; }
+  .cell { position:relative; height:170px; display:flex; align-items:center; justify-content:center; padding:0 18px; }
+  .cell.dark { background:var(--dark); color:var(--lime); }
+  .sig { display:inline-block; position:relative; line-height:1; white-space:nowrap; transform:rotate(-4deg); }
+  .sig svg { position:absolute; left:4%; right:-2%; bottom:-.22em; width:98%; height:.35em; overflow:visible; }
+  .sig path { fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; }
+  .note { padding:12px 18px 16px; font-size:14px; line-height:1.45; color:#3a3a3a; border-top:1px solid #e3e0d6; }
+  .ctx { margin-top:44px; }
+  .ctx h2 { font-size:22px; font-weight:800; margin:0 0 14px; }
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .about .box { border:1px solid #d9d6cc; border-radius:14px; padding:28px 32px; }
+  .about p { font-size:18px; line-height:1.55; margin:0 0 18px; max-width:46ch; }
+  .about .box.dark { background:var(--dark); color:#e9e7df; border-color:var(--dark); }
+  .about .box.dark .s { color:var(--lime); }
+</style>
+</head>
+<body>
+<h1>Potpis · skice</h1>
+<p class="sub">Šest rukopisnih stilova (svi imaju prava slova Đ i ć) za potpis, svaki uz kratku crtu ispod imena. Lijevo je puno ime za sekciju „O meni“, a desno samo „Vladan“ za kratki potpis (kontakt, mejl). Svi fontovi su slobodni (OFL), pa se izabrani pretvara u SVG oblike i ne zavisi od fonta na sajtu.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="ctx">
+  <h2>U kontekstu: kraj teksta „O meni“ (P1 i P2)</h2>
+  <div class="about">
+    <div class="box">
+      <p>Završio sam dvije godine informacionih tehnologija na PMF-u, a ostalo sam naučio sam, kroz kurseve i projekte. AI koristim svaki dan, ne da bih preskočio posao, nego da bih ga uradio brže i temeljnije.</p>
+      <div class="s" id="ctx1"></div>
+    </div>
+    <div class="box dark">
+      <p>Završio sam dvije godine informacionih tehnologija na PMF-u, a ostalo sam naučio sam, kroz kurseve i projekte. AI koristim svaki dan, ne da bih preskočio posao, nego da bih ga uradio brže i temeljnije.</p>
+      <div class="s" id="ctx2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = [
+  { id:"P1", font:"Qwigley", size:76, short:84, note:"Najviše liči na pravi potpis: brz, nagnut, slova se stapaju. Lagan, ali i dalje čitljiv." },
+  { id:"P2", font:"Birthstone Bounce", size:58, short:66, weight:500, note:"Odlučan i živ, sa jačim potezom. Dobro se vidi i u maloj veličini i na tamnoj pozadini." },
+  { id:"P3", font:"Whisper", size:62, short:70, note:"Tanak i brz, kao potpis hemijskom olovkom. Diskretan, najbolje stoji na krupnijim mjestima." },
+  { id:"P4", font:"Comforter Brush", size:60, short:68, note:"Flomaster ili kist: grub, energičan, malo „street“. Najviše karaktera, najmanje formalan." },
+  { id:"P5", font:"Moon Dance", size:60, short:68, note:"Miran i čitljiv rukopis, uspravniji od ostalih. Djeluje lično, ali manje kao potpis." },
+  { id:"P6", font:"Caveat", size:52, short:58, weight:500, note:"Običan rukopis, kao bilješka flomasterom. Topao i opušten, uz kolaž sa bilješkama. Najmanje liči na potpis." },
+];
+const curve = 'M2 14 C 40 4, 120 2, 196 9';
+const sig = (s, text, size) =>
+  `<div class="sig" style="font-family:'${s.font}';font-size:${size}px;font-weight:${s.weight||400}">${text}` +
+  `<svg viewBox="0 0 200 18" preserveAspectRatio="none"><path d="${curve}"/></svg></div>`;
+document.getElementById('grid').innerHTML = S.map(s => `
+  <div class="card">
+    <div class="head"><span>${s.id}</span><b>${s.font}</b></div>
+    <div class="row">
+      <div class="cell">${sig(s, 'Vladan Đurović', s.size)}</div>
+      <div class="cell dark">${sig(s, 'Vladan', s.short)}</div>
+    </div>
+    <div class="note">${s.note}</div>
+  </div>`).join('');
+document.getElementById('ctx1').innerHTML = sig(S[0], 'Vladan Đurović', 66);
+document.getElementById('ctx2').innerHTML = sig(S[1], 'Vladan Đurović', 50);
+</script>
+</body>
+</html>

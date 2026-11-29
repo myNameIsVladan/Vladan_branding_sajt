@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skice logoa 2 · Mona Sans · Vladan Đurović</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#F3F1EB; --ink:#141414; --lime:#C6F432; --dark:#171A12; --muted:#77746C;
+    --sans:"Mona Sans", system-ui, sans-serif; --serif:"Instrument Serif", Georgia, serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#E6E4DE; color:var(--ink); font-family:var(--sans); }
+  .wrap { max-width:1240px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:40px; font-weight:850; font-stretch:110%; letter-spacing:-.025em; }
+  .lead { margin-top:12px; max-width:800px; font-size:17px; line-height:1.55; color:#3a3a3a; }
+  h2 { margin:64px 0 6px; font-size:28px; font-weight:850; letter-spacing:-.01em; }
+  h2 small { font-family:var(--mono); font-size:12px; font-weight:400; color:var(--muted); margin-left:10px; letter-spacing:.06em; }
+  .sub { color:#4a4a4a; font-size:15px; line-height:1.5; max-width:820px; }
+
+  .card { margin-top:20px; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 24px 48px -30px rgba(0,0,0,.35); }
+  .card-head { display:flex; justify-content:space-between; gap:16px; padding:14px 20px; font-family:var(--mono); font-size:12px; letter-spacing:.06em; border-bottom:1px solid #eee; }
+  .card-head b { font-weight:500; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; }
+  .pane { min-height:200px; display:grid; place-items:center; padding:36px 28px; position:relative;
+          background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size:calc(100%/8) 100%; }
+  .light { background-color:var(--paper); color:var(--ink); --grid:rgba(20,20,20,.05); --stroke:var(--ink); --fill-bg:var(--paper); }
+  .dark  { background-color:var(--dark);  color:var(--paper); --grid:rgba(243,241,235,.05); --stroke:var(--paper); --fill-bg:var(--dark); }
+  .note { padding:14px 20px 18px; font-size:14px; line-height:1.5; color:#3d3d3d; border-top:1px solid #eee; }
+  .note b { color:#111; }
+
+  /* Wordmarkovi na Mona Sans */
+  .wm { line-height:.92; white-space:nowrap; font-family:var(--sans); }
+  .m1 { font-size:58px; font-weight:850; font-stretch:110%; letter-spacing:-.035em; }
+  .m2 { font-size:48px; font-weight:800; font-stretch:125%; letter-spacing:-.03em; }
+  .m3 { font-size:64px; font-weight:900; font-stretch:75%; letter-spacing:-.005em; text-transform:uppercase; line-height:.86; }
+  .m3 span { display:block; }
+  .m4 { font-size:56px; letter-spacing:-.03em; }
+  .m4 .a { font-weight:300; font-stretch:125%; }
+  .m4 .b { font-weight:900; font-stretch:85%; }
+  .m5 { font-size:58px; font-weight:850; font-stretch:110%; letter-spacing:-.035em; }
+  .m5 em { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; font-size:1.08em; }
+  .dot { display:inline-block; width:.19em; height:.19em; border-radius:50%; background:var(--lime); box-shadow:0 0 0 .045em var(--stroke); margin-left:.06em; }
+
+  /* Ime sa linijom toka ispod (N3) */
+  .flowname { position:relative; display:inline-block; padding-bottom:22px; }
+  .flowname svg { position:absolute; left:-10px; right:-14px; bottom:0; width:calc(100% + 24px); height:20px; overflow:visible; }
+
+  /* Lockup */
+  .lockup { display:flex; align-items:center; gap:16px; }
+  .lockup > svg { width:64px; height:64px; flex:none; }
+  .lockup .wm { font-size:44px; font-weight:850; font-stretch:110%; letter-spacing:-.035em; }
+
+  /* Male veličine */
+  .sizes { display:flex; align-items:end; gap:28px; padding:22px 20px; background:#fafaf8; border-top:1px solid #eee; flex-wrap:wrap; }
+  .sz { display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--mono); font-size:10.5px; color:var(--muted); }
+  .tile { display:grid; place-items:center; background:var(--dark); --stroke:var(--paper); --fill-bg:var(--dark); }
+  .tile.lt { background:var(--paper); --stroke:var(--ink); --fill-bg:var(--paper); box-shadow:inset 0 0 0 1px #ddd; }
+  .t16 { width:16px; height:16px; border-radius:3px; } .t16 svg { width:14px; height:14px; }
+  .t32 { width:32px; height:32px; border-radius:7px; } .t32 svg { width:26px; height:26px; }
+  .t64 { width:64px; height:64px; border-radius:14px; } .t64 svg { width:50px; height:50px; }
+  .avatar { width:72px; height:72px; border-radius:50%; } .avatar svg { width:44px; height:44px; }
+
+  /* Header u kontekstu */
+  .ctx { display:flex; justify-content:space-between; align-items:center; padding:16px 22px; background:var(--paper); border-top:1px solid #eee; font-size:13px; --stroke:var(--ink); --fill-bg:var(--paper); }
+  .ctx .lockup > svg { width:28px; height:28px; } .ctx .lockup { gap:10px; } .ctx .lockup .wm { font-size:20px; letter-spacing:-.025em; }
+  .ctx .right { display:flex; align-items:center; gap:14px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .ctx .pill { font-family:var(--sans); font-size:13px; font-weight:650; padding:8px 14px; border-radius:999px; background:var(--lime); color:var(--ink); }
+  .ctx .menu { font-family:var(--sans); font-size:13px; font-weight:650; color:var(--ink); }
+
+  /* SVG stilovi */
+  .s { fill:none; stroke:var(--stroke); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; }
+  .s-thin { fill:none; stroke:var(--stroke); stroke-width:2; stroke-linecap:round; }
+  .n-open { fill:var(--fill-bg); stroke:var(--stroke); stroke-width:3; }
+  .n-ink { fill:var(--stroke); }
+  .n-lime { fill:var(--lime); stroke:var(--stroke); stroke-width:2.4; }
+  .lime-bar { fill:var(--lime); stroke:var(--stroke); stroke-width:2; }
+  .solid { fill:var(--stroke); fill-rule:evenodd; }
+  .disc { fill:var(--stroke); }
+  .on-disc { fill:none; stroke:var(--fill-bg); stroke-width:3.6; stroke-linecap:round; stroke-linejoin:round; }
+  .ring { fill:var(--lime); stroke:var(--fill-bg); stroke-width:3.5; }
+
+  @media (max-width:860px) { .duo { grid-template-columns:1fr; } .m1,.m2,.m4,.m5 { font-size:36px; } .m3 { font-size:48px; } .lockup .wm { font-size:30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Skice logoa 2 · Mona Sans</h1>
+  <p class="lead">Mona Sans je promjenljive širine (od uskog 75 % do širokog 125 %) i debljine, pa iz istog fonta dobijamo vrlo različite karaktere. Prvo dolazi pet verzija <b>samo imena</b>, pa <b>ime + znak</b> sa dva dorađena i dva nova znaka. Otvori u Chromeu da se font prikaže kako treba.</p>
+
+  <h2>C · Samo ime na Mona Sans <small>WORDMARK</small></h2>
+  <p class="sub">Isti font, različita širina i debljina.</p>
+  <div id="wordmarks"></div>
+
+  <h2>D · Ime + znak <small>LOCKUP</small></h2>
+  <p class="sub">Ime je u verziji C1. D1 i D2 su dorađeni B1 i B3 iz prvih skica, a D3 i D4 su novi.</p>
+  <div id="marks"></div>
+</div>
+
+<!-- Znakovi (48×48) -->
+<template id="k-flow">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="s" d="M9 11 L24 37 L39 11"/>
+    <circle class="n-open" cx="9" cy="11" r="4.6"/>
+    <circle class="n-ink" cx="24" cy="37" r="3.6"/>
+    <circle class="n-lime" cx="39" cy="11" r="5.6"/>
+  </svg>
+</template>
+<template id="k-signal">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="disc" cx="22" cy="26" r="18"/>
+    <path class="on-disc" d="M14.5 18.5 L22 34 L29.5 18.5"/>
+    <circle class="ring" cx="37.5" cy="10.5" r="7"/>
+  </svg>
+</template>
+<template id="k-dj">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="solid" d="M13 7 H24.5 C35.5 7 42 14 42 24 C42 34 35.5 41 24.5 41 H13 Z M20.5 14.5 V33.5 H24.5 C30.8 33.5 34.3 30 34.3 24 C34.3 18 30.8 14.5 24.5 14.5 Z"/>
+    <rect class="lime-bar" x="5.5" y="21" width="21" height="6.4" rx="3.2"/>
+  </svg>
+</template>
+<template id="k-nodes">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path class="s" d="M8 34 C 14 34, 14 14, 24 14 C 34 14, 34 34, 40 34"/>
+    <circle class="n-open" cx="8" cy="34" r="4.4"/>
+    <circle class="n-ink" cx="24" cy="14" r="4"/>
+    <circle class="n-lime" cx="40" cy="34" r="5.6"/>
+  </svg>
+</template>
+
+<script>
+  const svg = id => document.getElementById(id).innerHTML;
+  const dot = '<span class="dot"></span>';
+  const flowLine = `<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+      <line class="s-thin" x1="8" y1="10" x2="388" y2="10"/>
+      <circle class="n-open" cx="8" cy="10" r="5" style="stroke-width:2"/>
+      <circle class="n-ink" cx="200" cy="10" r="4"/>
+      <circle class="n-lime" cx="390" cy="10" r="7" style="stroke-width:2"/>
+    </svg>`;
+
+  const wordmarks = [
+    { code:'C1 · OSNOVNI', tag:'850 · širina 110 %', html:`<span class="wm m1">Vladan Đurović</span>`,
+      note:'<b>Osnovna verzija:</b> malo širi od normalnog, vrlo debeo. Stabilan, moderan i odlično čitljiv u svim veličinama. Ista podešavanja bi koristili i naslovi sajta, pa je cijeli sajt u jednom fontu.' },
+    { code:'C2 · ŠIROKI', tag:'800 · širina 125 %', html:`<span class="wm m2">Vladan Đurović</span>`,
+      note:'<b>Najšira verzija:</b> ime postaje horizontalni blok, samouvjeren i „arhitektonski“. Izgleda skuplje, ali zauzima puno mjesta u headeru na telefonu.' },
+    { code:'C3 · USKI, VELIKA SLOVA', tag:'900 · širina 75 % · dva reda', html:`<span class="wm m3"><span>Vladan</span><span>Đurović</span></span>`,
+      note:'<b>Poster energija</b> u duhu Landa Norrisa: uska, visoka, velika slova u dva reda. Snažno za footer i profilne slike. U jednom redu u headeru je preusko.' },
+    { code:'C4 · KONTRAST ŠIRINA', tag:'Vladan 300 široko + Đurović 900 usko', html:`<span class="wm m4"><span class="a">Vladan</span> <span class="b">Đurović</span></span>`,
+      note:'<b>Igra jednog fonta:</b> ime tanko i široko, prezime debelo i usko. Neobično i dizajnerski, prepoznatljivo bez znaka. Rizik: djeluje „studijski“ više nego partnerski.' },
+    { code:'C5 · SIGNALNA TAČKA', tag:'C1 + limeta tačka', html:`<span class="wm m1">Vladan Đurović${dot}</span>`,
+      note:'C1 sa limeta tačkom koja je ista kao status „● Slobodan“ u headeru. Tačka sama može biti favicon.' },
+    { code:'C6 · SANS + SERIF', tag:'Mona Sans + Instrument Serif italic', html:`<span class="wm m5">Vladan <em>Đurović</em></span>`,
+      note:'Isti miks kao naslovi sajta („Sajt koji <em style="font-family:var(--serif)">radi</em> umjesto vas“). Toplije i ličnije.' },
+    { code:'C7 · IME NA TOKU', tag:'C1 + linija toka ispod', html:`<span class="flowname"><span class="wm m1">Vladan Đurović</span>${flowLine}</span>`,
+      note:'<b>Novo:</b> ime stoji na liniji toka: prazan čvor (upit) → crni (sistem) → limeta (gotovo). Priča automatizacije je u samom imenu, bez posebnog znaka. Za favicon se koristi samo zadnji čvor ili D1.' },
+  ];
+
+  const marks = [
+    { id:'k-flow', code:'D1 · TOK / ČVOR (dorađen B1)', tag:'V nacrtan kao tok',
+      note:'Slovo V kao dijagram toka: upit → sistem → gotovo ✓. Ima najviše priče, a sa Mona Sans imenom djeluje stabilnije nego sa Inter Tight.' },
+    { id:'k-signal', code:'D2 · SIGNAL (dorađen B3)', tag:'V u krugu + tačka obavještenja',
+      note:'Najbolje radi u malim veličinama i kao ikona chata („Vladan je tu“).' },
+    { id:'k-dj', code:'D3 · SLOVO Đ (novo)', tag:'Đ sa limeta crtom',
+      note:'<b>Novo:</b> samo slovo Đ, puno i masivno, a crta je limeta „prekidač“. Đ postoji samo u našim jezicima, pa je lokalno i neobično i za strance. Jednostavno, jako u svim veličinama i lako se pamti.' },
+    { id:'k-nodes', code:'D4 · LUK IZMEĐU ČVOROVA (novo)', tag:'tok kao jedan pokret',
+      note:'<b>Novo:</b> jedan meki luk od upita do rezultata, preko sistema na vrhu. Apstraktnije od D1, ali više kao simbol nego kao slovo, slično kao „swoosh“. Rizik: bez objašnjenja manje jasno šta predstavlja.' },
+  ];
+
+  document.getElementById('wordmarks').innerHTML = wordmarks.map(w => `
+    <div class="card">
+      <div class="card-head"><b>${w.code}</b><span>${w.tag}</span></div>
+      <div class="duo"><div class="pane light">${w.html}</div><div class="pane dark">${w.html}</div></div>
+      <div class="note">${w.note}</div>
+    </div>`).join('');
+
+  const name = '<span class="wm">Vladan Đurović</span>';
+  document.getElementById('marks').innerHTML = marks.map(m => `
+    <div class="card">
+      <div class="card-head"><b>${m.code}</b><span>${m.tag}</span></div>
+      <div class="duo">
+        <div class="pane light"><div class="lockup">${svg(m.id)}${name}</div></div>
+        <div class="pane dark"><div class="lockup">${svg(m.id)}${name}</div></div>
+      </div>
+      <div class="sizes">
+        <div class="sz"><div class="tile t16">${svg(m.id)}</div>16 px</div>
+        <div class="sz"><div class="tile t32">${svg(m.id)}</div>32 px</div>
+        <div class="sz"><div class="tile t64">${svg(m.id)}</div>ikona</div>
+        <div class="sz"><div class="tile lt t64">${svg(m.id)}</div>svijetla</div>
+        <div class="sz"><div class="tile avatar">${svg(m.id)}</div>profilna</div>
+        <div class="sz"><div class="tile lt avatar">${svg(m.id)}</div>profilna</div>
+      </div>
+      <div class="ctx">
+        <div class="lockup">${svg(m.id)}${name}</div>
+        <div class="right"><span>● NIKŠIĆ · SLOBODAN ZA NOVE PROJEKTE</span><span>CG / EN</span><span class="menu">Meni</span><span class="pill">Pošaljite upit</span></div>
+      </div>
+      <div class="note">${m.note}</div>
+    </div>`).join('');
+</script>
+</body>
+</html>

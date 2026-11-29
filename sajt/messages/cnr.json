@@ -1,0 +1,47 @@
+{
+  "Meta": {
+    "title": "Vladan Đurović · Sajt + automatizacija za male biznise",
+    "description": "Pravim sajtove i automatizacije za male biznise: sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao."
+  },
+  "Header": {
+    "home": "Vladan Đurović, početna",
+    "menu": "Meni",
+    "close": "Zatvori",
+    "inquiry": "Pošaljite upit",
+    "theme": "Promijeni temu (svijetla / tamna)",
+    "language": "Jezik"
+  },
+  "Nav": {
+    "usluge": "Usluge",
+    "radovi": "Radovi",
+    "hermes": "Hermes",
+    "oMeni": "O meni",
+    "kontakt": "Kontakt",
+    "view": "Pogledajte →",
+    "here": "Ovdje ste"
+  },
+  "Menu": {
+    "label": "Meni",
+    "ctaTitle": "Imate posao koji vam oduzima vrijeme?",
+    "ctaText": "Opišite ga, javljam se u roku od 24 sata.",
+    "ctaInquiry": "Pošaljite upit →",
+    "ctaCall": "Zakažite razgovor",
+    "ctaChat": "Pitajte me u chatu",
+    "noneLabel": "Sajt + automatizacija za male biznise",
+    "noneText": "Sajt koji radi umjesto vas, i sistem koji odgovara, zakazuje i javlja.",
+    "uslugeLabel": "Usluge · sajt, automatizacija ili oboje",
+    "radoviLabel": "Radovi · 3 studije slučaja",
+    "hermesLabel": "Hermes · moj AI tim",
+    "oMeniLabel": "O meni · Nikšić",
+    "kontaktLabel": "Kontakt · upitnik u 7 koraka",
+    "services": ["Sajt koji prodaje", "Rezervacije", "Live chat", "Administracija", "Izvještaji", "Podrška"],
+    "light": "Svijetla",
+    "dark": "Tamna",
+    "place": "Nikšić, Crna Gora"
+  },
+  "Footer": {
+    "tagline": "Sajt + automatizacija za male biznise.",
+    "privacy": "Privatnost",
+    "note": "Ovaj sajt je napravljen u Next.js-u, a kod je javan na GitHubu."
+  }
+}

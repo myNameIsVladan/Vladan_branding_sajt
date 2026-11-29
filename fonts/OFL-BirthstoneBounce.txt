@@ -1,0 +1,8 @@
+Birthstone Bounce (Medium)
+Copyright 2019 The Birthstone Bounce Project Authors (https://github.com/googlefonts/birthstone-bounce)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Full license text: https://openfontlicense.org/open-font-license-official-text/
+
+Izvor: Google Fonts (fonts.gstatic.com), preuzeto 29. 11. 2026.
+Koristi se samo za potpis (potpis/), gdje su slova pretvorena u SVG oblike.
