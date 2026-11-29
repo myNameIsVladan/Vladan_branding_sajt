@@ -18,20 +18,17 @@ internet ─► Caddy (80/443)
 ## Stanje (29. 11. 2026)
 
 - Port 80 drži Hermes (`docker-compose.override.yml`: `80:9119`). Caddy još nije pokrenut.
+- Sajt radi u kontejneru `vladan-sajt-sajt-1` (zdrav), dostupan samo unutar servera. Caddyfile je provjeren (`caddy validate`).
 - `/docker/caddy` je pripremljen 28. 11. 2026 (samo Hermes), sa uputstvom `PREBACIVANJE.md`
   i rezervnom kopijom u `/root/backup-2026-11-28`.
 - Domen `vladandjurovic.me` je na Hostinger DNS-u i još ne pokazuje na server.
 
 ## Prvo pokretanje (radimo zajedno, svaki korak uz tvoju potvrdu)
 
-1. **DNS za probu:** novi A zapis `proba` → `89.116.139.39`. Glavni domen se ne dira.
-2. **Sajt:**
-   ```sh
-   docker network create web
-   git clone https://github.com/myNameIsVladan/Vladan_branding_sajt.git /opt/vladan-sajt
-   cd /opt/vladan-sajt/server && docker compose up -d --build
-   ```
-   Build traje nekoliko minuta. Sajt još nije dostupan spolja, a Hermes radi kao i prije.
+1. **DNS za probu:** ✅ urađeno 29. 11. 2026: A zapis `proba` → `89.116.139.39` (TTL 300). Glavni domen se ne dira.
+2. **Sajt:** ✅ urađeno 29. 11. 2026. Mreža `web` je napravljena, a kod je u `/opt/vladan-sajt`.
+   Repo je privatan, pa se kod šalje sa računara (`sh server/objavi.sh`, vidi dolje), a ne kloniše se.
+   Build traje oko minut. Sajt još nije dostupan spolja, a Hermes radi kao i prije.
 3. **Caddy:** kopirati `server/caddy/Caddyfile` i `docker-compose.yml` u `/docker/caddy`.
 4. **Prebacivanje porta 80 sa Hermesa na Caddy** po `/docker/caddy/PREBACIVANJE.md`.
    Restart Hermesa gasi ono što je ručno pokrenuto u kontejneru (npr. tmux), pa to prvo sačuvamo.
@@ -48,11 +45,14 @@ Hermes i Caddy će se sudariti na portu 80. Poslije svakog ažuriranja Hermesa p
 
 ## Nova verzija sajta
 
+Na računaru, iz korijena repoa (Git Bash):
+
 ```sh
-cd /opt/vladan-sajt/server && ./objavi.sh
+sh server/objavi.sh
 ```
 
-Skripta povuče kod, napravi novu sliku i zamijeni kontejner (kratak prekid od par sekundi).
+Skripta pošalje zadnji commit (`sajt/` i `server/`) preko SSH-a, napravi novu sliku i zamijeni kontejner
+(kratak prekid od par sekundi). Necommitovane izmjene se ne šalju. Verzija je zapisana u `/opt/vladan-sajt/VERZIJA`.
 
 ## Lansiranje na vladandjurovic.me (kasnije, uz tvoje „da“)
 
