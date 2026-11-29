@@ -303,8 +303,8 @@ export function Hero() {
       Object.assign(cur, { x: entry.x, y: entry.y, r: R }); Object.assign(tgt, cur);
       started = true;
     }
-    function startWander(now: number) {
-      const last = stepPts[stepPts.length - 1];
+    function startWander(now: number, from?: P) {
+      const last = from ?? stepPts[stepPts.length - 1];
       path = [last, last];
       seg = 1; segStart = now;
       while (path.length < seg + 3) path.push(randomPoint(path[path.length - 1]));
@@ -348,10 +348,48 @@ export function Hero() {
       autoRaf = requestAnimationFrame(autoLoop);
     }
     const resumeAuto = () => {
-      if (!autoPaused) return;
+      if (!autoPaused || manual) return;
       autoPaused = false;
       autoRaf = requestAnimationFrame((now) => { segStart += now - pauseAt; autoLoop(now); });
     };
+
+    // ── Dodir: sočivo prati prst (telefon, tablet, ekrani na dodir) ──
+    // Stranica se i dalje normalno skroluje (osluškivači su pasivni). Kad se prst podigne, poslije 2,5 s
+    // sočivo nastavi da sporo luta od mjesta gdje je ostalo; bez automatskog kretanja se zatvori.
+    let manual = false, resumeT = 0;
+    const onTouch = (e: TouchEvent) => {
+      const tp = e.touches[0];
+      if (!tp) return;
+      manual = true; user = true;
+      clearTimeout(resumeT);
+      if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = 0; }
+      if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
+      const H = hero.getBoundingClientRect();
+      const x = tp.clientX - H.left, y = tp.clientY - H.top;
+      if (cur.r < 1) { cur.x = x; cur.y = y; } // prvi dodir: sočivo se otvara ispod prsta
+      tgt.x = x; tgt.y = y; tgt.r = autoR();
+      kick();
+    };
+    const onTouchEnd = () => {
+      if (!manual) return;
+      clearTimeout(resumeT);
+      resumeT = window.setTimeout(() => {
+        manual = false;
+        if (autoMode) {
+          started = true; autoPaused = false;
+          autoRaf = requestAnimationFrame((now) => { startWander(now, { x: cur.x, y: cur.y }); autoLoop(now); });
+        } else { tgt.r = 0; kick(); }
+      }, 2500);
+    };
+    hero.addEventListener("touchstart", onTouch, { passive: true });
+    hero.addEventListener("touchmove", onTouch, { passive: true });
+    hero.addEventListener("touchend", onTouchEnd, { passive: true });
+    hero.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    cleanups.push(() => {
+      hero.removeEventListener("touchstart", onTouch); hero.removeEventListener("touchmove", onTouch);
+      hero.removeEventListener("touchend", onTouchEnd); hero.removeEventListener("touchcancel", onTouchEnd);
+      clearTimeout(resumeT);
+    });
 
     // kod u portretu se mijenja dok je sočivo otvoreno
     const flicker = reduce ? 0 : window.setInterval(() => {
@@ -377,7 +415,7 @@ export function Hero() {
       if (!alive) return;
       layout();
       layoutT = window.setTimeout(() => { layout(); buildCode(); }, 300);
-      if (autoMode) sweepT = window.setTimeout(() => { autoRaf = requestAnimationFrame(autoLoop); }, 900);
+      if (autoMode) sweepT = window.setTimeout(() => { if (!manual) autoRaf = requestAnimationFrame(autoLoop); }, 900);
       else if (fine && !reduce) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
     });
     set();
