@@ -24,6 +24,10 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
   const closeBtn = useRef<HTMLButtonElement>(null);
   const [preview, setPreview] = useState<Preview>("none");
   const [instant, setInstant] = useState(false);
+  // Slike u pregledima se učitavaju tek kad se meni prvi put otvori (ne usporavaju prvo učitavanje stranice)
+  const [seen, setSeen] = useState(false);
+  if (open && !seen) setSeen(true);
+  const bg = (src: string) => (seen ? { backgroundImage: `url(${src})` } : undefined);
   const wasOpen = useRef(false);
 
   const onClose = useCallback(() => { setPreview("none"); onCloseProp(); }, [onCloseProp]);
@@ -131,9 +135,9 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
               <div className={`p${preview === "radovi" ? " on" : ""}`}>
                 <span className="pl">{t("radoviLabel")}</span>
                 <div className="works">
-                  <div style={{ backgroundImage: "url(/images/rad-stara-varos.jpg)" }}><span>STARA VAROŠ</span></div>
-                  <div style={{ backgroundImage: "url(/images/rad-luka.jpg)" }}><span>LUKA GLAVČIĆ</span></div>
-                  <div style={{ backgroundImage: "url(/images/rad-generator.jpg)" }}><span>GENERATOR</span></div>
+                  <div style={bg("/images/rad-stara-varos.jpg")}><span>STARA VAROŠ</span></div>
+                  <div style={bg("/images/rad-luka.jpg")}><span>LUKA GLAVČIĆ</span></div>
+                  <div style={bg("/images/rad-generator.jpg")}><span>GENERATOR</span></div>
                 </div>
               </div>
               <div className={`p${preview === "hermes" ? " on" : ""}`}>
@@ -145,12 +149,12 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
               </div>
               <div className={`p p-img${preview === "oMeni" ? " on" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/kolaz-kotor.jpg" alt="" loading="lazy" />
+                {seen && <img src="/images/kolaz-kotor.jpg" alt="" />}
                 <span className="pl">{t("oMeniLabel")}</span>
               </div>
               <div className={`p p-img${preview === "kontakt" ? " on" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/kontakt-upitnik.jpg" alt="" loading="lazy" style={{ objectPosition: "center top" }} />
+                {seen && <img src="/images/kontakt-upitnik.jpg" alt="" style={{ objectPosition: "center top" }} />}
                 <span className="pl">{t("kontaktLabel")}</span>
               </div>
             </div>

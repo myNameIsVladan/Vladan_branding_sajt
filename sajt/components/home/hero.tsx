@@ -74,7 +74,7 @@ export function Hero() {
     // ── Raspored riječi oko portreta ──
     function layout() {
       const words = hero!.querySelectorAll<HTMLElement>(".w");
-      if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); return; }
+      if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); hero!.classList.add("ready"); return; }
       const H = hero!.getBoundingClientRect(), S = stage!.getBoundingClientRect();
       const pad = parseFloat(getComputedStyle(hero!).getPropertyValue("--padL")) || 40;
       const sl = S.left - H.left, st = S.top - H.top, sw = S.width, sh = S.height, W = H.width;
@@ -87,6 +87,7 @@ export function Hero() {
       const fit = Math.min((hl - pad) / m(".w1l"), (W - pad - hr) / m(".w1r"), (bl - pad) / m(".w2l"), (W - pad - br) / m(".w2r")) * 100;
       const fs = Math.max(54, Math.min(168, fit));
       hero!.style.setProperty("--fs", fs + "px");
+      hero!.classList.add("ready");
       const y1 = st + HEAD.y * sh - fs * 0.55, y2 = st + BODY.y * sh - fs * 0.52;
       const place = (sel: string, side: "left" | "right", x: number, y: number) =>
         hero!.querySelectorAll<HTMLElement>(sel).forEach((e) => { e.style[side] = x + "px"; e.style.top = y + "px"; });
@@ -141,12 +142,32 @@ export function Hero() {
     // ── Sočivo i paralaksa (glatko praćenje) ──
     const cur = { x: 0, y: 0, r: 0, px: 0, py: 0 }, tgt = { ...cur };
     let user = false, raf = 0, visible = true, sweepRaf = 0;
+    // Pokret ide samo kroz transform i clip-path, direktno na elementima (bez CSS promjenljivih na roditelju,
+    // koje bi pri svakoj sličici preračunavale stil cijelog heroja).
+    const lensEl = hero.querySelector<HTMLElement>(".layer.lens")!;
+    const ringEl = hero.querySelector<HTMLElement>(".ring")!;
+    const ringLbl = hero.querySelector<HTMLElement>(".ring-lbl")!;
+    const par = (sel: string, kx: number, ky: number, base = "") =>
+      [...hero.querySelectorAll<HTMLElement>(sel)].map((el) => ({ el, kx, ky, base }));
+    const parallax = [
+      ...par(".topo-wrap", -26, -18), ...par(".words:not(.front)", -14, -8),
+      ...par(".words.front", -24, -12), ...par(".stage", 10, 6, "-50%"),
+    ];
+    let lensOn = false;
     function set() {
-      const s = hero!.style;
-      s.setProperty("--xp", cur.x + "px"); s.setProperty("--yp", cur.y + "px"); s.setProperty("--r", cur.r + "px");
-      s.setProperty("--ro", Math.min(1, cur.r / 140).toFixed(2));
-      s.setProperty("--px", cur.px.toFixed(3)); s.setProperty("--py", cur.py.toFixed(3));
-      hero!.classList.toggle("lens-off", cur.r < 1);
+      const on = cur.r >= 1;
+      if (on !== lensOn) { lensOn = on; hero!.classList.toggle("lens-off", !on); }
+      if (on) {
+        lensEl.style.clipPath = `circle(${cur.r.toFixed(1)}px at ${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px)`;
+        ringEl.style.transform = `translate(${cur.x.toFixed(1)}px, ${cur.y.toFixed(1)}px) scale(${(cur.r / 190).toFixed(4)})`;
+        ringLbl.style.transform = `translate(${cur.x.toFixed(1)}px, ${(cur.y + cur.r + 10).toFixed(1)}px) translateX(-50%)`;
+        ringLbl.style.opacity = Math.min(1, cur.r / 140).toFixed(2);
+      }
+      if (mobile()) return;
+      for (const { el, kx, ky, base } of parallax) {
+        const x = (cur.px * kx).toFixed(2), y = (cur.py * ky).toFixed(2);
+        el.style.transform = base ? `translate(calc(${base} + ${x}px), ${y}px)` : `translate(${x}px, ${y}px)`;
+      }
     }
     function tick() {
       const k = reduce ? 1 : 0.14;
@@ -259,12 +280,15 @@ export function Hero() {
         {/* normalni pogled */}
         <div className="layer base" aria-hidden="true">
           <div className="studio" />
-          <svg className="topo" viewBox="0 0 1600 1000" preserveAspectRatio="none">
-            {TOPO.map((d) => <path key={d} d={d} />)}
-          </svg>
+          <div className="topo-wrap">
+            <svg className="topo" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+              {TOPO.map((d) => <path key={d} d={d} />)}
+            </svg>
+          </div>
           <Words t={t} />
           <div className="floor" />
           <div className="stage" ref={stageRef}>
+            <div className="shadow" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/hero-portret.webp" alt="" width={1300} height={1755} fetchPriority="high" />
           </div>
@@ -288,7 +312,8 @@ export function Hero() {
           <FrontWords t={t} />
         </div>
 
-        <div className="ring" aria-hidden="true"><span>{t("ring")}</span></div>
+        <div className="ring" aria-hidden="true" />
+        <span className="ring-lbl" aria-hidden="true">{t("ring")}</span>
         <div className="grain" aria-hidden="true" />
 
         <div className="meta lbl">{t("meta")}</div>
