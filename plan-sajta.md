@@ -443,7 +443,7 @@ Početna je odobrena 28. 11. 2026.
 
 ### Faza 9 · Engleski
 
-- **Urađeno 30. 11. 2026, čeka Vladanov pregled** ([faza-9-engleski.md](faza-9-engleski.md)).
+- **Zatvorena 30. 11. 2026.** Vladanovim pregledom ([faza-9-engleski.md](faza-9-engleski.md)).
 
 | Posao | Ko |
 |---|---|

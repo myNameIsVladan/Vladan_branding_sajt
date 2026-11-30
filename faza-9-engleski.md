@@ -1,6 +1,6 @@
 # Faza 9 · Engleski
 
-Urađeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza se zatvara tvojim pregledom.**
+Urađeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza je zatvorena 30. 11. 2026.** tvojim pregledom („Sve je u redu“).
 
 Većina prevoda je nastajala uz ranije faze kao radni prevod. U ovoj fazi je pregledan uz original i dopunjen.
 
