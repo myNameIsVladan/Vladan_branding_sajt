@@ -442,6 +442,9 @@ Početna je odobrena 28. 11. 2026.
 | **Test:** Vladan glumi klijenta | V |
 
 ### Faza 9 · Engleski
+
+- **Urađeno 30. 11. 2026, čeka Vladanov pregled** ([faza-9-engleski.md](faza-9-engleski.md)).
+
 | Posao | Ko |
 |---|---|
 | Prevod svih stranica, mejlova i baze znanja agenta | C |
