@@ -62,7 +62,8 @@ export async function POST(request: Request) {
     const message = await db.addMessage(c.id, "posjetilac", text);
     const state = c.stanje === "zatvoren" ? "ceka" : c.stanje;
     const startedWaiting = !c.ceka_od;
-    await db.updateConversation(c.id, { stanje: state, ceka_od: c.ceka_od ?? message.stigla });
+    // Čekanje se mjeri satom ovog servera: sat baze se razlikuje nekoliko sekundi.
+    await db.updateConversation(c.id, { stanje: state, ceka_od: c.ceka_od ?? new Date().toISOString() });
 
     // Dok razgovor vodi Hermes, poruke Vladanu stižu bez zvuka, da može da prati i uključi se.
     const head = isNew ? `💬 NOVI CHAT #${c.broj} · stranica ${c.stranica}` : `💬 Chat #${c.broj}`;

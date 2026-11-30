@@ -82,13 +82,21 @@ export async function maybeAnswer(id: string): Promise<void> {
     const c = await db.claimForAnswer(id, new Date(Date.now() + LOCK_MS));
     if (!c || !isDue(c)) return;
 
-    const history = await db.lastMessages(id, 24);
-    const lastVisitor = history.findLast((m) => m.od === "posjetilac");
-    if (!lastVisitor || history.at(-1)?.od !== "posjetilac") {
-      await db.updateConversation(id, { ceka_od: null, ai_zakljucan_do: null });
-      return;
+    // Ako posjetilac pošalje još nešto dok se odgovor sastavlja, sastavlja se novi koji obuhvata sve.
+    let lastVisitor: ChatMessage | undefined;
+    let answer: BridgeAnswer | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const history = await db.lastMessages(id, 24);
+      if (history.at(-1)?.od !== "posjetilac") {
+        await db.updateConversation(id, { ceka_od: null, ai_zakljucan_do: null });
+        return;
+      }
+      lastVisitor = history.at(-1);
+      await db.updateConversation(id, { ai_zakljucan_do: new Date(Date.now() + LOCK_MS).toISOString() });
+      answer = await askBridge({ jezik: c.jezik, poruke: history.map((m) => ({ od: m.od, tekst: m.tekst })) });
+      if (!answer || (await db.lastMessages(id, 1))[0]?.id === lastVisitor?.id) break;
     }
-    const answer = await askBridge({ jezik: c.jezik, poruke: history.map((m) => ({ od: m.od, tekst: m.tekst })) });
+    if (!lastVisitor) return;
 
     // Dok se čekalo, Vladan se možda javio: tada se Hermesov odgovor odbacuje.
     const fresh = await db.findById(id);
@@ -112,13 +120,11 @@ export async function maybeAnswer(id: string): Promise<void> {
     }
     await db.addMessage(id, "hermes", answer.tekst, answer.predaja);
 
-    // Ako je posjetilac u međuvremenu poslao još nešto, ostaje na redu za sljedeći odgovor.
-    const newer = (await db.lastMessages(id, 6)).filter((m) => m.od === "posjetilac" && m.id > lastVisitor.id);
     await db.updateConversation(id, {
       stanje: "hermes",
       kvarovi: 0,
       ai_zakljucan_do: null,
-      ceka_od: newer.length ? newer[0].stigla : null,
+      ceka_od: null,
       treba_vladana: fresh.treba_vladana || answer.predaja,
     });
     if (answer.predaja) {
@@ -129,7 +135,6 @@ export async function maybeAnswer(id: string): Promise<void> {
     } else {
       await notify(`🤖 Hermes u chatu #${fresh.broj}: „${answer.tekst.slice(0, 600)}“`, { conversationId: id, silent: true });
     }
-    if (newer.length) void maybeAnswer(id);
   } catch (e) {
     console.error(`[chat] odgovor: ${e instanceof Error ? e.message : "greška"}`);
   }
@@ -137,7 +142,7 @@ export async function maybeAnswer(id: string): Promise<void> {
 
 /** Provjera tačno kad istekne čekanje, i kad posjetilac zatvori karticu. Ako se server restartuje, provjera se desi pri sljedećem čitanju. */
 export function scheduleTakeover(id: string): void {
-  setTimeout(() => void maybeAnswer(id), WAIT_MS + 1000).unref?.();
+  setTimeout(() => void maybeAnswer(id), WAIT_MS + 1500).unref?.();
 }
 
 export async function vladanReply(c: db.Conversation, tekst: string): Promise<void> {
@@ -167,7 +172,7 @@ export async function giveToHermes(c: db.Conversation): Promise<void> {
     vladan_javio: null,
     ai_zakljucan_do: null,
     kvarovi: 0,
-    ceka_od: last?.od === "posjetilac" ? last.stigla : null,
+    ceka_od: last?.od === "posjetilac" ? new Date().toISOString() : null,
   });
   void maybeAnswer(c.id);
 }
