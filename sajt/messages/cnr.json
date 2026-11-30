@@ -50,7 +50,7 @@
   "Footer": {
     "tagline": "Sajt + automatizacija za male biznise.",
     "privacy": "Privatnost",
-    "note": "Ovaj sajt je napravljen u Next.js-u, a kod je javan na GitHubu."
+    "note": "Ovaj sajt je napravljen u Next.js-u."
   },
   "WorksPage": {
     "metaTitle": "Radovi · Vladan Đurović",

@@ -1,6 +1,9 @@
 # Zaključava profil webchat: bez alata, bez memorije, bez MCP veza, svoj API ključ, razgovori se brišu poslije 7 dana.
 # Pokreće se u Hermes kontejneru (radi ga postavi.sh). Ključ se nigdje ne ispisuje.
-import os, secrets, site, sys
+import os, secrets, shutil, site, sys
+
+# Model kad postoji OpenAI API ključ. Drugi: WEBCHAT_MODEL=... sh server/hermes-webchat/postavi.sh
+MODEL = os.environ.get("WEBCHAT_MODEL") or "gpt-6-luna"
 
 sys.path.insert(0, "/opt/hermes")
 site.addsitedir("/opt/hermes/.venv/lib/python%d.%d/site-packages" % sys.version_info[:2])
@@ -22,16 +25,26 @@ cfg["plugins"] = {"enabled": []}
 cfg["memory"] = {"memory_enabled": False, "user_profile_enabled": False, "nudge_interval": 0, "provider": ""}
 cfg["agent"] = {"max_turns": 1, "reasoning_effort": "low", "disabled_toolsets": names}
 cfg["sessions"] = {"auto_prune": True, "retention_days": 7, "min_interval_hours": 24}
+env = {}
+with open(P + "/.env") as f:
+    for line in f:
+        name, sep, value = line.strip().partition("=")
+        if sep:
+            env[name] = value
+# U .env ostaju samo API ključ profila i, ako je upisan, OpenAI ključ (api-kljuc.sh).
+keep = {"API_SERVER_KEY": env.get("API_SERVER_KEY") or secrets.token_hex(32)}
+if env.get("OPENAI_API_KEY"):
+    keep["OPENAI_API_KEY"] = env["OPENAI_API_KEY"]
+    # Model preko OpenAI API-ja, uz kopiju ranijeg config.yaml za povratak na Codex.
+    if cfg.get("model", {}).get("provider") != "openai-api" and not os.path.exists(P + "/config.yaml.codex"):
+        shutil.copyfile(P + "/config.yaml", P + "/config.yaml.codex")
+    cfg["model"] = {"provider": "openai-api", "base_url": "https://api.openai.com/v1", "default": MODEL}
+
 with open(P + "/config.yaml", "w") as f:
     yaml.dump(cfg, f)
 
-key = None
-with open(P + "/.env") as f:
-    for line in f:
-        if line.startswith("API_SERVER_KEY="):
-            key = line.strip().split("=", 1)[1]
-key = key or secrets.token_hex(32)
 fd = os.open(P + "/.env", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-os.write(fd, ("API_SERVER_KEY=%s\n" % key).encode())
+os.write(fd, "".join("%s=%s\n" % kv for kv in keep.items()).encode())
 os.close(fd)
-print("webchat: alati ugašeni (%d grupa), .env sadrži samo svoj ključ" % len(names))
+print("webchat: alati ugašeni (%d grupa), .env: %s" % (len(names), ", ".join(keep)))
+print("webchat: model %s preko %s" % (cfg.get("model", {}).get("default"), cfg.get("model", {}).get("provider")))
