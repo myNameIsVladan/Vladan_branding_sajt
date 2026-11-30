@@ -119,6 +119,7 @@ Isti nazivi u CSS-u (`--ease-out`) i u GSAP-u (`CustomEase.create("out", "0.23, 
 - **Smanji pokrete:** linija nacrtana, svi čvorovi upaljeni.
 
 ### S.05 · Saradnja
+- **Izmjena 1. 12. 2026:** animacija više nije jednokratna po satu, nego ide uz skrol kao S.04 (`collab-motion.tsx`): linija se puni (na telefonu uspravno), krug se upali i otkrije tekst koraka. Ranija verzija se pri bržem skrolu odigravala van ekrana i jedva se primjećivala.
 - Linija između četiri koraka se iscrta jednom (`--ease-out` · 900 ms), koraci ulaze redom (`--st` 80 ms). Kartice „Vaš brend / Vaše odluke / Uvijek znate gdje smo“ zadanim ulaskom.
 
 ### S.06 · Radovi (veliki momenat 3: rad raste do punog ekrana)

@@ -15,6 +15,22 @@
 .collab .get { margin-top: 14px; font-size: 15px; background: var(--paper-2); padding: 12px 14px; border-radius: 12px; }
 .collab .get b { font: 500 11px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; display: block; color: var(--muted); margin-bottom: 3px; }
 
+/* Animacija uz skrol (CollabMotion postavlja klase). Pozadinska linija po koraku i preko nje dio koji se puni. */
+.collab .seg { display: none; }
+.collab .steps.m-flow::before { display: none; }
+.collab .steps.m-flow .step { position: relative; }
+.collab .steps.m-flow .step:not(:last-child)::after { content: ""; position: absolute; left: 32px; right: -28px; top: 15px; height: 2px; background: var(--line); }
+.collab .steps.m-flow .step:not(:last-child) .seg { display: block; position: absolute; z-index: 1; left: 32px; right: -28px; top: 14px; height: 4px; background: var(--ink); transform: scaleX(0); transform-origin: left top; }
+[data-theme="dark"] .collab .steps.m-flow .step:not(:last-child) .seg { background: var(--lime); }
+.collab .steps.m-flow .step .num { background: var(--paper); color: var(--muted); border-color: var(--line); transform: scale(0.85); box-shadow: 0 0 0 0 transparent; transition: transform 300ms var(--ease-out), background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms var(--ease-out); }
+.collab .steps.m-flow .step.m-lit .num { background: var(--ink); color: var(--lime); border-color: var(--ink); transform: scale(1.15); box-shadow: 0 0 0 7px rgba(198, 244, 50, 0.45); }
+[data-theme="dark"] .collab .steps.m-flow .step.m-lit .num { background: var(--lime); color: #141414; border-color: var(--lime); box-shadow: 0 0 0 7px rgba(198, 244, 50, 0.18); }
+.collab .steps.m-flow .step > :is(.lbl, h3, p, .get) { opacity: 0.14; transform: translateY(22px); transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out); }
+.collab .steps.m-flow .step.m-lit > :is(.lbl, h3, p, .get) { opacity: 1; transform: none; }
+.collab .steps.m-flow .step.m-lit > h3 { transition-delay: 60ms; }
+.collab .steps.m-flow .step.m-lit > p { transition-delay: 120ms; }
+.collab .steps.m-flow .step.m-lit > .get { transition-delay: 180ms; }
+
 .collab .together { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--line); }
 .collab .together .lbl { display: block; color: var(--ink); }
 .collab .together p { margin-top: 8px; font-size: 15px; color: var(--ink-2); max-width: 330px; }
@@ -23,5 +39,11 @@
   .collab { padding: 88px 0; }
   .collab .steps { grid-template-columns: 1fr; gap: 34px; margin-top: 44px; }
   .collab .steps::before { display: none; }
+  /* uz animaciju: krugovi lijevo, linija ide naniže pored teksta */
+  .collab .steps.m-flow .step { padding-left: 52px; }
+  .collab .steps.m-flow .step .num { position: absolute; left: 0; top: 0; }
+  .collab .steps.m-flow .step > .lbl { margin-top: 0; padding-top: 8px; }
+  .collab .steps.m-flow .step:not(:last-child)::after { left: 15px; right: auto; top: 32px; bottom: -34px; width: 2px; height: auto; }
+  .collab .steps.m-flow .step:not(:last-child) .seg { left: 14px; right: auto; top: 32px; bottom: -34px; width: 4px; height: auto; transform: scaleY(0); }
   .collab .together { grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
 }
