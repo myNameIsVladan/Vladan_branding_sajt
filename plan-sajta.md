@@ -463,6 +463,9 @@ Početna je odobrena 28. 11. 2026.
 | **Pregled na pravom telefonu** | V |
 
 ### Faza 11 · Provjera kvaliteta
+
+- **Urađeno 30. 11. 2026, čeka Vladanov pregled** ([faza-11-kvalitet.md](faza-11-kvalitet.md)). Cilj brzine 90+ nije dostignut na svim stranicama; brojevi su u dokumentu.
+
 | Posao | Ko |
 |---|---|
 | Brzina (Lighthouse 90+ na telefonu), pristupačnost, kontrast | C |
