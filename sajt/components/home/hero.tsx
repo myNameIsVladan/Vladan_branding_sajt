@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import "./hero.css";
 
@@ -16,14 +16,27 @@ import "./hero.css";
 // gdje su glava i ramena na izdvojenom portretu (udio širine/visine slike)
 const HEAD = { l: 0.405, r: 0.7, y: 0.215 };
 const BODY = { l: 0.235, r: 0.895, y: 0.565 };
-const CODE = "const upit=await forma.primi();posalji(potvrda,upit.mejl);telegram.javi(upit);kalendar.zakazi(upit.termin);hermes.odgovori();<Sajt radi={true}/>vladandjurovic.me//";
-const CODE_BG = `const upit = await forma.primi();
+// Kod u sočivu i u portretu od koda, na jeziku stranice.
+const CODE = {
+  cnr: "const upit=await forma.primi();posalji(potvrda,upit.mejl);telegram.javi(upit);kalendar.zakazi(upit.termin);hermes.odgovori();<Sajt radi={true}/>vladandjurovic.me//",
+  en: "const lead=await form.receive();send(receipt,lead.email);telegram.notify(lead);calendar.book(lead.slot);hermes.reply();<Site works={true}/>vladandjurovic.me//",
+};
+const CODE_BG = {
+  cnr: `const upit = await forma.primi();
 posalji(potvrda, upit.mejl);
 telegram.javi('Novi upit: ' + upit.ime);
 kalendar.zakazi(upit.termin);   // ✓
 if (!vlasnik.online) hermes.odgovori(upit);
 export default function Sajt() { return <RadiUmjestoVas /> }
-`.repeat(16);
+`.repeat(16),
+  en: `const lead = await form.receive();
+send(receipt, lead.email);
+telegram.notify('New inquiry: ' + lead.name);
+calendar.book(lead.slot);   // ✓
+if (!owner.online) hermes.reply(lead);
+export default function Site() { return <WorksForYou /> }
+`.repeat(16),
+};
 const TAG_POS = [
   { left: "2%", top: "16%" },
   { left: "62%", top: "10%" },
@@ -57,6 +70,7 @@ function FrontWords({ t }: { t: ReturnType<typeof useTranslations> }) {
 
 export function Hero() {
   const t = useTranslations("Home.hero");
+  const lang = useLocale() === "en" ? "en" : "cnr";
   const heroRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -107,7 +121,8 @@ export function Hero() {
     // Svaki znak se nacrta samo jednom (atlas), a portret se slaže kopiranjem sličica (drawImage) u dijelovima
     // po sličicama: hiljade poziva fillText su u Firefoxu zamrzavale stranicu i po nekoliko sekundi.
     type Cell = { x: number; y: number; o: number; g: number };
-    const CHARS = [...new Set(CODE)];
+    const code = CODE[lang];
+    const CHARS = [...new Set(code)];
     const glyph = (ch: string) => CHARS.indexOf(ch);
     let cells: Cell[] = [];
     let cctx: CanvasRenderingContext2D | null = null;
@@ -152,7 +167,7 @@ export function Hero() {
         const i = (y * cols + x) * 4, a = d[i + 3] / 255;
         if (a < 0.25) continue;
         const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
-        cells.push({ x: x * cs, y: y * cs, o: Math.min(1, 0.07 + Math.pow(lum, 2) * 1.9) * a, g: glyph(CODE[k++ % CODE.length]) });
+        cells.push({ x: x * cs, y: y * cs, o: Math.min(1, 0.07 + Math.pow(lum, 2) * 1.9) * a, g: glyph(code[k++ % code.length]) });
       }
       // crtanje u dijelovima od 2500 ćelija po sličici
       let n = 0;
@@ -436,7 +451,7 @@ export function Hero() {
       clearInterval(flicker); clearTimeout(rt); clearTimeout(sweepT); clearTimeout(layoutT);
       src.onload = null;
     };
-  }, []);
+  }, [lang]);
 
   return (
     <section className="hero-sec" aria-labelledby="hero-title">
@@ -464,7 +479,7 @@ export function Hero() {
             u suprotnom smjeru, pa svaki znak ostaje na svom mjestu. Isijeca se i crta samo krug, a ne cijeli ekran. */}
         <div className="lens-win" aria-hidden="true">
         <div className="lens">
-          <pre className="codebg">{CODE_BG}</pre>
+          <pre className="codebg">{CODE_BG[lang]}</pre>
           <div className="grid" />
           <Words t={t} />
           <div className="stage">

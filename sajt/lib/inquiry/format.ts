@@ -32,7 +32,7 @@ const MAIL = {
     reply: (when: string) => `I'll get back to you within 24 hours, no later than ${when} (Montenegro time), with a proposal for how I would solve it. No obligation.`,
     call: "If you want to move faster, book a 30-minute call:",
     bye: "Best,",
-    role: "Website + automation for small businesses",
+    role: "Websites + automation for small businesses",
     ps: "P.S. This email was sent automatically, right after your inquiry. The same can work for your clients.",
   },
 };

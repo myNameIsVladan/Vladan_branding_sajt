@@ -328,7 +328,7 @@
         },
         {
           "kicker": "App",
-          "name": "Generator faktura",
+          "name": "Invoice Generator",
           "text": "Invoices in a few clicks: an app that remembers clients and items and creates the document for you.",
           "tags": "Next.js · Supabase · TypeScript",
           "alt": "Invoice generator app"
