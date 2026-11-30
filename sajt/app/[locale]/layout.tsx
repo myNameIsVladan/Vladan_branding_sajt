@@ -12,6 +12,7 @@ import { Analytics } from "@/components/site/analytics";
 import { Chat } from "@/components/chat/chat";
 import { Curtain } from "@/components/motion/curtain";
 import { CHAT_ENABLED, THEME_SCRIPT } from "@/lib/site";
+import { SITE } from "@/lib/seo";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -32,8 +33,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   return {
     title: t("title"),
     description: t("description"),
-    metadataBase: new URL("https://vladandjurovic.me"),
-    alternates: { languages: { "sr-Latn-ME": "/", en: "/en" } },
+    metadataBase: new URL(SITE),
   };
 }
 

@@ -1,4 +1,7 @@
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
+import { HomeJsonLd } from "@/components/seo/home-json-ld";
 import { Hero } from "@/components/home/hero";
 import { Problem } from "@/components/home/problem";
 import { Think } from "@/components/home/think";
@@ -13,12 +16,19 @@ import { Faq } from "@/components/home/faq";
 import { Contact } from "@/components/home/contact";
 import { PageMotion } from "@/components/motion/page-motion";
 
+export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: locale as "cnr" | "en", namespace: "Meta" });
+  return pageMetadata({ locale, path: "/", title: t("title"), description: t("description") });
+}
+
 // Početna: sekcije S.00–S.11 po dizajnu (dizajn/pocetna.html).
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
     <main>
+      <HomeJsonLd />
       <Hero />
       <Problem />
       <Think />

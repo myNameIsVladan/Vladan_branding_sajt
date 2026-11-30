@@ -7,6 +7,8 @@ export const routing = defineRouting({
   defaultLocale: "cnr",
   localePrefix: "as-needed",
   localeDetection: false,
+  // veze među jezicima navodi lib/seo.ts (next-intl bi u zaglavlje stavio „cnr“, što nije oznaka za hreflang)
+  alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];

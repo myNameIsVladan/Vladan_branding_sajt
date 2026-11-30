@@ -5,7 +5,7 @@ import { Thanks } from "@/components/pages/thanks";
 export async function generateMetadata({ params }: PageProps<"/[locale]/hvala">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as "cnr" | "en", namespace: "Thanks" });
-  return { title: t("meta"), robots: { index: false } };
+  return { title: `${t("meta")} · Vladan Đurović`, robots: { index: false } };
 }
 
 export default async function ThanksPage({ params }: PageProps<"/[locale]/hvala">) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Toc } from "@/components/pages/legal";
+import { pageMetadata } from "@/lib/seo";
 import { PageMotion } from "@/components/motion/page-motion";
 import * as cnr from "@/content/privatnost/cnr";
 import * as en from "@/content/privatnost/en";
@@ -8,12 +9,9 @@ import * as en from "@/content/privatnost/en";
 const content = (locale: string) => (locale === "en" ? en : cnr);
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privatnost">): Promise<Metadata> {
-  const { page } = content((await params).locale);
-  return {
-    title: page.title,
-    description: page.description,
-    alternates: { languages: { "sr-Latn-ME": "/privatnost", en: "/en/privatnost" } },
-  };
+  const { locale } = await params;
+  const { page } = content(locale);
+  return pageMetadata({ locale, path: "/privatnost", title: `${page.title} · Vladan Đurović`, description: page.description });
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/privatnost">) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AllWorks } from "@/components/pages/all-works";
+import { pageMetadata } from "@/lib/seo";
 import { StudyCta } from "@/components/study/study";
 import { PageMotion } from "@/components/motion/page-motion";
 
@@ -8,11 +9,7 @@ import { PageMotion } from "@/components/motion/page-motion";
 export async function generateMetadata({ params }: PageProps<"/[locale]/radovi">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as "cnr" | "en", namespace: "WorksPage" });
-  return {
-    title: t("metaTitle"),
-    description: t("intro"),
-    alternates: { languages: { "sr-Latn-ME": "/radovi", en: "/en/radovi" } },
-  };
+  return pageMetadata({ locale, path: "/radovi", title: t("metaTitle"), description: t("intro"), image: "radovi" });
 }
 
 export default async function WorksPage({ params }: PageProps<"/[locale]/radovi">) {

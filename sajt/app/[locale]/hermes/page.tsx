@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { StudyCta } from "@/components/study/study";
+import { pageMetadata } from "@/lib/seo";
 import { PageMotion } from "@/components/motion/page-motion";
 
 // /hermes: moj AI tim. Sadržaj je u content/hermes/<jezik>.mdx.
@@ -13,11 +14,7 @@ const load = (locale: string): Promise<PageModule> => import(`@/content/hermes/$
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const { meta } = await load(locale);
-  return {
-    title: meta.title,
-    description: meta.description,
-    alternates: { languages: { "sr-Latn-ME": "/hermes", en: "/en/hermes" } },
-  };
+  return pageMetadata({ locale, path: "/hermes", title: meta.title, description: meta.description, image: "hermes" });
 }
 
 export default async function HermesPage({ params }: Params) {
