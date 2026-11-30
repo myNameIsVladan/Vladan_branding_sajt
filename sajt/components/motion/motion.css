@@ -75,6 +75,10 @@
 .works-sec.m-full .look span { display: block; transform: translate(-50%, -50%) scale(0.9); opacity: 0; background: var(--lime); color: #141414; font: 600 13px var(--font-sans); padding: 10px 16px; border-radius: 999px; white-space: nowrap; transition: opacity var(--d-hover) var(--ease-out), transform var(--d-hover) var(--ease-out); }
 .works-sec.m-full .look.on span { opacity: 1; transform: translate(-50%, -50%); }
 
+/* tastatura: rad u kome je fokus je uvijek otvoren, i kad ga skrol još nije otvorio */
+.works-sec .work:has(:focus-visible) .frame { clip-path: none !important; }
+.works-sec .work:has(:focus-visible) .ov, .works-sec .work:has(:focus-visible) .txt > div > *, .works-sec .work:has(:focus-visible) .actions { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+
 /* S.06 na telefonu: kartica se otvara na skrol; tekst uđe kad je skoro otvorena */
 .works-sec.m-grow .work { background: transparent; }
 .works-sec.m-grow .frame { background: var(--dark); border-radius: 22px; }

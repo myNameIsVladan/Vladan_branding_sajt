@@ -4,6 +4,7 @@
     "description": "Pravim sajtove i automatizacije za male biznise: sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao."
   },
   "Header": {
+    "skip": "Preskoči na sadržaj",
     "home": "Vladan Đurović, početna",
     "menu": "Meni",
     "close": "Zatvori",
@@ -387,6 +388,7 @@
       "chief": "Chief: „Tri zadatka za danas su spremna. Da krenem?“"
     },
     "about": {
+      "collage": "Fotografije",
       "label": "S.08 · O meni",
       "titleA": "Čovjek iza",
       "titleEm": "sistema.",

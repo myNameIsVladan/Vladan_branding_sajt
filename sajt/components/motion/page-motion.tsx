@@ -159,6 +159,13 @@ export function PageMotion() {
     // Sve kačenja su napravljena (djeca prije ovoga): poredati ih i izmjeriti pragove.
     // Adresa sa sidrom (npr. /#kontakt) se poslije toga ponovo poravna, jer kačenja produže stranicu.
     const frame = requestAnimationFrame(alignToHash);
+    // tastatura ne čeka animaciju: blok u koji uđe fokus odmah je do kraja vidljiv
+    const reveal = (e: FocusEvent) => {
+      const target = e.target as Element;
+      if (!target.matches(":focus-visible")) return;
+      for (let el: Element | null = target; el && el !== root; el = el.parentElement) gsap.getTweensOf(el).forEach((t) => t.progress(1));
+    };
+    root.addEventListener("focusin", reveal);
     // slike koje stignu kasnije pomjeraju pragove
     let height = root.offsetHeight, timer = 0;
     const watch = new ResizeObserver(() => {
@@ -172,6 +179,7 @@ export function PageMotion() {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       watch.disconnect();
+      root.removeEventListener("focusin", reveal);
     };
   });
 

@@ -13,7 +13,7 @@
   --surface: #ffffff;
   --ink: #141414;
   --ink-2: #3b3a36;
-  --muted: #6b6860;
+  --muted: #64615a;
   --line: rgba(20, 20, 20, 0.1);
   --lime: #c6f432;
   --lime-hover: #d4fa5c;
@@ -157,6 +157,10 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: var(--lime); color: #141414; }
+  /* link „Preskoči na sadržaj“: sakriven dok ne dobije fokus tastaturom */
+  .skip { position: fixed; left: 12px; top: 12px; z-index: 300; padding: 12px 18px; border-radius: 999px; background: var(--lime); color: #141414; font: 650 15px/1 var(--font-sans); transform: translateY(-200%); }
+  .skip:focus-visible { transform: none; }
+  #sadrzaj:focus { outline: none; }
   :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; box-shadow: 0 0 0 6px var(--ink); border-radius: 6px; }
   @media (max-width: 860px) {
     :root { --pad: 20px; --hdr-h: 64px; }

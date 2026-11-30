@@ -29,17 +29,18 @@
 .problem .app-h .top { display: flex; justify-content: space-between; align-items: center; color: #6b6860; font-size: 15px; }
 .problem .app-h h3 { font-size: 32px; font-weight: 750; letter-spacing: -0.02em; margin-top: 6px; }
 .problem .app-h .sub { font-size: 13px; color: #6b6860; margin-top: 2px; transition: color 0.3s; }
-.problem .search { margin: 10px 20px 6px; background: #efede6; border-radius: 11px; padding: 9px 12px; font-size: 14px; color: #8e8b83; }
+.problem .search { margin: 10px 20px 6px; background: #efede6; border-radius: 11px; padding: 9px 12px; font-size: 14px; color: #6a675f; }
 .problem .chats { list-style: none; margin: 0; padding: 4px 0; }
 .problem .chat { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; padding: 11px 20px; align-items: center; position: relative; }
 .problem .chat + .chat::before { content: ""; position: absolute; left: 80px; right: 0; top: 0; border-top: 1px solid #eceae3; }
-.problem .chat.old { opacity: 0.55; }
+.problem .chat.old b, .problem .chat.old .pv { color: #6a675f; } /* starija poruka je blijeđa, ali čitljiva */
+.problem .chat.old .av { opacity: 0.6; }
 .problem .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 16px; color: #141414; }
 .problem .chat b { display: block; font-size: 15.5px; font-weight: 650; }
 .problem .chat .pv { font-size: 14px; color: #6b6860; line-height: 1.3; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .problem .chat .pv.auto { display: none; color: #3b3a36; }
 .problem .chat .pv.auto i { font-style: normal; font-weight: 650; }
-.problem .chat .meta { text-align: right; font-size: 12.5px; color: #8e8b83; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.problem .chat .meta { text-align: right; font-size: 12.5px; color: #6a675f; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .problem .badge { min-width: 22px; height: 22px; border-radius: 11px; background: #141414; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; padding: 0 6px; }
 .problem .done { display: none; font: 600 11px var(--font-mono); letter-spacing: 0.04em; background: #c6f432; color: #141414; border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
 /* obavještenje klizne odozgo (transform + opacity) */
@@ -49,7 +50,7 @@
 .problem .notif .ico { width: 34px; height: 34px; border-radius: 9px; background: #c6f432; display: grid; place-items: center; color: #141414; font-weight: 800; }
 .problem .notif b { display: block; font-size: 13.5px; }
 .problem .tabs { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 0 30px; background: rgba(251, 250, 247, 0.94);
-  border-top: 1px solid #eceae3; font-size: 11px; color: #8e8b83; text-align: center; }
+  border-top: 1px solid #eceae3; font-size: 11px; color: #6a675f; text-align: center; }
 .problem .tabs .on { color: #141414; font-weight: 650; }
 .problem .tabs svg { width: 22px; height: 22px; display: block; margin: 0 auto 3px; }
 .problem .home-ind { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; border-radius: 3px; background: #141414; z-index: 3; }

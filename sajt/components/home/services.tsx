@@ -150,10 +150,14 @@ export function Services() {
         <p className="note" aria-live="polite">{t(`notes.${mode}`)}</p>
       </div>
 
-      <div className="hscroll" ref={track} data-lenis-prevent-horizontal tabIndex={0}>
+      {/* zakačena traka: kad tastatura uđe u panel, stranica se pomjeri do njega */}
+      <div className="hscroll" ref={track} data-lenis-prevent-horizontal tabIndex={0} onFocus={(e) => {
+        const i = [...e.currentTarget.children].findIndex((c) => c !== e.target && c.contains(e.target));
+        if (i >= 0 && pin.current) goTo(i);
+      }}>
         {panels.map((p, i) => (
           <article className={`panel${fits(mode, KINDS[i]) ? "" : " dim"}`} key={p.title}>
-            <div className="no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</div>
+            <div className="no" aria-hidden="true" data-no={String(i + 1).padStart(2, "0")} />
             <div>
               <span className={`kind k-${KINDS[i]}`}>{t(`kinds.${KINDS[i]}`)}</span>
               <h3>{p.title}</h3>
@@ -174,8 +178,9 @@ export function Services() {
         <span className="lbl">{pos} / {KINDS.length}</span>
         <div className="track"><div className="fill" style={{ transform: `scaleX(${pos / KINDS.length})` }} /></div>
         <div className="arrows">
-          <button type="button" aria-label={t("prev")} disabled={edge === "start"} onClick={() => step(-1)}>←</button>
-          <button type="button" aria-label={t("next")} disabled={edge === "end"} onClick={() => step(1)}>→</button>
+          {/* aria-disabled, a ne disabled: dugme koje postane neaktivno pod fokusom bi ga izgubilo */}
+          <button type="button" aria-label={t("prev")} aria-disabled={edge === "start"} onClick={() => step(-1)}>←</button>
+          <button type="button" aria-label={t("next")} aria-disabled={edge === "end"} onClick={() => step(1)}>→</button>
         </div>
       </div>
     </section>

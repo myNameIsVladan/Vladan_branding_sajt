@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, htmlLang } from "@/i18n/routing";
 import { mona, instrument, jetbrains } from "../fonts";
 import { Header } from "@/components/site/header";
+import { SkipLink } from "@/components/site/skip-link";
 import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Analytics } from "@/components/site/analytics";
@@ -55,8 +56,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body>
         <NextIntlClientProvider>
           <SmoothScroll />
+          <SkipLink />
           <Header />
-          {children}
+          <div id="sadrzaj" tabIndex={-1}>
+            {children}
+          </div>
           <Footer />
           {CHAT_ENABLED && <Chat />}
           <Curtain />

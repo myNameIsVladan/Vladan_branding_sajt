@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { LazyVideo } from "@/components/lazy-video";
+import { ScrollRegion } from "@/components/scroll-region";
 import "./about.css";
 
 /*
@@ -27,7 +28,7 @@ export function About() {
           <div className="sig" role="img" aria-label="Vladan" />
           <div className="lbl facts">{t("facts")}</div>
         </div>
-        <div className="collage">
+        <ScrollRegion className="collage" label={t("collage")}>
           {photos.map((p, i) => (
             <figure className={`ph-card c${i + 1}`} key={SRC[i]}>
               {i === TEMP && <span className="temp">{t("temp")}</span>}
@@ -42,7 +43,7 @@ export function About() {
               <figcaption>{p.note}</figcaption>
             </figure>
           ))}
-        </div>
+        </ScrollRegion>
       </div>
     </section>
   );

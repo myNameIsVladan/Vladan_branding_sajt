@@ -277,7 +277,7 @@ export function Chat() {
         ref={launcher}
         type="button"
         className={`launch${open ? " x" : ""}`}
-        aria-label={open ? t("closeLabel") : unread ? `${t("openLabel")}. ${t("unread", { count: unread })}` : t("openLabel")}
+        aria-label={open ? t("closeLabel") : [`${t("button")} · ${t("openLabel")}`, unread ? t("unread", { count: unread }) : ""].filter(Boolean).join(". ")}
         aria-expanded={open}
         aria-controls="site-chat"
         onClick={() => (open ? setOpen(false) : show())}

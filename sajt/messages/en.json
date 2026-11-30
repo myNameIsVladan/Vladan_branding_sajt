@@ -4,6 +4,7 @@
     "description": "I build websites and automations for small businesses: a site that takes inquiries and a system that books and replies while you do your work."
   },
   "Header": {
+    "skip": "Skip to content",
     "home": "Vladan Đurović, home",
     "menu": "Menu",
     "close": "Close",
@@ -387,6 +388,7 @@
       "chief": "Chief: “Three tasks for today are ready. Shall I start?”"
     },
     "about": {
+      "collage": "Photos",
       "label": "S.08 · About",
       "titleA": "The person behind",
       "titleEm": "the system.",
