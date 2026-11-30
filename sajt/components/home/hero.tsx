@@ -72,13 +72,12 @@ function FrontWords({ t }: { t: ReturnType<typeof useTranslations> }) {
 
 /*
   Portret je pozadina iz hero.css, pa bi ga pregledač tražio tek kad učita CSS. Zato se traži odmah, i to
-  samo varijanta koja će se vidjeti (isti uslovi kao u hero.css). Tema se na računaru pogađa po sistemu:
-  ko je ručno izabrao drugu, preuzme i jednu sliku viška. Mijenja se zajedno sa hero.css.
+  varijanta za početnu (tamnu) temu: ko je na računaru izabrao svijetlu, preuzme i jednu sliku viška.
+  Mijenja se zajedno sa hero.css.
 */
 const PORTRAITS = [
   ["/images/hero-portret.webp", "(max-width: 860px)"],
-  ["/images/hero-portret-svijetla.webp", "(min-width: 861px) and (prefers-color-scheme: light)"],
-  ["/images/hero-portret-tamna.webp", "(min-width: 861px) and (prefers-color-scheme: dark)"],
+  ["/images/hero-portret-tamna.webp", "(min-width: 861px)"],
 ] as const;
 
 export function Hero() {

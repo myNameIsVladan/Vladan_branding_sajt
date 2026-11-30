@@ -16,8 +16,9 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/in/vladan-%C4%91urovi%C4%87/", // privremeno, profil se sređuje kasnije
 };
 
-// Ista vrijednost kao u dizajnu: localStorage "tema" = "light" | "dark", inače sistemska postavka.
-export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("tema");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
+// Tema se pamti kao u dizajnu: localStorage "tema" = "light" | "dark".
+// Početna tema je tamna za sve; svijetla je samo kad je posjetilac sam izabere (components/site/theme-toggle.tsx).
+export const THEME_SCRIPT = `(function(){var t="dark";try{if(localStorage.getItem("tema")==="light")t="light";}catch(e){}document.documentElement.dataset.theme=t;})();`;
 
 // Umami (analitika bez kolačića, na našem serveru). websiteId se dobija kad se sajt doda u Umamiju;
 // dok je prazan, skripta se ne učitava. domains: brojimo samo posjete na ovim adresama (ne lokalni razvoj).

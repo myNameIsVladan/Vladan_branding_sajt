@@ -22,10 +22,7 @@ export function generateStaticParams() {
 
 // Boja trake pregledača: ista kao pozadina na vrhu stranice. Ručni izbor teme je ažurira (theme-toggle.tsx).
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f1eb" },
-    { media: "(prefers-color-scheme: dark)", color: "#101209" },
-  ],
+  themeColor: "#101209",
 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -47,7 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={htmlLang[locale]}
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${sans.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
