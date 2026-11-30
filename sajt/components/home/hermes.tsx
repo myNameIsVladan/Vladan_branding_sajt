@@ -10,7 +10,6 @@ import "./hermes.css";
 */
 
 type Agent = { name: string; role: string };
-const SOON_FROM = 4; // od ovog indeksa agenti su „u izradi“
 const WEBCHAT = 3;
 
 export function Hermes() {
@@ -29,7 +28,7 @@ export function Hermes() {
         <div>
           <ul className="agents">
             {agents.map((a, i) => (
-              <li className={`agent${i === WEBCHAT ? " hot" : ""}${i >= SOON_FROM ? " soon" : ""}`} key={a.name}>
+              <li className={`agent${i === WEBCHAT ? " hot" : ""}`} key={a.name}>
                 <span className="lbl">{a.name}</span>
                 <b>{i === WEBCHAT && CHAT_ENABLED ? t("webchatLive") : a.role}</b>
               </li>

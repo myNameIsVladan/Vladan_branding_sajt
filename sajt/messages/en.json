@@ -363,7 +363,7 @@
         },
         {
           "name": "Learning",
-          "role": "Tracks what I'm learning"
+          "role": "Learning and lessons"
         },
         {
           "name": "Accountability",
@@ -375,11 +375,11 @@
         },
         {
           "name": "Research",
-          "role": "In progress"
+          "role": "Trends and niches"
         },
         {
           "name": "Career",
-          "role": "In progress"
+          "role": "Collaboration opportunities"
         }
       ],
       "webchatLive": "Answers you in the chat",

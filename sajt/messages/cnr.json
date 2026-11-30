@@ -363,7 +363,7 @@
         },
         {
           "name": "Learning",
-          "role": "Prati šta učim"
+          "role": "Za učenje i lekcije"
         },
         {
           "name": "Accountability",
@@ -375,11 +375,11 @@
         },
         {
           "name": "Research",
-          "role": "U izradi"
+          "role": "Trendovi i niše"
         },
         {
           "name": "Career",
-          "role": "U izradi"
+          "role": "Prilike za saradnju"
         }
       ],
       "webchatLive": "Odgovara vam u chatu",

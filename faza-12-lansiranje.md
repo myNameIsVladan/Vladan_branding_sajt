@@ -27,6 +27,7 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 - [ ] **Generator faktura i Mojito:** da li imaju adresu demo verzije ili koda koju želiš da prikažeš.
 - [ ] **Luka Glavčić:** dugme u studiji vodi na nezavršeni pregled (`pages.dev`). Ostaje, uklanja se ili se čeka objava.
 - [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
+- [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. Prije lansiranja potvrdi da stvarno rade; ako ne rade, vraćamo ih u „U pripremi“.
 - [ ] **LinkedIn:** link je privremen.
 - [ ] **Mejl:** pošalji po jednu poruku na `kontakt@` i `contact@` i potvrdi da stižu.
 - [ ] **Stari Webflow sajt:** gdje je sada i da li se gasi ili preusmjerava.
