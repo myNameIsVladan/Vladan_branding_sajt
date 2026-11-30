@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { WORKS, type WorkLink } from "@/lib/site";
+import { WORKS, workSrcSet, type WorkLink } from "@/lib/site";
 import { WorksMotion } from "@/components/motion/works-motion";
 import "./works.css";
 
@@ -43,7 +43,7 @@ export function Works() {
             <article className="work" key={w.name}>
               <div className="frame">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt={w.alt} loading="lazy" decoding="async" />
+                <img src={image} srcSet={workSrcSet(image)} sizes="(max-width: 860px) calc(100vw - 48px), 100vw" alt={w.alt} width={1440} height={900} loading="lazy" decoding="async" />
                 <div className="ov" aria-hidden="true" />
               </div>
               {/* cijeli rad je klikabilan za miša; tastatura i čitači koriste dugme ispod */}

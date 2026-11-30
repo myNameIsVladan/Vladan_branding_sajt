@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { WORKS } from "@/lib/site";
+import { WORKS, workSrcSet } from "@/lib/site";
 import { WorkAction, type Work } from "@/components/home/works";
 import "@/components/study/study.css";
 import "./all-works.css";
@@ -29,7 +29,7 @@ export function AllWorks() {
               const { image, links } = WORKS[i];
               const first = links[0];
               // eslint-disable-next-line @next/next/no-img-element
-              const picture = <img src={image} alt={w.alt} loading={i ? "lazy" : "eager"} decoding="async" />;
+              const picture = <img src={image} srcSet={workSrcSet(image)} sizes={i ? "(max-width: 860px) calc(100vw - 48px), 660px" : "(max-width: 860px) calc(100vw - 48px), 1280px"} alt={w.alt} width={1440} height={900} loading={i ? "lazy" : "eager"} fetchPriority={i ? "auto" : "high"} decoding="async" />;
               return (
                 <li className="aw-card" key={w.name}>
                   {/* slika vodi tamo gdje i prvo dugme; za tastaturu i čitače postoji samo dugme */}

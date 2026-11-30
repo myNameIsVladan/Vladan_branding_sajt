@@ -33,12 +33,14 @@ export const CHAT_ENABLED = true;
 // Radovi (S.06), istim redom kao tekstovi u messages/*.json. Dugme se prikazuje tek kad rad ima link, da ništa ne vodi na 404.
 // ❓ Od Vladana: adrese demo verzija i GitHub koda za Generator faktura i Mojito, npr. { href: "https://…", label: "demo", external: true }.
 export type WorkLink = { href: string; label: "study" | "hermes" | "demo" | "code"; external?: boolean };
+/** Slika rada u dvije širine (1440 i 720 px), da telefon ne skida veliku. */
+export const workSrcSet = (image: string) => `${image.replace(".webp", "-720.webp")} 720w, ${image} 1440w`;
 export const WORKS: { image: string; links: WorkLink[] }[] = [
-  { image: "/images/rad-stara-varos.jpg", links: [{ href: "/radovi/stara-varos", label: "study" }] },
-  { image: "/images/rad-luka.jpg", links: [{ href: "/radovi/fitness-coaching", label: "study" }] },
-  { image: "/images/hm-dash-pregled.jpg", links: [{ href: "/hermes", label: "hermes" }] },
-  { image: "/images/rad-generator.jpg", links: [] },
-  { image: "/images/rad-mojito.jpg", links: [] },
+  { image: "/images/rad-stara-varos.webp", links: [{ href: "/radovi/stara-varos", label: "study" }] },
+  { image: "/images/rad-luka.webp", links: [{ href: "/radovi/fitness-coaching", label: "study" }] },
+  { image: "/images/hm-dash-pregled.webp", links: [{ href: "/hermes", label: "hermes" }] },
+  { image: "/images/rad-generator.webp", links: [] },
+  { image: "/images/rad-mojito.webp", links: [] },
 ];
 
 // Zakazivanje poziva (S.11): adresa Cal.com stranice kad bude napravljena. Dok je prazna, dugme otvara mejl.

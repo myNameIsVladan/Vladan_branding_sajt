@@ -122,3 +122,15 @@
 @media (prefers-reduced-motion: reduce) {
   .e404 .broken, .icon-btn svg { animation: none; }
 }
+
+/* Vrh stranica (studije, /hermes, /radovi, privatnost, 404): naslov izlazi iz maske, ostalo redom.
+   U CSS-u, da krene sa prvim crtanjem; dio naslova je vidljiv od početka, pa ne odlaže prvi prikaz. */
+@media (prefers-reduced-motion: no-preference) {
+  .study .cs-hero h1, .pv-hero h1, .e404 h1 { animation: top-title var(--d-reveal) var(--ease-out) both; }
+  .study .cs-hero .lead, .study .cs-meta > * { animation: top-rise var(--d-reveal) var(--ease-out) both; animation-delay: 120ms; }
+  .study .cs-meta > :nth-child(2) { animation-delay: 180ms; }
+  .study .cs-meta > :nth-child(3) { animation-delay: 240ms; }
+  .study .cs-meta > :nth-child(4) { animation-delay: 300ms; }
+}
+@keyframes top-title { from { clip-path: inset(0 0 60% 0); transform: translateY(0.4em); } to { clip-path: inset(-10% -5% -20% -5%); transform: none; } }
+@keyframes top-rise { from { opacity: 0; transform: translateY(16px); } }

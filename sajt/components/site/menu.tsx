@@ -143,9 +143,9 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
               <div className={`p${preview === "radovi" ? " on" : ""}`}>
                 <span className="pl">{t("radoviLabel")}</span>
                 <div className="works">
-                  <div style={bg("/images/rad-stara-varos.jpg")}><span>STARA VAROŠ</span></div>
-                  <div style={bg("/images/rad-luka.jpg")}><span>LUKA GLAVČIĆ</span></div>
-                  <div style={bg("/images/rad-generator.jpg")}><span>GENERATOR</span></div>
+                  <div style={bg("/images/rad-stara-varos.webp")}><span>STARA VAROŠ</span></div>
+                  <div style={bg("/images/rad-luka.webp")}><span>LUKA GLAVČIĆ</span></div>
+                  <div style={bg("/images/rad-generator.webp")}><span>GENERATOR</span></div>
                 </div>
               </div>
               <div className={`p${preview === "hermes" ? " on" : ""}`}>
@@ -157,12 +157,12 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
               </div>
               <div className={`p p-img${preview === "oMeni" ? " on" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {seen && <img src="/images/kolaz-kotor.jpg" alt="" />}
+                {seen && <img src="/images/kolaz-kotor.webp" alt="" />}
                 <span className="pl">{t("oMeniLabel")}</span>
               </div>
               <div className={`p p-img${preview === "kontakt" ? " on" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {seen && <img src="/images/kontakt-upitnik.jpg" alt="" style={{ objectPosition: "center top" }} />}
+                {seen && <img src="/images/kontakt-upitnik.webp" alt="" style={{ objectPosition: "center top" }} />}
                 <span className="pl">{t("kontaktLabel")}</span>
               </div>
             </div>

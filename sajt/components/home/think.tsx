@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { whenNear } from "@/lib/near";
 import "./think.css";
 
 /*
@@ -21,11 +22,12 @@ export function Think() {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
-    () => {
+    (context) => {
       const el = root.current!;
       const p = el.querySelector<HTMLElement>(".manifest")!;
       const ws = el.querySelectorAll<HTMLElement>(".manifest .wd");
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) { p.classList.add("lit"); el.classList.add("signed"); return; }
+      return whenNear(el, () => context.add(() => {
       gsap.fromTo(
         ws,
         { opacity: 0.22 },
@@ -39,6 +41,7 @@ export function Think() {
           },
         },
       );
+      }));
     },
     { scope: root },
   );

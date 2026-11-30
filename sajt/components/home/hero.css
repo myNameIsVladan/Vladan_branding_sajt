@@ -159,3 +159,15 @@
 @keyframes hero-portrait { from { transform: translateY(46px) scale(1.04); filter: blur(14px); opacity: 0; } to { transform: none; filter: blur(0); opacity: 1; } }
 @keyframes hero-portrait-phone { from { transform: translateY(46px) scale(1.04); opacity: 0; } }
 @keyframes hero-late { from { opacity: 0; transform: translateY(12px); } }
+
+/* Telefon: raspored riječi je cijeli u CSS-u, pa ne čekaju JS: vide se i ulaze sa prvim crtanjem.
+   Animacija je ista kao uz .ready, da se ne pokrene ponovo kad JS doda tu klasu. */
+@media (max-width: 860px) {
+  .hero:not(.ready) .w { visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .hero .w .in { animation: hero-word var(--d-intro) var(--ease-out) both; }
+  .hero .w1r .in { animation-delay: var(--st-hero); }
+  .hero .w2l .in { animation-delay: calc(var(--st-hero) * 2); }
+  .hero .w2r .in { animation-delay: calc(var(--st-hero) * 3); }
+}

@@ -10,6 +10,7 @@
 */
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { whenNear } from "@/lib/near";
 
 export function WorksMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -75,10 +76,9 @@ export function WorksMotion() {
     });
 
     // telefon: rad se otvara dok se skroluje, ali se stranica ne zaustavlja
-    mm.add("(max-width: 860px) and (prefers-reduced-motion: no-preference)", () => {
-      root.classList.add("m-grow");
+    mm.add("(max-width: 860px) and (prefers-reduced-motion: no-preference)", (context) => {
       const cleanups: (() => void)[] = [];
-      works.forEach((work) => {
+      const prepare = (work: HTMLElement) => {
         const frame = work.querySelector<HTMLElement>(".frame")!;
         const open = (p: number) => work.classList.toggle("m-open", p > 0.72);
         const tl = gsap.timeline({
@@ -95,7 +95,14 @@ export function WorksMotion() {
         const focus = () => work.classList.add("m-open");
         work.addEventListener("focusin", focus);
         cleanups.push(() => work.removeEventListener("focusin", focus));
-      });
+      };
+      // sekcija dobija izgled zatvorenih kartica tek kad priđe, a svaka kartica svoju animaciju kad priđe ona
+      cleanups.push(
+        whenNear(root, () => {
+          root.classList.add("m-grow");
+          works.forEach((work) => cleanups.push(whenNear(work, () => context.add(() => prepare(work)))));
+        }),
+      );
       return () => {
         cleanups.forEach((f) => f());
         root.classList.remove("m-grow");

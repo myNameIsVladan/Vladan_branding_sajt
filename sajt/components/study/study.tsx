@@ -28,12 +28,12 @@ export function Hero({ kicker, title, lead, meta, link }: { kicker: string; titl
   );
 }
 
-export function Browser({ url, video, poster, image, alt }: { url: string; video?: string; poster?: string; image?: string; alt: string }) {
+export function Browser({ url, video, poster, image, alt, eager }: { url: string; video?: string; poster?: string; image?: string; alt: string; eager?: boolean }) {
   return (
     <div className="browser">
       <div className="bar" aria-hidden="true"><i /><i /><i /><span className="url">{url}</span></div>
       {video ? (
-        <LazyVideo src={video} poster={poster!} label={alt} />
+        <LazyVideo src={video} poster={poster!} label={alt} eager={eager} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt={alt} loading="lazy" decoding="async" />

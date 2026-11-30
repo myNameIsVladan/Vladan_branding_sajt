@@ -21,7 +21,7 @@ const VLADAN_HERE_MS = 10 * 60 * 1000;
 const Avatar = ({ dot }: { dot?: boolean }) => (
   <span className="av">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/images/avatar-vladan.jpg" alt="" width={40} height={40} />
+    <img src="/images/avatar-vladan.webp" alt="" width={40} height={40} />
     {dot && <span className="st" />}
   </span>
 );

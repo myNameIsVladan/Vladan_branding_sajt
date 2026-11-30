@@ -9,7 +9,7 @@ import "./about.css";
 */
 
 type Photo = { alt: string; note: string };
-const SRC = ["/images/kolaz-kotor.jpg", "/images/kolaz-karnak.jpg", "/images/kolaz-drvo.jpg", "/images/kolaz-za-radom-privremeno.jpg", "/images/kolaz-ulica.jpg"];
+const SRC = ["/images/kolaz-kotor.webp", "/images/kolaz-karnak.webp", "/images/kolaz-drvo.webp", "/images/kolaz-za-radom-privremeno.webp", "/images/kolaz-ulica.webp"];
 const VIDEO = 1; // Karnak
 const TEMP = 3; // za radom
 

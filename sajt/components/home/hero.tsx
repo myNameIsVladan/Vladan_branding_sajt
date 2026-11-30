@@ -100,10 +100,13 @@ export function Hero() {
     let alive = true; // efekat može biti ugašen prije nego što se fontovi učitaju
 
     // ── Raspored riječi oko portreta ──
+    // veličina heroja se mjeri samo pri rasporedu: mjerenje u svakoj sličici sočiva tjera pregledač da sve računa ponovo
+    const size = { w: 0, h: 0 };
     function layout() {
       const words = hero!.querySelectorAll<HTMLElement>(".w");
       // sadržaj sočiva mora biti iste veličine kao hero (i na telefonu)
       const H = hero!.getBoundingClientRect();
+      size.w = H.width; size.h = H.height;
       const li = hero!.querySelector<HTMLElement>(".lens")!;
       li.style.width = H.width + "px"; li.style.height = H.height + "px";
       if (mobile()) { words.forEach((w) => (w.style.cssText = "")); hero!.style.removeProperty("--fs"); hero!.classList.add("ready"); return; }
@@ -172,7 +175,7 @@ export function Hero() {
       // svjetlina portreta po ćeliji
       const cols = Math.floor(r.width / cs), rows = Math.floor(r.height / cs);
       const tmp = document.createElement("canvas"); tmp.width = cols; tmp.height = rows;
-      const tc = tmp.getContext("2d")!;
+      const tc = tmp.getContext("2d", { willReadFrequently: true })!;
       tc.drawImage(src, 0, 0, cols, rows);
       const d = tc.getImageData(0, 0, cols, rows).data;
       cells = [];
@@ -183,16 +186,20 @@ export function Hero() {
         const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
         cells.push({ x: x * cs, y: y * cs, o: Math.min(1, 0.07 + Math.pow(lum, 2) * 1.9) * a, g: glyph(code[k++ % code.length]) });
       }
-      // crtanje u dijelovima od 2500 ćelija po sličici
+      // crtanje u dijelovima od 900 ćelija po sličici, da nijedan dio ne blokira telefon
       let n = 0;
       const step = () => {
-        const end = Math.min(cells.length, n + 2500);
+        const end = Math.min(cells.length, n + 900);
         for (; n < end; n++) drawCell(cells[n], cells[n].g);
         buildRaf = n < cells.length ? requestAnimationFrame(step) : 0;
       };
-      step();
+      buildRaf = requestAnimationFrame(step);
     }
-    src.onload = () => buildCode();
+    // Safari nema requestIdleCallback
+    const idle = (fn: () => void) => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(fn, { timeout: 1500 });
+      else globalThis.setTimeout(fn, 200);
+    };
 
     // ── Sočivo i paralaksa (glatko praćenje) ──
     const cur = { x: 0, y: 0, r: 0, px: 0, py: 0 }, tgt = { ...cur };
@@ -295,8 +302,8 @@ export function Hero() {
     const autoMode = !reduce && (!fine || mobile());
     let autoRaf = 0, autoPaused = false, started = false;
     let path: P[] = [], seg = 0, segStart = 0, segDur = 1000, pauseAt = 0;
-    const autoR = () => Math.min(150, Math.max(70, hero.getBoundingClientRect().width * 0.2));
-    const speed = () => Math.max(230, hero.getBoundingClientRect().width * 0.45); // px u sekundi
+    const autoR = () => Math.min(150, Math.max(70, size.w * 0.2));
+    const speed = () => Math.max(230, size.w * 0.45); // px u sekundi
     function tagPoints(): P[] {
       const H = hero!.getBoundingClientRect();
       return [...hero!.querySelectorAll<HTMLElement>(".lens .tag")].map((el) => {
@@ -305,12 +312,12 @@ export function Hero() {
       });
     }
     function randomPoint(prev: P): P {
-      const H = hero!.getBoundingClientRect();
+      const any = () => ({ x: size.w * (0.14 + Math.random() * 0.72), y: size.h * (0.1 + Math.random() * 0.6) });
       for (let i = 0; i < 12; i++) {
-        const p = { x: H.width * (0.14 + Math.random() * 0.72), y: H.height * (0.1 + Math.random() * 0.6) };
-        if (Math.hypot(p.x - prev.x, p.y - prev.y) > H.width * 0.3) return p;
+        const p = any();
+        if (Math.hypot(p.x - prev.x, p.y - prev.y) > size.w * 0.3) return p;
       }
-      return { x: H.width * (0.14 + Math.random() * 0.72), y: H.height * (0.1 + Math.random() * 0.6) };
+      return any();
     }
     const durOf = (a: P, b: P) => Math.max(650, (Math.hypot(b.x - a.x, b.y - a.y) / speed()) * 1000);
     const cr = (p0: number, p1: number, p2: number, p3: number, t: number) =>
@@ -440,11 +447,14 @@ export function Hero() {
     addEventListener("resize", onResize);
 
     let sweepT = 0, layoutT = 0;
+    const drawWhenIdle = () => idle(() => { if (alive) buildCode(); });
+    src.onload = drawWhenIdle;
     document.fonts.ready.then(() => {
       if (!alive) return;
       layout();
-      layoutT = window.setTimeout(() => { layout(); buildCode(); }, 300);
-      if (autoMode) sweepT = window.setTimeout(() => { if (!manual) autoRaf = requestAnimationFrame(autoLoop); }, 900);
+      layoutT = window.setTimeout(() => { layout(); drawWhenIdle(); }, 300);
+      // na telefonu sočivo kreće poslije uvoda, kad je stranica već učitana
+      if (autoMode) sweepT = window.setTimeout(() => { if (!manual) autoRaf = requestAnimationFrame(autoLoop); }, 2400);
       else if (fine && !reduce) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
     });
     set();

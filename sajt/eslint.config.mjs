@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // gotova komponenta iz React Bits, samo za probnu stranicu /lab (ne ide na sajt)
+    "components/BlurText.tsx",
   ]),
 ]);
 

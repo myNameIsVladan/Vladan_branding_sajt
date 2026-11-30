@@ -38,7 +38,7 @@ export function Hermes() {
           <figure className="editor">
             <div className="bar" aria-hidden="true"><i /><i /><i /></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/hm-dash-pregled.jpg" alt={t("alt")} loading="lazy" decoding="async" />
+            <img src="/images/hm-dash-pregled.webp" alt={t("alt")} width={1920} height={1020} loading="lazy" decoding="async" />
             <figcaption>{t("sample")}</figcaption>
           </figure>
           <div className="chief"><span className="dot" aria-hidden="true" />{t("chief")}</div>

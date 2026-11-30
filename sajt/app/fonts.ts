@@ -14,7 +14,7 @@ export const mona = localFont({
 // next/font ih preuzme pri buildu i servira sa našeg domena; latin-ext pokriva č, ć, š, ž, đ.
 export const instrument = Instrument_Serif({
   weight: "400",
-  style: ["normal", "italic"],
+  style: ["italic"], // na sajtu se koristi samo kurziv (klasa .s)
   subsets: ["latin", "latin-ext"],
   variable: "--font-instrument",
   display: "swap",
@@ -22,6 +22,8 @@ export const instrument = Instrument_Serif({
 
 export const jetbrains = JetBrains_Mono({
   weight: "500",
+  // sitne oznake: ne učitavaju se unaprijed, da ne otimaju brzinu naslovu i glavnoj slici
+  preload: false,
   subsets: ["latin", "latin-ext"],
   variable: "--font-jetbrains",
   display: "swap",
