@@ -41,6 +41,7 @@ export function How() {
         <div className="lbl">{t("label")}</div>
         <h2 className="h2" id="how-title">{t("titleA")} <em className="s">{t("titleEm")}</em> {t("titleB")}</h2>
         <ol className="steps4">
+          <li className="flowline" aria-hidden="true" />
           {steps.map((s, i) => (
             <li className="s4" key={s.title}>
               <div className="node on" aria-hidden="true" />

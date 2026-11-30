@@ -108,6 +108,7 @@ export function Day({ label, title, rows }: { label: string; title: ReactNode; r
       <div className="wrap">
         <Heading label={label} title={title} />
         <ol className="day">
+          <li className="day-line" aria-hidden="true" />
           {rows.map((r) => (
             <li className={`dr${r.kind === "me" ? " me" : ""}`} key={r.time}>
               <time>{r.time}</time>

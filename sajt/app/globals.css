@@ -135,6 +135,15 @@
 @layer base {
   * { border-color: var(--line); }
   html { -webkit-text-size-adjust: 100%; }
+  /* telefon: bez sivog bljeska na dodir (pritisak pokazuju :active stanja), bez čekanja na dupli dodir,
+     i dugi pritisak na dugme ne obilježava tekst */
+  html { -webkit-tap-highlight-color: transparent; }
+  a, button, summary, label, [role="button"] { touch-action: manipulation; }
+  button, summary, .btn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  /* svojstvo scale, da se ne pregazi transform koji element već ima */
+  .icon-btn:active, .menu-btn:active, .mn .close:active, .problem .switch button:active, .services .pills button:active,
+  .contact .qnav .back:active, .chat-root .chip:active, .chat-root .send:active, .chat-root .launch:active, .services .try-chat:active { scale: 0.97; }
+  .faq summary:active { opacity: 0.6; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: clip; }

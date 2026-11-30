@@ -55,7 +55,8 @@ export function Thanks() {
       <div className={`wrap${all ? "" : " solo"}`}>
         <div>
           <div className="lbl">{t("kicker")}</div>
-          <h1>
+          {/* vrlo dugo ime: manji naslov, da se ne lomi po cijelom ekranu */}
+          <h1 className={first.length > 14 ? "long" : undefined}>
             {t("titleA", { name: first })} <em className="s">{t("titleEm")}</em> {t("titleB")}
           </h1>
           <ul className="checks" aria-label={t("checksLabel")}>

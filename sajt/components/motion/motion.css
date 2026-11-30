@@ -13,16 +13,16 @@
 .collab .steps.m-wait.m-in::before { transform: none; transition: transform 900ms var(--ease-out); }
 
 /* S.04: linija toka, čvorovi i mali prikazi */
-.how .steps4::after { content: none; }
-.how.m-flow .steps4::after { content: ""; position: absolute; left: 22px; right: 22px; top: 11px; height: 2px; background: var(--lime); transform: scaleX(var(--flow, 0)); transform-origin: left center; }
-.how.m-flow .node { background: var(--dark); border-color: var(--on-dark); box-shadow: none; transform: scale(0.9); transition: transform var(--d-ui) var(--ease-out), background-color var(--d-ui) ease, box-shadow var(--d-ui) ease; }
+.how .flowline { display: none; }
+.how.m-flow .flowline { display: block; position: absolute; left: 22px; right: 22px; top: 11px; height: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left top; }
+.how.m-flow .node { background: var(--dark); border-color: var(--on-dark); box-shadow: none; transform: scale(0.9); transition: transform var(--d-ui) var(--ease-out), background-color var(--d-ui) ease; }
 .how.m-flow .s4.m-lit .node { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 6px rgba(198, 244, 50, 0.15); transform: none; }
 .how.m-flow .ui { opacity: 0; transform: translateY(12px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
 .how.m-flow .s4.m-lit .ui { opacity: 1; transform: none; }
 .how.m-flow .try { opacity: 0.25; transition: opacity 400ms var(--ease-out); }
 .how.m-flow .try.m-lit, .how.m-flow .try:focus-visible { opacity: 1; }
 @media (max-width: 860px) {
-  .how.m-flow .steps4::after { left: 10px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: scaleY(var(--flow, 0)); transform-origin: center top; }
+  .how.m-flow .flowline { left: 10px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: scaleY(0); }
 }
 
 /* S.03: zakačena traka usluga (desktop) */
@@ -61,7 +61,7 @@
 .works-sec .cover { position: absolute; inset: 0; z-index: 1; }
 .works-sec .txt { z-index: 2; }
 .works-sec.m-full .work { width: 100vw; margin: 40px 0 0 calc(50% - 50vw); height: 100vh; height: 100svh; aspect-ratio: auto; border-radius: 0; background: transparent; }
-.works-sec.m-full .frame { background: var(--dark); will-change: clip-path; }
+.works-sec.m-full .frame { background: var(--dark); }
 .works-sec.m-full .txt { left: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); right: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); bottom: 108px; }
 .works-sec.m-full .ov, .works-sec.m-full .txt > div > *, .works-sec.m-full .actions { opacity: 0; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
 .works-sec.m-full .txt > div > *, .works-sec.m-full .actions { transform: translateY(24px); }
@@ -77,9 +77,10 @@
 /* /hermes: tok zadatka i „Moj dan“ */
 .study .pipeline li { transition: opacity var(--d-ui) var(--ease-out); }
 .study .pipeline li.m-off { opacity: 0.35; }
-.study .day.m-track { position: relative; --day: 0; }
-.study .day.m-track::before { content: ""; position: absolute; left: -18px; top: 0; bottom: 0; width: 2px; background: var(--ink); transform: scaleY(var(--day)); transform-origin: center top; }
-@media (max-width: 860px) { .study .day.m-track::before { left: -12px; } }
+.study .day-line { display: none; }
+.study .day.m-track { position: relative; }
+.study .day.m-track .day-line { display: block; position: absolute; left: -18px; top: 0; bottom: 0; width: 2px; background: var(--ink); transform-origin: center top; }
+@media (max-width: 860px) { .study .day.m-track .day-line { left: -12px; } }
 
 /* S.11: novi korak upitnika ulazi iz smjera kretanja */
 .contact .qin.fwd { animation: quiz-fwd var(--d-ui) var(--ease-out); }

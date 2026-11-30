@@ -13,6 +13,7 @@
   scroll-padding-left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
   padding: 48px var(--pad) 8px max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); }
 .services .hscroll::-webkit-scrollbar { display: none; }
+.services .hscroll { overscroll-behavior-x: contain; }
 
 .services .panel { flex: none; width: min(860px, 78vw); scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 40px;
   display: grid; grid-template-columns: 150px 1fr; align-content: start; gap: 28px; transition: opacity var(--d-ui) var(--ease-out); }

@@ -15,6 +15,7 @@ export function HowMotion() {
     if (!root) return;
     const list = root.querySelector<HTMLElement>(".steps4")!;
     const items = [...list.querySelectorAll<HTMLElement>(".s4")];
+    const line = list.querySelector<HTMLElement>(".flowline")!;
     const tryBtn = root.querySelector<HTMLElement>(".try");
     const mm = gsap.matchMedia();
 
@@ -23,17 +24,17 @@ export function HowMotion() {
       let marks: number[] = [];
       const measure = () => {
         // položaj čvora duž linije, 0–1 (vodoravno na desktopu, uspravno na telefonu)
-        const down = items[1].offsetTop > items[0].offsetTop + 10;
-        marks = items.map((li) => (down ? li.offsetTop / Math.max(1, items[items.length - 1].offsetTop) : li.offsetLeft / Math.max(1, items[items.length - 1].offsetLeft)));
+        const vertical = down();
+        marks = items.map((li) => (vertical ? li.offsetTop / Math.max(1, items[items.length - 1].offsetTop) : li.offsetLeft / Math.max(1, items[items.length - 1].offsetLeft)));
       };
+      const down = () => items[1].offsetTop > items[0].offsetTop + 10;
       const draw = (p: number) => {
-        list.style.setProperty("--flow", p.toFixed(3));
+        line.style.transform = `${down() ? "scaleY" : "scaleX"}(${p.toFixed(3)})`;
         items.forEach((li, i) => li.classList.toggle("m-lit", p > 0.001 && p >= marks[i] * 0.97));
         tryBtn?.classList.toggle("m-lit", p >= 0.97);
       };
       measure();
       draw(0);
-      const down = () => items[1].offsetTop > items[0].offsetTop + 10;
       ScrollTrigger.create({
         trigger: list,
         start: "top 70%",
@@ -48,6 +49,7 @@ export function HowMotion() {
         root.classList.remove("m-flow");
         items.forEach((li) => li.classList.remove("m-lit"));
         tryBtn?.classList.remove("m-lit");
+        line.style.transform = "";
       };
     });
   });

@@ -24,6 +24,7 @@
   .about .wrap { min-height: 0; }
   .about .text { padding-top: 0; }
   .about .collage { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; margin-top: 40px; padding: 12px 4px 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .about .collage { overscroll-behavior-x: contain; }
   .about .ph-card { position: static; flex: none; width: 230px; scroll-snap-align: start; }
   .about .ph-card .im { position: relative; height: 270px; }
   .about .temp { position: relative; display: inline-block; top: 0; left: 0; margin-bottom: 6px; }

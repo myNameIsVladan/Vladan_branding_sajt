@@ -95,7 +95,7 @@ export function PageMotion() {
       // /hermes: „Moj dan“, vertikalna linija prati skrol
       all(".study .day").forEach((el) => {
         el.classList.add("m-track");
-        gsap.fromTo(el, { "--day": 0 }, { "--day": 1, ease: "none", scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 60%", scrub: true } });
+        gsap.fromTo(el.querySelector(".day-line"), { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 60%", scrub: true } });
       });
 
       return () => {
