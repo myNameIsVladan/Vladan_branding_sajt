@@ -1,6 +1,6 @@
 # Faza 10 · Animacije i završna obrada
 
-Urađeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza se zatvara tvojim pregledom na pravom telefonu** i računaru.
+Urađeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza je zatvorena 30. 11. 2026.** tvojim pregledom, poslije izmjena za S.05, stranice /radovi i animacije radova na telefonu. Spisak pregleda ostaje za provjeru poslije većih izmjena.
 
 ## Tvoj pregled
 

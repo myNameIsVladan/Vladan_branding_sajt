@@ -453,7 +453,7 @@ Početna je odobrena 28. 11. 2026.
 
 ### Faza 10 · Animacije i završna obrada
 
-- **Urađeno 30. 11. 2026, čeka Vladanov pregled** ([faza-10-animacije.md](faza-10-animacije.md)).
+- **Zatvorena 30. 11. 2026.** Vladanovim pregledom ([faza-10-animacije.md](faza-10-animacije.md)).
 
 | Posao | Ko |
 |---|---|
