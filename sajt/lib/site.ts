@@ -42,4 +42,4 @@ export const WORKS: { image: string; links: WorkLink[] }[] = [
 ];
 
 // Zakazivanje poziva (S.11): adresa Cal.com stranice kad bude napravljena. Dok je prazna, dugme otvara mejl.
-export const CALL_URL = "";
+export const CALL_URL = "https://cal.com/vladan-djurovic-xsjklw/razgovor";

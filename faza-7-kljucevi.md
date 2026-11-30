@@ -2,6 +2,8 @@
 
 Kod je spreman. Dok ključevi ne budu na serveru, upitnik na kraju kaže „Upit nije poslat“ i nudi slanje mejlom.
 
+**Faza 7 je zatvorena 30. 11. 2026:** probni upit je prošao (baza, mejl potvrde, Telegram, /hvala).
+
 **Pravilo:** ključeve ne šalji u chat i ne upisuj ih u fajlove projekta. Idu samo u jedan fajl na serveru.
 
 ## 1. Supabase (baza za upite) · urađeno 30. 11. 2026.
@@ -29,6 +31,10 @@ Supabase savjetnik javlja samo „RLS Enabled No Policy“, što je ovdje namjer
 ## 4. Upis ključeva na server
 
 Ovo radiš poslije prve objave faze 7 na probnu adresu.
+
+**Lakši način:** upiši ključeve u lokalni fajl `server/.env.sajt` (ne ide u git), sačuvaj i pokreni iz korijena repoa
+`sh server/kljucevi.sh` (Git Bash). Skripta šalje fajl na server, nalazi Telegram chat ID i ponovo pokreće sajt.
+Poslije uspješnog probnog upita obriši lokalni fajl. Ručni način je ispod.
 
 ```powershell
 ssh root@89.116.139.39
@@ -66,6 +72,6 @@ docker compose up -d
 
 ## Kasnije
 
-- **Cal.com:** nalog i događaj „Razgovor 30 min“. Pošalji mi samo javni link, pa ide na sajt i u mejl potvrde.
+- **Cal.com:** povezan 30. 11. 2026. (`CALL_URL` u `sajt/lib/site.ts`). Besplatni plan čuva podatke u SAD-u.
 - **Privatnost:** prije lansiranja provjeriti mjesta označena na `/privatnost` (lokacije servisa, ugovor o obradi, zakonski rok,
   nadležni organ), najbolje uz pravnika.

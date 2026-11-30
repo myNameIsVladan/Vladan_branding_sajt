@@ -421,9 +421,9 @@ Početna je odobrena 28. 11. 2026.
 | Šablon + Stara Varoš, Fitness Coaching, /hermes | C |
 | **Pregled** | V |
 
-### Faza 7 · Forma i automatizacija
+### Faza 7 · Forma i automatizacija · ZAVRŠENA 30. 11. 2026
 
-- **Kod urađen 29. 11. 2026, čeka ključeve i probni upit** ([faza-7-kljucevi.md](faza-7-kljucevi.md)): API ruta `sajt/app/api/upit` (provjera, zamka za botove, ograničenje broja slanja), Supabase (`server/supabase/upiti.sql`, brisanje poslije 12 mjeseci), mejl potvrde (Resend, CG/EN), Telegram obavještenje, `/hvala`, `/privatnost` (nacrt sa oznakama za provjeru) i 404. Upit je primljen ako je upisan u bazu ili je stigao na Telegram; inače upitnik nudi slanje mejlom. Provjereno lokalno sa lažnim servisima. Cal.com još nije povezan (`CALL_URL`). Nepostojeća adresa prikazuje 404 stranicu sa `noindex`, ali sa statusom 200 (streaming u Next.js-u); provjeriti u fazi 11.
+- **Test prošao 30. 11. 2026** na probnoj adresi (baza, mejl potvrde, Telegram, /hvala). Mejl domena je na Google Workspaceu. **Kod urađen 29. 11. 2026** ([faza-7-kljucevi.md](faza-7-kljucevi.md)): API ruta `sajt/app/api/upit` (provjera, zamka za botove, ograničenje broja slanja), Supabase (`server/supabase/upiti.sql`, brisanje poslije 12 mjeseci), mejl potvrde (Resend, CG/EN), Telegram obavještenje, `/hvala`, `/privatnost` (nacrt sa oznakama za provjeru) i 404. Upit je primljen ako je upisan u bazu ili je stigao na Telegram; inače upitnik nudi slanje mejlom. Provjereno lokalno sa lažnim servisima. Cal.com je povezan 30. 11. 2026. (`CALL_URL`); probno zakazivanje je prošlo (kalendar `vladan@`, Google Meet, obavještenja). Besplatni plan čuva podatke u SAD-u, što piše na `/privatnost`. Nepostojeća adresa prikazuje 404 stranicu sa `noindex`, ali sa statusom 200 (streaming u Next.js-u); provjeriti u fazi 11.
 | Posao | Ko |
 |---|---|
 | Forma, API ruta, baza, Resend, Telegram, /hvala, /privatnost | C |

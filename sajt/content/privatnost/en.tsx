@@ -56,12 +56,12 @@ export const blocks: Block[] = [
           head={["Service", "What for", "Where"]}
           rows={[
             ["Hostinger", "website server", <>EU<Todo>to verify</Todo></>],
-            ["Google Workspace", "mailbox: messages you send me, including replies to the confirmation", <Todo key="g">to verify</Todo>],
+            ["Google Workspace", "mailbox (messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", <Todo key="g">to verify</Todo>],
             ["Supabase", "database where inquiries are stored", "EU"],
             ["Resend", "sending the confirmation email", <Todo key="r">to verify</Todo>],
             ["Telegram", "notifying me of a new inquiry, including its contents", "outside the EU"],
             ...(CHAT_ENABLED ? [["Anthropic (Claude)", "AI replies in chat", "USA"]] : []),
-            ...(call ? [["Cal.com", "booking calls", <Todo key="c">to verify</Todo>]] : []),
+            ...(call ? [["Cal.com", "booking calls", <>USA (EU–US Data Privacy Framework)<Todo>to verify</Todo></>]] : []),
             ["Umami", "anonymous analytics, on my own server", "same as the server"],
           ]}
         />

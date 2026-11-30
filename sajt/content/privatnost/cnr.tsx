@@ -56,12 +56,12 @@ export const blocks: Block[] = [
           head={["Servis", "Za šta", "Gdje"]}
           rows={[
             ["Hostinger", "server sajta", <>EU<Todo>provjeriti</Todo></>],
-            ["Google Workspace", "mejl sanduče: poruke koje mi pošaljete ili odgovorite na potvrdu", <Todo key="g">provjeriti</Todo>],
+            ["Google Workspace", "mejl sanduče (poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", <Todo key="g">provjeriti</Todo>],
             ["Supabase", "baza u koju se upisuju upiti", "EU"],
             ["Resend", "slanje mejl potvrde", <Todo key="r">provjeriti</Todo>],
             ["Telegram", "obavještenje meni o novom upitu, sa podacima iz upita", "van EU"],
             ...(CHAT_ENABLED ? [["Anthropic (Claude)", "AI odgovori u chatu", "SAD"]] : []),
-            ...(call ? [["Cal.com", "zakazivanje razgovora", <Todo key="c">provjeriti</Todo>]] : []),
+            ...(call ? [["Cal.com", "zakazivanje razgovora", <>SAD (okvir EU–SAD za prenos podataka)<Todo>provjeriti</Todo></>]] : []),
             ["Umami", "anonimna analitika, na mom serveru", "isto kao server"],
           ]}
         />

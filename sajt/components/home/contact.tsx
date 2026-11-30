@@ -6,7 +6,7 @@ import "./contact.css";
 /*
   S.11 Kontakt (dizajn/pocetna.html): upitnik lijevo, poziv od 30 minuta desno.
   ❓ Kalendar sa terminima iz dizajna je samo primjer izgleda: pravi termini dolaze sa Cal.com (CALL_URL u lib/site.ts).
-  Dok ga nema, dugme otvara mejl; izmišljeni termini se ne prikazuju. Link ka chatu se vraća u fazi 8.
+  Dugme otvara Cal.com stranicu (bez njega mejl); izmišljeni termini se ne prikazuju. Link ka chatu se vraća u fazi 8.
 */
 export function Contact() {
   const t = useTranslations("Home.contact");
