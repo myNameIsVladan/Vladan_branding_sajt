@@ -23,7 +23,7 @@ export async function notify(text: string, options: { conversationId?: string; s
         text: text.slice(0, 4000),
         link_preview_options: { is_disabled: true },
         disable_notification: options.silent ?? false,
-        ...(link ? { reply_markup: { inline_keyboard: [[{ text: "💬 Otvori chat", url: link }]] } } : {}),
+        ...(link ? { reply_markup: { inline_keyboard: [[{ text: "💬 Otvori chat i preuzmi", url: link }]] } } : {}),
         ...(options.replyTo ? { reply_parameters: { message_id: options.replyTo, allow_sending_without_reply: true } } : {}),
       }),
       signal: AbortSignal.timeout(8000),

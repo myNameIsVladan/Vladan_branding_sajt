@@ -193,7 +193,7 @@
         {
           "title": "Live chat and auto replies",
           "before": "The same questions every day, often late at night.",
-          "after": "Visitors get an answer right away in the chat on your site. You reply when you're there, an AI assistant when you're not, and it hands you everything that needs your decision.",
+          "after": "Visitors get an answer right away in the chat on your site. An AI assistant replies, you get notified and take over whenever you like, and it hands you everything that needs your decision.",
           "included": "live chat on the site, answers to common questions on the site, email and messages, a knowledge base about your business, a phone notification when your reply is needed."
         },
         {
@@ -489,7 +489,7 @@
           },
           {
             "q": "Who answers me in the chat?",
-            "a": "I do, when I'm there. If I don't reply within two minutes, Hermes, my AI assistant who knows my services, answers. When something needs my decision, it hands the conversation to me.",
+            "a": "Hermes, my AI assistant who knows my services, replies right away. I get notified and can take over at any moment. When something needs my decision, it leaves it to me.",
             "chat": true
           }
         ]
@@ -717,7 +717,7 @@
     "minimize": "Minimise",
     "dialog": "Chat with Vladan",
     "status": {
-      "start": "Vladan answers first",
+      "start": "AI assistant replies right away",
       "vladan": "Vladan is here",
       "vladanAway": "Vladan is handling this chat",
       "hermes": "Hermes is answering",
@@ -725,14 +725,8 @@
       "closed": "This chat is closed",
       "writing": "Hermes is typing…"
     },
-    "wait": {
-      "told": "Vladan has been notified",
-      "saved": "Message received",
-      "takeover": "Hermes takes over in",
-      "now": "Hermes is taking over…"
-    },
     "hello": "Hi! I’m Vladan. Ask me anything about websites and automation.",
-    "disclosure": "If I don’t reply within 2 minutes, Hermes, my AI assistant, answers. It knows my services and hands the chat to me when needed. This chat is also an example of one of my services.",
+    "disclosure": "Hermes, my AI assistant who knows my services, replies right away. I get notified and can take over the chat. This chat is also an example of one of my services.",
     "privacy": "Privacy",
     "chips": [
       "How much does a website cost?",
@@ -746,8 +740,8 @@
     "sending": "Sending…",
     "retrying": "Connection lost. Trying again…",
     "system": {
-      "hermes_preuzeo": "Hermes took over",
-      "vladan_ukljucio": "Vladan joined",
+      "hermes_preuzeo": "Hermes is carrying on",
+      "vladan_ukljucio": "Vladan is here and is taking over the chat.",
       "hermes_nedostupan": "Hermes can’t answer right now. Leave your email for Vladan.",
       "mejl_sacuvan": "Email saved",
       "razgovor_zavrsen": "The conversation has ended"

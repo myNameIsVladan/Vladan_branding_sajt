@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Live chat (dizajn/meni-i-chat.html, 04–05). Vladan odgovara prvi, poslije 2 minuta preuzima Hermes.
+ * Live chat (dizajn/meni-i-chat.html, 04–05). Hermes odgovara odmah; Vladan može da preuzme razgovor.
  * Posjetilac uvijek vidi s kim piše. Esc zatvara odmah. Na telefonu prozor ide preko cijelog ekrana.
  * Zaglavlje ne tvrdi da je Vladan tu dok se stvarno nije javio.
  */
@@ -12,11 +12,13 @@ import { CALL_URL, CONTACT } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
 import { EMAIL_RE } from "@/lib/inquiry/schema";
 import { OPEN_CHAT_EVENT } from "@/lib/chat/open";
-import { CHAT_MAX_TEXT, CHAT_WAIT_SECONDS, type ChatAuthor, type ChatMessage, type SystemCode } from "@/lib/chat/types";
+import { CHAT_MAX_TEXT, type ChatAuthor, type ChatMessage, type SystemCode } from "@/lib/chat/types";
 import { useChat } from "./use-chat";
 import "./chat.css";
 
 const VLADAN_HERE_MS = 10 * 60 * 1000;
+/** „Vladan je tu i preuzima razgovor“: sistemska poruka koju posjetilac vidi kao poruku u chatu. */
+const isJoin = (m: ChatMessage) => m.od === "sistem" && m.tekst === "vladan_ukljucio";
 
 const Avatar = ({ dot }: { dot?: boolean }) => (
   <span className="av">
@@ -54,7 +56,7 @@ export function Chat() {
   const body = useRef<HTMLDivElement>(null);
 
   const { messages, meta, pending, error, send, sendEmail } = useChat(open, locale, (fresh) => {
-    const replies = fresh.filter((m) => m.od === "vladan" || m.od === "hermes");
+    const replies = fresh.filter((m) => m.od === "vladan" || m.od === "hermes" || isJoin(m));
     if (!replies.length || openRef.current) return;
     setUnread((n) => n + replies.length);
     setPeek(replies[replies.length - 1]);
@@ -108,7 +110,7 @@ export function Chat() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // Sat za odbrojavanje i status „Vladan je tu“
+  // Sat za status „Vladan je tu“
   useEffect(() => {
     if (!open) return;
     const tick = () => setClock(Date.now());
@@ -118,7 +120,7 @@ export function Chat() {
       window.clearTimeout(first);
       window.clearInterval(id);
     };
-  }, [open, meta.deadline]);
+  }, [open]);
 
   const count = messages.length + pending.length;
   useEffect(() => {
@@ -138,10 +140,9 @@ export function Chat() {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
   };
 
-  const hermes = meta.stanje === "hermes";
-  const lastVladan = messages.findLast((m) => m.od === "vladan");
+  const hermes = meta.stanje === "hermes" || meta.stanje === "ceka";
+  const lastVladan = messages.findLast((m) => m.od === "vladan" || isJoin(m));
   const vladanHere = meta.stanje === "vladan" && !!lastVladan && clock - Date.parse(lastVladan.stigla) < VLADAN_HERE_MS;
-  const left = meta.deadline === null || !clock ? null : Math.max(0, Math.round((meta.deadline - clock) / 1000));
   const lastReply = messages.findLast((m) => m.od !== "posjetilac" && !(m.od === "sistem" && m.tekst === "mejl_sacuvan"));
   const needsMail = !!lastReply && (lastReply.predaja || (lastReply.od === "sistem" && lastReply.tekst === "hermes_nedostupan"));
   const showMail = !meta.imaMejl && messages.length > 0 && (needsMail || askMail);
@@ -172,14 +173,6 @@ export function Chat() {
             </div>
           </div>
 
-          {meta.stanje === "ceka" && left !== null && (
-            <div className="cw-wait">
-              <span>{meta.obavijesten ? t("wait.told") : t("wait.saved")}</span>
-              <span>{left > 0 ? <>{t("wait.takeover")} <b>{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</b></> : t("wait.now")}</span>
-              <span className="bar" style={{ width: `${((CHAT_WAIT_SECONDS - left) / CHAT_WAIT_SECONDS) * 100}%` }} />
-            </div>
-          )}
-
           <div className="cw-bd" ref={body} role="log" aria-live="polite" data-lenis-prevent>
             <div className="from">{t("vladan")}</div>
             <div className="m in">{t("hello")}</div>
@@ -194,6 +187,14 @@ export function Chat() {
             )}
 
             {messages.map((m, i) => {
+              if (isJoin(m)) {
+                return (
+                  <Fragment key={m.id}>
+                    <div className="from">Hermes<span className="ai">AI</span></div>
+                    <div className="m in hm">{t("system.vladan_ukljucio")}</div>
+                  </Fragment>
+                );
+              }
               if (m.od === "sistem") {
                 return <div className="sys" key={m.id}><span>{t(`system.${m.tekst as SystemCode}`)} · {time(m.stigla)}</span></div>;
               }
@@ -266,8 +267,8 @@ export function Chat() {
       {peek && !open && (
         <div className="peek-live">
           <button type="button" className="peek" onClick={show}>
-            <span className="from">{author(peek.od)} · {t("justNow")}</span>
-            <span className="txt">{peek.tekst}</span>
+            <span className="from">{author(isJoin(peek) ? "hermes" : peek.od)} · {t("justNow")}</span>
+            <span className="txt">{isJoin(peek) ? t("system.vladan_ukljucio") : peek.tekst}</span>
           </button>
           <button type="button" className="cl" aria-label={t("closePeek")} onClick={() => setPeek(null)}>✕</button>
         </div>

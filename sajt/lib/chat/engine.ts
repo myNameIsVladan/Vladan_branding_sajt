@@ -1,18 +1,28 @@
-// Pravila razgovora (plan-sajta.md, sekcija 8): Vladan odgovara prvi; poslije 2 minuta preuzima Hermes;
-// Vladan može da se uključi u svakom trenutku. Hermes se zove preko posrednika (server/most), kroz Unix soket.
+// Pravila razgovora (izmjena 1. 12. 2026): Hermes odgovara odmah, a Vladan dobija obavještenje i preuzima kad
+// otvori chat iz obavještenja ili pošalje poruku. Dok Vladan vodi razgovor, Hermes se vraća samo ako posjetilac
+// čeka, a Vladan duže ćuti. Hermes se zove preko posrednika (server/most), kroz Unix soket.
 import { request } from "node:http";
 import * as db from "./db";
 import { notify } from "./telegram";
-import { CHAT_WAIT_SECONDS, type ChatMessage, type ChatView } from "./types";
+import { CHAT_RETURN_SECONDS, type ChatMessage, type ChatView } from "./types";
 
 /** Kad je Vladan već u razgovoru, Hermes se vraća tek ako Vladan ćuti ovoliko od svoje zadnje poruke. */
 const VLADAN_ACTIVE_MS = 10 * 60 * 1000;
-const WAIT_MS = CHAT_WAIT_SECONDS * 1000;
+const RETURN_MS = CHAT_RETURN_SECONDS * 1000;
 const LOCK_MS = 90_000;
 
+/** `base` i `told` idu na početku razgovora, `back` kad se Hermes vraća poslije Vladana. */
 const GREETING = {
-  cnr: { base: "Zdravo, ja sam Hermes, Vladanov AI asistent. Vladan se još nije javio, pa vam odgovaram ja.", told: " Dobio je obavještenje da ste pisali." },
-  en: { base: "Hi, I’m Hermes, Vladan’s AI assistant. Vladan hasn’t replied yet, so I’ll answer for now.", told: " He has been notified that you wrote." },
+  cnr: {
+    base: "Zdravo, ja sam Hermes, Vladanov AI asistent.",
+    told: " Vladan je dobio obavještenje i može se uključiti.",
+    back: "Opet Hermes, Vladanov AI asistent. Vladan se trenutno ne javlja, pa nastavljam ja.",
+  },
+  en: {
+    base: "Hi, I’m Hermes, Vladan’s AI assistant.",
+    told: " Vladan has been notified and can join.",
+    back: "Hermes again, Vladan’s AI assistant. Vladan isn’t replying right now, so I’ll carry on.",
+  },
 };
 
 const since = (iso: string | null, now: number) => (iso ? now - Date.parse(iso) : Infinity);
@@ -20,19 +30,15 @@ const since = (iso: string | null, now: number) => (iso ? now - Date.parse(iso) 
 /** Da li je red na Hermesa. */
 export function isDue(c: db.Conversation, now = Date.now()): boolean {
   if (!c.ceka_od) return false;
-  const waited = since(c.ceka_od, now);
-  if (c.stanje === "hermes") return true;
-  if (c.stanje === "ceka") return waited >= WAIT_MS;
-  if (c.stanje === "vladan") return waited >= WAIT_MS && since(c.vladan_javio, now) >= VLADAN_ACTIVE_MS;
+  if (c.stanje === "hermes" || c.stanje === "ceka") return true;
+  if (c.stanje === "vladan") return since(c.ceka_od, now) >= RETURN_MS && since(c.vladan_javio, now) >= VLADAN_ACTIVE_MS;
   return false;
 }
 
 export function view(c: db.Conversation, poruke: ChatMessage[], now = Date.now()): ChatView {
-  const counting = c.stanje === "ceka" && c.ceka_od;
   const locked = c.ai_zakljucan_do !== null && Date.parse(c.ai_zakljucan_do) > now;
   return {
     stanje: c.stanje,
-    hermesZa: counting ? Math.max(0, Math.ceil((WAIT_MS - since(c.ceka_od, now)) / 1000)) : null,
     pise: locked && c.kvarovi === 0 && isDue(c, now),
     trebaVladana: c.treba_vladana,
     imaMejl: Boolean(c.mejl),
@@ -114,9 +120,12 @@ export async function maybeAnswer(id: string): Promise<void> {
       return;
     }
 
-    if (fresh.stanje !== "hermes") {
+    const greeting = GREETING[fresh.jezik];
+    if (fresh.stanje === "vladan") {
       await db.addMessage(id, "sistem", "hermes_preuzeo");
-      await db.addMessage(id, "hermes", GREETING[fresh.jezik].base + (fresh.obavijesten ? GREETING[fresh.jezik].told : ""));
+      await db.addMessage(id, "hermes", greeting.back);
+    } else if (fresh.stanje === "ceka") {
+      await db.addMessage(id, "hermes", greeting.base + (fresh.obavijesten ? greeting.told : ""));
     }
     await db.addMessage(id, "hermes", answer.tekst, answer.predaja);
 
@@ -140,13 +149,13 @@ export async function maybeAnswer(id: string): Promise<void> {
   }
 }
 
-/** Provjera tačno kad istekne čekanje, i kad posjetilac zatvori karticu. Ako se server restartuje, provjera se desi pri sljedećem čitanju. */
-export function scheduleTakeover(id: string): void {
-  setTimeout(() => void maybeAnswer(id), WAIT_MS + 1500).unref?.();
+/** Za razgovor koji vodi Vladan: provjera kad istekne čekanje, i ako posjetilac zatvori karticu. Poslije restarta servera provjera se desi pri sljedećem čitanju. */
+export function scheduleReturn(id: string): void {
+  setTimeout(() => void maybeAnswer(id), RETURN_MS + 1500).unref?.();
 }
 
 export async function vladanReply(c: db.Conversation, tekst: string): Promise<void> {
-  if (c.stanje === "hermes") await db.addMessage(c.id, "sistem", "vladan_ukljucio");
+  if (c.stanje !== "vladan") await db.addMessage(c.id, "sistem", "vladan_ukljucio");
   await db.updateConversation(c.id, {
     stanje: "vladan",
     vladan_javio: new Date().toISOString(),

@@ -13,8 +13,8 @@ const FRESH_MS = 30 * 60 * 1000;
 export type Pending = { key: number; tekst: string; failed: boolean };
 export type SendError = "limit" | "full" | "down" | null;
 
-type Meta = { stanje: ChatState | null; deadline: number | null; pise: boolean; trebaVladana: boolean; imaMejl: boolean; obavijesten: boolean };
-const EMPTY: Meta = { stanje: null, deadline: null, pise: false, trebaVladana: false, imaMejl: false, obavijesten: false };
+type Meta = { stanje: ChatState | null; pise: boolean; trebaVladana: boolean; imaMejl: boolean; obavijesten: boolean };
+const EMPTY: Meta = { stanje: null, pise: false, trebaVladana: false, imaMejl: false, obavijesten: false };
 
 const readToken = () => {
   try {
@@ -83,7 +83,6 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
       merge(fresh);
       setMeta({
         stanje: data.stanje,
-        deadline: data.hermesZa === null ? null : now() + data.hermesZa * 1000,
         pise: data.pise,
         trebaVladana: data.trebaVladana,
         imaMejl: data.imaMejl,

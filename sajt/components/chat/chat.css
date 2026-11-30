@@ -24,9 +24,6 @@
 .chat-root .ctl button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(243, 241, 235, 0.08); color: var(--on-dark); cursor: pointer; display: grid; place-items: center; transition: background-color var(--d-hover) ease; }
 .chat-root .ctl svg { width: 14px; height: 14px; }
 
-.chat-root .cw-wait { flex: none; background: var(--dark-2); color: var(--on-dark-muted); font: 500 10.5px var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 16px 9px; position: relative; display: flex; justify-content: space-between; gap: 10px; }
-.chat-root .cw-wait b { color: var(--on-dark); font-weight: 500; font-variant-numeric: tabular-nums; }
-.chat-root .cw-wait .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--lime); transition: width 1s linear; }
 
 .chat-root .cw-bd { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 6px; }
 .chat-root .cw-bd > * { flex: none; }

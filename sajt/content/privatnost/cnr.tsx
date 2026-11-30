@@ -43,8 +43,8 @@ export const blocks: Block[] = [
     id: "ai", toc: "AI asistent u chatu", title: "AI asistent u chatu",
     body: (
       <>
-        <div className="ai-box"><p>Ako se ne javim za 2 minuta, na chat odgovara <b>Hermes, moj AI asistent</b>. To piše i na početku svakog razgovora.</p></div>
-        <p>Razgovor tada ide kroz moj sistem Hermes na mom serveru do AI modela kompanije OpenAI, da bi se sastavio odgovor.<Todo>uslovi OpenAI i podešavanje za treniranje modela</Todo> Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Njegova kopija razgovora na serveru briše se poslije 7 dana.</p>
+        <div className="ai-box"><p>Na chat odmah odgovara <b>Hermes, moj AI asistent</b>, a ja mogu da preuzmem razgovor. To piše i na početku svakog razgovora.</p></div>
+        <p>Dok on odgovara, razgovor ide kroz moj sistem Hermes na mom serveru do AI modela kompanije OpenAI, da bi se sastavio odgovor.<Todo>uslovi OpenAI i podešavanje za treniranje modela</Todo> Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Njegova kopija razgovora na serveru briše se poslije 7 dana.</p>
         <p>Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor. Ne upisujte u chat osjetljive podatke, npr. lozinke, brojeve kartica ili zdravstvene podatke.</p>
       </>
     ),

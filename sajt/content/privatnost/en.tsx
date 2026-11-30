@@ -43,7 +43,7 @@ export const blocks: Block[] = [
     id: "ai", toc: "AI assistant in chat", title: "AI assistant in chat",
     body: (
       <>
-        <div className="ai-box"><p>If I don’t reply within 2 minutes, <b>Hermes, my AI assistant</b>, answers the chat. This is also stated at the start of every conversation.</p></div>
+        <div className="ai-box"><p><b>Hermes, my AI assistant</b>, replies to the chat right away, and I can take over. This is also stated at the start of every conversation.</p></div>
         <p>The conversation then goes through my Hermes system on my server to an AI model from OpenAI, to write the reply.<Todo>OpenAI terms and model training setting</Todo> This agent has no tools: it can’t see email, calendar or files. Its copy of the conversation on the server is deleted after 7 days.</p>
         <p>Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me. Please don’t put sensitive data in the chat, such as passwords, card numbers or health information.</p>
       </>

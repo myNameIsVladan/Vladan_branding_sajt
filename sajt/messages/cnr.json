@@ -193,7 +193,7 @@
         {
           "title": "Live chat i automatski odgovori",
           "before": "Ista pitanja svaki dan, često u kasnim satima.",
-          "after": "Posjetilac odmah dobija odgovor u chatu na sajtu. Vi odgovarate kad ste tu, a AI asistent kad niste, i prepušta vam sve što traži vašu odluku.",
+          "after": "Posjetilac odmah dobija odgovor u chatu na sajtu. Odgovara AI asistent, vi dobijate obavještenje i preuzimate kad želite, a sve što traži vašu odluku prepušta vam.",
           "included": "live chat na sajtu, odgovori na česta pitanja na sajtu, mejlu i porukama, baza znanja o vašem poslu, obavještenje na telefon kad je potreban vaš odgovor."
         },
         {
@@ -489,7 +489,7 @@
           },
           {
             "q": "Ko mi odgovara u chatu?",
-            "a": "Ja, kad sam tu. Ako se ne javim za dva minuta, odgovara Hermes, moj AI asistent, koji poznaje moje usluge. Kad nešto traži moju odluku, on meni preda razgovor.",
+            "a": "Odmah odgovara Hermes, moj AI asistent, koji poznaje moje usluge. Ja dobijam obavještenje i mogu u svakom trenutku da preuzmem razgovor. Kad nešto traži moju odluku, on ga prepušta meni.",
             "chat": true
           }
         ]
@@ -717,7 +717,7 @@
     "minimize": "Umanji",
     "dialog": "Chat sa Vladanom",
     "status": {
-      "start": "Vladan odgovara prvi",
+      "start": "Odmah odgovara AI asistent",
       "vladan": "Vladan je tu",
       "vladanAway": "Razgovor vodi Vladan",
       "hermes": "Odgovara Hermes",
@@ -725,14 +725,8 @@
       "closed": "Razgovor je zatvoren",
       "writing": "Hermes piše…"
     },
-    "wait": {
-      "told": "Vladan je obaviješten",
-      "saved": "Poruka je stigla",
-      "takeover": "Hermes preuzima za",
-      "now": "Hermes preuzima…"
-    },
     "hello": "Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.",
-    "disclosure": "Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. Poznaje moje usluge i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga.",
+    "disclosure": "Odmah odgovara Hermes, moj AI asistent, koji poznaje moje usluge. Ja dobijam obavještenje i mogu da preuzmem razgovor. Ovaj chat je i primjer jedne od mojih usluga.",
     "privacy": "Privatnost",
     "chips": [
       "Koliko košta sajt?",
@@ -746,8 +740,8 @@
     "sending": "Šalje se…",
     "retrying": "Veza je prekinuta. Šalje se ponovo…",
     "system": {
-      "hermes_preuzeo": "Hermes je preuzeo razgovor",
-      "vladan_ukljucio": "Vladan se uključio",
+      "hermes_preuzeo": "Hermes nastavlja razgovor",
+      "vladan_ukljucio": "Vladan je tu i preuzima razgovor.",
       "hermes_nedostupan": "Hermes trenutno ne može da odgovori. Ostavite mejl za Vladana.",
       "mejl_sacuvan": "Mejl je sačuvan",
       "razgovor_zavrsen": "Razgovor je završen"

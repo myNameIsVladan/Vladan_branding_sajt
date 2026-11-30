@@ -8,8 +8,6 @@ export type ChatMessage = { id: number; od: ChatAuthor; tekst: string; predaja: 
 
 export type ChatView = {
   stanje: ChatState;
-  /** Sekunde do Hermesovog preuzimanja; null kad se ne odbrojava. */
-  hermesZa: number | null;
   /** Hermes upravo sastavlja odgovor. */
   pise: boolean;
   trebaVladana: boolean;
@@ -19,6 +17,7 @@ export type ChatView = {
   poruke: ChatMessage[];
 };
 
-export const CHAT_WAIT_SECONDS = 120;
+/** Kad Vladan vodi razgovor, Hermes se vraća tek ako posjetilac čeka ovoliko (i Vladan duže ćuti). */
+export const CHAT_RETURN_SECONDS = 120;
 export const CHAT_MAX_TEXT = 1000;
 export const CHAT_TOKEN_KEY = "chat-token";

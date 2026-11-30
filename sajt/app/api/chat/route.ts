@@ -5,7 +5,7 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { limited } from "@/lib/inquiry/limit";
 import * as db from "@/lib/chat/db";
-import { isDue, maybeAnswer, scheduleTakeover, view } from "@/lib/chat/engine";
+import { isDue, maybeAnswer, scheduleReturn, view } from "@/lib/chat/engine";
 import { cleanText, clientIp, hashToken, readJson, reply, visitorToken } from "@/lib/chat/http";
 import { notify } from "@/lib/chat/telegram";
 import { CHAT_MAX_TEXT } from "@/lib/chat/types";
@@ -67,8 +67,8 @@ export async function POST(request: Request) {
 
     // Dok razgovor vodi Hermes, poruke Vladanu stižu bez zvuka, da može da prati i uključi se.
     const head = isNew ? `💬 NOVI CHAT #${c.broj} · stranica ${c.stranica}` : `💬 Chat #${c.broj}`;
-    const foot = state === "ceka" ? "Hermes preuzima za 2 min ako ne odgovoriš." : "";
-    const hint = isNew ? "Odgovori sa „Reply“ na ovu poruku: tekst ide posjetiocu." : "";
+    const foot = state === "ceka" ? "Hermes odgovara odmah." : "";
+    const hint = isNew ? "Preuzimaš kad dodirneš „Otvori chat“ ili odgovoriš sa „Reply“." : "";
     const told = notify([head, `„${text}“`, [foot, hint].filter(Boolean).join("\n")].filter(Boolean).join("\n\n"), {
       conversationId: c.id,
       silent: state === "hermes",
@@ -76,8 +76,8 @@ export async function POST(request: Request) {
     const id = c.id;
     if (!c.obavijesten) void told.then((ok) => (ok ? db.updateConversation(id, { obavijesten: true }) : undefined)).catch(() => {});
 
-    if (state === "hermes") void maybeAnswer(c.id);
-    else if (startedWaiting) scheduleTakeover(c.id);
+    if (state !== "vladan") void maybeAnswer(c.id);
+    else if (startedWaiting) scheduleReturn(c.id);
 
     return reply(200, { ok: true, token, poruka: message });
   } catch {

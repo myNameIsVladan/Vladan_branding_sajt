@@ -6,7 +6,7 @@ import type { ChatState, ChatView, SystemCode } from "@/lib/chat/types";
 
 type Data = ChatView & { broj: number; jezik: "cnr" | "en"; stranica: string; mejl: string | null };
 
-const STATE: Record<ChatState, string> = { ceka: "Čeka tebe", hermes: "Vodi Hermes", vladan: "Vodiš ti", zatvoren: "Završen" };
+const STATE: Record<ChatState, string> = { ceka: "Čeka odgovor", hermes: "Vodi Hermes", vladan: "Vodiš ti", zatvoren: "Završen" };
 const WHO = { posjetilac: "Posjetilac", vladan: "Ti", hermes: "Hermes (AI)" } as const;
 const SYSTEM: Record<SystemCode, string> = {
   hermes_preuzeo: "Hermes je preuzeo razgovor",
@@ -26,6 +26,8 @@ export function Conversation() {
   const [busy, setBusy] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const token = useRef("");
+  /** Link za koji je razgovor već preuzet pri otvaranju: „Vrati Hermesu“ poslije toga važi. */
+  const claimed = useRef("");
   const list = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -35,7 +37,8 @@ export function Conversation() {
       if (asked !== token.current) return;
       if (res.status === 401 || res.status === 404) return setExpired(true);
       if (!res.ok) return setProblem("Sajt trenutno ne odgovara. Pokušavam ponovo…");
-      setData((await res.json()) as Data);
+      const next = (await res.json()) as Data;
+      setData(next);
       setExpired(false);
       setProblem("");
     } catch {
@@ -63,6 +66,23 @@ export function Conversation() {
       window.removeEventListener("hashchange", read);
     };
   }, [load]);
+
+  // Otvoren link iz obavještenja znači da je Vladan pročitao: preuzima razgovor (jednom po otvaranju).
+  useEffect(() => {
+    const link = token.current;
+    if (!data || document.hidden || claimed.current === link) return;
+    claimed.current = link;
+    if (data.stanje !== "ceka" && data.stanje !== "hermes") return;
+    const retry = () => {
+      claimed.current = "";
+    };
+    fetch("/api/chat/link", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-chat-link": link },
+      body: JSON.stringify({ akcija: "preuzmi" }),
+      signal: AbortSignal.timeout(15_000),
+    }).then((res) => (res.ok ? load() : retry()), retry);
+  }, [data, load]);
 
   const count = data?.poruke.length ?? 0;
   useEffect(() => {
@@ -121,7 +141,6 @@ export function Conversation() {
           <h1>Chat #{data.broj}</h1>
           <p>
             <b>{data.trebaVladana ? "Treba te" : STATE[data.stanje]}</b>
-            {data.hermesZa !== null && data.hermesZa > 0 && ` · Hermes preuzima za ${data.hermesZa} s`}
             {` · ${data.jezik === "en" ? "engleski" : "crnogorski"} · ${data.stranica}`}
             {data.mejl && <span className="od-mail">{data.mejl}</span>}
           </p>
