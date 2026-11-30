@@ -3,7 +3,8 @@
 // čeka, a Vladan duže ćuti. Hermes se zove preko posrednika (server/most), kroz Unix soket.
 import { request } from "node:http";
 import * as db from "./db";
-import { notify } from "./telegram";
+import { aiLimited, firstLimitNote } from "./limits";
+import { notifyChat } from "./telegram";
 import { CHAT_RETURN_SECONDS, type ChatMessage, type ChatView } from "./types";
 
 /** Kad je Vladan već u razgovoru, Hermes se vraća tek ako Vladan ćuti ovoliko od svoje zadnje poruke. */
@@ -80,13 +81,24 @@ function askBridge(body: object): Promise<BridgeAnswer | null> {
   });
 }
 
-/** Ako je red na Hermesa, sastavi i upiše njegov odgovor. Bezbjedno za višestruko pozivanje. */
-export async function maybeAnswer(id: string): Promise<void> {
+/**
+ * Ako je red na Hermesa, sastavi i upiše njegov odgovor. Bezbjedno za višestruko pozivanje.
+ * `ip` je adresa posjetioca zbog čijeg se zahtjeva odgovara (bez nje, npr. na Vladanov klik, nema granice).
+ */
+export async function maybeAnswer(id: string, ip?: string): Promise<void> {
   try {
     const current = await db.findById(id);
     if (!current || !isDue(current)) return;
     const c = await db.claimForAnswer(id, new Date(Date.now() + LOCK_MS));
     if (!c || !isDue(c)) return;
+
+    // Previše AI odgovora sa iste adrese: ne zove se agent, posjetiocu se predlaže mejl, a Vladan dobija upozorenje.
+    if (ip && aiLimited(ip)) {
+      if (firstLimitNote(id)) await db.addMessage(id, "sistem", "hermes_nedostupan");
+      await db.updateConversation(id, { ceka_od: null, ai_zakljucan_do: null, treba_vladana: true });
+      await notifyChat("important", id, `⚠️ Chat #${c.broj}: sa iste adrese je stiglo previše pitanja, pa Hermes trenutno ne odgovara. Moguć spam.`);
+      return;
+    }
 
     // Ako posjetilac pošalje još nešto dok se odgovor sastavlja, sastavlja se novi koji obuhvata sve.
     let lastVisitor: ChatMessage | undefined;
@@ -116,7 +128,7 @@ export async function maybeAnswer(id: string): Promise<void> {
       }
       await db.addMessage(id, "sistem", "hermes_nedostupan");
       await db.updateConversation(id, { kvarovi: 0, ceka_od: null, ai_zakljucan_do: null, treba_vladana: true });
-      await notify(`⚠️ Chat #${fresh.broj}: Hermes ne može da odgovori. Odgovori ti (Reply na ovu poruku).`, { conversationId: id });
+      await notifyChat("important", id, `⚠️ Chat #${fresh.broj}: Hermes ne može da odgovori. Odgovori ti (Reply na ovu poruku).`);
       return;
     }
 
@@ -137,12 +149,13 @@ export async function maybeAnswer(id: string): Promise<void> {
       treba_vladana: fresh.treba_vladana || answer.predaja,
     });
     if (answer.predaja) {
-      await notify(
+      await notifyChat(
+        "important",
+        id,
         `🟡 HERMES TREBA TEBE · chat #${fresh.broj}\nPitanje: „${lastVisitor.tekst.slice(0, 600)}“\n\nReply na ovu poruku ide posjetiocu.`,
-        { conversationId: id },
       );
     } else {
-      await notify(`🤖 Hermes u chatu #${fresh.broj}: „${answer.tekst.slice(0, 600)}“`, { conversationId: id, silent: true });
+      await notifyChat("hermes", id, `🤖 Hermes u chatu #${fresh.broj}: „${answer.tekst.slice(0, 600)}“`, { silent: true });
     }
   } catch (e) {
     console.error(`[chat] odgovor: ${e instanceof Error ? e.message : "greška"}`);
@@ -150,8 +163,8 @@ export async function maybeAnswer(id: string): Promise<void> {
 }
 
 /** Za razgovor koji vodi Vladan: provjera kad istekne čekanje, i ako posjetilac zatvori karticu. Poslije restarta servera provjera se desi pri sljedećem čitanju. */
-export function scheduleReturn(id: string): void {
-  setTimeout(() => void maybeAnswer(id), RETURN_MS + 1500).unref?.();
+export function scheduleReturn(id: string, ip?: string): void {
+  setTimeout(() => void maybeAnswer(id, ip), RETURN_MS + 1500).unref?.();
 }
 
 export async function vladanReply(c: db.Conversation, tekst: string): Promise<void> {

@@ -4,6 +4,11 @@
 (sajt) {
 	encode zstd gzip
 
+	# Sajt prima samo kratak tekst (upit, chat, Telegram). Veći zahtjev se odbija prije nego stigne do aplikacije.
+	request_body {
+		max_size 64KB
+	}
+
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"

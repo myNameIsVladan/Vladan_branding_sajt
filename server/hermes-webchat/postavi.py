@@ -23,7 +23,7 @@ cfg["toolsets"] = []
 cfg["mcp_servers"] = {}
 cfg["plugins"] = {"enabled": []}
 cfg["memory"] = {"memory_enabled": False, "user_profile_enabled": False, "nudge_interval": 0, "provider": ""}
-cfg["agent"] = {"max_turns": 1, "reasoning_effort": "low", "disabled_toolsets": names}
+cfg["agent"] = {"max_turns": 1, "reasoning_effort": os.environ.get("WEBCHAT_EFFORT") or "medium", "disabled_toolsets": names}
 cfg["sessions"] = {"auto_prune": True, "retention_days": 7, "min_interval_hours": 24}
 env = {}
 with open(P + "/.env") as f:

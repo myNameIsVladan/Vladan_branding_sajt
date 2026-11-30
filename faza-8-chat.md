@@ -30,6 +30,8 @@ Razgovori #1 i #2 su moji probni (poruke sa oznakom TEST). Možeš ih obrisati u
 
 ## Kako radi
 
+> **1. 12. 2026:** agent više ne radi preko Codex prijave, nego preko OpenAI API-ja (`gpt-6-luna`), i dodata je zaštita od spama (`sajt/lib/chat/limits.ts`, ograničenje veličine u Caddyju).
+
 ```
 posjetilac ─► sajt /api/chat ─► Supabase (chat_* tabele, zatvorene za javne ključeve)
                    │  └─► Telegram bot sajta ◄── tvoj Reply (/api/telegram, potpisan tajnom)

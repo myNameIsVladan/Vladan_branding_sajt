@@ -2,10 +2,18 @@
 import { createHash } from "node:crypto";
 import { linkTelegram } from "./db";
 import { replyLink } from "./link";
+import { noticeSlot, type NoticeKind } from "./limits";
 
 /** Tajna kojom Telegram potpisuje webhook pozive. Izvedena iz tokena, pa nema novog ključa za čuvanje. */
 export function webhookSecret(token: string): string {
   return createHash("sha256").update(`telegram-webhook:${token}`).digest("hex");
+}
+
+/** Obavještenje o događaju u chatu, uz ograničenje broja (lib/chat/limits.ts). false ako nije poslato. */
+export async function notifyChat(kind: NoticeKind, conversationId: string, text: string, options: { silent?: boolean } = {}): Promise<boolean> {
+  const slot = noticeSlot(conversationId, kind);
+  if (!slot.send) return false;
+  return notify(slot.note ? `${text}\n\n${slot.note}` : text, { ...options, conversationId });
 }
 
 /** Šalje poruku Vladanu. Ako je vezana za razgovor, „Reply“ na nju ide posjetiocu, a dugme otvara razgovor. false ako nije stigla. */

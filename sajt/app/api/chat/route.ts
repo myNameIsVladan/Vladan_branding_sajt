@@ -7,7 +7,7 @@ import { limited } from "@/lib/inquiry/limit";
 import * as db from "@/lib/chat/db";
 import { isDue, maybeAnswer, scheduleReturn, view } from "@/lib/chat/engine";
 import { cleanText, clientIp, hashToken, readJson, reply, visitorToken } from "@/lib/chat/http";
-import { notify } from "@/lib/chat/telegram";
+import { notifyChat } from "@/lib/chat/telegram";
 import { CHAT_MAX_TEXT } from "@/lib/chat/types";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     if (!c) return reply(404, { ok: false, error: "nema" });
     const after = Number(new URL(request.url).searchParams.get("poslije")) || 0;
     const messages = await db.messagesAfter(c.id, after);
-    if (isDue(c)) void maybeAnswer(c.id);
+    if (isDue(c)) void maybeAnswer(c.id, clientIp(request));
     return reply(200, { ok: true, ...view(c, messages) });
   } catch {
     return reply(503, { ok: false, error: "unavailable" });
@@ -69,15 +69,17 @@ export async function POST(request: Request) {
     const head = isNew ? `💬 NOVI CHAT #${c.broj} · stranica ${c.stranica}` : `💬 Chat #${c.broj}`;
     const foot = state === "ceka" ? "Hermes odgovara odmah." : "";
     const hint = isNew ? "Preuzimaš kad dodirneš „Otvori chat“ ili odgovoriš sa „Reply“." : "";
-    const told = notify([head, `„${text}“`, [foot, hint].filter(Boolean).join("\n")].filter(Boolean).join("\n\n"), {
-      conversationId: c.id,
-      silent: state === "hermes",
-    });
+    const told = notifyChat(
+      state === "vladan" ? "active" : "visitor",
+      c.id,
+      [head, `„${text}“`, [foot, hint].filter(Boolean).join("\n")].filter(Boolean).join("\n\n"),
+      { silent: state === "hermes" },
+    );
     const id = c.id;
     if (!c.obavijesten) void told.then((ok) => (ok ? db.updateConversation(id, { obavijesten: true }) : undefined)).catch(() => {});
 
-    if (state !== "vladan") void maybeAnswer(c.id);
-    else if (startedWaiting) scheduleReturn(c.id);
+    if (state !== "vladan") void maybeAnswer(c.id, ip);
+    else if (startedWaiting) scheduleReturn(c.id, ip);
 
     return reply(200, { ok: true, token, poruka: message });
   } catch {
