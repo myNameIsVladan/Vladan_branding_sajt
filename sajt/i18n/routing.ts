@@ -7,6 +7,8 @@ export const routing = defineRouting({
   defaultLocale: "cnr",
   localePrefix: "as-needed",
   localeDetection: false,
+  // jezik određuje adresa, pa sajt ne postavlja kolačić NEXT_LOCALE (tako piše i u /privatnost)
+  localeCookie: false,
   // veze među jezicima navodi lib/seo.ts (next-intl bi u zaglavlje stavio „cnr“, što nije oznaka za hreflang)
   alternateLinks: false,
 });

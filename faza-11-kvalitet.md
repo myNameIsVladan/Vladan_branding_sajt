@@ -1,6 +1,6 @@
 # Faza 11 · Provjera kvaliteta
 
-Urađeno i objavljeno na probnoj adresi 30. 11. 2026., u dva kruga. **Faza se zatvara tvojim pregledom.**
+Urađeno i objavljeno na probnoj adresi 30. 11. 2026., u dva kruga. **Faza je zatvorena 1. 12. 2026.** Provjera na Safariju nije urađena i prelazi u [fazu 12](faza-12-lansiranje.md).
 
 ## PageSpeed Insights (Googleovi serveri, probna adresa)
 

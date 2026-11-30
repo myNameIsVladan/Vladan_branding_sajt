@@ -3,8 +3,11 @@ import type { Block } from "@/components/pages/legal";
 import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
 
 /*
-  Tekst politike privatnosti (tekstovi/privatnost.md). NACRT: prije lansiranja ide na pravnu provjeru,
-  a oznake <Todo> moraju nestati. Chat i zakazivanje se pominju tek kad zaista postoje na sajtu.
+  Tekst politike privatnosti. NACRT: prije lansiranja ide na pravnu provjeru, a oznake <Todo> moraju nestati.
+  Chat i zakazivanje se pominju tek kad zaista postoje na sajtu.
+  Provjereno 1. 12. 2026. (izvori u faza-12-lansiranje.md): lokacije i prenos kod servisa, OpenAI API (bez
+  treniranja, zapisi do 30 dana, dijeljenje podataka isključeno u nalogu) i rokovi iz čl. 43 i 44 Zakona.
+  Kad se promijeni šta sajt prikuplja, koji servis koristi ili koliko čuva, mijenja se i ovaj tekst.
 */
 const Todo = ({ children }: { children: string }) => <span className="todo">{children}</span>;
 const Mail = () => <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>;
@@ -13,7 +16,7 @@ const call = Boolean(CALL_URL);
 export const page = {
   title: "Privatnost",
   description: "Koje podatke prikupljam na sajtu, zašto, ko ih još vidi i koliko dugo ih čuvam.",
-  updated: "Nacrt od 30. 11. 2026.",
+  updated: "Nacrt od 1. 12. 2026.",
   sumLabel: "Ukratko",
   sum: "Čuvam samo ono što mi pošaljete, koristim to samo da vam odgovorim i ne prodajem niti dijelim vaše podatke radi reklama. Sajt ne koristi kolačiće za praćenje.",
   tocLabel: "Sadržaj",
@@ -34,7 +37,7 @@ export const blocks: Block[] = [
             ["Analitika", "anonimni podaci: koja stranica, iz koje zemlje, koji uređaj", "da znam šta je korisno na sajtu, bez praćenja pojedinaca i bez kolačića"],
           ]}
         />
-        <p>Da forma ne bi služila za spam, server kratko broji slanja po IP adresi. Taj brojač je samo u memoriji servera i adresa se ne upisuje u bazu.</p>
+        <p>Da forma i chat ne bi služili za spam, server po IP adresi broji slanja, poruke i AI odgovore. Ti brojači su samo u memoriji servera, nestaju najkasnije kad se sajt ponovo pokrene, a adresa se ne upisuje u bazu.</p>
         <p>Drugih podataka ne prikupljam.</p>
       </>
     ),
@@ -44,7 +47,8 @@ export const blocks: Block[] = [
     body: (
       <>
         <div className="ai-box"><p>Na chat odmah odgovara <b>Hermes, moj AI asistent</b>, a ja mogu da preuzmem razgovor. To piše i na početku svakog razgovora.</p></div>
-        <p>Dok on odgovara, razgovor ide kroz moj sistem Hermes na mom serveru do AI modela kompanije OpenAI, da bi se sastavio odgovor.<Todo>uslovi OpenAI i podešavanje za treniranje modela</Todo> Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Njegova kopija razgovora na serveru briše se poslije 7 dana.</p>
+        <p>Dok on odgovara, tekst razgovora ide preko mog servera do OpenAI API-ja, da bi se sastavio odgovor. OpenAI podatke poslate preko API-ja ne koristi za treniranje modela bez mog odobrenja, a dijeljenje podataka za treniranje u mom nalogu je isključeno. Radi otkrivanja zloupotreba te zapise čuva do 30 dana, osim ako zakon traži duže.</p>
+        <p>Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Sačuvanu kopiju razgovora na mom serveru briše poslije 7 dana. U njegovim tehničkim zapisima na istom serveru počeci poruka mogu ostati i duže.</p>
         <p>Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor. Ne upisujte u chat osjetljive podatke, npr. lozinke, brojeve kartica ili zdravstvene podatke.</p>
       </>
     ),
@@ -56,13 +60,13 @@ export const blocks: Block[] = [
         <Table
           head={["Servis", "Za šta", "Gdje"]}
           rows={[
-            ["Hostinger", "server sajta", <>EU<Todo>provjeriti</Todo></>],
-            ["Google Workspace", "mejl sanduče (poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", <Todo key="g">provjeriti</Todo>],
-            ["Supabase", "baza u koju se upisuju upiti", "EU"],
-            ["Resend", "slanje mejl potvrde", <Todo key="r">provjeriti</Todo>],
-            ["Telegram", "obavještenje meni o novim upitima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "van EU"],
-            ...(CHAT_ENABLED ? [["OpenAI", "AI odgovori u chatu", <>SAD<Todo>provjeriti</Todo></>]] : []),
-            ...(call ? [["Cal.com", "zakazivanje razgovora", <>SAD (okvir EU–SAD za prenos podataka)<Todo>provjeriti</Todo></>]] : []),
+            ["Hostinger", "server sajta", "EU (Holandija)"],
+            ["Google Workspace", "mejl sanduče (poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", "i van EU, tamo gdje Google i njegovi podizvođači imaju kapacitete, uz ugovorne mjere zaštite"],
+            ["Supabase", "baza u koju se upisuju upiti i chat razgovori", "EU (Njemačka)"],
+            ["Resend", "slanje mejl potvrde", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"],
+            ["Telegram", "obavještenje meni o novim upitima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "kompanija van EU; podaci se mogu obrađivati van EU"],
+            ...(CHAT_ENABLED ? [["OpenAI", "AI odgovori u chatu", "SAD i druge zemlje van EU, uz ugovor o obradi podataka sa standardnim ugovornim klauzulama"]] : []),
+            ...(call ? [["Cal.com", "zakazivanje razgovora", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"]] : []),
             ["Umami", "anonimna analitika, na mom serveru", "isto kao server"],
           ]}
         />
@@ -79,14 +83,14 @@ export const blocks: Block[] = [
       </>
     ),
   },
-  { id: "rok", toc: "Koliko dugo čuvam", title: "Koliko dugo čuvam podatke", body: <p>{CHAT_ENABLED ? "Upite i chat razgovore" : "Upite"} čuvam <b>12 mjeseci</b> od posljednjeg kontakta, a zatim ih brišem. Ako postanemo saradnici, podaci se čuvaju onoliko koliko je potrebno za saradnju i zakonske obaveze (npr. računi).</p> },
+  { id: "rok", toc: "Koliko dugo čuvam", title: "Koliko dugo čuvam podatke", body: <p>{CHAT_ENABLED ? "Upite i chat razgovore" : "Upite"} čuvam <b>12 mjeseci</b> od posljednjeg kontakta, a zatim ih brišem: iz baze sajta automatski, a kopije u mom mejlu i Telegram obavještenja ručno. Ako postanemo saradnici, podaci se čuvaju onoliko koliko je potrebno za saradnju i zakonske obaveze (npr. računi).</p> },
   {
     id: "prava", toc: "Vaša prava", title: "Vaša prava",
     body: (
       <>
         <p>Možete u svakom trenutku tražiti:</p>
         <ul><li>da vidite koje podatke o vama imam,</li><li>da ih ispravim,</li><li>da ih obrišem,</li><li>da ih više ne koristim.</li></ul>
-        <p>Dovoljno je da pišete na <Mail />, a odgovaram u roku od 30 dana.<Todo>zakonski rok</Todo> Ako mislite da su vaši podaci obrađeni pogrešno, možete se obratiti i nadležnom organu za zaštitu podataka o ličnosti u Crnoj Gori.<Todo>naziv i kontakt</Todo></p>
+        <p>Dovoljno je da pišete na <Mail />. Mogu vas zamoliti da potvrdite da ste to vi, a odgovaram najkasnije u roku od 15 dana. Ako mislite da su vaši podaci obrađeni pogrešno, možete se obratiti i Agenciji za zaštitu ličnih podataka i slobodan pristup informacijama, Bulevar revolucije 11, Podgorica, <a href="mailto:azlp@azlp.me">azlp@azlp.me</a>, <a href="https://www.azlp.me" target="_blank" rel="noopener noreferrer">azlp.me</a>.</p>
       </>
     ),
   },
@@ -94,7 +98,7 @@ export const blocks: Block[] = [
     id: "kolacici", toc: "Kolačići", title: "Kolačići",
     body: (
       <>
-        <p>Sajt <b>ne koristi kolačiće za praćenje ni reklame</b>, zato nema ni bannera za kolačiće. Analitika (Umami) radi bez kolačića.</p>
+        <p>Sajt <b>ne postavlja kolačiće</b>, zato nema ni bannera za kolačiće. Analitika (Umami) radi bez kolačića. Stranica za zakazivanje (Cal.com) je zaseban sajt sa svojim pravilima.</p>
         <p>U vašem pregledaču sajt pamti izbor svijetle ili tamne teme, a ako pišete u chat, i slučajnu oznaku razgovora, da ga vidite i kad se vratite. Poslije slanja upita kratko pamti i podatke za stranicu zahvalnice, koji nestaju kad zatvorite karticu.</p>
       </>
     ),

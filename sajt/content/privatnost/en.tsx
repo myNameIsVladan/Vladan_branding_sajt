@@ -5,6 +5,7 @@ import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
 /*
   Privacy policy (English version of cnr.tsx). DRAFT: needs a legal review before launch,
   and the <Todo> labels must be resolved. Chat and booking are mentioned only once they exist.
+  Checked on 1 December 2026 (sources in faza-12-lansiranje.md). Change both languages together.
 */
 const Todo = ({ children }: { children: string }) => <span className="todo">{children}</span>;
 const Mail = () => <a href={`mailto:${CONTACT.emailEn}`}>{CONTACT.emailEn}</a>;
@@ -13,7 +14,7 @@ const call = Boolean(CALL_URL);
 export const page = {
   title: "Privacy",
   description: "What data I collect on this site, why, who else sees it and how long I keep it.",
-  updated: "Draft of 30 November 2026",
+  updated: "Draft of 1 December 2026",
   sumLabel: "In short",
   sum: "I keep only what you send me, use it only to reply to you, and I don’t sell or share your data for advertising. The site uses no tracking cookies.",
   tocLabel: "Contents",
@@ -34,7 +35,7 @@ export const blocks: Block[] = [
             ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
           ]}
         />
-        <p>To keep the form from being used for spam, the server briefly counts submissions per IP address. The counter lives only in server memory and the address is not written to the database.</p>
+        <p>To keep the form and the chat from being used for spam, the server counts submissions, messages and AI replies per IP address. These counters live only in server memory, are gone at the latest when the site is restarted, and the address is not written to the database.</p>
         <p>I collect no other data.</p>
       </>
     ),
@@ -44,7 +45,8 @@ export const blocks: Block[] = [
     body: (
       <>
         <div className="ai-box"><p><b>Hermes, my AI assistant</b>, replies to the chat right away, and I can take over. This is also stated at the start of every conversation.</p></div>
-        <p>The conversation then goes through my Hermes system on my server to an AI model from OpenAI, to write the reply.<Todo>OpenAI terms and model training setting</Todo> This agent has no tools: it can’t see email, calendar or files. Its copy of the conversation on the server is deleted after 7 days.</p>
+        <p>While it is replying, the text of the conversation goes through my server to the OpenAI API, to write the reply. OpenAI doesn’t use data sent through its API to train models without my permission, and sharing data for training is switched off in my account. To detect abuse, it keeps those logs for up to 30 days, unless the law requires longer.</p>
+        <p>This agent has no tools: it can’t see email, calendar or files. It deletes its saved copy of the conversation on my server after 7 days. In its technical logs on the same server, the beginnings of messages may remain longer.</p>
         <p>Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me. Please don’t put sensitive data in the chat, such as passwords, card numbers or health information.</p>
       </>
     ),
@@ -56,13 +58,13 @@ export const blocks: Block[] = [
         <Table
           head={["Service", "What for", "Where"]}
           rows={[
-            ["Hostinger", "website server", <>EU<Todo>to verify</Todo></>],
-            ["Google Workspace", "mailbox (messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", <Todo key="g">to verify</Todo>],
-            ["Supabase", "database where inquiries are stored", "EU"],
-            ["Resend", "sending the confirmation email", <Todo key="r">to verify</Todo>],
-            ["Telegram", "notifying me of new inquiries and chat messages, including their contents; I also reply from there", "outside the EU"],
-            ...(CHAT_ENABLED ? [["OpenAI", "AI replies in chat", <>USA<Todo>to verify</Todo></>]] : []),
-            ...(call ? [["Cal.com", "booking calls", <>USA (EU–US Data Privacy Framework)<Todo>to verify</Todo></>]] : []),
+            ["Hostinger", "website server", "EU (Netherlands)"],
+            ["Google Workspace", "mailbox (messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", "also outside the EU, wherever Google and its subprocessors have facilities, with contractual safeguards"],
+            ["Supabase", "database where inquiries and chat conversations are stored", "EU (Germany)"],
+            ["Resend", "sending the confirmation email", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"],
+            ["Telegram", "notifying me of new inquiries and chat messages, including their contents; I also reply from there", "a company outside the EU; data may be processed outside the EU"],
+            ...(CHAT_ENABLED ? [["OpenAI", "AI replies in chat", "USA and other countries outside the EU, under a data processing agreement with Standard Contractual Clauses"]] : []),
+            ...(call ? [["Cal.com", "booking calls", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"]] : []),
             ["Umami", "anonymous analytics, on my own server", "same as the server"],
           ]}
         />
@@ -79,14 +81,14 @@ export const blocks: Block[] = [
       </>
     ),
   },
-  { id: "rok", toc: "How long I keep it", title: "How long I keep your data", body: <p>I keep {CHAT_ENABLED ? "inquiries and chat conversations" : "inquiries"} for <b>12 months</b> from our last contact, then delete them. If we start working together, data is kept as long as the work and legal obligations require (for example, invoices).</p> },
+  { id: "rok", toc: "How long I keep it", title: "How long I keep your data", body: <p>I keep {CHAT_ENABLED ? "inquiries and chat conversations" : "inquiries"} for <b>12 months</b> from our last contact, then delete them: automatically from the site database, and by hand for copies in my email and Telegram notifications. If we start working together, data is kept as long as the work and legal obligations require (for example, invoices).</p> },
   {
     id: "prava", toc: "Your rights", title: "Your rights",
     body: (
       <>
         <p>At any time you can ask:</p>
         <ul><li>to see what data about you I hold,</li><li>to have it corrected,</li><li>to have it deleted,</li><li>that I stop using it.</li></ul>
-        <p>Just write to <Mail />, and I’ll respond within 30 days.<Todo>legal deadline</Todo> If you believe your data has been mishandled, you can also contact the authority for personal data protection in Montenegro.<Todo>name and contact</Todo></p>
+        <p>Just write to <Mail />. I may ask you to confirm it’s you, and I’ll respond within 15 days at the latest. If you believe your data has been mishandled, you can also contact the Agency for Personal Data Protection and Free Access to Information of Montenegro, Bulevar revolucije 11, Podgorica, <a href="mailto:azlp@azlp.me">azlp@azlp.me</a>, <a href="https://www.azlp.me" target="_blank" rel="noopener noreferrer">azlp.me</a>.</p>
       </>
     ),
   },
@@ -94,7 +96,7 @@ export const blocks: Block[] = [
     id: "kolacici", toc: "Cookies", title: "Cookies",
     body: (
       <>
-        <p>The site <b>uses no tracking or advertising cookies</b>, so there is no cookie banner. Analytics (Umami) works without cookies.</p>
+        <p>The site <b>sets no cookies</b>, so there is no cookie banner. Analytics (Umami) works without cookies. The booking page (Cal.com) is a separate site with its own rules.</p>
         <p>In your browser the site remembers your choice of light or dark theme and, if you use the chat, a random conversation key so you can see it when you come back. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
       </>
     ),

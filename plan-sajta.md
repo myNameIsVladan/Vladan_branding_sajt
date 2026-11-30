@@ -464,7 +464,7 @@ Početna je odobrena 28. 11. 2026.
 
 ### Faza 11 · Provjera kvaliteta
 
-- **Urađeno 30. 11. 2026, čeka Vladanov pregled** ([faza-11-kvalitet.md](faza-11-kvalitet.md)). Cilj brzine 90+ nije dostignut na svim stranicama; brojevi su u dokumentu.
+- **Urađeno 30. 11. 2026, zatvoreno 1. 12. 2026.** ([faza-11-kvalitet.md](faza-11-kvalitet.md)); provjera na Safariju prelazi u fazu 12. Cilj brzine 90+ nije dostignut na svim stranicama; brojevi su u dokumentu.
 
 | Posao | Ko |
 |---|---|
