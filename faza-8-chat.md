@@ -15,6 +15,8 @@ Na https://proba.vladandjurovic.me otvori chat (dolje desno), najbolje sa telefo
 
 Komande na Telegramu: `/ja` preuzimam (`/ja tekst` preuzimam i šaljem poruku), `/hermes` vraćam Hermesu, `/kraj` završavam (posjetilac vidi „Razgovor je završen“). Kao **Reply** važe za taj razgovor, a **bez Reply** za otvoren razgovor sa najnovijom porukom (do 24 sata unazad). Običan tekst bez Reply ne ide nikome. U potvrdi uvijek piše broj razgovora.
 
+**Direktan link:** uz svaku Telegram poruku o razgovoru je dugme **Otvori chat**. Otvara taj razgovor na sajtu (`/odgovor`) i pišeš kao ti, bez prijave. Link važi 24 sata i samo za taj razgovor. **Ko ima link, može da čita i piše kao ti**, pa te poruke ne prosljeđuj. Brisanje se odatle ne može. Ako link procuri, svi linkovi se gase novim `CHAT_ADMIN_TOKEN`: na serveru obriši `.env.chat`, pokreni `sh chat-token.sh` i `docker compose up -d`, pa na računaru `sh server/hermes-dashboard/instaliraj.sh <adresa>`.
+
 Razgovori #1 i #2 su moji probni (poruke sa oznakom TEST). Možeš ih obrisati u dashboardu.
 
 ## Prije javnog lansiranja
@@ -22,7 +24,7 @@ Razgovori #1 i #2 su moji probni (poruke sa oznakom TEST). Možeš ih obrisati u
 - [ ] **Pregledaj bazu znanja i granice:** [server/hermes-webchat/SOUL.md](server/hermes-webchat/SOUL.md). Poslije izmjene: `sh server/hermes-webchat/postavi.sh`.
 - [ ] **Uslovi OpenAI:** nije potvrđeno da lična ChatGPT/Codex pretplata smije da odgovara posjetiocima javnog sajta. Ako ne smije, nalog može biti ograničen, a sa njim i ostali agenti. Rješenje je da se profil `webchat` prebaci na API ključ.
 - [ ] **ChatGPT → Settings → Data controls:** provjeri da li se razgovori koriste za treniranje modela i isključi ako ne želiš. U /privatnost je na tom mjestu oznaka „provjeriti“.
-- [ ] Pri prelasku na glavni domen: `sh telegram-webhook.sh https://vladandjurovic.me` (na serveru) i `sh server/hermes-dashboard/instaliraj.sh https://vladandjurovic.me` (na računaru).
+- [ ] Pri prelasku na glavni domen: u `server/docker-compose.yml` promijeni `SITE_URL`; `sh telegram-webhook.sh https://vladandjurovic.me` (na serveru) i `sh server/hermes-dashboard/instaliraj.sh https://vladandjurovic.me` (na računaru).
 
 ## Kako radi
 

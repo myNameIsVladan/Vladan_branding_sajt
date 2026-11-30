@@ -1,0 +1,27 @@
+.od { display: flex; flex-direction: column; height: 100dvh; max-width: 720px; margin: 0 auto; background: var(--paper); color: var(--ink); font-family: var(--font-mona), sans-serif; }
+.od h1 { font-size: 20px; font-weight: 800; margin: 0; }
+.od p { margin: 0; }
+.od button { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.od button:disabled { opacity: 0.45; cursor: default; }
+.od button.danger { background: var(--ink); color: var(--paper); }
+.od-empty { justify-content: center; align-items: center; gap: 10px; padding: 24px; text-align: center; }
+.od-empty p { color: var(--muted); max-width: 34ch; }
+.od-head { display: grid; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.od-head p { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.od-head b { color: var(--ink); }
+.od-mail { display: block; user-select: all; }
+.od-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.od-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.od-sys { align-self: center; font-size: 12px; color: var(--muted); text-align: center; }
+.od-msg { max-width: 85%; align-self: flex-start; }
+.od-msg small { display: block; font-size: 11px; color: var(--muted); margin: 0 4px 3px; }
+.od-msg > div { padding: 10px 14px; border-radius: 16px; background: var(--surface); font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.od-msg.hermes > div { background: var(--paper-2); }
+.od-msg.vladan { align-self: flex-end; }
+.od-msg.vladan small { text-align: right; }
+.od-msg.vladan > div { background: var(--ink); color: var(--paper); }
+.od-form { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.od-form p { font-size: 13px; margin-bottom: 8px; }
+.od-form > div { display: flex; gap: 8px; align-items: flex-end; }
+.od-form textarea { flex: 1; min-width: 0; resize: none; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); }
+.od .od-form button { background: var(--lime); border-color: transparent; color: #141414; }

@@ -1,16 +1,18 @@
 // Telegram za chat: obavještenja Vladanu i njegovi odgovori (bot sajta, isti kao za upite).
 import { createHash } from "node:crypto";
 import { linkTelegram } from "./db";
+import { replyLink } from "./link";
 
 /** Tajna kojom Telegram potpisuje webhook pozive. Izvedena iz tokena, pa nema novog ključa za čuvanje. */
 export function webhookSecret(token: string): string {
   return createHash("sha256").update(`telegram-webhook:${token}`).digest("hex");
 }
 
-/** Šalje poruku Vladanu. Ako je vezana za razgovor, „Reply“ na nju ide posjetiocu. false ako nije stigla. */
+/** Šalje poruku Vladanu. Ako je vezana za razgovor, „Reply“ na nju ide posjetiocu, a dugme otvara razgovor. false ako nije stigla. */
 export async function notify(text: string, options: { conversationId?: string; silent?: boolean; replyTo?: number } = {}): Promise<boolean> {
   const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
   if (!token || !chat) return false;
+  const link = options.conversationId ? replyLink(options.conversationId) : null;
   try {
     // adresa sadrži token, pa se nikad ne upisuje u log
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -21,6 +23,7 @@ export async function notify(text: string, options: { conversationId?: string; s
         text: text.slice(0, 4000),
         link_preview_options: { is_disabled: true },
         disable_notification: options.silent ?? false,
+        ...(link ? { reply_markup: { inline_keyboard: [[{ text: "💬 Otvori chat", url: link }]] } } : {}),
         ...(options.replyTo ? { reply_parameters: { message_id: options.replyTo, allow_sending_without_reply: true } } : {}),
       }),
       signal: AbortSignal.timeout(8000),
