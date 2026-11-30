@@ -10,9 +10,9 @@ import "./works.css";
   Na desktopu rad raste do punog ekrana, a uz kursor ide oznaka „Pogledaj“ (WorksMotion).
 */
 
-type Work = { kicker: string; name: string; text: string; tags: string; alt: string };
+export type Work = { kicker: string; name: string; text: string; tags: string; alt: string };
 
-function Action({ link, label, primary }: { link: WorkLink; label: string; primary: boolean }) {
+export function WorkAction({ link, label, primary }: { link: WorkLink; label: string; primary: boolean }) {
   const cls = `btn ${primary ? "btn-lime" : "ghost"}`;
   return link.external ? (
     <a className={cls} href={link.href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
@@ -58,13 +58,16 @@ export function Works() {
                 </div>
                 {links.length > 0 && (
                   <div className="actions">
-                    {links.map((l, j) => <Action key={l.href} link={l} label={t(`actions.${l.label}`)} primary={j === 0} />)}
+                    {links.map((l, j) => <WorkAction key={l.href} link={l} label={t(`actions.${l.label}`)} primary={j === 0} />)}
                   </div>
                 )}
               </div>
             </article>
           );
         })}
+        <div className="all">
+          <Link className="btn btn-p" href="/radovi">{t("all")} →</Link>
+        </div>
       </div>
       <WorksMotion />
     </section>

@@ -1,7 +1,7 @@
-// Navigacija sajta. Linkovi ka sekcijama početne idu na sidra, a Hermes ima svoju stranicu.
+// Navigacija sajta. Linkovi ka sekcijama početne idu na sidra, a Radovi i Hermes imaju svoje stranice.
 export const NAV = [
   { key: "usluge", href: "/#usluge" },
-  { key: "radovi", href: "/#radovi" },
+  { key: "radovi", href: "/radovi" },
   { key: "hermes", href: "/hermes" },
   { key: "oMeni", href: "/#o-meni" },
   { key: "kontakt", href: "/#kontakt" },

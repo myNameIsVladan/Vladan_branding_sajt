@@ -20,6 +20,11 @@ Na **računaru** (ovo se procjenjuje osjećajem, plan-animacija.md, 7):
 - [ ] **Zavjesa:** da li je ritam dobar?
 - [ ] „Kako razmišljam“ i sočivo u heroju.
 
+## Dodato poslije prvog pregleda
+
+- **Stranica [/radovi](https://proba.vladandjurovic.me/radovi)** ([engleski](https://proba.vladandjurovic.me/en/radovi)): svi radovi u mreži, bez kačenja. „Radovi“ u meniju vode na nju, a na početnoj je ispod radova dugme „Svi radovi“. Uvodna rečenica je nova, pa je pregledaj.
+- **S.05:** animacija sada kreće kad su koraci u ekranu.
+
 ## Šta je dodato
 
 Hero uvod i blaga paralaksa portreta · kačenje usluga · radovi koji rastu do punog ekrana, sa oznakom „Pogledaj“ uz kursor · linija toka · linija u „Saradnja“ (koraci se pojavljuju kako linija stiže do njih; poslije tvoje primjedbe pokreće se kasnije, da se vidi) · naslovi iz maske i tihi ulasci · kolaž koji kasni za skrolom · koraci upitnika · harmonika · zavjesa između stranica · /hermes (dijagram, tok zadatka, „Moj dan“) · studije (snimci se otkrivaju) · 404 · ikonica teme.

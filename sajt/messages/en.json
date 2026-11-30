@@ -51,6 +51,11 @@
     "privacy": "Privacy",
     "note": "This site is built with Next.js and the code is public on GitHub."
   },
+  "WorksPage": {
+    "metaTitle": "Work · Vladan Đurović",
+    "kicker": "All work · {count}",
+    "intro": "Websites, an app and my AI system. Where there is a case study, it shows how I worked and why."
+  },
   "Home": {
     "hero": {
       "title": "A website that works for you.",
@@ -298,6 +303,7 @@
     "works": {
       "label": "S.06 · Work",
       "title": "Work",
+      "all": "All work",
       "view": "View",
       "actions": {
         "study": "See how I built it",

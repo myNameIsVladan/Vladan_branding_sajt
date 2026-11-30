@@ -18,7 +18,7 @@ const BLOCKS = [
   ".about .text p", ".about .facts", ".fit .fit-sub", ".fit .fit-cols > div", ".fit .fit-cta",
   ".faq .cols > div", ".contact .sub", ".contact .quiz", ".contact .whatnext",
   ".study .cs-hero .lead", ".study .cs-meta > *", ".study .big", ".study .sub-p", ".study .dec", ".study .detail",
-  ".study .measure > div", ".study .flow .st", ".study .phs", ".study .cs-cta .row", ".legal article section",
+  ".study .measure > div", ".study .flow .st", ".study .phs", ".study .cs-cta .row", ".study .aw-card", ".legal article section",
 ].join(",");
 const SHOTS = ".study .cs-visual .browser, .study .show-grid .browser, .study .phone-pair .ph, .study .dark-block .show-grid .editor";
 const TIGHT = ".hermes .agent, .study .tree .node";

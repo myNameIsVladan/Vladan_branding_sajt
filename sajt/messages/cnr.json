@@ -51,6 +51,11 @@
     "privacy": "Privatnost",
     "note": "Ovaj sajt je napravljen u Next.js-u, a kod je javan na GitHubu."
   },
+  "WorksPage": {
+    "metaTitle": "Radovi · Vladan Đurović",
+    "kicker": "Svi radovi · {count}",
+    "intro": "Sajtovi, aplikacija i moj AI sistem. Gdje postoji studija slučaja, u njoj piše kako sam radio i zašto."
+  },
   "Home": {
     "hero": {
       "title": "Sajt koji radi umjesto vas.",
@@ -298,6 +303,7 @@
     "works": {
       "label": "S.06 · Radovi",
       "title": "Radovi",
+      "all": "Svi radovi",
       "view": "Pogledaj",
       "actions": {
         "study": "Pogledajte kako sam radio",

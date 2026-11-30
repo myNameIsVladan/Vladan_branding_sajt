@@ -44,6 +44,7 @@ export function Curtain() {
       const p = bare(path);
       if (p === "/") return home("d5");
       if (p === "/hermes") return nav("hermes");
+      if (p === "/radovi") return nav("radovi");
       if (p === "/privatnost") return footer("privacy");
       if (p === "/hvala") return thanks("meta");
       if (p === "/radovi/stara-varos") return `${nav("radovi")} · Stara Varoš`;

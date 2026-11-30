@@ -50,6 +50,7 @@ Oznake:
 
 ```
 /                          Početna (crnogorski)
+/radovi                    Svi radovi na jednom mjestu (dodato 30. 11. 2026)
 /radovi/stara-varos        Studija slučaja
 /radovi/fitness-coaching   Studija slučaja (redizajn; link na lukaglavcic.com kad bude uživo)
 /hermes                    Moj AI tim: kako sam ga napravio (treća „studija“)

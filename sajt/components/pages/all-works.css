@@ -1,0 +1,25 @@
+/* /radovi: mreža svih radova. Gornji dio dijeli stilove sa studijama (.study .cs-hero). */
+.study .aw-hero { padding-bottom: 40px; }
+.study .aw { padding: 0 0 130px; }
+.study .aw ul { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.study .aw-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.study .aw-card:first-child { grid-column: 1 / -1; }
+.study .aw-img { display: block; overflow: hidden; background: var(--dark); aspect-ratio: 16 / 10; }
+.study .aw-card:first-child .aw-img { aspect-ratio: 21 / 9; }
+.study .aw-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .study .aw-img.link:hover img { transform: scale(1.03); } }
+.study .aw-txt { flex: 1; display: flex; flex-direction: column; padding: 26px 28px 28px; }
+.study .aw-txt h2 { margin-top: 10px; font-weight: 850; font-stretch: 108%; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -0.03em; }
+.study .aw-txt p { margin-top: 10px; max-width: 640px; color: var(--ink-2); font-size: 17px; }
+.study .aw-tags { margin-top: 14px; }
+.study .aw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+
+@media (prefers-reduced-motion: reduce) { .study .aw-img img { transition: none; } }
+
+@media (max-width: 860px) {
+  .study .aw { padding-bottom: 80px; }
+  .study .aw ul { grid-template-columns: 1fr; gap: 20px; }
+  .study .aw-card:first-child .aw-img { aspect-ratio: 16 / 10; }
+  .study .aw-txt { padding: 20px 20px 22px; }
+  .study .aw-actions .btn { width: 100%; justify-content: center; text-align: center; white-space: nowrap; padding-inline: 12px; font-size: 15px; }
+}

@@ -60,6 +60,7 @@
 .works-sec .look { display: none; }
 .works-sec .cover { position: absolute; inset: 0; z-index: 1; }
 .works-sec .txt { z-index: 2; }
+.works-sec.m-full .all { padding: 0 var(--pad); }
 .works-sec.m-full .work { width: 100vw; margin: 40px 0 0 calc(50% - 50vw); height: 100vh; height: 100svh; aspect-ratio: auto; border-radius: 0; background: transparent; }
 .works-sec.m-full .frame { background: var(--dark); }
 .works-sec.m-full .txt { left: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); right: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); bottom: 108px; }
