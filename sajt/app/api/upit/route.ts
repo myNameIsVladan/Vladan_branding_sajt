@@ -1,5 +1,5 @@
-// Slanje upita (plan-sajta.md, sekcija 7): provjera i zaštita od spama → baza → mejl klijentu → Telegram Vladanu.
-// Upit se smatra primljenim ako je sačuvan u bazi ILI je stigao Vladanu na Telegram. Ako nije ni jedno,
+// Slanje upita (plan-sajta.md, sekcija 7): provjera i zaštita od spama → baza i mejl klijentu → kopija na Vladanov mejl → Telegram.
+// Upit se smatra primljenim ako je sačuvan u bazi ILI je stigao Vladanu (Telegram ili mejl). Ako nije ništa od toga,
 // vraća se greška i upitnik nudi slanje mejlom, da se upit ne izgubi i da sajt ne tvrdi ono što se nije desilo.
 import { hasLocale } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
@@ -7,7 +7,7 @@ import cnr from "@/messages/cnr.json";
 import en from "@/messages/en.json";
 import { parseInquiry, type Question } from "@/lib/inquiry/schema";
 import { limited } from "@/lib/inquiry/limit";
-import { confirmationMail, telegramText } from "@/lib/inquiry/format";
+import { confirmationMail, ownerMail, telegramText } from "@/lib/inquiry/format";
 import { saveInquiry, sendMail, sendTelegram } from "@/lib/inquiry/services";
 
 const QUESTIONS: Record<Locale, Question[]> = {
@@ -57,8 +57,10 @@ export async function POST(request: Request) {
     ...(saved ? [] : ["Upit NIJE sačuvan u bazi. Ova poruka je možda jedina kopija."]),
     ...(mailed ? [] : ["Mejl potvrde NIJE poslat klijentu."]),
   ];
+  const copied = await sendMail(ownerMail(inquiry, now, due, problems));
+  if (!copied) problems.push("Kopija upita NIJE poslata na tvoj mejl.");
   const notified = await sendTelegram(telegramText(inquiry, now, due, problems));
 
-  if (!saved && !notified) return reply(503, { ok: false, error: "unavailable" });
-  return reply(200, { ok: true, steps: { mail: mailed, telegram: notified, saved } });
+  if (!saved && !notified && !copied) return reply(503, { ok: false, error: "unavailable" });
+  return reply(200, { ok: true, steps: { mail: mailed, telegram: notified, saved, copy: copied } });
 }

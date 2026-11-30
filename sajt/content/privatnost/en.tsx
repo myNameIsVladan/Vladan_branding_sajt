@@ -59,9 +59,9 @@ export const blocks: Block[] = [
           head={["Service", "What for", "Where"]}
           rows={[
             ["Hostinger", "website server", "EU (Netherlands)"],
-            ["Google Workspace", "mailbox (messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", "also outside the EU, wherever Google and its subprocessors have facilities, with contractual safeguards"],
+            ["Google Workspace", "mailbox (a copy of every inquiry, and messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", "also outside the EU, wherever Google and its subprocessors have facilities, with contractual safeguards"],
             ["Supabase", "database where inquiries and chat conversations are stored", "EU (Germany)"],
-            ["Resend", "sending the confirmation email", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"],
+            ["Resend", "sending the confirmation email and a copy of the inquiry to me", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"],
             ["Telegram", "notifying me of new inquiries and chat messages, including their contents; I also reply from there", "a company outside the EU; data may be processed outside the EU"],
             ...(CHAT_ENABLED ? [["OpenAI", "AI replies in chat", "USA and other countries outside the EU, under a data processing agreement with Standard Contractual Clauses"]] : []),
             ...(call ? [["Cal.com", "booking calls", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"]] : []),

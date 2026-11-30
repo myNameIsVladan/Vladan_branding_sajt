@@ -61,9 +61,9 @@ export const blocks: Block[] = [
           head={["Servis", "Za šta", "Gdje"]}
           rows={[
             ["Hostinger", "server sajta", "EU (Holandija)"],
-            ["Google Workspace", "mejl sanduče (poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", "i van EU, tamo gdje Google i njegovi podizvođači imaju kapacitete, uz ugovorne mjere zaštite"],
+            ["Google Workspace", "mejl sanduče (kopija svakog upita i poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", "i van EU, tamo gdje Google i njegovi podizvođači imaju kapacitete, uz ugovorne mjere zaštite"],
             ["Supabase", "baza u koju se upisuju upiti i chat razgovori", "EU (Njemačka)"],
-            ["Resend", "slanje mejl potvrde", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"],
+            ["Resend", "slanje mejl potvrde i kopije upita meni", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"],
             ["Telegram", "obavještenje meni o novim upitima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "kompanija van EU; podaci se mogu obrađivati van EU"],
             ...(CHAT_ENABLED ? [["OpenAI", "AI odgovori u chatu", "SAD i druge zemlje van EU, uz ugovor o obradi podataka sa standardnim ugovornim klauzulama"]] : []),
             ...(call ? [["Cal.com", "zakazivanje razgovora", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"]] : []),

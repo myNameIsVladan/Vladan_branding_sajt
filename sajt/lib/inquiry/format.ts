@@ -1,4 +1,4 @@
-// Tekstovi mejla potvrde i Telegram poruke (tekstovi/sistemske-poruke.md).
+// Tekstovi mejla potvrde, Telegram poruke i kopije upita za Vladana (tekstovi/sistemske-poruke.md).
 import { CALL_URL, CONTACT } from "@/lib/site";
 import { LINK_RE, type Inquiry } from "./schema";
 
@@ -37,7 +37,7 @@ const MAIL = {
   },
 };
 
-export type Mail = { from: string; replyTo: string; to: string; subject: string; text: string; html: string };
+export type Mail = { from: string; replyTo: string; to: string; subject: string; text: string; html?: string };
 
 export function confirmationMail(q: Inquiry, due: Date): Mail {
   const m = MAIL[q.locale];
@@ -70,8 +70,27 @@ ${p(`<em>${esc(m.ps)}</em>`, "margin:24px 0 0;padding-top:16px;border-top:1px so
   return { from: `Vladan Đurović <${from}>`, replyTo: from, to: q.email, subject: m.subject, text, html };
 }
 
+/**
+ * Kopija upita u Vladanovo sanduče. „Odgovori“ ide pravo klijentu. Samo običan tekst, pa ništa iz upita
+ * ne može da napravi lažni link ili izgled. Pošiljalac nije kontakt@, da mejl ne izgleda kao poslat samom sebi.
+ */
+export function ownerMail(q: Inquiry, now: Date, due: Date, problems: string[]): Mail {
+  const domain = CONTACT.email.split("@")[1];
+  return {
+    from: `Upit sa sajta <upiti@${domain}>`,
+    replyTo: q.email,
+    to: CONTACT.email,
+    subject: `Novi upit: ${q.name}${q.locale === "en" ? " (EN)" : ""}`,
+    text: ownerText(q, now, due, problems),
+  };
+}
+
 /** Običan tekst (bez parse_mode), pa ništa iz upita ne može pokvariti formatiranje. */
 export function telegramText(q: Inquiry, now: Date, due: Date, problems: string[]) {
+  return ownerText(q, now, due, problems).slice(0, 4000);
+}
+
+function ownerText(q: Inquiry, now: Date, due: Date, problems: string[]) {
   const t = new Intl.DateTimeFormat("sr-Latn-ME", { timeZone: TZ, day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
   const lines = [
     `🟢 NOVI UPIT · ${t.format(now)}${q.locale === "en" ? " · EN" : ""}`,
@@ -83,5 +102,5 @@ export function telegramText(q: Inquiry, now: Date, due: Date, problems: string[
     "",
     `Odgovori do: ${formatWhen(due, "cnr")}`,
   ];
-  return lines.join("\n").slice(0, 4000);
+  return lines.join("\n");
 }
