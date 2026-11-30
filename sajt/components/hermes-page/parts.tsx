@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, CSSProperties } from "react";
 import { Heading } from "@/components/study/study";
 import "@/components/study/study.css";
 import "./hermes-page.css";
@@ -57,16 +57,14 @@ export function Why({ label, big, children }: { label: string; big: ReactNode; c
 
 type Node = { name: string; text: string; state?: "hot" | "soon" };
 
-// linije dijagrama: prva dva agenta (rade) su pune linije, ostali isprekidane
-const X = [62, 187, 312, 437, 562, 687, 812, 937];
-const SOLID = 2;
-
-function Wires({ up }: { up?: boolean }) {
+// linije dijagrama: po jedna do svakog agenta; pune su za one koji rade, isprekidane za one u pripremi
+function Wires({ agents, up }: { agents: Node[]; up?: boolean }) {
   return (
     <svg className="wires" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
-      {X.map((x, i) => (
-        <path key={x} className={i < SOLID ? undefined : "f2"} d={up ? `M${x} 0 C${x} 40 500 30 500 70` : `M500 0 C500 40 ${x} 30 ${x} 70`} />
-      ))}
+      {agents.map((a, i) => {
+        const x = Math.round(((i + 0.5) * 1000) / agents.length);
+        return <path key={a.name} className={a.state === "soon" ? "f2" : undefined} d={up ? `M${x} 0 C${x} 40 500 30 500 70` : `M500 0 C500 40 ${x} 30 ${x} 70`} />;
+      })}
     </svg>
   );
 }
@@ -81,13 +79,13 @@ export function Tree({ label, title, chief, agents, bottom, legend, pipelineLabe
         <Heading label={label} title={title} />
         <div className="tree">
           <div className="node chief-n"><span className="lbl">{chief.name}</span><b>{chief.text}</b></div>
-          <Wires />
-          <ul className="row8">
+          <Wires agents={agents} />
+          <ul className="row8" style={{ "--cols": agents.length } as CSSProperties}>
             {agents.map((a) => (
               <li className={`node ${a.state ?? ""}`} key={a.name}><span className="lbl">{a.name}</span><b>{a.text}</b></li>
             ))}
           </ul>
-          <Wires up />
+          <Wires agents={agents} up />
           <div className="row3">
             {bottom.map((n) => <div className={`node ${n.kind}`} key={n.name}><span className="lbl">{n.name}</span><b>{n.text}</b></div>)}
           </div>

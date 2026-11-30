@@ -1,0 +1,6 @@
+name: webchat-inbox
+label: Chat sa sajta
+version: 0.1.0
+description: >
+  Dashboard tab sa razgovorima iz chata na vladandjurovic.me. Samo za dashboard; ne daje agentima nijedan alat.
+author: Vladan
