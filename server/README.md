@@ -86,3 +86,13 @@ Fajl `/opt/vladan-sajt/server/.env.sajt` (prava 600, samo na serveru; primjer je
 - Stanje: `docker ps`. Logovi: `docker compose logs -f sajt` (u `/opt/vladan-sajt/server`).
 - Probna adresa šalje `X-Robots-Tag: noindex, nofollow`, a `/lab` u produkciji vraća 404.
 - Volume `caddy_data` čuva sertifikate. Ne brisati ga, jer Let's Encrypt ograničava broj zahtjeva.
+
+## Live chat (faza 8)
+
+Opis, test i provjere: [faza-8-chat.md](../faza-8-chat.md). `objavi.sh` pravi volumen `vladan_most_sock`, token za inbox (`.env.chat`)
+i osvježava posrednika ako postoji `most/.env.most`. Prvo postavljanje na novom serveru:
+
+1. Na računaru: `sh server/hermes-webchat/postavi.sh`, pa `sh server/objavi.sh`.
+2. Na serveru u `/opt/vladan-sajt/server`: `sh most/kljuc.sh`, `docker compose -f most/docker-compose.yml up -d --build`, `sh telegram-webhook.sh <adresa sajta>`.
+3. U cron na serveru: `*/2 * * * * sh /opt/vladan-sajt/server/most/cuvar.sh` i `35 3 * * * sh /opt/vladan-sajt/server/most/cuvar.sh ciscenje`.
+4. Na računaru: `sh server/hermes-dashboard/instaliraj.sh <adresa sajta>`.

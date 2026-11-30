@@ -429,7 +429,9 @@ Početna je odobrena 28. 11. 2026.
 | Forma, API ruta, baza, Resend, Telegram, /hvala, /privatnost | C |
 | **Test:** Vladan šalje probni upit | V |
 
-### Faza 8 · Live chat + Hermes „Client“ agent
+### Faza 8 · Live chat + Hermes agent „webchat“
+
+- **Urađeno 30. 11. 2026, čeka Vladanov test** ([faza-8-chat.md](faza-8-chat.md)). Izmjene u odnosu na plan: na chat odgovara novi deseti profil `webchat` (ne „Client“, koji u Hermesu služi za traženje klijenata), bez alata; model ide preko Codex prijave (OpenAI, ne Anthropic). Umjesto Supabase Realtime, chat prozor pita server svake 2,5 s, da javni ključevi nemaju pristup bazi. Agent ne vidi kalendar: nudi dugme ka Cal.com umjesto termina u chatu. Status „Vladan je tu“ piše samo kad se Vladan stvarno javio.
 | Posao | Ko |
 |---|---|
 | Chat prozor na sajtu (realtime) | C |
