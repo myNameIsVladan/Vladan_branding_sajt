@@ -14,6 +14,14 @@ services:
     env_file:
       - path: ./.env.sajt
         required: false
+      # CHAT_ADMIN_TOKEN za inbox u Hermes dashboardu (pravi ga chat-token.sh na serveru)
+      - path: ./.env.chat
+        required: false
+    environment:
+      MOST_SOCKET: /run/most/most.sock
+    # Soket posrednika do Hermes agenta „webchat“ (server/most)
+    volumes:
+      - most_sock:/run/most:ro
     # Port se ne otvara napolje: do sajta se stiže samo kroz Caddy, preko mreže „web“
     expose:
       - "3000"
@@ -23,4 +31,9 @@ services:
 networks:
   web:
     name: web
+    external: true
+
+volumes:
+  most_sock:
+    name: vladan_most_sock
     external: true

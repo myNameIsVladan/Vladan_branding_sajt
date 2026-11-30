@@ -362,7 +362,7 @@
           "role": "Drži ritam"
         },
         {
-          "name": "Client",
+          "name": "Webchat",
           "role": "Uskoro: chat na ovom sajtu"
         },
         {
@@ -374,7 +374,7 @@
           "role": "U izradi"
         }
       ],
-      "clientLive": "Odgovara vam u chatu",
+      "webchatLive": "Odgovara vam u chatu",
       "alt": "Hermes dashboard: ritam dana, glavni zadaci i šta čeka moje odobrenje",
       "sample": "Prikaz sa probnim podacima",
       "chief": "Chief: „Tri zadatka za danas su spremna. Da krenem?“"
@@ -480,7 +480,7 @@
           },
           {
             "q": "Ko mi odgovara u chatu?",
-            "a": "Ja, kad sam tu. Ako se ne javim za dva minuta, odgovara Hermes, moj AI asistent, koji zna sve o mojim uslugama. Kad nešto traži moju odluku, on meni preda razgovor.",
+            "a": "Ja, kad sam tu. Ako se ne javim za dva minuta, odgovara Hermes, moj AI asistent, koji poznaje moje usluge. Kad nešto traži moju odluku, on meni preda razgovor.",
             "chat": true
           }
         ]
@@ -700,5 +700,69 @@
     "d3": "SERVER",
     "d4": "STRANICA ?",
     "d5": "POČETNA"
+  },
+  "Chat": {
+    "button": "Pitajte me",
+    "openLabel": "Otvori chat",
+    "closeLabel": "Zatvori chat",
+    "minimize": "Umanji",
+    "dialog": "Chat sa Vladanom",
+    "status": {
+      "start": "Vladan odgovara prvi",
+      "vladan": "Vladan je tu",
+      "vladanAway": "Razgovor vodi Vladan",
+      "hermes": "Odgovara Hermes",
+      "hermesSub": "Vladan se može uključiti",
+      "closed": "Razgovor je zatvoren",
+      "writing": "Hermes piše…"
+    },
+    "wait": {
+      "told": "Vladan je obaviješten",
+      "saved": "Poruka je stigla",
+      "takeover": "Hermes preuzima za",
+      "now": "Hermes preuzima…"
+    },
+    "hello": "Zdravo! Ja sam Vladan. Pitajte šta vas zanima o sajtovima i automatizacijama.",
+    "disclosure": "Ako se ne javim za 2 minuta, odgovara Hermes, moj AI asistent. Poznaje moje usluge i preda mi razgovor kad treba. Ovaj chat je i primjer jedne od mojih usluga.",
+    "privacy": "Privatnost",
+    "chips": [
+      "Koliko košta sajt?",
+      "Koliko traje izrada?",
+      "Radite li samo automatizacije?"
+    ],
+    "you": "Vi",
+    "vladan": "Vladan",
+    "sent": "Poslato",
+    "sentTold": "Poslato · Vladan je obaviješten",
+    "sending": "Šalje se…",
+    "retrying": "Veza je prekinuta. Šalje se ponovo…",
+    "system": {
+      "hermes_preuzeo": "Hermes je preuzeo razgovor",
+      "vladan_ukljucio": "Vladan se uključio",
+      "hermes_nedostupan": "Hermes trenutno ne može da odgovori. Ostavite mejl za Vladana.",
+      "mejl_sacuvan": "Mejl je sačuvan"
+    },
+    "mail": {
+      "label": "Vaš mejl, da odgovor stigne i ako zatvorite prozor",
+      "placeholder": "ime@primjer.com",
+      "send": "Pošalji",
+      "done": "Mejl je sačuvan · Vladan vam može odgovoriti i tamo",
+      "bad": "Provjerite adresu.",
+      "fail": "Nije sačuvano. Probajte ponovo.",
+      "link": "Ostavite mejl"
+    },
+    "book": "Zakažite razgovor od 30 min →",
+    "message": "Poruka",
+    "placeholder": "Napišite poruku…",
+    "send": "Pošalji",
+    "hint": "Enter šalje · Shift + Enter novi red",
+    "errors": {
+      "limit": "Previše poruka za kratko vrijeme. Probajte za nekoliko minuta ili pišite na {email}.",
+      "full": "Ovaj razgovor je pun. Pišite na {email}.",
+      "down": "Chat trenutno ne radi. Pišite na {email}."
+    },
+    "unread": "Novih poruka: {count}",
+    "justNow": "upravo",
+    "closePeek": "Zatvori pregled"
   }
 }

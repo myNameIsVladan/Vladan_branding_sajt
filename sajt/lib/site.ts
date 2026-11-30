@@ -27,8 +27,8 @@ export const ANALYTICS = {
   domains: "vladandjurovic.me,www.vladandjurovic.me,proba.vladandjurovic.me", // proba se izbacuje pri lansiranju
 };
 
-// Chat na sajtu dolazi u fazi 8. Dok ga nema, sekcije ne pominju „pišite u chat“ i nema dugmeta za chat.
-export const CHAT_ENABLED = false;
+// Live chat (faza 8). Kad je isključen, sekcije ne pominju „pišite u chat“ i nema dugmeta za chat.
+export const CHAT_ENABLED = true;
 
 // Radovi (S.06), istim redom kao tekstovi u messages/*.json. Dugme se prikazuje tek kad rad ima link, da ništa ne vodi na 404.
 // ❓ Od Vladana: adrese demo verzija i GitHub koda za Generator faktura i Mojito, npr. { href: "https://…", label: "demo", external: true }.

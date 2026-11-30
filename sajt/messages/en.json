@@ -362,7 +362,7 @@
           "role": "Keeps the rhythm"
         },
         {
-          "name": "Client",
+          "name": "Webchat",
           "role": "Coming soon: chat on this site"
         },
         {
@@ -374,7 +374,7 @@
           "role": "In progress"
         }
       ],
-      "clientLive": "Answers you in the chat",
+      "webchatLive": "Answers you in the chat",
       "alt": "Hermes dashboard: daily rhythm, main tasks and what's waiting for my approval",
       "sample": "Shown with sample data",
       "chief": "Chief: “Three tasks for today are ready. Shall I start?”"
@@ -480,7 +480,7 @@
           },
           {
             "q": "Who answers me in the chat?",
-            "a": "I do, when I'm there. If I don't reply within two minutes, Hermes, my AI assistant who knows all about my services, answers. When something needs my decision, it hands the conversation to me.",
+            "a": "I do, when I'm there. If I don't reply within two minutes, Hermes, my AI assistant who knows my services, answers. When something needs my decision, it hands the conversation to me.",
             "chat": true
           }
         ]
@@ -700,5 +700,69 @@
     "d3": "SERVER",
     "d4": "PAGE ?",
     "d5": "HOME"
+  },
+  "Chat": {
+    "button": "Ask me",
+    "openLabel": "Open chat",
+    "closeLabel": "Close chat",
+    "minimize": "Minimise",
+    "dialog": "Chat with Vladan",
+    "status": {
+      "start": "Vladan answers first",
+      "vladan": "Vladan is here",
+      "vladanAway": "Vladan is handling this chat",
+      "hermes": "Hermes is answering",
+      "hermesSub": "Vladan can join anytime",
+      "closed": "This chat is closed",
+      "writing": "Hermes is typing…"
+    },
+    "wait": {
+      "told": "Vladan has been notified",
+      "saved": "Message received",
+      "takeover": "Hermes takes over in",
+      "now": "Hermes is taking over…"
+    },
+    "hello": "Hi! I’m Vladan. Ask me anything about websites and automation.",
+    "disclosure": "If I don’t reply within 2 minutes, Hermes, my AI assistant, answers. It knows my services and hands the chat to me when needed. This chat is also an example of one of my services.",
+    "privacy": "Privacy",
+    "chips": [
+      "How much does a website cost?",
+      "How long does it take?",
+      "Do you do automation only?"
+    ],
+    "you": "You",
+    "vladan": "Vladan",
+    "sent": "Sent",
+    "sentTold": "Sent · Vladan has been notified",
+    "sending": "Sending…",
+    "retrying": "Connection lost. Trying again…",
+    "system": {
+      "hermes_preuzeo": "Hermes took over",
+      "vladan_ukljucio": "Vladan joined",
+      "hermes_nedostupan": "Hermes can’t answer right now. Leave your email for Vladan.",
+      "mejl_sacuvan": "Email saved"
+    },
+    "mail": {
+      "label": "Your email, so a reply reaches you if you close this window",
+      "placeholder": "name@example.com",
+      "send": "Send",
+      "done": "Email saved · Vladan can reply there too",
+      "bad": "Please check the address.",
+      "fail": "Not saved. Please try again.",
+      "link": "Leave your email"
+    },
+    "book": "Book a 30-minute call →",
+    "message": "Message",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "hint": "Enter sends · Shift + Enter new line",
+    "errors": {
+      "limit": "Too many messages in a short time. Try again in a few minutes or email {email}.",
+      "full": "This chat is full. Please email {email}.",
+      "down": "The chat isn’t working right now. Please email {email}."
+    },
+    "unread": "New messages: {count}",
+    "justNow": "just now",
+    "closePeek": "Close preview"
   }
 }

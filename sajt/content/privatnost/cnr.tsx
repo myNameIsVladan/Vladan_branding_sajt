@@ -13,7 +13,7 @@ const call = Boolean(CALL_URL);
 export const page = {
   title: "Privatnost",
   description: "Koje podatke prikupljam na sajtu, zašto, ko ih još vidi i koliko dugo ih čuvam.",
-  updated: "Nacrt od 29. 11. 2026.",
+  updated: "Nacrt od 30. 11. 2026.",
   sumLabel: "Ukratko",
   sum: "Čuvam samo ono što mi pošaljete, koristim to samo da vam odgovorim i ne prodajem niti dijelim vaše podatke radi reklama. Sajt ne koristi kolačiće za praćenje.",
   tocLabel: "Sadržaj",
@@ -29,7 +29,7 @@ export const blocks: Block[] = [
           head={["Odakle", "Koji podaci", "Zašto"]}
           rows={[
             ["Upitnik", "ime, mejl, telefon (ako ga upišete), vaši odgovori i opis, jezik stranice i vrijeme slanja", "da vam odgovorim i pošaljem prijedlog"],
-            ...(CHAT_ENABLED ? [["Live chat", "poruke, a ako ih ostavite, ime i mejl", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
+            ...(CHAT_ENABLED ? [["Live chat", "poruke, mejl ako ga ostavite, stranica sa koje pišete i jezik", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
             ...(call ? [["Zakazivanje", "ime, mejl, izabrani termin", "da održimo dogovoreni razgovor"]] : []),
             ["Analitika", "anonimni podaci: koja stranica, iz koje zemlje, koji uređaj", "da znam šta je korisno na sajtu, bez praćenja pojedinaca i bez kolačića"],
           ]}
@@ -44,7 +44,8 @@ export const blocks: Block[] = [
     body: (
       <>
         <div className="ai-box"><p>Ako se ne javim za 2 minuta, na chat odgovara <b>Hermes, moj AI asistent</b>. To piše i na početku svakog razgovora.</p></div>
-        <p>Vaše poruke tada obrađuje AI model kompanije Anthropic (Claude), samo da bi se napisao odgovor. Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor.</p>
+        <p>Razgovor tada ide kroz moj sistem Hermes na mom serveru do AI modela kompanije OpenAI, da bi se sastavio odgovor.<Todo>uslovi OpenAI i podešavanje za treniranje modela</Todo> Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Njegova kopija razgovora na serveru briše se poslije 7 dana.</p>
+        <p>Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor. Ne upisujte u chat osjetljive podatke, npr. lozinke, brojeve kartica ili zdravstvene podatke.</p>
       </>
     ),
   }] : []),
@@ -59,8 +60,8 @@ export const blocks: Block[] = [
             ["Google Workspace", "mejl sanduče (poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", <Todo key="g">provjeriti</Todo>],
             ["Supabase", "baza u koju se upisuju upiti", "EU"],
             ["Resend", "slanje mejl potvrde", <Todo key="r">provjeriti</Todo>],
-            ["Telegram", "obavještenje meni o novom upitu, sa podacima iz upita", "van EU"],
-            ...(CHAT_ENABLED ? [["Anthropic (Claude)", "AI odgovori u chatu", "SAD"]] : []),
+            ["Telegram", "obavještenje meni o novim upitima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "van EU"],
+            ...(CHAT_ENABLED ? [["OpenAI", "AI odgovori u chatu", <>SAD<Todo>provjeriti</Todo></>]] : []),
             ...(call ? [["Cal.com", "zakazivanje razgovora", <>SAD (okvir EU–SAD za prenos podataka)<Todo>provjeriti</Todo></>]] : []),
             ["Umami", "anonimna analitika, na mom serveru", "isto kao server"],
           ]}
@@ -94,7 +95,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>Sajt <b>ne koristi kolačiće za praćenje ni reklame</b>, zato nema ni bannera za kolačiće. Analitika (Umami) radi bez kolačića.</p>
-        <p>U vašem pregledaču sajt pamti samo izbor svijetle ili tamne teme. Poslije slanja upita kratko pamti i podatke za stranicu zahvalnice, koji nestaju kad zatvorite karticu.</p>
+        <p>U vašem pregledaču sajt pamti izbor svijetle ili tamne teme, a ako pišete u chat, i slučajnu oznaku razgovora, da ga vidite i kad se vratite. Poslije slanja upita kratko pamti i podatke za stranicu zahvalnice, koji nestaju kad zatvorite karticu.</p>
       </>
     ),
   },

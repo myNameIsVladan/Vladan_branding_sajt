@@ -1,0 +1,3 @@
+# Fajlovi koji idu na server moraju imati LF, i kad se rade na Windowsu.
+*.sh text eol=lf
+server/** text eol=lf

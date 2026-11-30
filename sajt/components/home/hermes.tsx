@@ -5,13 +5,13 @@ import "./hermes.css";
 
 /*
   S.07 Moj AI tim (dizajn/pocetna.html): tamna sekcija sa agentima, snimkom dashboarda i porukom Chiefa.
-  Dok chat ne postoji (faza 8), Client je „uskoro“, kao na odobrenoj stranici /hermes. Link na /hermes se pojavi u fazi 6 (WORKS).
+  Chat na sajtu vodi poseban agent Webchat; dok je chat isključen, piše „uskoro“. Link na /hermes se pojavi u fazi 6 (WORKS).
   Ulazak kartica redom dolazi u fazi 10 (dizajn/plan-animacija.md, S.07).
 */
 
 type Agent = { name: string; role: string };
 const SOON_FROM = 4; // od ovog indeksa agenti su „u izradi“
-const CLIENT = 3;
+const WEBCHAT = 3;
 
 export function Hermes() {
   const t = useTranslations("Home.hermes");
@@ -29,9 +29,9 @@ export function Hermes() {
         <div>
           <ul className="agents">
             {agents.map((a, i) => (
-              <li className={`agent${i === CLIENT ? " hot" : ""}${i >= SOON_FROM ? " soon" : ""}`} key={a.name}>
+              <li className={`agent${i === WEBCHAT ? " hot" : ""}${i >= SOON_FROM ? " soon" : ""}`} key={a.name}>
                 <span className="lbl">{a.name}</span>
-                <b>{i === CLIENT && CHAT_ENABLED ? t("clientLive") : a.role}</b>
+                <b>{i === WEBCHAT && CHAT_ENABLED ? t("webchatLive") : a.role}</b>
               </li>
             ))}
           </ul>

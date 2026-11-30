@@ -17,7 +17,10 @@ git archive --format=tar HEAD sajt server | ssh "$SERVER" "
   tar -x
   echo $VERZIJA > VERZIJA
   cd server
+  docker volume create vladan_most_sock >/dev/null
+  sh chat-token.sh
   docker compose up -d --build
+  if [ -f most/.env.most ]; then (cd most && docker compose up -d --build); fi
   docker image prune -f >/dev/null
   docker compose ps
 "

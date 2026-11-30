@@ -13,7 +13,7 @@ const call = Boolean(CALL_URL);
 export const page = {
   title: "Privacy",
   description: "What data I collect on this site, why, who else sees it and how long I keep it.",
-  updated: "Draft of 29 November 2026",
+  updated: "Draft of 30 November 2026",
   sumLabel: "In short",
   sum: "I keep only what you send me, use it only to reply to you, and I don’t sell or share your data for advertising. The site uses no tracking cookies.",
   tocLabel: "Contents",
@@ -29,7 +29,7 @@ export const blocks: Block[] = [
           head={["Source", "Data", "Why"]}
           rows={[
             ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you and send a proposal"],
-            ...(CHAT_ENABLED ? [["Live chat", "messages, plus name and email if you leave them", "to answer your questions, either me or my AI assistant"]] : []),
+            ...(CHAT_ENABLED ? [["Live chat", "messages, your email if you leave it, the page you write from and the language", "to answer your questions, either me or my AI assistant"]] : []),
             ...(call ? [["Booking", "name, email, chosen time", "to hold the call we agreed on"]] : []),
             ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
           ]}
@@ -44,7 +44,8 @@ export const blocks: Block[] = [
     body: (
       <>
         <div className="ai-box"><p>If I don’t reply within 2 minutes, <b>Hermes, my AI assistant</b>, answers the chat. This is also stated at the start of every conversation.</p></div>
-        <p>Your messages are then processed by an AI model from Anthropic (Claude), only to write the reply. Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me.</p>
+        <p>The conversation then goes through my Hermes system on my server to an AI model from OpenAI, to write the reply.<Todo>OpenAI terms and model training setting</Todo> This agent has no tools: it can’t see email, calendar or files. Its copy of the conversation on the server is deleted after 7 days.</p>
+        <p>Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me. Please don’t put sensitive data in the chat, such as passwords, card numbers or health information.</p>
       </>
     ),
   }] : []),
@@ -59,8 +60,8 @@ export const blocks: Block[] = [
             ["Google Workspace", "mailbox (messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", <Todo key="g">to verify</Todo>],
             ["Supabase", "database where inquiries are stored", "EU"],
             ["Resend", "sending the confirmation email", <Todo key="r">to verify</Todo>],
-            ["Telegram", "notifying me of a new inquiry, including its contents", "outside the EU"],
-            ...(CHAT_ENABLED ? [["Anthropic (Claude)", "AI replies in chat", "USA"]] : []),
+            ["Telegram", "notifying me of new inquiries and chat messages, including their contents; I also reply from there", "outside the EU"],
+            ...(CHAT_ENABLED ? [["OpenAI", "AI replies in chat", <>USA<Todo>to verify</Todo></>]] : []),
             ...(call ? [["Cal.com", "booking calls", <>USA (EU–US Data Privacy Framework)<Todo>to verify</Todo></>]] : []),
             ["Umami", "anonymous analytics, on my own server", "same as the server"],
           ]}
@@ -94,7 +95,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>The site <b>uses no tracking or advertising cookies</b>, so there is no cookie banner. Analytics (Umami) works without cookies.</p>
-        <p>In your browser the site remembers only your choice of light or dark theme. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
+        <p>In your browser the site remembers your choice of light or dark theme and, if you use the chat, a random conversation key so you can see it when you come back. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
       </>
     ),
   },

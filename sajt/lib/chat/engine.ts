@@ -1,0 +1,173 @@
+// Pravila razgovora (plan-sajta.md, sekcija 8): Vladan odgovara prvi; poslije 2 minuta preuzima Hermes;
+// Vladan može da se uključi u svakom trenutku. Hermes se zove preko posrednika (server/most), kroz Unix soket.
+import { request } from "node:http";
+import * as db from "./db";
+import { notify } from "./telegram";
+import { CHAT_WAIT_SECONDS, type ChatMessage, type ChatView } from "./types";
+
+/** Kad je Vladan već u razgovoru, Hermes se vraća tek ako Vladan ćuti ovoliko od svoje zadnje poruke. */
+const VLADAN_ACTIVE_MS = 10 * 60 * 1000;
+const WAIT_MS = CHAT_WAIT_SECONDS * 1000;
+const LOCK_MS = 90_000;
+
+const GREETING = {
+  cnr: { base: "Zdravo, ja sam Hermes, Vladanov AI asistent. Vladan se još nije javio, pa vam odgovaram ja.", told: " Dobio je obavještenje da ste pisali." },
+  en: { base: "Hi, I’m Hermes, Vladan’s AI assistant. Vladan hasn’t replied yet, so I’ll answer for now.", told: " He has been notified that you wrote." },
+};
+
+const since = (iso: string | null, now: number) => (iso ? now - Date.parse(iso) : Infinity);
+
+/** Da li je red na Hermesa. */
+export function isDue(c: db.Conversation, now = Date.now()): boolean {
+  if (!c.ceka_od) return false;
+  const waited = since(c.ceka_od, now);
+  if (c.stanje === "hermes") return true;
+  if (c.stanje === "ceka") return waited >= WAIT_MS;
+  if (c.stanje === "vladan") return waited >= WAIT_MS && since(c.vladan_javio, now) >= VLADAN_ACTIVE_MS;
+  return false;
+}
+
+export function view(c: db.Conversation, poruke: ChatMessage[], now = Date.now()): ChatView {
+  const counting = c.stanje === "ceka" && c.ceka_od;
+  const locked = c.ai_zakljucan_do !== null && Date.parse(c.ai_zakljucan_do) > now;
+  return {
+    stanje: c.stanje,
+    hermesZa: counting ? Math.max(0, Math.ceil((WAIT_MS - since(c.ceka_od, now)) / 1000)) : null,
+    pise: locked && c.kvarovi === 0 && isDue(c, now),
+    trebaVladana: c.treba_vladana,
+    imaMejl: Boolean(c.mejl),
+    obavijesten: c.obavijesten,
+    poruke,
+  };
+}
+
+type BridgeAnswer = { tekst: string; predaja: boolean };
+
+function askBridge(body: object): Promise<BridgeAnswer | null> {
+  const socketPath = process.env.MOST_SOCKET;
+  if (!socketPath) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const data = Buffer.from(JSON.stringify(body));
+    const req = request(
+      { socketPath, method: "POST", path: "/odgovor", headers: { "content-type": "application/json", "content-length": data.length }, timeout: 80_000 },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (c: Buffer) => chunks.push(c));
+        res.on("end", () => {
+          try {
+            const json = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+            if (res.statusCode === 200 && json.ok && typeof json.tekst === "string") return resolve({ tekst: json.tekst, predaja: Boolean(json.predaja) });
+            console.error(`[chat] hermes: HTTP ${res.statusCode} ${json.greska ?? ""}`);
+          } catch {
+            console.error("[chat] hermes: neispravan odgovor posrednika");
+          }
+          resolve(null);
+        });
+      },
+    );
+    req.on("timeout", () => req.destroy(new Error("isteklo vrijeme")));
+    req.on("error", (e) => {
+      console.error(`[chat] posrednik: ${e.message}`);
+      resolve(null);
+    });
+    req.end(data);
+  });
+}
+
+/** Ako je red na Hermesa, sastavi i upiše njegov odgovor. Bezbjedno za višestruko pozivanje. */
+export async function maybeAnswer(id: string): Promise<void> {
+  try {
+    const current = await db.findById(id);
+    if (!current || !isDue(current)) return;
+    const c = await db.claimForAnswer(id, new Date(Date.now() + LOCK_MS));
+    if (!c || !isDue(c)) return;
+
+    const history = await db.lastMessages(id, 24);
+    const lastVisitor = history.findLast((m) => m.od === "posjetilac");
+    if (!lastVisitor || history.at(-1)?.od !== "posjetilac") {
+      await db.updateConversation(id, { ceka_od: null, ai_zakljucan_do: null });
+      return;
+    }
+    const answer = await askBridge({ jezik: c.jezik, poruke: history.map((m) => ({ od: m.od, tekst: m.tekst })) });
+
+    // Dok se čekalo, Vladan se možda javio: tada se Hermesov odgovor odbacuje.
+    const fresh = await db.findById(id);
+    if (!fresh || !fresh.ceka_od || fresh.vladan_javio !== c.vladan_javio || fresh.stanje === "zatvoren") return;
+
+    if (!answer) {
+      const failures = fresh.kvarovi + 1;
+      if (failures < 2) {
+        await db.updateConversation(id, { kvarovi: failures, ai_zakljucan_do: new Date(Date.now() + 20_000).toISOString() });
+        return;
+      }
+      await db.addMessage(id, "sistem", "hermes_nedostupan");
+      await db.updateConversation(id, { kvarovi: 0, ceka_od: null, ai_zakljucan_do: null, treba_vladana: true });
+      await notify(`⚠️ Chat #${fresh.broj}: Hermes ne može da odgovori. Odgovori ti (Reply na ovu poruku).`, { conversationId: id });
+      return;
+    }
+
+    if (fresh.stanje !== "hermes") {
+      await db.addMessage(id, "sistem", "hermes_preuzeo");
+      await db.addMessage(id, "hermes", GREETING[fresh.jezik].base + (fresh.obavijesten ? GREETING[fresh.jezik].told : ""));
+    }
+    await db.addMessage(id, "hermes", answer.tekst, answer.predaja);
+
+    // Ako je posjetilac u međuvremenu poslao još nešto, ostaje na redu za sljedeći odgovor.
+    const newer = (await db.lastMessages(id, 6)).filter((m) => m.od === "posjetilac" && m.id > lastVisitor.id);
+    await db.updateConversation(id, {
+      stanje: "hermes",
+      kvarovi: 0,
+      ai_zakljucan_do: null,
+      ceka_od: newer.length ? newer[0].stigla : null,
+      treba_vladana: fresh.treba_vladana || answer.predaja,
+    });
+    if (answer.predaja) {
+      await notify(
+        `🟡 HERMES TREBA TEBE · chat #${fresh.broj}\nPitanje: „${lastVisitor.tekst.slice(0, 600)}“\n\nReply na ovu poruku ide posjetiocu.`,
+        { conversationId: id },
+      );
+    } else {
+      await notify(`🤖 Hermes u chatu #${fresh.broj}: „${answer.tekst.slice(0, 600)}“`, { conversationId: id, silent: true });
+    }
+    if (newer.length) void maybeAnswer(id);
+  } catch (e) {
+    console.error(`[chat] odgovor: ${e instanceof Error ? e.message : "greška"}`);
+  }
+}
+
+/** Provjera tačno kad istekne čekanje, i kad posjetilac zatvori karticu. Ako se server restartuje, provjera se desi pri sljedećem čitanju. */
+export function scheduleTakeover(id: string): void {
+  setTimeout(() => void maybeAnswer(id), WAIT_MS + 1000).unref?.();
+}
+
+export async function vladanReply(c: db.Conversation, tekst: string): Promise<void> {
+  if (c.stanje === "hermes") await db.addMessage(c.id, "sistem", "vladan_ukljucio");
+  await db.updateConversation(c.id, {
+    stanje: "vladan",
+    vladan_javio: new Date().toISOString(),
+    ceka_od: null,
+    ai_zakljucan_do: null,
+    treba_vladana: false,
+    kvarovi: 0,
+  });
+  await db.addMessage(c.id, "vladan", tekst);
+}
+
+/** Vladan preuzima razgovor bez poruke. */
+export async function takeOver(c: db.Conversation): Promise<void> {
+  if (c.stanje !== "vladan") await db.addMessage(c.id, "sistem", "vladan_ukljucio");
+  await db.updateConversation(c.id, { stanje: "vladan", vladan_javio: new Date().toISOString(), ai_zakljucan_do: null, treba_vladana: false });
+}
+
+/** Vladan vraća razgovor Hermesu. Ako posjetilac čeka odgovor, Hermes odgovara odmah. */
+export async function giveToHermes(c: db.Conversation): Promise<void> {
+  const last = (await db.lastMessages(c.id, 1))[0];
+  await db.updateConversation(c.id, {
+    stanje: "hermes",
+    vladan_javio: null,
+    ai_zakljucan_do: null,
+    kvarovi: 0,
+    ceka_od: last?.od === "posjetilac" ? last.stigla : null,
+  });
+  void maybeAnswer(c.id);
+}

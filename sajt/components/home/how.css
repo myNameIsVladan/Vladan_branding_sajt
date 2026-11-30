@@ -20,7 +20,7 @@
 .how .mini .go { margin-top: 9px; background: #141414; color: #f3f1eb; border-radius: 999px; text-align: center; font-weight: 650; padding: 5px; font-size: 12px; }
 .how .mini.tg { background: #2a2f23; color: #f3f1eb; border-left: 3px solid var(--lime); }
 .how .mini.tg .lbl { color: var(--lime); }
-.how .try { margin-top: 44px; display: flex; align-items: center; gap: 12px; font: 500 13px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-muted); }
+.how .try { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; margin-top: 44px; display: flex; align-items: center; gap: 12px; font: 500 13px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-dark-muted); }
 .how .try .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198, 244, 50, 0.35); }
 
 @media (max-width: 860px) {

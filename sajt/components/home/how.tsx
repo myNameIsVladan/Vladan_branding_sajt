@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { CHAT_ENABLED } from "@/lib/site";
+import { OpenChatButton } from "@/components/chat/open-button";
 import "./how.css";
 
 /*
@@ -51,7 +52,7 @@ export function How() {
             </li>
           ))}
         </ol>
-        {CHAT_ENABLED && <div className="try"><span className="dot" />{t("try")}</div>}
+        {CHAT_ENABLED && <OpenChatButton className="try"><span className="dot" />{t("try")}</OpenChatButton>}
       </div>
     </section>
   );

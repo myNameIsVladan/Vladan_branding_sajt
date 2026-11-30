@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, htmlLang } from "@/i18n/routing";
-import { THEME_SCRIPT } from "@/lib/site";
 import { mona, instrument, jetbrains } from "../fonts";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Analytics } from "@/components/site/analytics";
+import { Chat } from "@/components/chat/chat";
+import { CHAT_ENABLED, THEME_SCRIPT } from "@/lib/site";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -48,6 +49,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Header />
           {children}
           <Footer />
+          {CHAT_ENABLED && <Chat />}
         </NextIntlClientProvider>
         <Analytics />
       </body>

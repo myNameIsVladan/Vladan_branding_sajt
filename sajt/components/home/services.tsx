@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CHAT_ENABLED } from "@/lib/site";
+import { openChat } from "@/lib/chat/open";
 import "./services.css";
 
 /*
@@ -103,7 +104,7 @@ export function Services() {
               </div>
               <p className="incl"><span className="lbl">{t("included")} · </span>{p.included}</p>
               {CHAT_ENABLED && i === CHAT_PANEL && (
-                <button className="try-chat" type="button"><span className="dot" />{t("tryChat")}</button>
+                <button className="try-chat" type="button" onClick={openChat}><span className="dot" />{t("tryChat")}</button>
               )}
             </div>
           </article>

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { CONTACT, NAV, type NavKey } from "@/lib/site";
+import { CHAT_ENABLED, CONTACT, NAV, type NavKey } from "@/lib/site";
+import { openChat } from "@/lib/chat/open";
 import { getLenis } from "@/lib/lenis";
 import { LangSwitch } from "./lang-switch";
 import { setTheme, ThemeToggle } from "./theme-toggle";
@@ -73,6 +74,12 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
   }, [open, onClose]);
 
   const services = t.raw("services") as string[];
+  // Drugo dugme u meniju: chat, a dok je isključen, razgovor
+  const second = CHAT_ENABLED ? (
+    <button type="button" className="btn btn-s" onClick={() => { onClose(); window.setTimeout(openChat, 60); }}>{t("ctaChat")}</button>
+  ) : (
+    <Link className="btn btn-s" href="/#kontakt" onClick={onClose}>{t("ctaCall")}</Link>
+  );
 
   return (
     <div
@@ -145,7 +152,7 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
                 <span className="pl">{t("hermesLabel")}</span>
                 <div className="hm">
                   <span className="chief">Chief</span>
-                  <div className="row"><span>Learning</span><span>Accountab.</span><span className="hot">Client</span><span className="soon">Research</span><span className="soon">Career</span></div>
+                  <div className="row"><span>Learning</span><span>Accountab.</span><span className="hot">Webchat</span><span className="soon">Research</span><span className="soon">Career</span></div>
                 </div>
               </div>
               <div className={`p p-img${preview === "oMeni" ? " on" : ""}`}>
@@ -163,14 +170,14 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
               <p><b>{t("ctaTitle")}</b> {t("ctaText")}</p>
               <div className="btns">
                 <Link className="btn btn-lime" href="/#kontakt" onClick={onClose}>{t("ctaInquiry")}</Link>
-                <Link className="btn btn-s" href="/#kontakt" onClick={onClose}>{t("ctaCall")}</Link>
+                {second}
               </div>
             </div>
           </aside>
 
           <div className="ph-extra">
             <Link className="btn btn-lime" href="/#kontakt" onClick={onClose}>{t("ctaInquiry")}</Link>
-            <Link className="btn btn-s" href="/#kontakt" onClick={onClose}>{t("ctaCall")}</Link>
+            {second}
             <div className="set">
               <LangSwitch className="seg" />
               <div className="seg" role="group" aria-label={th("theme")}>

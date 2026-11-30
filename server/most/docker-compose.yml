@@ -1,0 +1,25 @@
+# Posrednik do Hermes agenta „webchat“. Poseban compose projekat, da objava sajta i Hermes ostanu nezavisni.
+# Na serveru: /opt/vladan-sajt/server/most. Ključ je u .env.most (pravi ga kljuc.sh, nikad u git).
+name: vladan-most
+
+services:
+  most:
+    build: .
+    image: vladan-most:latest
+    container_name: vladan-most
+    restart: unless-stopped
+    # Mrežni prostor Hermes kontejnera: API server sluša samo na njegovom 127.0.0.1.
+    # Ako Hostinger ponovo napravi Hermes kontejner, cuvar.sh ponovo napravi i ovaj.
+    network_mode: "container:hermes-agent-microvm-nt4i-hermes-1"
+    env_file:
+      - ./.env.most
+    volumes:
+      - most_sock:/run/most
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+
+volumes:
+  most_sock:
+    name: vladan_most_sock
