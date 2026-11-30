@@ -22,7 +22,7 @@ Na **računaru** (ovo se procjenjuje osjećajem, plan-animacija.md, 7):
 
 ## Šta je dodato
 
-Hero uvod i blaga paralaksa portreta · kačenje usluga · radovi koji rastu do punog ekrana, sa oznakom „Pogledaj“ uz kursor · linija toka · linija u „Saradnja“ · naslovi iz maske i tihi ulasci · kolaž koji kasni za skrolom · koraci upitnika · harmonika · zavjesa između stranica · /hermes (dijagram, tok zadatka, „Moj dan“) · studije (snimci se otkrivaju) · 404 · ikonica teme.
+Hero uvod i blaga paralaksa portreta · kačenje usluga · radovi koji rastu do punog ekrana, sa oznakom „Pogledaj“ uz kursor · linija toka · linija u „Saradnja“ (koraci se pojavljuju kako linija stiže do njih; poslije tvoje primjedbe pokreće se kasnije, da se vidi) · naslovi iz maske i tihi ulasci · kolaž koji kasni za skrolom · koraci upitnika · harmonika · zavjesa između stranica · /hermes (dijagram, tok zadatka, „Moj dan“) · studije (snimci se otkrivaju) · 404 · ikonica teme.
 
 Meni, chat, header, S.01, S.02 i /hvala su imali animacije od ranije.
 

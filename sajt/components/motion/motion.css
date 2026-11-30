@@ -10,7 +10,7 @@
 
 /* S.05: linija između koraka */
 .collab .steps.m-wait::before { transform: scaleX(0); transform-origin: left center; }
-.collab .steps.m-wait.m-in::before { transform: none; transition: transform 900ms var(--ease-out); }
+.collab .steps.m-wait.m-in::before { transform: none; transition: transform 1400ms linear; }
 
 /* S.04: linija toka, čvorovi i mali prikazi */
 .how .flowline { display: none; }

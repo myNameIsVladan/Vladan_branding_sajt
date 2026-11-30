@@ -13,7 +13,7 @@ import "./motion.css";
 
 const HEADINGS = "h2.h2, .fit-big, .cs-hero h1, .pv-hero h1, .e404 h1";
 const BLOCKS = [
-  ".collab .sub", ".collab .step", ".collab .together > div",
+  ".collab .sub", ".collab .together > div",
   ".hermes .intro", ".hermes .more", ".hermes .editor", ".hermes .chief",
   ".about .text p", ".about .facts", ".fit .fit-sub", ".fit .fit-cols > div", ".fit .fit-cta",
   ".faq .cols > div", ".contact .sub", ".contact .quiz", ".contact .whatnext",
@@ -23,6 +23,8 @@ const BLOCKS = [
 const SHOTS = ".study .cs-visual .browser, .study .show-grid .browser, .study .phone-pair .ph, .study .dark-block .show-grid .editor";
 const TIGHT = ".hermes .agent, .study .tree .node";
 const START = "top 85%";
+/** S.05: razmak između koraka, usklađen sa linijom (1,4 s preko četiri koraka). */
+const STEP_GAP = 0.35;
 const DESKTOP = "(min-width: 861px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const MOTION = "(prefers-reduced-motion: no-preference)";
 
@@ -70,10 +72,23 @@ export function PageMotion() {
         }),
       );
 
-      // S.05: linija između koraka se iscrta jednom
+      // S.05: jednom. Na desktopu linija putuje, a svaki korak se pojavi kad ona stigne do njega. Okida se tek
+      // kad su koraci dobrano u ekranu, inače se sve odigra uz donju ivicu i ne primijeti se.
       all(".collab .steps").forEach((el) => {
+        const steps = [...el.children] as HTMLElement[];
+        if (steps[1].offsetTop > steps[0].offsetTop + 10) {
+          steps.forEach((s) => enter(s, 0)); // telefon: koraci su jedan ispod drugog
+          return;
+        }
         el.classList.add("m-wait");
-        ScrollTrigger.create({ trigger: el, start: START, once: true, onEnter: () => el.classList.add("m-in") });
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: el, start: "top 65%", once: true, onEnter: () => el.classList.add("m-in") },
+        });
+        steps.forEach((s, i) => {
+          const at = i * STEP_GAP;
+          tl.from(s, { y: 32, opacity: 0, duration: D.reveal, ease: "out", clearProps: "transform,opacity" }, at)
+            .from(s.querySelector(".num"), { scale: 0.6, duration: 0.5, ease: "out", clearProps: "transform" }, at);
+        });
       });
 
       // /hermes: žice dijagrama se iscrtaju jednom
