@@ -75,6 +75,18 @@
 .works-sec.m-full .look span { display: block; transform: translate(-50%, -50%) scale(0.9); opacity: 0; background: var(--lime); color: #141414; font: 600 13px var(--font-sans); padding: 10px 16px; border-radius: 999px; white-space: nowrap; transition: opacity var(--d-hover) var(--ease-out), transform var(--d-hover) var(--ease-out); }
 .works-sec.m-full .look.on span { opacity: 1; transform: translate(-50%, -50%); }
 
+/* S.06 na telefonu: kartica se otvara na skrol; tekst uđe kad je skoro otvorena */
+.works-sec.m-grow .work { background: transparent; }
+.works-sec.m-grow .frame { background: var(--dark); border-radius: 22px; }
+.works-sec.m-grow .ov, .works-sec.m-grow .txt > div > *, .works-sec.m-grow .actions { opacity: 0; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+.works-sec.m-grow .txt > div > *, .works-sec.m-grow .actions { transform: translateY(16px); }
+.works-sec.m-grow .work.m-open .ov, .works-sec.m-grow .work.m-open .txt > div > *, .works-sec.m-grow .work.m-open .actions { opacity: 1; transform: none; transition-duration: 450ms; }
+.works-sec.m-grow .work.m-open .txt > div > :nth-child(2) { transition-delay: 40ms; }
+.works-sec.m-grow .work.m-open .txt > div > :nth-child(3) { transition-delay: 80ms; }
+.works-sec.m-grow .work.m-open .txt > div > :nth-child(4), .works-sec.m-grow .work.m-open .actions { transition-delay: 120ms; }
+/* dugme u zatvorenom radu se ne vidi, pa ne smije ni da primi dodir */
+.works-sec.m-grow .work:not(.m-open) .actions { pointer-events: none; }
+
 /* /hermes: tok zadatka i „Moj dan“ */
 .study .pipeline li { transition: opacity var(--d-ui) var(--ease-out); }
 .study .pipeline li.m-off { opacity: 0.35; }

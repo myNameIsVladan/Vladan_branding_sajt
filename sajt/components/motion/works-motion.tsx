@@ -5,7 +5,8 @@
   - Desktop: svaki rad se zakači; počinje kao kartica u sredini i na skrol se otvara do punog ekrana,
     a slika se istovremeno smanjuje (kao da se kamera odmiče). Tekst ulazi kad je rad otvoren.
   - Kursor „Pogledaj“ prati miša samo na radovima koji imaju link.
-  - Telefon: bez kačenja, kartica se pri ulasku blago uveća. Uz „smanji pokrete“ obične kartice.
+  - Telefon: bez kačenja, kartica se otvara dok se skroluje (Vladanova izmjena plana, 30. 11. 2026).
+    Uz „smanji pokrete“ obične kartice.
 */
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -73,10 +74,33 @@ export function WorksMotion() {
       };
     });
 
+    // telefon: rad se otvara dok se skroluje, ali se stranica ne zaustavlja
     mm.add("(max-width: 860px) and (prefers-reduced-motion: no-preference)", () => {
-      works.forEach((work) =>
-        gsap.from(work, { scale: 0.96, duration: 0.6, ease: "out", clearProps: "transform", scrollTrigger: { trigger: work, start: "top 85%", once: true } }),
-      );
+      root.classList.add("m-grow");
+      const cleanups: (() => void)[] = [];
+      works.forEach((work) => {
+        const frame = work.querySelector<HTMLElement>(".frame")!;
+        const open = (p: number) => work.classList.toggle("m-open", p > 0.72);
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: work, start: "top 92%", end: "top 24%", scrub: true,
+            onUpdate: (s) => open(s.progress),
+            onRefresh: (s) => open(s.progress),
+          },
+        });
+        tl.fromTo(frame, { clipPath: "inset(14% 13% 14% 13% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", duration: 0.85 })
+          .fromTo(frame.querySelector("img"), { scale: 1.18 }, { scale: 1, duration: 0.85 }, 0)
+          .to({}, { duration: 0.15 });
+        const focus = () => work.classList.add("m-open");
+        work.addEventListener("focusin", focus);
+        cleanups.push(() => work.removeEventListener("focusin", focus));
+      });
+      return () => {
+        cleanups.forEach((f) => f());
+        root.classList.remove("m-grow");
+        works.forEach((w) => w.classList.remove("m-open"));
+      };
     });
   });
 

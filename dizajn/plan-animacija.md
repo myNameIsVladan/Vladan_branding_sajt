@@ -126,7 +126,7 @@ Isti nazivi u CSS-u (`--ease-out`) i u GSAP-u (`CustomEase.create("out", "0.23, 
 - Kad je rad preko cijelog ekrana: naziv, rečenica i dugme uđu (`y: 24px`, opacity, `--d-reveal`, `--st`).
 - **Kursor „Pogledaj“:** mala limeta oznaka prati miš (lerp 0.2), pojavi se `scale: 0.9 → 1` za 180 ms kad miš uđe u rad. Samo na mišu.
 - Video u radu se pušta samo dok je u ekranu.
-- **Telefon:** bez kačenja; kartica se pri ulasku blago uveća (`scale: 0.96 → 1`, 600 ms), tekst je ispod slike.
+- **Telefon (izmjena 30. 11. 2026, Vladanov zahtjev):** bez kačenja; kartica se otvara dok se skroluje (`inset(14% 13% round 22px) → inset(0 round 22px)`, slika `1.18 → 1`, od 92 % do 24 % visine ekrana), a tekst uđe kad je skoro otvorena. Tekst je preko slike.
 - **Smanji pokrete:** radovi kao obične kartice, video na posteru.
 
 ### S.07 · Hermes

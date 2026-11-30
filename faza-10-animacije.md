@@ -9,7 +9,7 @@ Na https://proba.vladandjurovic.me, na **telefonu**:
 - [ ] Uvod u heroju: riječi izlaze redom, portret izranja.
 - [ ] Skrol kroz početnu: ništa ne ostaje prazno i ništa ne trza ni zastaje.
 - [ ] „Kako to izgleda“: linija se crta, čvorovi i prikazi se pale.
-- [ ] Radovi: kartice se blago uvećaju. Usluge se prevlače prstom.
+- [ ] Radovi: svaki se otvara dok skroluješ, a tekst uđe kad je skoro otvoren. Usluge se prevlače prstom.
 - [ ] Upitnik: novi korak ulazi sa strane. Česta pitanja se otvaraju.
 - [ ] Klik na studiju ili Hermes: limeta zavjesa s nazivom stranice. „Nazad“ je bez zavjese.
 
@@ -34,7 +34,7 @@ Meni, chat, header, S.01, S.02 i /hvala su imali animacije od ranije.
 ## Odstupanja od plana
 
 - **Upitnik:** stari korak ne izlazi animacijom, samo novi ulazi. Tako dugme i tastatura ne čekaju.
-- **Radovi na telefonu:** tekst je i dalje preko slike (odobren izgled iz faze 5), a ne ispod nje.
+- **Radovi na telefonu:** na tvoj zahtjev (30. 11.) otvaraju se na skrol, bez kačenja, umjesto blagog uvećanja iz plana. Tekst je i dalje preko slike (odobren izgled iz faze 5), a ne ispod nje.
 - **Oznaka „Pogledaj“** postoji samo na radovima koji imaju link (Generator i Mojito ga još nemaju).
 - **Usluge se ne kače** na ekranima užim od 1024 px ili nižim od 620 px, niti kad sadržaj ne stane u visinu. Tada se prevlače kao ranije.
 - **Zavjese nema** kad se link otvori tasterom Enter, ni pri promjeni jezika.
