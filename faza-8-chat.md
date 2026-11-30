@@ -1,6 +1,6 @@
 # Faza 8 · Live chat i agent „webchat“
 
-Napravljeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza se zatvara tvojim testom.**
+Napravljeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza je zatvorena 30. 11. 2026.** tvojim testom („Sve radi kako treba“). Spisak testa ostaje za provjeru poslije većih izmjena. Otvoreno je samo ono pod „Prije javnog lansiranja“.
 
 ## Tvoj test (glumiš klijenta)
 
@@ -45,7 +45,7 @@ posjetilac ─► sajt /api/chat ─► Supabase (chat_* tabele, zatvorene za ja
 
 **Provjereno 30. 11.:** testovi izolacije i ponašanja agenta; tekst koji mu se stvarno šalje (nula alata, bez ličnih podataka); preuzimanje poslije 2 minuta bez ijednog čitanja; dvije brze poruke; mejl u chatu; odgovor iz Telegrama i komande (**glumljeni sa servera**); admin API; zaštite ruta; chat na računaru i telefonu; `/hermes` sa 10 agenata.
 
-**Nije provjereno:** tvoj pravi Reply iz Telegrama; izgled taba u dashboardu (traži tvoju prijavu); čuvar poslije stvarnog ponovnog pravljenja Hermes kontejnera; noćno brisanje (samo probno pokretanje, nije imalo šta da obriše).
+**Nije provjereno:** čuvar poslije stvarnog ponovnog pravljenja Hermes kontejnera; noćno brisanje (samo probno pokretanje, nije imalo šta da obriše).
 
 **Primijećeno:** jednom je u ugrađenom pregledu aplikacije stranica poslala desetine zahtjeva za `/privatnost`. Nije se ponovilo ni tamo ni u zasebnom Chromeu (2 zahtjeva, kao i obično). Provjeriti u fazi 11.
 
