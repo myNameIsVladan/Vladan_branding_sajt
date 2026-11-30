@@ -96,9 +96,10 @@
   .study .tree .row3 { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
   .study .tree .chief-n, .study .tree .node.out, .study .tree .node.guard { text-align: left; }
   .study .pipeline, .study .stack { grid-template-columns: 1fr; gap: 14px; }
-  .study .dr { grid-template-columns: auto 1fr; gap: 6px 18px; }
+  /* stalna kolona za vrijeme: duže oznake (npr. dva vremena) idu u dva reda, a tekst ne ostaje u uskom stupcu */
+  .study .dr { grid-template-columns: 82px 1fr; gap: 6px 14px; }
   .study .dr .who { grid-column: 2; justify-self: start; }
-  .study .dr time { font-size: 26px; grid-row: span 2; }
+  .study .dr time { font-size: 23px; line-height: 1.35; grid-row: span 2; }
   .study .decisions.d3, .study .biz, .study .phases { grid-template-columns: 1fr; }
   .study .dark-block .show-grid { grid-template-columns: 1fr; }
   .study .phases { border-top: 0; }

@@ -23,10 +23,10 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
   - **Rok:** na zahtjev posjetioca odgovara se najkasnije za 15 dana (čl. 43 i 44).
 - [ ] **Chat:** pročitaj bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)).
 - [ ] **OpenAI:** pregledaj uslove korišćenja API-ja i odluči hoće li ostati automatsko dopunjavanje kredita.
-- [ ] **Fotografija „za radom“** je privremena i ima oznaku. Pošalji pravu ili odluči da se taj kadar izbaci. Isto važi za druge privremene (AI) slike.
+- [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
 - [ ] **Generator faktura i Mojito:** da li imaju adresu demo verzije ili koda koju želiš da prikažeš.
 - [ ] **Luka Glavčić:** dugme u studiji vodi na nezavršeni pregled (`pages.dev`). Ostaje, uklanja se ili se čeka objava.
-- [ ] **/hermes:** potvrdi koji agenti stvarno rade i da li je opis dana tačan.
+- [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
 - [ ] **LinkedIn:** link je privremen.
 - [ ] **Mejl:** pošalji po jednu poruku na `kontakt@` i `contact@` i potvrdi da stižu.
 - [ ] **Stari Webflow sajt:** gdje je sada i da li se gasi ili preusmjerava.
@@ -42,10 +42,11 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 
 ## 2. Provjere prije lansiranja
 
-- [ ] **Pravi telefon:** brzina, skrol, hero, animacije, upitnik, chat i preuzimanje iz Telegrama.
-- [ ] **Safari** (iPhone ili Mac): nije provjeren nijednom.
-- [ ] **Upitnik do kraja:** poslati pravi probni upit (baza, mejl potvrde, Telegram, stranica /hvala). Poslije izmjena iz faza 11 i 12 nije slat.
-- [ ] **Zakazivanje razgovora** preko Cal.com.
+- [x] **Pravi telefon:** radi (tvoja provjera, 1. 12.).
+- [x] **Safari:** radi (tvoja provjera, 1. 12.).
+- [x] **Upitnik do kraja:** pravi probni upit prošao 1. 12. (baza, mejl potvrde, Telegram). Dodata je i kopija upita na `kontakt@`, koja je stigla.
+- [x] **Zakazivanje razgovora** preko Cal.com: radi (tvoja potvrda, 1. 12.).
+- [x] **Cal.com, najmanje 24 sata unaprijed:** provjereno na javnoj stranici 1. 12.
 
 ## 3. Dan lansiranja (radim ja, uz tvoje „da“)
 
