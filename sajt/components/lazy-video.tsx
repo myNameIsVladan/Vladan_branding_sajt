@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { whenNear } from "@/lib/near";
 
 /**
@@ -9,6 +10,8 @@ import { whenNear } from "@/lib/near";
  */
 export function LazyVideo({ src, poster, label, eager }: { src: string; poster: string; label: string; eager?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // poster na vrhu je glavna slika stranice: traži se odmah i sa prednošću
+  if (eager) preload(poster, { as: "image", fetchPriority: "high" });
   useEffect(() => {
     const v = ref.current;
     if (!v) return;

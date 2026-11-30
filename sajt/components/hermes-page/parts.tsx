@@ -36,7 +36,7 @@ export function Editor({ bar, shot, alt, className = "", eager }: { bar: string;
     <div className={`editor ${className}`}>
       <div className="bar" aria-hidden="true"><i /><i /><i /><span className="url">{bar}</span></div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="shot" src={shot} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+      <img className="shot" src={shot} alt={alt} width={1920} height={1020} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" />
     </div>
   );
 }
