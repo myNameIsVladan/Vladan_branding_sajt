@@ -623,11 +623,11 @@
       "back": "← Back",
       "next": "Next →",
       "skip": "Next (or skip) →",
-      "finish": "Prepare inquiry →",
+      "finish": "Send inquiry →",
       "tip": "Press A, B, C… or click",
       "done": {
-        "title": "One more step.",
-        "text": "Sending directly from the site isn't switched on yet. Click below to open your email with all your answers, then just send it.",
+        "title": "Your inquiry wasn't sent.",
+        "text": "Sending from the site isn't working right now. Your answers aren't lost: click below to open an email with all of them, then just send it.",
         "send": "Send inquiry by email →",
         "fallback": "If your email doesn't open, write to",
         "subject": "Inquiry from the website"
@@ -641,7 +641,8 @@
         "book": "Pick a time →",
         "mail": "Suggest a time by email →",
         "subject": "30-minute call"
-      }
+      },
+      "sending": "Sending…"
     }
   },
   "Study": {
@@ -651,5 +652,53 @@
     "ctaB": "your time?",
     "ctaInquiry": "Send an inquiry →",
     "ctaCall": "Book a call"
+  },
+  "Thanks": {
+    "meta": "Thank you for your inquiry",
+    "kicker": "Inquiry received",
+    "titleA": "Thanks, {name}.",
+    "titleEm": "I've got",
+    "titleB": "your inquiry.",
+    "checksLabel": "What happened",
+    "mail": "A confirmation was sent to {email}",
+    "telegram": "Vladan has been notified",
+    "saved": "Your inquiry is on record",
+    "tagMail": "Email",
+    "tagTelegram": "Telegram",
+    "tagSaved": "Database",
+    "after": "I'll get back to you within 24 hours with a proposal for how I would solve it.",
+    "afterShort": "I'll get back to you within 24 hours.",
+    "home": "Back to home",
+    "call": "Book a 30-minute call",
+    "callSubject": "30-minute call",
+    "backLabel": "What just happened behind the scenes",
+    "backKicker": "Behind the scenes · just now",
+    "backTitle": "You just watched automation at work.",
+    "cardMail": "Email · to you",
+    "mailSubject": "I've got your inquiry ✓",
+    "mailText": "Hi {name}, thanks for getting in touch. I'll get back to you by: {due}…",
+    "cardTelegram": "Telegram · to me",
+    "tgTitle": "🟢 NEW INQUIRY · {time}",
+    "tgNeed": "Needs: {need}",
+    "tgDue": "Reply by: {due}",
+    "cardSaved": "Database · inquiries",
+    "savedText": "New inquiry · status: new · deadline: 24 h",
+    "done": "✓",
+    "noteB": "I can build the same system for your business:",
+    "note": "a confirmation for your client, a notification for you and everything in one place."
+  },
+  "NotFound": {
+    "kicker": "404 · Page not found",
+    "titleA": "This page got",
+    "titleEm": "lost.",
+    "text": "The link may be outdated or mistyped. Everything else works as it should.",
+    "home": "Back to home",
+    "or": "or",
+    "write": "send an inquiry",
+    "d1": "LINK",
+    "d2": "REQUEST",
+    "d3": "SERVER",
+    "d4": "PAGE ?",
+    "d5": "HOME"
   }
 }

@@ -68,6 +68,11 @@ sh server/objavi.sh
 Skripta pošalje zadnji commit (`sajt/` i `server/`) preko SSH-a, napravi novu sliku i zamijeni kontejner
 (kratak prekid od par sekundi). Necommitovane izmjene se ne šalju. Verzija je zapisana u `/opt/vladan-sajt/VERZIJA`.
 
+## Ključevi za slanje upita
+
+Fajl `/opt/vladan-sajt/server/.env.sajt` (prava 600, samo na serveru; primjer je `server/.env.sajt.example`).
+`objavi.sh` ga ne briše. Poslije izmjene: `docker compose up -d`. Uputstvo: `faza-7-kljucevi.md`.
+
 ## Lansiranje na vladandjurovic.me (kasnije, uz tvoje „da“)
 
 1. U `/docker/caddy/Caddyfile` otkomentarisati blokove za `vladandjurovic.me`, `www` (i po želji `hermes.`),

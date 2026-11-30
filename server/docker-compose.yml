@@ -10,6 +10,10 @@ services:
       context: ../sajt
     image: vladan-sajt:latest
     restart: unless-stopped
+    # Ključevi za slanje upita (primjer: .env.sajt.example). Dok fajla nema, upitnik nudi slanje mejlom.
+    env_file:
+      - path: ./.env.sajt
+        required: false
     # Port se ne otvara napolje: do sajta se stiže samo kroz Caddy, preko mreže „web“
     expose:
       - "3000"

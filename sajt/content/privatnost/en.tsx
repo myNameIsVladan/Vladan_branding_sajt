@@ -1,0 +1,102 @@
+import { Table } from "@/components/pages/table";
+import type { Block } from "@/components/pages/legal";
+import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
+
+/*
+  Privacy policy (English version of cnr.tsx). DRAFT: needs a legal review before launch,
+  and the <Todo> labels must be resolved. Chat and booking are mentioned only once they exist.
+*/
+const Todo = ({ children }: { children: string }) => <span className="todo">{children}</span>;
+const Mail = () => <a href={`mailto:${CONTACT.emailEn}`}>{CONTACT.emailEn}</a>;
+const call = Boolean(CALL_URL);
+
+export const page = {
+  title: "Privacy",
+  description: "What data I collect on this site, why, who else sees it and how long I keep it.",
+  updated: "Draft of 29 November 2026",
+  sumLabel: "In short",
+  sum: "I keep only what you send me, use it only to reply to you, and I don’t sell or share your data for advertising. The site uses no tracking cookies.",
+  tocLabel: "Contents",
+};
+
+export const blocks: Block[] = [
+  { id: "ko", toc: "Who is responsible", title: "Who is responsible for your data", body: <p><b>Vladan Đurović</b> (private individual), Nikšić, Montenegro · <Mail /></p> },
+  {
+    id: "podaci", toc: "What I collect", title: "What I collect and why",
+    body: (
+      <>
+        <Table
+          head={["Source", "Data", "Why"]}
+          rows={[
+            ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you and send a proposal"],
+            ...(CHAT_ENABLED ? [["Live chat", "messages, plus name and email if you leave them", "to answer your questions, either me or my AI assistant"]] : []),
+            ...(call ? [["Booking", "name, email, chosen time", "to hold the call we agreed on"]] : []),
+            ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
+          ]}
+        />
+        <p>To keep the form from being used for spam, the server briefly counts submissions per IP address. The counter lives only in server memory and the address is not written to the database.</p>
+        <p>I collect no other data.</p>
+      </>
+    ),
+  },
+  ...(CHAT_ENABLED ? [{
+    id: "ai", toc: "AI assistant in chat", title: "AI assistant in chat",
+    body: (
+      <>
+        <div className="ai-box"><p>If I don’t reply within 2 minutes, <b>Hermes, my AI assistant</b>, answers the chat. This is also stated at the start of every conversation.</p></div>
+        <p>Your messages are then processed by an AI model from Anthropic (Claude), only to write the reply. Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me.</p>
+      </>
+    ),
+  }] : []),
+  {
+    id: "obradjivaci", toc: "Who else sees the data", title: "Who else sees the data (processors)",
+    body: (
+      <>
+        <Table
+          head={["Service", "What for", "Where"]}
+          rows={[
+            ["Hostinger", "website server", <>EU<Todo>to verify</Todo></>],
+            ["Google Workspace", "mailbox: messages you send me, including replies to the confirmation", <Todo key="g">to verify</Todo>],
+            ["Supabase", "database where inquiries are stored", "EU"],
+            ["Resend", "sending the confirmation email", <Todo key="r">to verify</Todo>],
+            ["Telegram", "notifying me of a new inquiry, including its contents", "outside the EU"],
+            ...(CHAT_ENABLED ? [["Anthropic (Claude)", "AI replies in chat", "USA"]] : []),
+            ...(call ? [["Cal.com", "booking calls", <Todo key="c">to verify</Todo>]] : []),
+            ["Umami", "anonymous analytics, on my own server", "same as the server"],
+          ]}
+        />
+        <p>Each of these services uses the data only to do its part of the job.</p>
+      </>
+    ),
+  },
+  {
+    id: "klijenti", toc: "Client data", title: "Client data (reports and suggestions)",
+    body: (
+      <>
+        <p>This page covers visitors to the site. If I monitor your website or Instagram analytics and send you reports, the system <b>only reads</b> your statistics: it publishes nothing and changes nothing. You can revoke access at any time.</p>
+        <p>What exactly is processed, where and for how long is set out in a data processing agreement we sign before we start.<Todo>agreement template</Todo></p>
+      </>
+    ),
+  },
+  { id: "rok", toc: "How long I keep it", title: "How long I keep your data", body: <p>I keep {CHAT_ENABLED ? "inquiries and chat conversations" : "inquiries"} for <b>12 months</b> from our last contact, then delete them. If we start working together, data is kept as long as the work and legal obligations require (for example, invoices).</p> },
+  {
+    id: "prava", toc: "Your rights", title: "Your rights",
+    body: (
+      <>
+        <p>At any time you can ask:</p>
+        <ul><li>to see what data about you I hold,</li><li>to have it corrected,</li><li>to have it deleted,</li><li>that I stop using it.</li></ul>
+        <p>Just write to <Mail />, and I’ll respond within 30 days.<Todo>legal deadline</Todo> If you believe your data has been mishandled, you can also contact the authority for personal data protection in Montenegro.<Todo>name and contact</Todo></p>
+      </>
+    ),
+  },
+  {
+    id: "kolacici", toc: "Cookies", title: "Cookies",
+    body: (
+      <>
+        <p>The site <b>uses no tracking or advertising cookies</b>, so there is no cookie banner. Analytics (Umami) works without cookies.</p>
+        <p>In your browser the site remembers only your choice of light or dark theme. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
+      </>
+    ),
+  },
+  { id: "promjene", toc: "Changes", title: "Changes", body: <p>If these rules change, the new version and date will be published on this page.</p> },
+];

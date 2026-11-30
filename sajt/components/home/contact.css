@@ -65,3 +65,6 @@
   /* tekst dugmeta u jednom redu i na uskim telefonima */
   .contact .whatnext .book { white-space: nowrap; padding-inline: 10px; font-size: clamp(12px, 3.7vw, 16px); }
 }
+
+.contact .quiz .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact .quiz .btn:disabled { opacity: 0.6; cursor: progress; }

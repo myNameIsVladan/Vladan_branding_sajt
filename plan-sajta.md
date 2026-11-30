@@ -286,7 +286,7 @@ Posjetilac piše u chat
 | Obavještenja | Telegram bot (Hermes već ima grammY) | ✅ |
 | Zakazivanje | Cal.com | ✅ |
 | Analitika | Umami na istom VPS-u, bez kolačića (pa i bez cookie bannera) | ✅ |
-| Mejl sanduče | Hostinger mail | ✅ |
+| Mejl sanduče | Google Workspace (od 30. 11. 2026, prije Hostinger mail) | ✅ |
 
 ---
 
@@ -422,6 +422,8 @@ Početna je odobrena 28. 11. 2026.
 | **Pregled** | V |
 
 ### Faza 7 · Forma i automatizacija
+
+- **Kod urađen 29. 11. 2026, čeka ključeve i probni upit** ([faza-7-kljucevi.md](faza-7-kljucevi.md)): API ruta `sajt/app/api/upit` (provjera, zamka za botove, ograničenje broja slanja), Supabase (`server/supabase/upiti.sql`, brisanje poslije 12 mjeseci), mejl potvrde (Resend, CG/EN), Telegram obavještenje, `/hvala`, `/privatnost` (nacrt sa oznakama za provjeru) i 404. Upit je primljen ako je upisan u bazu ili je stigao na Telegram; inače upitnik nudi slanje mejlom. Provjereno lokalno sa lažnim servisima. Cal.com još nije povezan (`CALL_URL`). Nepostojeća adresa prikazuje 404 stranicu sa `noindex`, ali sa statusom 200 (streaming u Next.js-u); provjeriti u fazi 11.
 | Posao | Ko |
 |---|---|
 | Forma, API ruta, baza, Resend, Telegram, /hvala, /privatnost | C |

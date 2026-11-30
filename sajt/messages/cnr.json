@@ -623,11 +623,11 @@
       "back": "← Nazad",
       "next": "Dalje →",
       "skip": "Dalje (ili preskočite) →",
-      "finish": "Pripremite upit →",
+      "finish": "Pošaljite upit →",
       "tip": "Pritisnite A, B, C… ili kliknite",
       "done": {
-        "title": "Još jedan korak.",
-        "text": "Slanje direktno sa sajta još nije uključeno. Kliknite ispod i otvoriće se vaš mejl sa svim odgovorima, a vi ga samo pošaljite.",
+        "title": "Upit nije poslat.",
+        "text": "Slanje sa sajta trenutno ne radi. Vaši odgovori nisu izgubljeni: kliknite ispod i otvoriće se vaš mejl sa svim odgovorima, a vi ga samo pošaljite.",
         "send": "Pošaljite upit mejlom →",
         "fallback": "Ako se mejl ne otvori, pišite na",
         "subject": "Upit sa sajta"
@@ -641,7 +641,8 @@
         "book": "Izaberite termin →",
         "mail": "Predložite termin mejlom →",
         "subject": "Poziv od 30 minuta"
-      }
+      },
+      "sending": "Šaljem…"
     }
   },
   "Study": {
@@ -651,5 +652,53 @@
     "ctaB": "vrijeme?",
     "ctaInquiry": "Pošaljite upit →",
     "ctaCall": "Zakažite razgovor"
+  },
+  "Thanks": {
+    "meta": "Hvala na upitu",
+    "kicker": "Upit je stigao",
+    "titleA": "Hvala, {name}.",
+    "titleEm": "Primio",
+    "titleB": "sam vaš upit.",
+    "checksLabel": "Šta se desilo",
+    "mail": "Potvrda je poslata na {email}",
+    "telegram": "Vladan je obaviješten",
+    "saved": "Upit je zabilježen",
+    "tagMail": "Mejl",
+    "tagTelegram": "Telegram",
+    "tagSaved": "Baza",
+    "after": "Javljam vam se u roku od 24 sata sa prijedlogom kako bih to riješio.",
+    "afterShort": "Javljam vam se u roku od 24 sata.",
+    "home": "Nazad na početnu",
+    "call": "Zakažite razgovor od 30 min",
+    "callSubject": "Poziv od 30 minuta",
+    "backLabel": "Šta se upravo desilo iza kulisa",
+    "backKicker": "Iza kulisa · upravo sada",
+    "backTitle": "Upravo ste vidjeli automatizaciju na djelu.",
+    "cardMail": "Mejl · vama",
+    "mailSubject": "Primio sam vaš upit ✓",
+    "mailText": "Zdravo {name}, hvala na upitu. Javljam vam se do: {due}…",
+    "cardTelegram": "Telegram · meni",
+    "tgTitle": "🟢 NOVI UPIT · {time}",
+    "tgNeed": "Treba: {need}",
+    "tgDue": "Odgovori do: {due}",
+    "cardSaved": "Baza · upiti",
+    "savedText": "Novi upit · status: novo · rok: 24 h",
+    "done": "✓",
+    "noteB": "Isti sistem mogu napraviti za vaš biznis:",
+    "note": "potvrda klijentu, obavještenje vama i sve na jednom mjestu."
+  },
+  "NotFound": {
+    "kicker": "404 · Stranica ne postoji",
+    "titleA": "Ova stranica se",
+    "titleEm": "izgubila.",
+    "text": "Možda je link zastario ili ima grešku u kucanju. Sve ostalo radi kako treba.",
+    "home": "Nazad na početnu",
+    "or": "ili",
+    "write": "pošaljite upit",
+    "d1": "LINK",
+    "d2": "ZAHTJEV",
+    "d3": "SERVER",
+    "d4": "STRANICA ?",
+    "d5": "POČETNA"
   }
 }
