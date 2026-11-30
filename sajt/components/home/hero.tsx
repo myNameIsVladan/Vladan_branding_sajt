@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Link } from "@/i18n/navigation";
@@ -69,6 +70,17 @@ function FrontWords({ t }: { t: ReturnType<typeof useTranslations> }) {
   );
 }
 
+/*
+  Portret je pozadina iz hero.css, pa bi ga pregledač tražio tek kad učita CSS. Zato se traži odmah, i to
+  samo varijanta koja će se vidjeti (isti uslovi kao u hero.css). Tema se na računaru pogađa po sistemu:
+  ko je ručno izabrao drugu, preuzme i jednu sliku viška. Mijenja se zajedno sa hero.css.
+*/
+const PORTRAITS = [
+  ["/images/hero-portret.webp", "(max-width: 860px)"],
+  ["/images/hero-portret-svijetla.webp", "(min-width: 861px) and (prefers-color-scheme: light)"],
+  ["/images/hero-portret-tamna.webp", "(min-width: 861px) and (prefers-color-scheme: dark)"],
+] as const;
+
 export function Hero() {
   const t = useTranslations("Home.hero");
   const lang = useLocale() === "en" ? "en" : "cnr";
@@ -76,6 +88,7 @@ export function Hero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tags = t.raw("tags") as string[];
+  for (const [href, media] of PORTRAITS) preload(href, { as: "image", fetchPriority: "high", media });
 
   // Portret blago kasni za skrolom (plan-animacija.md, S.00). Pomjeraju se obje pozornice (i ona u sočivu),
   // svojstvom translate, da se ne sudari sa paralaksom miša koja koristi transform.
@@ -134,7 +147,7 @@ export function Hero() {
 
     // ── Portret od koda: svaki znak je dio portreta, svjetlina lica = jači znak ──
     const src = new Image();
-    src.src = "/images/hero-kod.png";
+    src.src = "/images/hero-kod.webp";
     // Svaki znak se nacrta samo jednom (atlas), a portret se slaže kopiranjem sličica (drawImage) u dijelovima
     // po sličicama: hiljade poziva fillText su u Firefoxu zamrzavale stranicu i po nekoliko sekundi.
     type Cell = { x: number; y: number; o: number; g: number };

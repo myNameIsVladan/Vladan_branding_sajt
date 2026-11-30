@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { LazyVideo } from "@/components/lazy-video";
 import { hasStudy } from "@/lib/studies";
+import { workSrcSet } from "@/lib/site";
 import "./study.css";
 
 /*
@@ -121,7 +122,7 @@ export function Details({ items }: { items: (Item & { image: string; alt: string
       {items.map((d) => (
         <div className="detail" key={d.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={d.image} alt={d.alt} loading="lazy" decoding="async" />
+          <img src={d.image} srcSet={`${d.image.replace(".webp", "-720.webp")} 720w, ${d.image} 1440w`} sizes="(max-width: 860px) calc(100vw - 42px), 430px" alt={d.alt} loading="lazy" decoding="async" />
           <div className="t"><b>{d.title}</b><span>{d.text}</span></div>
         </div>
       ))}
@@ -174,8 +175,9 @@ export function NextWork({ slug, href, label, title, image }: { slug?: string; h
     <section className="cs-block flush-top">
       <div className="wrap">
         <Link className="next" href={to}>
+          {/* zatamnjena pozadina: na telefonu je dovoljna uža slika */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" loading="lazy" decoding="async" />
+          <img src={image} srcSet={workSrcSet(image)} sizes="(max-width: 860px) 360px, 1280px" alt="" loading="lazy" decoding="async" />
           <div className="in">
             <div><div className="lbl">{label}</div><h2 className="h2">{title}</h2></div>
             <span className="go" aria-hidden="true">→</span>

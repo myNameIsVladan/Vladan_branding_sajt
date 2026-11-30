@@ -116,8 +116,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-mona), system-ui, sans-serif;
-  --font-heading: var(--font-mona), system-ui, sans-serif;
+  --font-sans: var(--font-vd), system-ui, sans-serif;
+  --font-heading: var(--font-vd), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 

@@ -390,7 +390,7 @@ Početna je odobrena 28. 11. 2026.
 **Urađeno 29. 11. 2026** (render: `dizajn/faza4-okvir.jpg`):
 - **Paketi:** gsap 3.15 (ScrollTrigger, SplitText, CustomEase), @gsap/react, lenis 1.3, next-intl 4.16.
 - **Jezici:** crnogorski je primarni, bez prefiksa (`/`), a engleski je na `/en` (next-intl, `proxy.ts`, oznaka jezika `cnr`, a `<html lang="sr-Latn-ME">`). Tekstovi su u `sajt/messages/cnr.json` i `en.json`; engleski je radni prevod dok faza 9 ne bude urađena.
-- **Fontovi:** Mona Sans je lokalni (`app/fonts/MonaSans.ttf`, `next/font/local`), a Instrument Serif i JetBrains Mono idu preko `next/font/google`, koji ih pri buildu preuzme i servira sa našeg domena (latin-ext).
+- **Fontovi:** Mona Sans je lokalni (`next/font/local`; za sajt smanjen u `app/fonts/VDSans.woff2`, pravi ga `fonts/izvor/make_web_font.py` iz originala u `fonts/`), a Instrument Serif i JetBrains Mono idu preko `next/font/google`, koji ih pri buildu preuzme i servira sa našeg domena (latin-ext).
 - **Tokeni:** paleta A, tamna tema (`data-theme`, pamti se u `localStorage` „tema“, bez treptanja pri učitavanju) i tokeni pokreta su u `app/globals.css`. shadcn promjenljive su mapirane na paletu, a GSAP krivulje su u `lib/gsap.ts`.
 - **Komponente** (`components/site/`): header (sakriva se na skrol), meni preko ekrana sa pregledom i fokusom (Esc zatvara odmah), footer, prekidači teme i jezika, glatki skrol (Lenis, isključen uz „smanji pokrete“).
 - **Početna** je privremeni okvir sa sidrima; sekcije dolaze u fazi 5. `/lab` je preseljen u `app/[locale]/lab`.

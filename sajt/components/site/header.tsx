@@ -42,9 +42,9 @@ export function Header() {
       <header className={`hdr${scrolled ? " scrolled" : ""}${hidden && !open ? " hidden" : ""}`}>
         <Link className="logo" href="/" aria-label={t("home")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo-light" src="/logo/logo-svijetla-pozadina.svg" alt="" width={91} height={40} />
+          <img className="logo-light" src="/logo/logo-svijetla-pozadina.svg" alt="" width={91} height={40} loading="lazy" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="logo-dark" src="/logo/logo-tamna-pozadina.svg" alt="" width={91} height={40} />
+          <img className="logo-dark" src="/logo/logo-tamna-pozadina.svg" alt="" width={91} height={40} loading="lazy" />
         </Link>
         <div className="right">
           <LangSwitch />

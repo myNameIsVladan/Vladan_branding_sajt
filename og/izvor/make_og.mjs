@@ -11,7 +11,7 @@ const OUT = join(ROOT, "sajt/public/og");
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const data = (path, type) => `data:${type};base64,${readFileSync(join(ROOT, path)).toString("base64")}`;
 
-const FONT = data("sajt/app/fonts/MonaSans.ttf", "font/ttf");
+const FONT = data("fonts/MonaSans[wdth,wght].ttf", "font/ttf");
 const LOGO = data("sajt/public/logo/logo-tamna-pozadina.svg", "image/svg+xml");
 const img = (name) => data(`sajt/public/images/${name}.webp`, "image/webp");
 

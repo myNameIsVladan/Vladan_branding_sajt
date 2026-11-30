@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { clientMessages } from "@/i18n/client-messages";
 import { routing, htmlLang } from "@/i18n/routing";
-import { mona, instrument, jetbrains } from "../fonts";
+import { sans, instrument, jetbrains } from "../fonts";
 import { Header } from "@/components/site/header";
 import { SkipLink } from "@/components/site/skip-link";
 import { Footer } from "@/components/site/footer";
@@ -41,20 +42,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const messages = clientMessages(await getMessages());
 
   return (
     <html
       lang={htmlLang[locale]}
       data-theme="light"
       suppressHydrationWarning
-      className={`${mona.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${sans.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <head>
         {/* Tema se postavlja prije prvog crtanja, da tamna tema ne trepne (preventing-flash-before-hydration) */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <SmoothScroll />
           <SkipLink />
           <Header />

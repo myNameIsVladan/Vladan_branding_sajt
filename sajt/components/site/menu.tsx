@@ -95,7 +95,7 @@ export function Menu({ open, onClose: onCloseProp, returnFocus }: { open: boolea
       <div className="mn">
         <div className="top">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo/logo-tamna-pozadina.svg" alt="Vladan Đurović" width={91} height={40} />
+          <img src="/logo/logo-tamna-pozadina.svg" alt="Vladan Đurović" width={91} height={40} loading="lazy" />
           <div className="right">
             <LangSwitch />
             <ThemeToggle />

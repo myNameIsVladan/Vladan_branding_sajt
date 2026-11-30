@@ -1,7 +1,7 @@
 // Vladanova stranica za odgovaranje na chat. Namjerno van [locale]: bez analitike, chata, headera
 // i spoljnih skripti, jer je u adresi potpisani link.
 import type { Metadata, Viewport } from "next";
-import { mona } from "../fonts";
+import { sans } from "../fonts";
 import "../globals.css";
 import "./odgovor.css";
 
@@ -15,7 +15,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, inte
 
 export default function ReplyLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sr-Latn-ME" data-theme="light" className={mona.variable}>
+    <html lang="sr-Latn-ME" data-theme="light" className={sans.variable}>
       <body>{children}</body>
     </html>
   );

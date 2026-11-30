@@ -1,13 +1,14 @@
 import localFont from "next/font/local";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 
-// Mona Sans: varijabilni font (težina 200–900, širina 75–125 %), lokalni fajl, isti kao u logou.
-export const mona = localFont({
-  src: "./fonts/MonaSans.ttf",
-  variable: "--font-mona",
-  weight: "200 900",
+// Mona Sans, isti font kao u logou. Za sajt je smanjen (samo korišćene težine, širine i slova), a pošto je
+// "Mona" rezervisano ime, zove se VD Sans. Pravi ga fonts/izvor/make_web_font.py.
+export const sans = localFont({
+  src: "./fonts/VDSans.woff2",
+  variable: "--font-vd",
+  weight: "400 900",
   display: "swap",
-  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  declarations: [{ prop: "font-stretch", value: "100% 112%" }],
 });
 
 // Akcent riječi u naslovima (Instrument Serif italic) i oznake (JetBrains Mono).

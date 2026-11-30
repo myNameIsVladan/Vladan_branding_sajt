@@ -9,6 +9,16 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.*.*"],
   cacheComponents: true,
   partialPrefetching: true,
+  // Slike, logo i slike za dijeljenje pregledač čuva sedam dana. Imena nemaju otisak sadržaja:
+  // kad se slika zamijeni, a treba da se vidi odmah, dobija novo ime.
+  async headers() {
+    return [
+      {
+        source: "/:dir(images|logo|og)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
