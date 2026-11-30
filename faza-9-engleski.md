@@ -36,7 +36,7 @@ U „About“ provjeri naziv fakulteta (PMF = „Faculty of Science and Mathemat
 - Svi tekstovi u `messages/` imaju engleski par.
 - Početna, Hermes, obje studije, Privacy i /hvala: u HTML-u sa servera nije nađen crnogorski tekst (vidljiv tekst, opisi slika, nazivi dugmadi i meta opis; provjera po dijakritici i čestim riječima). Slike nijesu obuhvaćene.
 - Širine 1280 i 390 px: nema vodoravnog skrola na početnoj, Hermesu, studijama i Privacy.
-- Hero, meni, prvi korak upitnika i zatvoren razgovor u chatu pogledani na snimcima.
+- Na snimcima pogledani hero, meni i prvi korak upitnika. Tekst na 404 i u tek otvorenom chatu pročitan je iz browsera.
 - Testovi agenta: prošli, uključujući engleske.
 
 **Nije provjereno:** mejl potvrde i /hvala poslije stvarnog slanja na engleskom; ostali koraci upitnika i poruke o greškama na ekranu.
