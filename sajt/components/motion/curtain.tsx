@@ -68,8 +68,7 @@ export function Curtain() {
   useEffect(() => {
     if (!covering.current) return;
     const id = window.setTimeout(() => {
-      alignToHash();
-      reveal.current();
+      alignToHash().finally(() => reveal.current());
     }, 50);
     return () => clearTimeout(id);
   }, [pathname]);
