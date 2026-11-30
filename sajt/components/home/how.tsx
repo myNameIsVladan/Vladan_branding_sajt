@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
 import { CHAT_ENABLED } from "@/lib/site";
 import { OpenChatButton } from "@/components/chat/open-button";
+import { HowMotion } from "@/components/motion/how-motion";
 import "./how.css";
 
 /*
   S.04 Kako to izgleda (dizajn/pocetna.html): tamna sekcija, jedan upit u četiri koraka sa malim prikazima interfejsa.
-  Linija toka koja se crta i čvorovi koji se pale na skrol dolaze u fazi 10 (dizajn/plan-animacija.md, S.04).
+  Linija toka se crta i čvorovi se pale na skrol (HowMotion); bez pokreta je sve upaljeno.
 */
 
 type Step = { title: string; text: string };
@@ -42,7 +43,7 @@ export function How() {
         <ol className="steps4">
           {steps.map((s, i) => (
             <li className="s4" key={s.title}>
-              <div className={`node${i < 3 ? " on" : ""}`} aria-hidden="true" />
+              <div className="node on" aria-hidden="true" />
               <div className="card">
                 <span className="lbl">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
@@ -54,6 +55,7 @@ export function How() {
         </ol>
         {CHAT_ENABLED && <OpenChatButton className="try"><span className="dot" />{t("try")}</OpenChatButton>}
       </div>
+      <HowMotion />
     </section>
   );
 }

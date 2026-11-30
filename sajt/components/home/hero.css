@@ -1,5 +1,5 @@
 /* S.00 Hero · cinematic: portret u sredini, riječi oko njega, kursor = sočivo „sistema“ (dizajn/pocetna.html).
-   Uvodne animacije (riječi iz maske, portret izranja) dolaze u fazi 10 (dizajn/plan-animacija.md). */
+   Uvod (riječi iz maske, portret izranja) je na dnu fajla (dizajn/plan-animacija.md, S.00). */
 
 :root {
   --topo: rgba(20, 20, 20, 0.13);
@@ -142,3 +142,20 @@
   .hero .foot .ctas .btn { width: 100%; justify-content: center; white-space: nowrap; padding-inline: 12px; font-size: clamp(12px, 3.85vw, 15px); }
   .hero .foot .lead { font-size: 18px; }
 }
+
+/* ── Uvod, jednom pri učitavanju. Riječi su u maskama (.w-clip); sočivo ima iste riječi, pa idu istim ritmom. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .hero.ready .w .in { animation: hero-word var(--d-intro) var(--ease-out) both; }
+  .hero.ready .w1r .in { animation-delay: var(--st-hero); }
+  .hero.ready .w2l .in { animation-delay: calc(var(--st-hero) * 2); }
+  .hero.ready .w2r .in { animation-delay: calc(var(--st-hero) * 3); }
+  .hero .base .portrait { animation: hero-portrait 1600ms var(--ease-out) both; }
+  .hero > .meta, .hero > .foot { animation: hero-late var(--d-reveal) var(--ease-out) 1.1s both; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  .hero .base .portrait { animation-name: hero-portrait-phone; }
+}
+@keyframes hero-word { from { transform: translateY(108%); } }
+@keyframes hero-portrait { from { transform: translateY(46px) scale(1.04); filter: blur(14px); opacity: 0; } to { transform: none; filter: blur(0); opacity: 1; } }
+@keyframes hero-portrait-phone { from { transform: translateY(46px) scale(1.04); opacity: 0; } }
+@keyframes hero-late { from { opacity: 0; transform: translateY(12px); } }

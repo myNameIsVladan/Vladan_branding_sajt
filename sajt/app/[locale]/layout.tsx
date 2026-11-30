@@ -9,6 +9,7 @@ import { Footer } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { Analytics } from "@/components/site/analytics";
 import { Chat } from "@/components/chat/chat";
+import { Curtain } from "@/components/motion/curtain";
 import { CHAT_ENABLED, THEME_SCRIPT } from "@/lib/site";
 import "../globals.css";
 
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
           <Footer />
           {CHAT_ENABLED && <Chat />}
+          <Curtain />
         </NextIntlClientProvider>
         <Analytics />
       </body>

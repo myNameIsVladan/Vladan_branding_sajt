@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { PageMotion } from "@/components/motion/page-motion";
 import "@/components/pages/pages.css";
 
 // 404 (dizajn/404.html): linija toka koja se prekida, sa limeta lukom nazad na početnu. Chat dolazi u fazi 8.
@@ -29,6 +30,7 @@ export default function NotFound() {
           </svg>
         </div>
       </section>
+      <PageMotion />
     </main>
   );
 }

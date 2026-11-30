@@ -1,12 +1,13 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { WORKS, type WorkLink } from "@/lib/site";
+import { WorksMotion } from "@/components/motion/works-motion";
 import "./works.css";
 
 /*
   S.06 Radovi (dizajn/pocetna.html, prikazano završno stanje uvećanja).
   Dugme se pojavi tek kad rad dobije adresu u WORKS (lib/site.ts), da ništa ne vodi na 404.
-  Kartica koja raste do punog ekrana i oznaka „Pogledaj“ uz kursor dolaze u fazi 10 (dizajn/plan-animacija.md, S.06).
+  Na desktopu rad raste do punog ekrana, a uz kursor ide oznaka „Pogledaj“ (WorksMotion).
 */
 
 type Work = { kicker: string; name: string; text: string; tags: string; alt: string };
@@ -17,6 +18,14 @@ function Action({ link, label, primary }: { link: WorkLink; label: string; prima
     <a className={cls} href={link.href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
   ) : (
     <Link className={cls} href={link.href}>{label} →</Link>
+  );
+}
+
+function Cover({ link }: { link: WorkLink }) {
+  return link.external ? (
+    <a className="cover" href={link.href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true" />
+  ) : (
+    <Link className="cover" href={link.href} tabIndex={-1} aria-hidden="true" />
   );
 }
 
@@ -32,9 +41,14 @@ export function Works() {
           const { image, links } = WORKS[i];
           return (
             <article className="work" key={w.name}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt={w.alt} loading="lazy" decoding="async" />
-              <div className="ov" aria-hidden="true" />
+              <div className="frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image} alt={w.alt} loading="lazy" decoding="async" />
+                <div className="ov" aria-hidden="true" />
+              </div>
+              {/* cijeli rad je klikabilan za miša; tastatura i čitači koriste dugme ispod */}
+              {links.length > 0 && <Cover link={links[0]} />}
+              {links.length > 0 && <div className="look" aria-hidden="true"><span>{t("view")}</span></div>}
               <div className="txt">
                 <div>
                   <span className="no">{String(i + 1).padStart(2, "0")}{w.kicker && ` · ${w.kicker}`}</span>
@@ -52,6 +66,7 @@ export function Works() {
           );
         })}
       </div>
+      <WorksMotion />
     </section>
   );
 }

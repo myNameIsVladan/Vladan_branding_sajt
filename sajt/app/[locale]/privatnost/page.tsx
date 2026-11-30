@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Toc } from "@/components/pages/legal";
+import { PageMotion } from "@/components/motion/page-motion";
 import * as cnr from "@/content/privatnost/cnr";
 import * as en from "@/content/privatnost/en";
 
@@ -41,6 +42,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
           </article>
         </div>
       </section>
+      <PageMotion />
     </main>
   );
 }

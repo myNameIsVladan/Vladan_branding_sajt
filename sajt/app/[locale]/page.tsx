@@ -11,6 +11,7 @@ import { About } from "@/components/home/about";
 import { Fit } from "@/components/home/fit";
 import { Faq } from "@/components/home/faq";
 import { Contact } from "@/components/home/contact";
+import { PageMotion } from "@/components/motion/page-motion";
 
 // Početna: sekcije S.00–S.11 po dizajnu (dizajn/pocetna.html).
 export default async function Home({ params }: PageProps<"/[locale]">) {
@@ -30,6 +31,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <Fit />
       <Faq />
       <Contact />
+      <PageMotion />
     </main>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { StudyCta } from "@/components/study/study";
+import { PageMotion } from "@/components/motion/page-motion";
 
 // /hermes: moj AI tim. Sadržaj je u content/hermes/<jezik>.mdx.
 type Params = { params: Promise<{ locale: string }> };
@@ -27,6 +28,7 @@ export default async function HermesPage({ params }: Params) {
     <main className="study">
       <Content />
       <StudyCta />
+      <PageMotion />
     </main>
   );
 }

@@ -298,6 +298,7 @@
     "works": {
       "label": "S.06 · Work",
       "title": "Work",
+      "view": "View",
       "actions": {
         "study": "See how I built it",
         "hermes": "How I built it",

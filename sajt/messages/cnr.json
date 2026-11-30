@@ -298,6 +298,7 @@
     "works": {
       "label": "S.06 · Radovi",
       "title": "Radovi",
+      "view": "Pogledaj",
       "actions": {
         "study": "Pogledajte kako sam radio",
         "hermes": "Kako sam ga napravio",

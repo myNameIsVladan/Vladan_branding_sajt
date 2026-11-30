@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { EMAIL_RE, LIMITS } from "@/lib/inquiry/schema";
 import { THANKS_KEY, type ThanksData } from "@/lib/inquiry/thanks";
+import { throughCurtain } from "@/lib/curtain";
 
 /*
   Upitnik u 7 koraka (dizajn/pocetna.html i tekstovi/pocetna.md, S.11): 5 pitanja, opis, kontakt.
@@ -12,7 +13,7 @@ import { THANKS_KEY, type ThanksData } from "@/lib/inquiry/thanks";
   - Odgovori se biraju i tasterima A, B, C… dok je fokus u upitniku.
   - Slanje ide na /api/upit, pa na /hvala. Ako slanje ne uspije, posljednji ekran NE tvrdi da je išta poslato,
     nego nudi da se isti odgovori pošalju mejlom.
-  Prelazi između koraka dolaze u fazi 10 (dizajn/plan-animacija.md, S.11).
+  - Novi korak ulazi iz smjera kretanja (dizajn/plan-animacija.md, S.11; stilovi u motion.css).
 */
 
 type Option = { label: string; small?: string; other?: boolean };
@@ -31,6 +32,7 @@ export function Quiz() {
   const [text, setText] = useState("");
   const [person, setPerson] = useState({ name: "", email: "", phone: "", ok: false });
   const [error, setError] = useState("");
+  const [dir, setDir] = useState<"" | "fwd" | "bwd">("");
   const box = useRef<HTMLFormElement>(null);
   const auto = useRef(0);
   const moved = useRef(false);
@@ -63,7 +65,8 @@ export function Quiz() {
         need: questions[0].options[answers[0][0]].label,
       };
       sessionStorage.setItem(THANKS_KEY, JSON.stringify(thanks));
-      router.push("/hvala");
+      const href = locale === "en" ? "/en/hvala" : "/hvala";
+      if (!throughCurtain(href)) router.push("/hvala");
     } catch {
       busy.current = false;
       setSending(false);
@@ -79,6 +82,7 @@ export function Quiz() {
     clearTimeout(auto.current);
     moved.current = true;
     setError("");
+    setDir(n >= step ? "fwd" : "bwd");
     setStep(n);
   };
   useEffect(() => () => clearTimeout(auto.current), []);
@@ -140,6 +144,7 @@ export function Quiz() {
       </div>
 
       <div className="qstep" aria-live="polite">
+        <div className={`qin ${dir}`} key={step}>
         {q && (
           <>
             <h3>{q.title}</h3>
@@ -197,6 +202,8 @@ export function Quiz() {
             <p className="hint">{t("done.fallback")} <a href={`mailto:${t("email")}`}>{t("email")}</a></p>
           </>
         )}
+
+        </div>
 
         <p className="err" role="alert">{error}</p>
       </div>

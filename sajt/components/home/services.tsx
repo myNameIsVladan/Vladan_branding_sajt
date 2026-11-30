@@ -4,13 +4,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CHAT_ENABLED } from "@/lib/site";
 import { openChat } from "@/lib/chat/open";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { getLenis } from "@/lib/lenis";
 import "./services.css";
+import "@/components/motion/motion.css";
 
 /*
   S.03 Šta dobijate (dizajn/pocetna.html): šest panela koji se pomjeraju vodoravno.
   - Prevlačenje prstom i trackpadom (scroll-snap); na mišu i strelice ispod. Traka napretka 1/6 … 6/6.
   - Izbor sajt / automatizacija / oboje utiša panele koji ne odgovaraju i pomjeri traku na prvi koji odgovara.
-  - Kačenje sekcije na desktopu (GSAP pin) dolazi u fazi 10 (dizajn/plan-animacija.md, S.03).
+  - Desktop: sekcija se zakači i traka ide vodoravno dok se skroluje nadolje (dizajn/plan-animacija.md, S.03),
+    a kad skrol stane, poravna se na najbliži panel. Kad sadržaj ne staje u visinu ekrana, nema kačenja.
 */
 
 type Mode = "all" | "sajt" | "auto" | "both";
@@ -29,6 +33,8 @@ export function Services() {
   const [pos, setPos] = useState(1);
   const [edge, setEdge] = useState<"start" | "mid" | "end">("start");
   const track = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const pin = useRef<ScrollTrigger | null>(null);
 
   // lijeva ivica panela u koordinatama trake (poravnata sa tekstom iznad)
   const leftOf = (i: number) => {
@@ -40,8 +46,61 @@ export function Services() {
     const hs = track.current;
     if (!hs) return;
     const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const st = pin.current;
+    // zakačeno: do panela se stiže skrolom stranice, a samo ako je sekcija već u kadru
+    if (st) {
+      // isActive je netačan baš na početku i kraju, pa se gleda položaj
+      if (window.scrollY < st.start - 4 || window.scrollY > st.end + 4) return;
+      const max = hs.scrollWidth - hs.clientWidth;
+      const y = st.start + (Math.min(max, leftOf(i)) / max) * (st.end - st.start);
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(y, { duration: 0.6 });
+      else window.scrollTo({ top: y, behavior: "smooth" });
+      return;
+    }
     hs.scrollTo({ left: leftOf(i), behavior: smooth ? "smooth" : "auto" });
   }, []);
+
+  useGSAP(() => {
+    const sec = section.current!, hs = track.current!;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (min-height: 620px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      sec.classList.add("m-pinned");
+      // ne kači se ako bi dio sadržaja ostao van ekrana
+      const content = [...sec.children].reduce((h, c) => h + (c as HTMLElement).offsetHeight + parseFloat(getComputedStyle(c).marginTop), 0);
+      if (content + 8 > innerHeight) {
+        sec.classList.remove("m-pinned");
+        return;
+      }
+      const max = () => hs.scrollWidth - hs.clientWidth;
+      const points = () => KINDS.map((_, i) => Math.min(1, leftOf(i) / max()));
+      const tween = gsap.fromTo(hs, { scrollLeft: 0 }, {
+        scrollLeft: max, ease: "none",
+        scrollTrigger: {
+          trigger: sec, start: "top top", end: () => `+=${innerHeight * (KINDS.length - 1)}`, pin: true, scrub: true, invalidateOnRefresh: true,
+        },
+      });
+      pin.current = tween.scrollTrigger!;
+      // poravnanje na panel kad skrol stane
+      const settle = () => {
+        const st = pin.current;
+        if (!st?.isActive || st.progress <= 0.005 || st.progress >= 0.995) return;
+        const near = points().reduce((a, b) => (Math.abs(b - st.progress) < Math.abs(a - st.progress) ? b : a));
+        const y = st.start + near * (st.end - st.start);
+        if (Math.abs(y - window.scrollY) < 3) return;
+        const lenis = getLenis();
+        if (lenis) lenis.scrollTo(y, { duration: 0.45 });
+        else window.scrollTo({ top: y, behavior: "smooth" });
+      };
+      ScrollTrigger.addEventListener("scrollEnd", settle);
+      return () => {
+        ScrollTrigger.removeEventListener("scrollEnd", settle);
+        pin.current = null;
+        sec.classList.remove("m-pinned");
+        hs.scrollLeft = 0;
+      };
+    });
+  });
 
   useEffect(() => {
     const hs = track.current!;
@@ -71,7 +130,7 @@ export function Services() {
   };
 
   return (
-    <section className="services" id="usluge" aria-labelledby="services-title">
+    <section ref={section} className="services" id="usluge" aria-labelledby="services-title">
       <div className="wrap top">
         <div>
           <div className="lbl">{t("label")}</div>

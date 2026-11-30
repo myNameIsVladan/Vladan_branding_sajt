@@ -1,0 +1,110 @@
+/* Stanja animacija (dizajn/plan-animacija.md). Klase m-* postavlja samo JS, i samo kad pokreti nijesu smanjeni,
+   pa je bez njih svaki element u završnom stanju. */
+
+/* naslovi iz maske: malo prostora da kurziv i kvake ne budu odsječeni */
+.m-line-mask { padding: 0.06em 0.08em 0.14em; margin: -0.06em -0.08em -0.14em; }
+
+/* zavjesa između stranica */
+.curtain { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #c6f432; color: #141414; visibility: hidden; will-change: transform; }
+.curtain span { font: 500 14px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 0 24px; text-align: center; }
+
+/* S.05: linija između koraka */
+.collab .steps.m-wait::before { transform: scaleX(0); transform-origin: left center; }
+.collab .steps.m-wait.m-in::before { transform: none; transition: transform 900ms var(--ease-out); }
+
+/* S.04: linija toka, čvorovi i mali prikazi */
+.how .steps4::after { content: none; }
+.how.m-flow .steps4::after { content: ""; position: absolute; left: 22px; right: 22px; top: 11px; height: 2px; background: var(--lime); transform: scaleX(var(--flow, 0)); transform-origin: left center; }
+.how.m-flow .node { background: var(--dark); border-color: var(--on-dark); box-shadow: none; transform: scale(0.9); transition: transform var(--d-ui) var(--ease-out), background-color var(--d-ui) ease, box-shadow var(--d-ui) ease; }
+.how.m-flow .s4.m-lit .node { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 0 6px rgba(198, 244, 50, 0.15); transform: none; }
+.how.m-flow .ui { opacity: 0; transform: translateY(12px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+.how.m-flow .s4.m-lit .ui { opacity: 1; transform: none; }
+.how.m-flow .try { opacity: 0.25; transition: opacity 400ms var(--ease-out); }
+.how.m-flow .try.m-lit, .how.m-flow .try:focus-visible { opacity: 1; }
+@media (max-width: 860px) {
+  .how.m-flow .steps4::after { left: 10px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: scaleY(var(--flow, 0)); transform-origin: center top; }
+}
+
+/* S.03: zakačena traka usluga (desktop) */
+.services.m-pinned { height: 100vh; height: 100svh; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+.services.m-pinned > .wrap { width: 100%; }
+.services.m-pinned h2 { margin-top: 10px; max-width: 980px; font-size: clamp(32px, 3.6vw, 52px); }
+.services.m-pinned .modes { margin-top: 18px; }
+.services.m-pinned .note { min-height: 1.6em; margin-top: 10px; }
+.services.m-pinned .hscroll { overflow-x: hidden; scroll-snap-type: none; margin-top: 0; padding-top: 22px; }
+.services.m-pinned .panel { padding: 28px 32px; }
+.services.m-pinned .no { font-size: 72px; }
+.services.m-pinned .panel h3 { font-size: 30px; }
+.services.m-pinned .ba { margin-top: 16px; }
+.services.m-pinned .progress { margin-top: 18px; }
+.services.m-pinned .progress .fill { transition: none; }
+@media (max-height: 820px) {
+  .services.m-pinned h2 { font-size: clamp(28px, 2.7vw, 36px); max-width: none; }
+  .services.m-pinned .top > .lbl { display: none; }
+  .services.m-pinned .modes { margin-top: 12px; }
+  .services.m-pinned .pills button { padding-block: 9px; }
+  .services.m-pinned .note { margin-top: 8px; font-size: 15px; }
+  .services.m-pinned .hscroll { padding-top: 14px; }
+  .services.m-pinned .panel { padding: 20px 28px; }
+  .services.m-pinned .panel h3 { font-size: 26px; }
+  .services.m-pinned .kind { margin-bottom: 6px; }
+  .services.m-pinned .ba { margin-top: 12px; }
+  .services.m-pinned .ba > div { padding: 12px 14px; font-size: 15px; }
+  .services.m-pinned .incl { margin-top: 12px; font-size: 14px; }
+  .services.m-pinned .try-chat { margin-top: 10px; }
+  .services.m-pinned .progress { margin-top: 10px; }
+}
+
+/* S.06: radovi preko cijelog ekrana (desktop) */
+.works-sec .frame { position: absolute; inset: 0; overflow: hidden; }
+.works-sec .look { display: none; }
+.works-sec .cover { position: absolute; inset: 0; z-index: 1; }
+.works-sec .txt { z-index: 2; }
+.works-sec.m-full .work { width: 100vw; margin: 40px 0 0 calc(50% - 50vw); height: 100vh; height: 100svh; aspect-ratio: auto; border-radius: 0; background: transparent; }
+.works-sec.m-full .frame { background: var(--dark); will-change: clip-path; }
+.works-sec.m-full .txt { left: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); right: max(44px, calc(50vw - var(--wrap) / 2 + var(--pad))); bottom: 108px; }
+.works-sec.m-full .ov, .works-sec.m-full .txt > div > *, .works-sec.m-full .actions { opacity: 0; transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+.works-sec.m-full .txt > div > *, .works-sec.m-full .actions { transform: translateY(24px); }
+.works-sec.m-full .work.m-open .ov { opacity: 1; transition-duration: var(--d-reveal); }
+.works-sec.m-full .work.m-open .txt > div > *, .works-sec.m-full .work.m-open .actions { opacity: 1; transform: none; transition-duration: var(--d-reveal); }
+.works-sec.m-full .work.m-open .txt > div > :nth-child(2) { transition-delay: 60ms; }
+.works-sec.m-full .work.m-open .txt > div > :nth-child(3) { transition-delay: 120ms; }
+.works-sec.m-full .work.m-open .txt > div > :nth-child(4), .works-sec.m-full .work.m-open .actions { transition-delay: 180ms; }
+.works-sec.m-full .look { display: block; position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; }
+.works-sec.m-full .look span { display: block; transform: translate(-50%, -50%) scale(0.9); opacity: 0; background: var(--lime); color: #141414; font: 600 13px var(--font-sans); padding: 10px 16px; border-radius: 999px; white-space: nowrap; transition: opacity var(--d-hover) var(--ease-out), transform var(--d-hover) var(--ease-out); }
+.works-sec.m-full .look.on span { opacity: 1; transform: translate(-50%, -50%); }
+
+/* /hermes: tok zadatka i „Moj dan“ */
+.study .pipeline li { transition: opacity var(--d-ui) var(--ease-out); }
+.study .pipeline li.m-off { opacity: 0.35; }
+.study .day.m-track { position: relative; --day: 0; }
+.study .day.m-track::before { content: ""; position: absolute; left: -18px; top: 0; bottom: 0; width: 2px; background: var(--ink); transform: scaleY(var(--day)); transform-origin: center top; }
+@media (max-width: 860px) { .study .day.m-track::before { left: -12px; } }
+
+/* S.11: novi korak upitnika ulazi iz smjera kretanja */
+.contact .qin.fwd { animation: quiz-fwd var(--d-ui) var(--ease-out); }
+.contact .qin.bwd { animation: quiz-bwd var(--d-ui) var(--ease-out); }
+@keyframes quiz-fwd { from { opacity: 0; transform: translateX(24px); } }
+@keyframes quiz-bwd { from { opacity: 0; transform: translateX(-24px); } }
+
+/* S.10: harmonika. Gdje pregledač to ne umije, odgovor se otvori odmah. */
+.faq { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--d-ui) var(--ease-out), content-visibility var(--d-ui) allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content { transition: none; }
+  .contact .qin.fwd, .contact .qin.bwd { animation: none; }
+}
+
+/* 404: linija se iscrta s lijeva, pa luk nazad do početne (jednom) */
+.e404 .broken { animation: e404-draw 1.8s var(--ease-in-out) 0.2s both; }
+@keyframes e404-draw { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px -20px -20px -20px); } }
+
+/* Tema: ikonica se okrene pri promjeni */
+.icon-btn svg { animation: icon-turn var(--d-ui) var(--ease-out); }
+@keyframes icon-turn { from { transform: rotate(-90deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .e404 .broken, .icon-btn svg { animation: none; }
+}

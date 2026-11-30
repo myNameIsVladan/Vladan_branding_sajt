@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { Link } from "@/i18n/navigation";
 import "./hero.css";
 
@@ -75,6 +76,19 @@ export function Hero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tags = t.raw("tags") as string[];
+
+  // Portret blago kasni za skrolom (plan-animacija.md, S.00). Pomjeraju se obje pozornice (i ona u sočivu),
+  // svojstvom translate, da se ne sudari sa paralaksom miša koja koristi transform.
+  useGSAP(() => {
+    const hero = heroRef.current!;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 861px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
+      const stages = [...hero.querySelectorAll<HTMLElement>(".stage")];
+      const shift = (p: number) => stages.forEach((s) => (s.style.translate = `0 ${(p * 8).toFixed(2)}%`));
+      gsap.to({}, { ease: "none", scrollTrigger: { trigger: hero, start: "top top+=84", end: "bottom top", scrub: true, onUpdate: (st) => shift(st.progress), onRefresh: (st) => shift(st.progress) } });
+      return () => stages.forEach((s) => (s.style.translate = ""));
+    });
+  });
 
   useEffect(() => {
     const hero = heroRef.current, stage = stageRef.current, cv = canvasRef.current;

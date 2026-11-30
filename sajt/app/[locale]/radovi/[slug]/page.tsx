@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { hasStudy, STUDY_SLUGS } from "@/lib/studies";
 import { StudyCta } from "@/components/study/study";
+import { PageMotion } from "@/components/motion/page-motion";
 
 // Studije slučaja: sadržaj je u content/studije/<jezik>/<slug>.mdx (po jedan fajl za svaki jezik).
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -38,6 +39,7 @@ export default async function StudyPage({ params }: Params) {
     <main className="study">
       <Content />
       <StudyCta />
+      <PageMotion />
     </main>
   );
 }
