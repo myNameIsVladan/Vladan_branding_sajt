@@ -1,9 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { WORKS, workSrcSet } from "@/lib/site";
-import { WorkAction, type Work } from "@/components/home/work-action";
-// stilovi S.06 ostaju i ovdje, kao i prije izdvajanja dugmeta
-import "@/components/home/works.css";
+import { WorkAction, type Work } from "@/components/home/works";
 import "@/components/study/study.css";
 import "./all-works.css";
 

@@ -7,8 +7,8 @@
   - Svi upiti idu kroz svoj <main>, jer Next drži prethodne stranice sakrivene u DOM-u.
   - Mijenjaju se samo transform, opacity i clip-path.
 */
-import { useEffect, useRef } from "react";
-import type * as Lib from "@/lib/gsap";
+import { useRef } from "react";
+import { gsap, ScrollTrigger, SplitText, useGSAP, D, ST } from "@/lib/gsap";
 import { alignToHash } from "@/lib/anchor";
 import { whenNear } from "@/lib/near";
 import "./motion.css";
@@ -40,29 +40,9 @@ function rowDelay(el: HTMLElement, step: number) {
 export function PageMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
 
-  // Biblioteka za animacije (GSAP) se učitava poslije prvog prikaza, da ga ne usporava. Sve što ovdje pravi
-  // je ispod prvog ekrana ili čeka da mu se priđe; na početnoj je biblioteka već učitana (hero), pa ne čeka ništa.
-  useEffect(() => {
+  useGSAP(() => {
     const root = anchor.current?.parentElement;
     if (!root) return;
-    let dead = false, undo = () => {};
-    import("@/lib/gsap").then((lib) => {
-      if (dead) return;
-      const ctx = lib.gsap.context(() => setup(lib, root), root);
-      undo = () => ctx.revert();
-    });
-    return () => {
-      dead = true;
-      undo();
-    };
-  }, []);
-
-  return <span ref={anchor} hidden />;
-}
-
-/** Pravi animacije stranice. Vraća čišćenje, koje GSAP pozove pri ctx.revert(). */
-function setup({ gsap, ScrollTrigger, SplitText, D, ST }: typeof Lib, root: HTMLElement) {
-  {
     const all = <T extends Element = HTMLElement>(sel: string) => gsap.utils.toArray<T>(root.querySelectorAll(sel));
     const mm = gsap.matchMedia();
 
@@ -178,7 +158,7 @@ function setup({ gsap, ScrollTrigger, SplitText, D, ST }: typeof Lib, root: HTML
 
     // Sve kačenja su napravljena (djeca prije ovoga): poredati ih i izmjeriti pragove.
     // Adresa sa sidrom (npr. /#kontakt) se poslije toga ponovo poravna, jer kačenja produže stranicu.
-    const frame = requestAnimationFrame(() => void alignToHash());
+    const frame = requestAnimationFrame(alignToHash);
     // tastatura ne čeka animaciju: blok u koji uđe fokus odmah je do kraja vidljiv
     const reveal = (e: FocusEvent) => {
       const target = e.target as Element;
@@ -201,5 +181,7 @@ function setup({ gsap, ScrollTrigger, SplitText, D, ST }: typeof Lib, root: HTML
       watch.disconnect();
       root.removeEventListener("focusin", reveal);
     };
-  }
+  });
+
+  return <span ref={anchor} hidden />;
 }
