@@ -2,7 +2,24 @@
 
 Urađeno i objavljeno na probnoj adresi 30. 11. 2026., u dva kruga. **Faza se zatvara tvojim pregledom.**
 
-## Brojevi (Lighthouse, telefon, probna adresa)
+## PageSpeed Insights (Googleovi serveri, probna adresa)
+
+Izmjereno 30. 11. 2026. preko pagespeed.web.dev (Lighthouse 13.6.0), na verziji koja je sada na probi. Gdje su dva broja, to su dva odvojena mjerenja; ostalo je mjereno jednom.
+
+| Stranica (telefon) | Brzina | Glavni sadržaj (LCP) | Blokiranje |
+|---|---|---|---|
+| Početna | **88 i 88** | 3,7 s | 10–70 ms |
+| Početna, engleski | **92** | 3,3 s | 30 ms |
+| /radovi | **78 i 90** | 5,2 i 3,6 s | 20–30 ms |
+| Studija Stara Varoš | **92** | 3,3 s | 30 ms |
+| /hermes | **97** | 1,4 s | 50 ms |
+| /privatnost | **99** | 1,1 s | 80 ms |
+
+Početna na računaru: **100**. Pristupačnost i dobre prakse su 100. SEO je 69 samo zbog namjerne zabrane indeksiranja na probi.
+
+Ove brzine su znatno bolje od mojih sa ovog računara (ispod), najviše zbog blokiranja: ovdje 10–80 ms, a kod mene često preko 1.000 ms. Vjerovatan razlog je da se kod mene sve crtalo bez grafičke kartice, a pri nekim mjerenjima je računar bio i zauzet.
+
+## Brojevi (Lighthouse sa ovog računara, telefon, probna adresa)
 
 Lighthouse 13.6.0 sa ovog računara, analitika blokirana. Svaki broj je srednja vrijednost od pet mjerenja.
 
