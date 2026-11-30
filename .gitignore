@@ -31,3 +31,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Hermes dodatak: dist/ je ovdje izvorni kod, ne build
+!server/hermes-dashboard/webchat-inbox/dashboard/dist/

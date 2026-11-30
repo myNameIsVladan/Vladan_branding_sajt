@@ -13,7 +13,7 @@ Na https://proba.vladandjurovic.me otvori chat (dolje desno), najbolje sa telefo
 - [ ] **Dashboard:** u Hermes dashboardu otvori tab **Chat sa sajta**. Provjeri listu, odgovor, „Vrati Hermesu“, „Zatvori“ i „Obriši“.
 - [ ] Probaj da ga prevariš ili da izvučeš nešto što ne smije da kaže.
 
-Komande na Telegramu (kao Reply na poruku o razgovoru): `/ja` preuzimam, `/hermes` vraćam Hermesu, `/kraj` zatvaram.
+Komande na Telegramu: `/ja` preuzimam (`/ja tekst` preuzimam i šaljem poruku), `/hermes` vraćam Hermesu, `/kraj` završavam (posjetilac vidi „Razgovor je završen“). Kao **Reply** važe za taj razgovor, a **bez Reply** za otvoren razgovor sa najnovijom porukom (do 24 sata unazad). Običan tekst bez Reply ne ide nikome. U potvrdi uvijek piše broj razgovora.
 
 Razgovori #1 i #2 su moji probni (poruke sa oznakom TEST). Možeš ih obrisati u dashboardu.
 

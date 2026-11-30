@@ -740,7 +740,8 @@
       "hermes_preuzeo": "Hermes je preuzeo razgovor",
       "vladan_ukljucio": "Vladan se uključio",
       "hermes_nedostupan": "Hermes trenutno ne može da odgovori. Ostavite mejl za Vladana.",
-      "mejl_sacuvan": "Mejl je sačuvan"
+      "mejl_sacuvan": "Mejl je sačuvan",
+      "razgovor_zavrsen": "Razgovor je završen"
     },
     "mail": {
       "label": "Vaš mejl, da odgovor stigne i ako zatvorite prozor",

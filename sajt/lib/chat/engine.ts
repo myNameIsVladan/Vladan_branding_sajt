@@ -164,6 +164,13 @@ export async function takeOver(c: db.Conversation): Promise<void> {
   await db.updateConversation(c.id, { stanje: "vladan", vladan_javio: new Date().toISOString(), ai_zakljucan_do: null, treba_vladana: false });
 }
 
+/** Zatvara razgovor; posjetilac u chatu vidi da je završen. Nova njegova poruka ga ponovo otvara. */
+export async function closeConversation(c: db.Conversation): Promise<void> {
+  const wasOpen = c.stanje !== "zatvoren";
+  await db.updateConversation(c.id, { stanje: "zatvoren", ceka_od: null, ai_zakljucan_do: null, treba_vladana: false });
+  if (wasOpen) await db.addMessage(c.id, "sistem", "razgovor_zavrsen");
+}
+
 /** Vladan vraća razgovor Hermesu. Ako posjetilac čeka odgovor, Hermes odgovara odmah. */
 export async function giveToHermes(c: db.Conversation): Promise<void> {
   const last = (await db.lastMessages(c.id, 1))[0];

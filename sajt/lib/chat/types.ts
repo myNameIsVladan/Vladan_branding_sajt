@@ -2,7 +2,7 @@
 export type ChatState = "ceka" | "hermes" | "vladan" | "zatvoren";
 export type ChatAuthor = "posjetilac" | "vladan" | "hermes" | "sistem";
 /** Tekst sistemske poruke je šifra; chat prozor je prevodi. */
-export type SystemCode = "hermes_preuzeo" | "vladan_ukljucio" | "hermes_nedostupan" | "mejl_sacuvan";
+export type SystemCode = "hermes_preuzeo" | "vladan_ukljucio" | "hermes_nedostupan" | "mejl_sacuvan" | "razgovor_zavrsen";
 
 export type ChatMessage = { id: number; od: ChatAuthor; tekst: string; predaja: boolean; stigla: string };
 

@@ -740,7 +740,8 @@
       "hermes_preuzeo": "Hermes took over",
       "vladan_ukljucio": "Vladan joined",
       "hermes_nedostupan": "Hermes can’t answer right now. Leave your email for Vladan.",
-      "mejl_sacuvan": "Email saved"
+      "mejl_sacuvan": "Email saved",
+      "razgovor_zavrsen": "The conversation has ended"
     },
     "mail": {
       "label": "Your email, so a reply reaches you if you close this window",

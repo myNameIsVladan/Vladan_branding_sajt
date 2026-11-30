@@ -2,7 +2,7 @@
 // Pristup je samo uz CHAT_ADMIN_TOKEN, koji je na serveru; iz browsera posjetioca se ne koristi.
 import { limited } from "@/lib/inquiry/limit";
 import * as db from "@/lib/chat/db";
-import { giveToHermes, takeOver, vladanReply } from "@/lib/chat/engine";
+import { closeConversation, giveToHermes, takeOver, vladanReply } from "@/lib/chat/engine";
 import { cleanText, clientIp, reply, sameSecret } from "@/lib/chat/http";
 
 const UUID = /^[0-9a-f-]{36}$/;
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       await vladanReply(c, text);
     } else if (body.akcija === "preuzmi") await takeOver(c);
     else if (body.akcija === "hermes") await giveToHermes(c);
-    else if (body.akcija === "zatvori") await db.updateConversation(c.id, { stanje: "zatvoren", ceka_od: null, treba_vladana: false });
+    else if (body.akcija === "zatvori") await closeConversation(c);
     else if (body.akcija === "obrisi") await db.deleteConversation(c.id);
     else return reply(400, { ok: false });
     return reply(200, { ok: true });

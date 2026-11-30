@@ -1,0 +1,29 @@
+/* Sve je pod .wci, da ne dira Hermesov interfejs. Boje prate temu. */
+.wci { padding: 16px; font-size: 14px; }
+.wci h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+.wci-err { border: 1px solid #c2410c; color: #c2410c; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+.wci-muted { opacity: 0.6; font-size: 12px; }
+.wci-grid { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 12px; height: calc(100vh - 190px); min-height: 420px; }
+.wci-list, .wci-chat { border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 10px; min-height: 0; }
+.wci-list { overflow-y: auto; padding: 6px; }
+.wci-row { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.wci-row:hover, .wci-row.on { background: rgba(127, 127, 127, 0.14); }
+.wci-top { display: flex; justify-content: space-between; gap: 8px; }
+.wci-tag { font-size: 11px; border: 1px solid rgba(127, 127, 127, 0.4); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.wci-tag.hot { background: #c6f432; border-color: #c6f432; color: #141414; font-weight: 700; }
+.wci-last { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.85; }
+.wci-chat { display: flex; flex-direction: column; padding: 10px; }
+.wci-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(127, 127, 127, 0.3); padding-bottom: 8px; }
+.wci-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.wci-actions button, .wci-form button { border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 8px; padding: 5px 10px; background: transparent; color: inherit; cursor: pointer; }
+.wci-actions button.danger { color: #c2410c; }
+.wci button:disabled { opacity: 0.5; cursor: default; }
+.wci-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 2px; display: flex; flex-direction: column; gap: 8px; }
+.wci-msg { max-width: 75%; padding: 8px 12px; border-radius: 12px; background: rgba(127, 127, 127, 0.14); white-space: pre-wrap; overflow-wrap: anywhere; align-self: flex-start; }
+.wci-msg small { display: block; opacity: 0.6; font-size: 11px; margin-bottom: 2px; }
+.wci-msg.vladan, .wci-msg.hermes { align-self: flex-end; }
+.wci-msg.hermes { border-right: 3px solid #c6f432; }
+.wci-sys { text-align: center; font-size: 11px; opacity: 0.6; }
+.wci-form { display: flex; gap: 8px; align-items: flex-end; }
+.wci-form textarea { flex: 1; resize: vertical; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 8px; padding: 8px; background: transparent; color: inherit; font: inherit; }
+@media (max-width: 760px) { .wci-grid { grid-template-columns: 1fr; height: auto; } .wci-list { max-height: 240px; } .wci-chat { min-height: 420px; } }

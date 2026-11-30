@@ -111,6 +111,15 @@ export async function conversationForTelegram(messageId: number): Promise<Conver
   return row ? findById(row.razgovor_id) : null;
 }
 
+/** Otvoren razgovor sa najnovijom porukom, ne stariji od `since`. Za Telegram komande bez „Reply“. */
+export async function latestOpenConversation(since: Date): Promise<Conversation | null> {
+  const rows = await rest<Conversation[]>(
+    "GET",
+    `chat_razgovori?stanje=neq.zatvoren&posljednja_poruka=gt.${q(since.toISOString())}&order=posljednja_poruka.desc&limit=1`,
+  );
+  return rows[0] ?? null;
+}
+
 export async function listConversations(limit = 50): Promise<(Conversation & { chat_poruke: ChatMessage[] })[]> {
   return rest(
     "GET",
