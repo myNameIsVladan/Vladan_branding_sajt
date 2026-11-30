@@ -93,7 +93,7 @@ Portret sada izlazi gotovo zajedno s naslovom. Razlike u naslovu su u granicama 
 
 ## Šta se promijenilo u ponašanju
 
-- **Sočivo na telefonu** kreće oko 2,4 s poslije učitavanja (ranije 0,9 s).
+- **Sočivo na telefonu** kreće čim se uvod u heroju odigra: najkasnije 0,9 s pošto JavaScript pripremi hero, a na sporoj vezi oko 0,3 s. U 1. krugu sam ga bio odložio na 2,4 s radi bolje ocjene, pa je na telefonu primjetno kasnilo; poslije tvoje primjedbe je vraćeno.
 - **Vrh stranica** (studije, Hermes, Radovi, privatnost, 404): uvod više ne dijeli naslov na redove, nego cijeli naslov izlazi iz maske. Time je popravljena i moja greška iz faze 10: sadržaj se prvo pojavio, pa nestao i ponovo ušao.
 - Ono što je već na ekranu kad skokom dođeš na sekciju ne animira se.
 - **Zamijenjena slika** sa istim imenom može se kod ranijih posjetilaca viđati stara do sedam dana (poslije toga još jednom, dok se u pozadini ne preuzme nova). Slika koja treba da se vidi odmah dobija novo ime.

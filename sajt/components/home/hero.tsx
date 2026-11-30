@@ -461,13 +461,17 @@ export function Hero() {
 
     let sweepT = 0, layoutT = 0;
     const drawWhenIdle = () => idle(() => { if (alive) buildCode(); });
-    src.onload = drawWhenIdle;
+    // prvi put se crta čim slika stigne (u dijelovima, pa ne blokira), da sočivo ne krene prazno
+    src.onload = () => { if (alive) buildCode(); };
     document.fonts.ready.then(() => {
       if (!alive) return;
       layout();
       layoutT = window.setTimeout(() => { layout(); drawWhenIdle(); }, 300);
-      // na telefonu sočivo kreće poslije uvoda, kad je stranica već učitana
-      if (autoMode) sweepT = window.setTimeout(() => { if (!manual) autoRaf = requestAnimationFrame(autoLoop); }, 2400);
+      // Telefon: sočivo kreće čim se uvod odigra. Uvod počinje sa prvim crtanjem (CSS), pa se na sporoj vezi,
+      // gdje JS stigne kasnije od uvoda, ne čeka ništa dodatno; nikad se ne čeka duže od 900 ms.
+      const painted = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0;
+      const lensWait = Math.min(900, Math.max(300, painted + 1500 - performance.now()));
+      if (autoMode) sweepT = window.setTimeout(() => { if (!manual) autoRaf = requestAnimationFrame(autoLoop); }, lensWait);
       else if (fine && !reduce) sweepT = window.setTimeout(() => { if (!user) sweep(); }, 1700);
     });
     set();
