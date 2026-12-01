@@ -51,7 +51,7 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 - Zapisi sajta ne sadrže sadržaj poruka ni lične podatke.
 - AI agent chata nema nijedan alat i nema pristup mejlu, kalendaru ni fajlovima.
 - Pristup podacima ima samo Vladan.
-- **Nije uređeno:** SSH prijava na server lozinkom je uključena, a `fail2ban` nije aktivan.
+- SSH prijava na server je moguća samo ključem, a `fail2ban` blokira adresu poslije više neuspjelih pokušaja (1. 12. 2026.).
 - ❓ Provjeriti dvostruku prijavu (2FA) na nalozima: Hostinger, Supabase, Resend, Google, Telegram, OpenAI, GitHub, Cal.com.
 
 ## Postupak po zahtjevu posjetioca (članovi 43 i 44)
