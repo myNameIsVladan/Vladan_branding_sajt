@@ -14,7 +14,7 @@
 
 **Od sada `sh server/objavi.sh` mijenja pravi sajt.** Proba (`proba.vladandjurovic.me`) pokazuje isti servis i nije zasebno okruženje.
 
-Ostatak dokumenta je spisak kakav je bio prije lansiranja.
+Ostatak dokumenta je spisak kakav je bio prije lansiranja. Kasnije izmjene istog dana (chat, rokovi, evidencija kontakata, brisanje preko Telegrama) su u [CLAUDE.md](CLAUDE.md), gdje je i aktuelan spisak otvorenog.
 
 ## Stanje domena (provjereno 1. 12. 2026.)
 

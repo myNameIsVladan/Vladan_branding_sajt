@@ -1,74 +1,114 @@
 # Vladan branding sajt
 
-Lični brend i novi sajt Vladana Đurovića: „sajt + automatizacija“ za male biznise.
+Lični brend i sajt Vladana Đurovića: „sajt + automatizacija“ za male biznise.
 
-## Gdje smo stali (27. 11. 2026.)
+**Kako čitati:** ovdje je trenutno stanje i pravila. Ako se drugi dokument ne slaže, važe ovaj fajl i kod. Dokumenti `faza-*.md`, `plan-sajta.md`, `dizajn/` i [istorija.md](istorija.md) opisuju kako se do toga došlo i mogu biti zastarjeli. Kad se nešto promijeni (funkcija, servis, rok, pravilo, objava), **isti dan se ažurira ovaj fajl**.
 
-- Strategija brenda je potvrđena i zapisana u [brend-brief.md](brend-brief.md): pozicioniranje, publika, usluge, glas, naslov, tekst „O meni“ i izbor radova.
-- Reference su stigle i analizirane. Vizuelni pravac („Čovjek iza sistema“), redoslijed sekcija, CTA-ovi, tipografija, animacije i lista za fotkanje su u [vizuelni-pravac.md](vizuelni-pravac.md).
-- Platforma: **Next.js + GSAP**. Ostali alati se dogovaraju sa Vladanom, ne biraju se sami.
-- Boja: izabrana je **paleta A** iz [palete.html](palete.html): papir `#F3F1EB`, tinta `#141414`, limeta `#C6F432`, tamne sekcije `#171A12`. Na svijetloj pozadini limeta nikad nije boja teksta, već samo podloga sa tamnim tekstom.
-- Fotografije Vladan tek šalje. Do tada se koristi privremena figura umjesto portreta.
-- **Plan izrade** (sekcije, layout, mapa sajta, faze i poslovi) je u [plan-sajta.md](plan-sajta.md), sa svim odlukama iz 20 pitanja (28. 11. 2026). Sve odluke su donesene, uključujući alate: Tailwind, Lenis, next-intl, MDX, Supabase, Resend, Cal.com, Umami, Hostinger mail i selidbu Hermesa na Hostinger VPS. **Plan je odobren 28. 11. 2026.** Radi se po fazama iz plana, a svaka faza se završava Vladanovim pregledom. Trenutno su u toku faza 0 ([faza-0.md](faza-0.md), Vladanova lista) i faza 1 ([logo-skice.html](logo-skice.html), Vladan bira smjer).
-- **Faza 7 (slanje upita), 30. 11. 2026:** forma → `sajt/app/api/upit` → Supabase (nalog `vladan@`, projekat `vladan-sajt`, Frankfurt), Resend (domen verifikovan) i Telegram bot; stranice /hvala, /privatnost (nacrt, ima oznake „provjeriti“) i 404. Ključevi su samo na serveru u `server/.env.sajt` ([faza-7-kljucevi.md](faza-7-kljucevi.md)). **Faza 7 je zatvorena 30. 11. 2026.** Vladanovim probnim upitom na probnoj adresi. Novi ili izmijenjeni ključevi: lokalni `server/.env.sajt` + `sh server/kljucevi.sh`. **Cal.com** (https://cal.com/vladan-djurovic-xsjklw/razgovor) je povezan i provjeren 30. 11. 2026.
-- **Faza 8 (live chat), 30. 11. 2026:** napravljena i objavljena na probi. **Faza 8 je zatvorena 30. 11. 2026.** Vladanovim testom ([faza-8-chat.md](faza-8-chat.md)). Telegram komande rade i bez Reply, a dugme „Otvori chat“ vodi na `/odgovor` (potpisan link, 24 h; pri lansiranju promijeniti `SITE_URL` u `server/docker-compose.yml`). Vladan je izabrao da odgovara njegov Hermes preko Codex prijave: deseti profil `webchat` **bez ijednog alata** (`server/hermes-webchat/`, uputstva u `SOUL.md`). Sajt do njega ide samo preko posrednika `server/most` (Unix soket); Hermes API ključ nikad ne ide sajtu. Inbox je dodatak `server/hermes-dashboard/webchat-inbox`. Profil `client` je druga stvar (traženje klijenata). Poslije izmjene `SOUL.md`, alata ili ažuriranja Hermesa pokrenuti `server/hermes-webchat/test_agent.py`. Prije javnog lansiranja provjeriti uslove OpenAI za ovu upotrebu.
-- **Izmjena chata, 1. 12. 2026 (Vladanova odluka):** Hermes **odgovara odmah** (nema čekanja od 2 minuta). Vladan preuzima kad otvori chat iz Telegram obavještenja („Otvori chat i preuzmi“, stranica `/odgovor`) ili pošalje bilo koju poruku; posjetilac tada dobija „Vladan je tu i preuzima razgovor.“ Telegram ne javlja da je obavještenje pročitano, zato se kao „pročitano“ računa otvaranje linka. Hermes se vraća samo ako posjetilac čeka 2 min, a Vladan ćuti 10 min. Ovo mijenja raniju odluku iz plana i faze 8.
-- **Agent chata radi preko OpenAI API-ja (1. 12. 2026), a ne preko Codex prijave:** provajder `openai-api`, model `gpt-6-luna`, `reasoning_effort: medium` (sa `low` je pri svakom pokretanju testa nepotrebno predavao razgovor). Ključ je samo u `.env` profila `webchat`; upisuje ga Vladan sa `server/hermes-webchat/api-kljuc.sh` i nikad ne ide u chat ni u git. Drugi model: `WEBCHAT_MODEL=... sh server/hermes-webchat/postavi.sh`, pa `test_agent.py`. Povratak na Codex: ukloniti `OPENAI_API_KEY` iz tog `.env` i vratiti `config.yaml.codex`.
-- **Zaštita chata od spama (1. 12. 2026):** po adresi najviše 20 AI odgovora na sat i 50 dnevno; Telegram obavještenja po chatu i ukupno ograničena (`sajt/lib/chat/limits.ts`); Caddy odbija zahtjeve veće od 64 KB. Zaštite od DDoS-a još nema; Cloudflare ispred glavnog domena je predlog za lansiranje (traži izmjenu DNS-a i podešavanje prave adrese posjetioca u Caddyju).
-- **Tamna tema je početna za sve (1. 12. 2026, Vladanova odluka).** Svijetla je samo kad je posjetilac izabere. Pri promjeni jezika `<html>` se pravi iznova, pa izbor vraća `ThemeToggle` (`useLayoutEffect`); pravilo mora biti isto kao u `THEME_SCRIPT` (`lib/site.ts`). Unaprijed se učitava tamni portret.
-- **Faza 9 (engleski), 30. 11. 2026:** urađena i objavljena na probi. **Faza 9 je zatvorena 30. 11. 2026.** Vladanovim pregledom ([faza-9-engleski.md](faza-9-engleski.md)). Novi tekst uvijek ide na oba jezika. U `SOUL.md` je odjeljak „Engleski“ sa nazivima sa engleskog sajta; kad se promijene nazivi usluga u `messages/en.json`, mijenja se i on.
-- **Faza 10 (animacije), 30. 11. 2026:** urađena i objavljena na probi. **Faza 10 je zatvorena 30. 11. 2026.** Vladanovim pregledom ([faza-10-animacije.md](faza-10-animacije.md)). Kod je u `sajt/components/motion/`: `PageMotion` je posljednje dijete svakog `<main>` (upiti samo kroz taj `<main>`, jer Next drži stare stranice sakrivene), a `Curtain` je u layoutu. Početna stanja postavlja samo JS, pa je bez pokreta sve vidljivo. Linije koje prate skrol pomjeraju se transformom na samom elementu. Dodata je i stranica **/radovi** (`components/pages/all-works.tsx`); novi rad se upisuje u `WORKS` (`lib/site.ts`) i `Home.works.items` u oba jezika.
-- **Faza 11 (kvalitet), 30. 11. 2026:** urađena i objavljena na probi. **Faza 11 je zatvorena 1. 12. 2026.** (Vladanovo „idemo dalje“; Safari nije provjeren i prelazi u fazu 12, [faza-11-kvalitet.md](faza-11-kvalitet.md)). **Sljedeća je faza 12, lansiranje:** spisak je u [faza-12-lansiranje.md](faza-12-lansiranje.md). Pravila koja iz faze 11 slijede:
-  - **Nova stranica** se upisuje u `PAGES` (`sajt/lib/routes.ts`), inače `proxy.ts` vraća 404. Metapodatke pravi `pageMetadata()` (`lib/seo.ts`), a sliku za dijeljenje `node og/izvor/make_og.mjs`.
-  - **Slike** su WebP. Slika rada ima i `-720.webp` varijantu (`workSrcSet`).
-  - **Animacije** ispod prvog ekrana pripremaju se kroz `whenNear()` (`lib/near.ts`), ne pri učitavanju. Uvod na vrhu stranice je u CSS-u.
-  - U heroju se tokom animacije ne mjeri DOM (veličina se pamti u `layout()`), a pikseli se čitaju sa platna sa `willReadFrequently`.
-  - Matcher u `proxy.ts` mora imati dvije kose crte (`.*\\..*` u fajlu); poslije izmjene provjeriti statuse svih stranica.
-  - **Klijentu idu samo neki prevodi:** kad `"use client"` komponenta (ili ono što ona uvozi) zatraži novi dio, upisuje se u `sajt/i18n/client-messages.ts`, inače se na sajtu vidi naziv ključa.
-  - **Font sajta** je smanjen (`sajt/app/fonts/VDSans.woff2`, ime nije „Mona“ zbog rezervisanog imena): težine 400–900, širine 100–112 %, latinica. Za drugo se mijenja i pokreće `fonts/izvor/make_web_font.py` (treba `fonttools` i `brotli`).
-  - **Portret u heroju** se traži unaprijed (`PORTRAITS` u `hero.tsx`); uslovi tu i u `hero.css` mijenjaju se zajedno. Snimci telefona u studijama su široki 480 px, a slika detalja ima i `-720.webp`.
-  - **Odlaganje GSAP-a na podstranicama je isprobano i vraćeno** (1. 12. 2026): kad se traži prije glavne slike, Lighthouse računa kasniji glavni sadržaj, a kad čeka učitavanje stranice, raste blokiranje. Dokazivog dobitka nije bilo.
-  - **SEO na probi je 69 namjerno:** Caddy šalje `x-robots-tag: noindex`, da Google ne indeksira probu. Bez toga je 100 (lokalno provjereno); na glavnom domenu tog zaglavlja nema.
-  - **Slike i logo** pregledač čuva sedam dana (`next.config.ts`): zamijenjena slika koja treba da se vidi odmah dobija novo ime.
-- **Priprema lansiranja (noć 1. 12. 2026):** stanje i otvorene stavke su u [faza-12-lansiranje.md](faza-12-lansiranje.md). `python server/lansiranje.py` pokazuje izmjene koda za glavni domen (upisuje tek uz `--primijeni`, samo uz Vladanovo „da“). Pri lansiranju se u DNS-u mijenja samo A zapis `@` (`www` je CNAME). Pravni nacrti (nijesu pravno provjereni) su u `pravno/`; zakon u čl. 27 traži obavještenje Agencije prije uspostavljanja automatske zbirke. Kad se promijeni šta sajt prikuplja, mijenja se i `pravno/evidencija-zbirki.md`. Prijedlog naslova (`faza-12-pretraga.md`) i Cloudflare plan (`faza-12-cloudflare.md`) čekaju Vladana.
-- **SAJT JE LANSIRAN 1. 12. 2026.** na https://vladandjurovic.me (detalji u [faza-12-lansiranje.md](faza-12-lansiranje.md)). **`sh server/objavi.sh` sada mijenja pravi sajt**, jer proba pokazuje isti servis. Objava se radi samo uz Vladanovu izričitu potvrdu, a izmjene se prije toga provjeravaju lokalno. Prijava Agenciji (čl. 27) nije poslata prije lansiranja (Vladanova odluka). Slijedi: probni upit, chat i mejl, Google Search Console, PageSpeed, pa Cloudflare.
-- **Chat, upiti i čuvanje podataka (objavljeno 1. 12. 2026):** važeća pravila su u odjeljku [Chat, upiti i podaci](#chat-upiti-i-podaci-važeća-pravila) niže. Ona imaju prednost nad starijim zapisima o chatu i rokovima u ovom fajlu, planu, dizajnu i `faza-8-chat.md`.
+## Stanje (1. 12. 2026.)
+
+- **Sajt je lansiran i radi:** https://vladandjurovic.me (crnogorski) i `/en` (engleski). `proba.vladandjurovic.me` je **isti servis** (sa `noindex`), nije zasebno okruženje.
+- Rade: upitnik, live chat sa AI asistentom, zakazivanje (Cal.com), Telegram bot sa komandama i brisanjem, automatsko brisanje po rokovima, Google tabela kontakata, analitika (Umami).
+- Koja je verzija objavljena: `ssh root@89.116.139.39 cat /opt/vladan-sajt/VERZIJA`, pa uporediti sa `git log`.
+- GitHub: `myNameIsVladan/Vladan_branding_sajt`, **privatan**, grana `main`.
+
+## Pravila
+
+- Vladanu se piše na crnogorskom (latinica), jednostavno i po koracima.
+- **Objava samo uz Vladanovu izričitu potvrdu.** `sh server/objavi.sh` mijenja **pravi sajt** i šalje samo zadnji commit (`sajt/` i `server/`). Izmjene se prije toga provjeravaju lokalno.
+- „Commit“ i „push“ (GitHub) nijesu objava na sajt. Commit i push samo kad Vladan traži.
+- **Baza je prava.** Izmjene šeme i brisanje samo uz potvrdu; prije brisanja pokazati tačan spisak.
+- Tajne (.env, ključevi, tokeni) ne idu u git ni u chat. Vladan ih sam upisuje.
+- Sajt je dvojezičan; **novi tekst uvijek ide na oba jezika**.
+- Bez izmišljenih rezultata, izjava i tvrdnji o saradnji. Stara Varoš, Generator faktura i Mojito predstavljaju se neutralno. Na sajtu nema cijena i ne pominju se poslodavci. Vladan radi i samo sajtove, i samo automatizacije, i oboje.
+- Vizuelne odluke: pokazati opcije prije izbora. Alati se dogovaraju sa Vladanom, ne biraju se sami.
+- Mejl na sajtu: `kontakt@vladandjurovic.me` (crnogorski), `contact@vladandjurovic.me` (engleski, i mejl potvrde na engleskom). Aliasi sandučeta `vladan@` na **Google Workspace** (MX `SMTP.GOOGLE.COM`).
+- **Hostinger MCP** (`hostinger` u `.mcp.json`, prijavu radi Vladan): prije svake izmjene DNS-a, mejla ili firewalla i prije brisanja pokazati tačnu izmjenu i sačekati potvrdu. Ništa se ne kupuje ni produžava bez izričitog „da“. MX i TXT zapisi se ne diraju (među njima su potvrde za Google).
+- Aplikaciju iz Hermes repoa (`C:\Users\Vladan\Desktop\agenti_za_produktivnost`) ne pokretati bez Vladana: `.env` vodi na pravu bazu i Telegram bota.
+
+## Brend i izgled
+
+- Strategija, publika, usluge i glas: [brend-brief.md](brend-brief.md). Vizuelni pravac „Čovjek iza sistema“: [vizuelni-pravac.md](vizuelni-pravac.md).
+- **Paleta A:** papir `#F3F1EB`, tinta `#141414`, limeta `#C6F432`, tamne sekcije `#171A12`. Na svijetloj pozadini limeta nikad nije boja teksta, već samo podloga sa tamnim tekstom.
+- **Fontovi:** VD Sans (smanjeni Mona Sans, lokalni fajl) za naslove i tekst; Instrument Serif (kurziv) i JetBrains Mono preko `next/font` (serviraju se sa našeg domena).
 - **Logo: samo ime i prezime, bez znaka, font Mona Sans** (28. 11. 2026). Treće skice, sa imenom u dva reda i kombinacijama boja, su u [logo-skice-3.html](logo-skice-3.html). Vladanu se sviđaju F4 (prezime u limeti) i F6 (prezime kao obrub). Dorade su u [logo-skice-4.html](logo-skice-4.html): G0 je F4 malim slovima, G1/G2 su F4 velikim slovima (limeta traka ide ispod imena i ne prelazi preko njega), H1–H3 su F6 sa limeta rubom. **Konačni logo je G0** (F4 malim slovima): „Vladan / Đurović“, Mona Sans 850 / 110 %, a prezime je na limeta traci (svijetlo) ili u limeta slovima (tamno). Traka ima jednak razmak gore i dolje, a računa se prema stvarnoj visini slova (skripta `bars()` u logo-skice-4.html). Finalni fajlovi su u `logo/` (pregled: `logo/pregled.html`), a generator u `logo/izvor/make_logo.py` (fontTools; pozicije slova se mjere u Chromeu sa istim font fajlom, `measure.html`). Font za sajt je `fonts/MonaSans[wdth,wght].ttf`.
 - **Potpis (29. 11. 2026):** pravi ga Claude, a ne Vladan rukom. Stil je P2, font Birthstone Bounce (OFL, `fonts/BirthstoneBounce-Medium.ttf`), nagnut −4° i sa crtom ispod. Fajlovi su u `potpis/` (`currentColor` verzija za sajt), a generator je `potpis/izvor/make_potpis.py` (fontTools; pozicije slova se mjere u Chromeu, `potpis/izvor/measure.html`). Fotografija za radom ostaje privremena slika `dizajn/assets/kolaz-za-radom-privremeno.jpg` dok Vladan ne pošalje pravu.
-- **Faza 3 (dizajn) je u toku:** žičani okviri su odobreni. Detaljan dizajn početne je u `dizajn/pocetna.html` (tokeni u `dizajn/dizajn-sistem.md`, materijali u `dizajn/assets/`) i čeka pregled. Fontovi: Mona Sans za naslove i tekst (lokalni fajl), a Instrument Serif i JetBrains Mono preko Google Fonts. Headless Chrome ne može ići ispod 500 px širine, pa se prikaz za telefon renderuje na 500 px.
-- **Hero je cinematic** (izdvojen portret, riječi oko njega, kursor = sočivo „sistema“, kod u `pocetna.html` i funkcija `layout()`). **Sajt ima svijetlu i tamnu temu** (`data-theme`), a header nema status. U headless Chromeu se CSS animacije ne odvijaju, pa se za render prave privremene kopije sa ugašenim animacijama, a sočivo se postavlja preko `window.__hero(x,y,r)`. Kopije se poslije brišu. Za provjeru rendera koristi se headless Chrome, jer pregled u aplikaciji ne prikazuje velike HTML fajlove pouzdano.
-- **Druga runda dizajna (28. 11. 2026):** u heroju je portret usklađen sa paletom, a sočivo prikazuje portret od koda (canvas; izvor je ugrađen kao data URI, jer Chrome ne da čitanje piksela slike otvorene sa diska). U sekciji Problem je pravi telefon sa aplikacijom za poruke. Usluge imaju izbor sajt / automatizacija / oboje (**Vladan radi i samo sajtove i samo automatizacije**), a kontakt je upitnik u 7 koraka. Gotovi elementi iz Aceternityja, React Bitsa i Shadersa se traže pri prenosu u `sajt/` (pretraga preko npx je bila blokirana bez dozvole).
-- **Treća runda (28. 11. 2026):** dodata je usluga „Izvještaji i predlozi“ (analitika sajta i Instagrama, izvještaj sa tri predloga, agent ne piše objave). Opisana je bez primjera izvještaja dok se ne uradi za prvog klijenta. Portret u heroju je potamnjen (`dizajn/assets/hero-portret.webp`), a dno heroja se utapa u stranicu (`.fog`). Sekcija Saradnja naglašava da je klijent uključen cijelo vrijeme („vaš brend, vi odlučujete, ja predlažem i izvodim“), a live chat je usluga u panelu 03 i živi primjer na sajtu.
-- **Početna je odobrena 28. 11. 2026.** Studija slučaja Stara Varoš je u `dizajn/studija-stara-varos.html` (dijeli stilove sa početnom; snimci i video sa živog sajta stara-varos-website.vercel.app su u `dizajn/assets/sv-*`) je **odobrena 28. 11. 2026.** Studija Luka Glavčić je u `dizajn/studija-luka-glavcic.html` i **odobrena je 28. 11. 2026.** Stranica /hermes je u `dizajn/hermes.html`; 29. 11. 2026 je dobila snimke novog dashboarda (dodatak `pai-os`, probni podaci) i tekst usklađen sa novim Hermesom (Hermes Agent na Hostinger VPS-u, 9 agenata) i **odobrena je 29. 11. 2026**. Male stranice /hvala, 404 i /privatnost su u `dizajn/hvala.html`, `dizajn/404.html` i `dizajn/privatnost.html` i **odobrene su 29. 11. 2026**. Meni i chat u svim stanjima su u `dizajn/meni-i-chat.html` (radi i uživo, sa demo tokom razgovora) i **odobreni su 29. 11. 2026**. Plan animacija (tokeni, pravila, sekcija po sekcija) je u `dizajn/plan-animacija.md`, probne animacije u `dizajn/animacije.html`; **odobren 29. 11. 2026** (podaci iz Hermes repoa `C:\Users\Vladan\Desktop\agenti_za_produktivnost`; aplikaciju ne pokretati bez Vladana, jer `.env` vodi na pravu bazu i Telegram bota). Pravi se po redizajnu (https://preview.luka-glavcic.pages.dev/, još nije gotov), a snimci su u `dizajn/assets/lk-*`. Sekcija „Rezultati“ sa Lukinog sajta se ne prikazuje, jer su tamo još primjeri. Snimci tuđih stranica i animacija se prave preko CDP-a iz Node-a (`--remote-debugging-port`, bez instaliranja paketa), sličica po sličica, pa ffmpeg.
-- **Faza 2 (tekstovi) je odobrena 28. 11. 2026:** nacrt 1 je u `tekstovi/`, a otvorena mjesta su označena sa ❓. Pravilo: bez izmišljenih rezultata, izjava i tvrdnji o saradnji. Stara Varoš, Generator faktura i Mojito se predstavljaju neutralno: bez oznaka, ali i bez tvrdnje da su rađeni za klijenta. Vladan je fizičko lice (nije preduzetnik), a podaci se čuvaju na EU serverima (važeći rokovi su u odjeljku „Chat, upiti i podaci“).
-- **Pažnja:** pregled u aplikaciji nema internet, pa Google fontove ponekad prikazuje zamjenskim fontom iako `document.fonts.check` vraća true. Za tačna mjerenja i prikaz fontova koristi se headless Chrome sa lokalnim font fajlom. Nije odlučeno da li i naslovi sajta prelaze sa Inter Tight na Mona Sans.
-- Pregled fontova u aplikaciji nema internet, pa Google fontovi tamo možda neće biti učitani. Za konačnu provjeru fontova koristi se Vladanov Chrome.
-- Generisane (AI) radne slike su u `C:\Users\Vladan\Desktop\slike za sajt - radne`. Predlog je da budu samo privremene i da se prije lansiranja zamijene stvarnim fotografijama (odluka čeka Vladana).
-- Ključno iz plana: domen `vladandjurovic.me`, Hostinger VPS, javni repo, bez cijena na sajtu, poslodavci se ne pominju, live chat sa Hermesom (važeća pravila su u odjeljku „Chat, upiti i podaci“), hero portret `DSC_0063` iz `C:\Users\Vladan\Desktop\slike`, a nove fotografije stižu u `C:\Users\Vladan\Desktop\slike za sajt`.
-- Otvorena pitanja: sekcija 10 u briefu.
+- **Tamna tema je početna za sve (1. 12. 2026, Vladanova odluka).** Svijetla je samo kad je posjetilac izabere. Pri promjeni jezika `<html>` se pravi iznova, pa izbor vraća `ThemeToggle` (`useLayoutEffect`); pravilo mora biti isto kao u `THEME_SCRIPT` (`lib/site.ts`). Unaprijed se učitava tamni portret.
 
-## Kako se projekat pokreće
+## Sajt i kod
 
-Kod sajta je u `sajt/` (Next.js 16 + React 19, TypeScript, Tailwind 4, shadcn). Ostatak repozitorija je dokumentacija i HTML skice. Prije pisanja koda pročitati `sajt/AGENTS.md`, jer ova verzija Next.js-a ima izmjene u odnosu na starije.
+**Next.js 16 + React 19**, TypeScript, Tailwind 4, shadcn, GSAP, Lenis, next-intl, MDX. Kod je u `sajt/`. Prije pisanja koda pročitati `sajt/AGENTS.md`, jer ova verzija Next.js-a ima izmjene.
 
-- Instalacija: `npm install --prefix sajt`
-- Razvoj: `npm --prefix sajt run dev` (http://localhost:3000, ili preview „sajt“ iz `.claude/launch.json`)
-- Build: `npm --prefix sajt run build`
-- Server (Docker + Caddy na Hostinger paketu APP 2, isti server kao Hermes, 89.116.139.39): `server/` i uputstvo `server/README.md`. Jedan zajednički Caddy za Hermes i sajt (radi od 29. 11. 2026). Probna objava: https://proba.vladandjurovic.me. Nova verzija: `sh server/objavi.sh` (repo je privatan, kod se šalje sa računara). Sajt ide u produkciju kao `output: "standalone"`, a `/lab` tamo vraća 404.
-- `/lab` je probna stranica za isprobavanje komponenti i ne ide na pravi sajt (sada `app/[locale]/lab`).
-- Struktura (faza 4, 29. 11. 2026): sve stranice su pod `app/[locale]/` (next-intl: `cnr` bez prefiksa, `en` na `/en`, `proxy.ts`, `i18n/`, `messages/`). Tokeni i stilovi komponenti su u `app/globals.css` (klase iz dizajna: `.wrap`, `.lbl`, `.btn`, `.hdr`, `.mn`…), fontovi u `app/fonts.ts`, GSAP krivulje u `lib/gsap.ts`, a header, meni i footer u `components/site/`. Svaka stranica i layout pod `[locale]` mora pozvati `setRequestLocale(locale)` (zbog `cacheComponents`).
+| Šta | Gdje |
+| --- | --- |
+| Stranice: `/`, `/radovi`, `/radovi/stara-varos`, `/radovi/fitness-coaching`, `/hermes`, `/privatnost`, `/hvala`, 404 | `app/[locale]/` (spisak: `lib/routes.ts`) |
+| Sekcije početne, header, meni, footer, chat | `components/home/`, `components/site/`, `components/chat/` |
+| Tekstovi | `messages/cnr.json`, `messages/en.json`, `content/` (studije, hermes, privatnost) |
+| Radovi, Cal.com adresa, analitika | `lib/site.ts` (`WORKS`, `CALL_URL`, `ANALYTICS`) |
+| API: `upit`, `chat` (`admin`, `kraj`, `link`, `zakazivanje`), `telegram`, `odrzavanje`, `cal` | `app/api/` |
+| Stranica za Vladanov odgovor u chatu | `app/odgovor/` |
+| Logika: upit i klijenti, chat, tabela kontakata, brisanje | `lib/inquiry/`, `lib/chat/`, `lib/contacts/`, `lib/admin/` |
 
-### Biblioteke za komponente i ideje (Vladanova odluka, 28. 11. 2026)
-Za rad i ideje na sajtu koristimo ove tri biblioteke. Kad se pravi neka sekcija, prvo se ovdje traži gotov element, pa se prilagođava paleti A i Mona Sans fontu.
+- `cnr` je bez prefiksa, `en` na `/en` (`proxy.ts`, `i18n/`). Svaka stranica i layout pod `[locale]` mora pozvati `setRequestLocale(locale)` (zbog `cacheComponents`).
+- Tokeni i stilovi su u `app/globals.css` (`.wrap`, `.lbl`, `.btn`, `.hdr`, `.mn`…), fontovi u `app/fonts.ts`, GSAP krivulje u `lib/gsap.ts`.
+- `/lab` je probna stranica i u produkciji vraća 404.
+
+### Pravila koja se lako pokvare
+- **Pokret i stranica /radovi:** animacije su u `sajt/components/motion/`: `PageMotion` je posljednje dijete svakog `<main>` (upiti samo kroz taj `<main>`, jer Next drži stare stranice sakrivene), a `Curtain` je u layoutu. Početna stanja postavlja samo JS, pa je bez pokreta sve vidljivo. Linije koje prate skrol pomjeraju se transformom na samom elementu. Dodata je i stranica **/radovi** (`components/pages/all-works.tsx`); novi rad se upisuje u `WORKS` (`lib/site.ts`) i `Home.works.items` u oba jezika.
+- **Nova stranica** se upisuje u `PAGES` (`sajt/lib/routes.ts`), inače `proxy.ts` vraća 404. Metapodatke pravi `pageMetadata()` (`lib/seo.ts`), a sliku za dijeljenje `node og/izvor/make_og.mjs`.
+- **Slike** su WebP. Slika rada ima i `-720.webp` varijantu (`workSrcSet`).
+- **Animacije** ispod prvog ekrana pripremaju se kroz `whenNear()` (`lib/near.ts`), ne pri učitavanju. Uvod na vrhu stranice je u CSS-u.
+- U heroju se tokom animacije ne mjeri DOM (veličina se pamti u `layout()`), a pikseli se čitaju sa platna sa `willReadFrequently`.
+- Matcher u `proxy.ts` mora imati dvije kose crte (`.*\\..*` u fajlu); poslije izmjene provjeriti statuse svih stranica.
+- **Klijentu idu samo neki prevodi:** kad `"use client"` komponenta (ili ono što ona uvozi) zatraži novi dio, upisuje se u `sajt/i18n/client-messages.ts`, inače se na sajtu vidi naziv ključa.
+- **Font sajta** je smanjen (`sajt/app/fonts/VDSans.woff2`, ime nije „Mona“ zbog rezervisanog imena): težine 400–900, širine 100–112 %, latinica. Za drugo se mijenja i pokreće `fonts/izvor/make_web_font.py` (treba `fonttools` i `brotli`).
+- **Portret u heroju** se traži unaprijed (`PORTRAITS` u `hero.tsx`); uslovi tu i u `hero.css` mijenjaju se zajedno. Snimci telefona u studijama su široki 480 px, a slika detalja ima i `-720.webp`.
+- **Odlaganje GSAP-a na podstranicama je isprobano i vraćeno** (1. 12. 2026): kad se traži prije glavne slike, Lighthouse računa kasniji glavni sadržaj, a kad čeka učitavanje stranice, raste blokiranje. Dokazivog dobitka nije bilo.
+- **SEO na probi je 69 namjerno:** Caddy šalje `x-robots-tag: noindex`, da Google ne indeksira probu. Bez toga je 100 (lokalno provjereno); na glavnom domenu tog zaglavlja nema.
+- **Slike i logo** pregledač čuva sedam dana (`next.config.ts`): zamijenjena slika koja treba da se vidi odmah dobija novo ime.
+
+### Pokretanje i provjera
+- Instalacija: `npm install --prefix sajt`. Razvoj: preview „sajt“ iz `.claude/launch.json` (http://localhost:3000).
+- Prije commita: u `sajt/` pokrenuti `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- Automatski testovi **nijesu u repou**. Chat i API-ji se probaju lokalno sa lažnim servisima (vidi „Server i provjere“ niže).
+- Pregled u aplikaciji pauzira animacije i WebGPU kad je sakriven; animacije se provjeravaju u pravom Chromeu.
+
+### Biblioteke za komponente i ideje (Vladanova odluka)
+Za novu sekciju prvo se traži gotov element ovdje, pa se prilagodi paleti A i fontu.
 - **Aceternity UI**: `npx shadcn@latest add @aceternity/<ime>` (iz `sajt/`). Pretraga: `npx shadcn@latest search @aceternity -q "<pojam>"`.
 - **React Bits**: `npx shadcn@latest add @react-bits/<Ime>-TS-TW` (uvijek TypeScript + Tailwind varijanta). Pretraga: `npx shadcn@latest search @react-bits -q "<pojam>"`.
 - **Shaders (shaders.com)**: npm paket `shaders`, uvozi se iz `shaders/react`. Uputstvo je u skillu `sajt/.claude/skills/shaders`. Pretraga gotovih efekata: `npx shaders search "<izgled>"`. Instalacija gotovih preseta traži Pro nalog.
 - MCP serveri (`shadcn`, `shaders`) su u `.mcp.json`. Shaders MCP traži prijavu na Shaders nalog, a nju radi Vladan.
-- Pregled u aplikaciji pauzira animacije i WebGPU kad je sakriven, pa se animacije provjeravaju u pravom Chromeu (puppeteer-core sa sistemskim Chromeom).
+
+## Servisi i server
+
+| Servis | Za šta | Napomena |
+| --- | --- | --- |
+| Hostinger VPS `89.116.139.39` (paket APP 2) | sajt, posrednik, Hermes, Umami, jedan zajednički Caddy | SSH samo ključem, `fail2ban`; uputstvo [server/README.md](server/README.md) |
+| Supabase, projekat `vladan-sajt` (`eeotogewyuznqlnneeul`, Frankfurt) | `upiti`, `chat_razgovori`, `chat_poruke`, `chat_telegram` | nalog `vladan@`; SQL u `server/supabase/` |
+| Resend | mejl potvrde i kopija upita | domen verifikovan |
+| Telegram bot | obavještenja i Vladanove komande | webhook `/api/telegram` |
+| OpenAI API | odgovori u chatu | ključ samo u Hermes profilu `webchat` |
+| Cal.com, https://cal.com/vladan-djurovic-xsjklw/razgovor | zakazivanje 30 min | kvačica i webhook samo na ovom događaju |
+| Google Workspace | mejl, kalendar, tabela „Kontakti sa sajta“ | tabela na `vladan@vladandjurovic.me` |
+| Umami, https://analitika.vladandjurovic.me | analitika bez kolačića | |
+| Hostinger DNS | domen | A `@` pokazuje na VPS; `www` je CNAME |
+
+- Ključevi sajta su samo na serveru u `/opt/vladan-sajt/server/.env.sajt` (imena: `server/.env.sajt.example`). **Lokalnog `.env.sajt` nema.** `sh server/kljucevi.sh` zamjenjuje cijeli serverski fajl lokalnim, pa ga ne pokretati bez punog fajla. Za tabelu i Cal.com: `server/kontakti-kljuc.sh`.
+- `server/lansiranje.py` je jednokratna priprema lansiranja i više se ne koristi.
 
 ## Chat, upiti i podaci (važeća pravila)
 
-Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
+Odluke od 1. 12. 2026, sve objavljeno. Ovaj odjeljak ima prednost nad starijim zapisima (`istorija.md`, plan, dizajn, `faza-*.md`).
+
+### Put upita
+Upitnik (7 koraka) → `/api/upit` → istovremeno: Supabase (`upiti`), mejl potvrde klijentu (Resend) i Google tabela; zatim kopija na `kontakt@` i Telegram. Upit je primljen ako je u bazi ILI je stigao Vladanu; inače upitnik nudi slanje mejlom.
+
+### Agent chata
+- **Agent chata radi preko OpenAI API-ja (1. 12. 2026), a ne preko Codex prijave:** provajder `openai-api`, model `gpt-6-luna`, `reasoning_effort: medium` (sa `low` je pri svakom pokretanju testa nepotrebno predavao razgovor). Ključ je samo u `.env` profila `webchat`; upisuje ga Vladan sa `server/hermes-webchat/api-kljuc.sh` i nikad ne ide u chat ni u git. Drugi model: `WEBCHAT_MODEL=... sh server/hermes-webchat/postavi.sh`, pa `test_agent.py`. Povratak na Codex: ukloniti `OPENAI_API_KEY` iz tog `.env` i vratiti `config.yaml.codex`.
+- Odgovara Hermes profil `webchat` **bez ijednog alata** (`server/hermes-webchat/`, uputstva u `SOUL.md`). Sajt do njega ide samo preko posrednika `server/most` (Unix soket); Hermes API ključ nikad ne ide sajtu. Profil `client` je druga stvar (traženje klijenata). Poslije izmjene alata ili ažuriranja Hermesa takođe pokrenuti `test_agent.py`.
+- U `SOUL.md` je odjeljak „Engleski“ sa nazivima sa engleskog sajta; kad se promijene nazivi usluga u `messages/en.json`, mijenja se i on.
+- Inbox u Hermes dashboardu je dodatak `server/hermes-dashboard/webchat-inbox` (`server/hermes-dashboard/instaliraj.sh`). Dugme „Otvori chat“ u Telegramu vodi na `/odgovor` (potpisan link, 24 h; `SITE_URL` u `server/docker-compose.yml`).
+- Spam: po adresi najviše 20 AI odgovora na sat i 50 dnevno; Telegram obavještenja su ograničena (`sajt/lib/chat/limits.ts`); Caddy odbija zahtjeve veće od 64 KB. Zaštite od DDoS-a još nema.
 
 ### Chat na sajtu
 - Hermes odgovara odmah. Vladan preuzima preko „Otvori chat i preuzmi“, `/ja`, Reply na obavještenje ili iz dashboarda. Hermes se vraća ako posjetilac čeka 2 min, a Vladan ćuti 10 min.
@@ -102,8 +142,7 @@ Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
 - Izmjena `SOUL.md`: `sh server/hermes-webchat/postavi.sh` **odmah mijenja pravi chat**, pa tek uz Vladanovu potvrdu; zatim `test_agent.py` (na serveru, komanda je u zaglavlju fajla). Ako padne, vratiti prethodni `SOUL.md`.
 - Novi server ili ista izmjena od nule: redoslijed je u `server/README.md` (SQL prije koda).
 - Lokalna proba chata radi se bez pravih servisa (lažni Supabase, Telegram i Hermes), jer je baza prava i sajt lansiran. Pomoćne skripte za to bile su privremene i **nijesu u repou**; lažna baza mora provjeravati i uslov katanca `ai_zakljucan_do`, inače daje dupli Hermesov odgovor.
-- Testni podaci na pravoj bazi brišu se samo uz Vladanovu potvrdu tačnog spiska. 1. 12. 2026. obrisano je svih 11 testnih chatova; 4 upita su ostala.
-- Još nije potvrđeno uživo: prave Telegram komande i dugmad (Vladan treba da proba), samostalno pokretanje poslova po rasporedu i probni upit kroz upitnik poslije ove objave.
+- Testni podaci na pravoj bazi brišu se samo uz Vladanovu potvrdu tačnog spiska.
 
 ### Evidencija kontakata (Google tabela, 1. 12. 2026)
 **Objavljeno i uključeno 1. 12. 2026** (verzija `88af9a5`). Uživo provjereno: upit, zakazivanje, pomjeranje i otkazivanje mijenjaju isti red. Tabela je „Kontakti sa sajta“, list „Kontakti“, na `vladan@vladandjurovic.me` (pregledač u aplikaciji ima i drugi Google nalog, pa provjeriti koji je izabran). Skripta ima `@OnlyCurrentDoc`. Cal.com webhook je **samo na događaju „razgovor“**; kvačica je na istom događaju. Ključevi (`KONTAKTI_URL`, `KONTAKTI_KLJUC`, `CAL_WEBHOOK_SECRET`) su samo u `.env.sajt` na serveru, upisuju se sa `server/kontakti-kljuc.sh`; lokalnog `.env.sajt` nema, pa `server/kljucevi.sh` ne pokretati bez punog fajla (zamijenio bi serverski). Uputstvo: [server/klijenti-tabela/README.md](server/klijenti-tabela/README.md). Javni događaj „15 min meeting“ nema kvačicu ni webhook.
@@ -112,10 +151,12 @@ Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
 - **Jedna obavezna kvačica** (upitnik i Cal.com forma, identifikator `saglasnost`) obuhvata čuvanje, odgovor i kasnije javljanje. To je Vladanov izbor, iako je upozoren da takva saglasnost za kasnije ponude vjerovatno ne važi; pitanje je u `pravno/pitanja-za-pravnika.md`. U chatu nema obavještenja, jer se tamo mejl ne prikuplja.
 - Kad se mijenja tekst kvačice: `messages/*.json`, pitanje u Cal.com-u i `CONSENT_VERSION` (`lib/contacts/sheet.ts`).
 
-## Pravila
+## Otvoreno
 
-- **Hostinger MCP** (`hostinger` u `.mcp.json`, prijava OAuth-om koju radi Vladan): prije svake izmjene DNS-a, mejla ili firewalla i prije brisanja pokazati tačnu izmjenu i sačekati potvrdu. Ništa se ne kupuje ni produžava bez izričitog „da“. DNS glavnog domena se ne usmjerava na server dok Caddy ne preuzme port 80.
-
-- Sajt je dvojezičan: crnogorski (primarno) i engleski. Mejl na sajtu: `kontakt@vladandjurovic.me` na crnogorskoj verziji, `contact@vladandjurovic.me` na engleskoj (uključujući mejl potvrde na engleskom). Oba su aliasi za sanduče `vladan@`. Od 30. 11. 2026. mejl domena je na **Google Workspace** (MX `SMTP.GOOGLE.COM`), a ne na Hostinger mailu.
-- Tajne (.env, ključevi, tokeni) se ne commituju; vidi `.gitignore`.
-- Sajt se ne objavljuje bez Vladanove izričite potvrde.
+- **Pravno (ništa nije pravno provjereno, nacrti su u `pravno/`):** pregled pravnika, registracija djelatnosti, iznošenje podataka, prijava Agenciji (čl. 27, nije poslata; sajt je lansiran prije nje po Vladanovoj odluci). Na `/privatnost` ostaje „Nacrt“ do pregleda. Posebno pitati za jednu obaveznu kvačicu za kasnije javljanje i rok od 5 godina.
+- **Cloudflare** poslije lansiranja, kao zaseban korak uz potvrdu ([faza-12-cloudflare.md](faza-12-cloudflare.md)).
+- Pregled analitike i potrošnje OpenAI; provjera da li je Google indeksirao stranice; linkovi na mrežama.
+- Studija Luka Glavčić kad redizajn bude uživo; prava fotografija „za radom“; odluka o starom Webflow nalogu.
+- Cal.com ima i javni događaj „15 min meeting“ bez kvačice i webhooka; predloženo je da se isključi ako se ne koristi.
+- **Još nije potvrđeno uživo (stanje 1. 12. uveče):** prave Telegram komande i dugmad, uključujući brisanje (Vladan nije javio rezultat); prvo noćno brisanje po novim pravilima; dnevni i mjesečni posao po rasporedu (posao za chat se pokreće sam svakih 10 min).
+- Detaljan spisak lansiranja: [faza-12-lansiranje.md](faza-12-lansiranje.md).

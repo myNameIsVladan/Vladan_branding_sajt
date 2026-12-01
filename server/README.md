@@ -15,36 +15,19 @@ internet ─► Caddy (80/443)
 | `server/caddy/` | `/docker/caddy` | zajednički Caddy (mreže `web` i Hermesova) |
 | — | `/docker/hermes-agent-microvm-nt4i` | Hermes (Hostinger), ne mijenja se osim porta 80 |
 
-## Stanje (29. 11. 2026, 14:31 UTC)
+## Stanje (1. 12. 2026.)
 
-- **Caddy drži portove 80 i 443** (`/docker/caddy`, kontejner `caddy-caddy-1`). Hermes više nema port 80
-  (`docker-compose.override.yml`: `ports: !reset []`, pa nema ni nasumičnog porta).
-- Hermes dashboard radi kao prije preko `upbeat-fern-964029.hostingersite.com` (hCDN → Caddy → hermes:9119).
-- Sajt je javno na **https://proba.vladandjurovic.me** (HTTPS, `noindex`). `http://` i IP preusmjeravaju na HTTPS.
-- Rezervna kopija prije prebacivanja: `/root/backup-2026-11-29` (root iz kontejnera, stari override, stari `/docker/caddy`,
-  spisak procesa i komanda tmux sesije `vladan-branding-remote`, koja je restartom ugašena).
-- Hermes nema nijedan javni port (override: `ports: !reset []`, 29. 11. 2026). Do njega se stiže samo kroz Caddy.
-- Domen `vladandjurovic.me` (glavni) još ne pokazuje na server.
+- **Sajt je lansiran:** `vladandjurovic.me` i `www` pokazuju na server. `proba.vladandjurovic.me` je isti servis, sa `noindex`.
+- **Caddy drži portove 80 i 443** (`/docker/caddy`, kontejner `caddy-caddy-1`). Hermes nema nijedan javni port
+  (`docker-compose.override.yml`: `ports: !reset []`); do njega se stiže samo kroz Caddy.
+- Hermes dashboard: `upbeat-fern-964029.hostingersite.com` (hCDN → Caddy → hermes:9119).
+- Kontejneri: sajt, `vladan-most`, Hermes, `umami-umami-1`, `umami-db-1`, `caddy-caddy-1`.
+- Rezervna kopija prije prebacivanja porta 80: `/root/backup-2026-11-29`.
 
-## Prvo pokretanje (radimo zajedno, svaki korak uz tvoju potvrdu)
-
-1. **DNS za probu:** ✅ urađeno 29. 11. 2026: A zapis `proba` → `89.116.139.39` (TTL 300). Glavni domen se ne dira.
-2. **Sajt:** ✅ urađeno 29. 11. 2026. Mreža `web` je napravljena, a kod je u `/opt/vladan-sajt`.
-   Repo je privatan, pa se kod šalje sa računara (`sh server/objavi.sh`, vidi dolje), a ne kloniše se.
-   Build traje oko minut. Sajt još nije dostupan spolja, a Hermes radi kao i prije.
-3. **Caddy:** ✅ urađeno 29. 11. 2026: `server/caddy/Caddyfile` i `docker-compose.yml` su u `/docker/caddy`.
-4. **Prebacivanje porta 80 sa Hermesa na Caddy:** ✅ urađeno 29. 11. 2026, po `/docker/caddy/PREBACIVANJE.md`.
-   Restart Hermesa gasi ono što je ručno pokrenuto u kontejneru (npr. tmux), pa to prvo sačuvamo.
-   Hermes je nedostupan oko minut.
-5. **Provjera:**
-   - `curl -I https://upbeat-fern-964029.hostingersite.com/login` → 200 (Hermes radi kao prije)
-   - `https://proba.vladandjurovic.me` → sajt sa HTTPS-om (`docker compose logs caddy` u `/docker/caddy`)
-
-**Povratak ako nešto ne valja:** vratiti override iz backupa, `docker compose down` u `/docker/caddy`,
-`docker compose up -d` za Hermes. Sajt može ostati upaljen, jer ništa ne smeta.
-
-**Rizik:** Hostinger upravlja Hermes compose fajlovima. Ako pri njihovom ažuriranju vrate `80:9119` ili prepišu override,
+**Rizik:** Hostinger upravlja Hermes compose fajlovima. Ako pri ažuriranju vrate `80:9119` ili prepišu override,
 Hermes i Caddy će se sudariti na portu 80. Poslije svakog ažuriranja Hermesa provjeriti `docker ps`.
+
+**Crontab na serveru:** dva reda za posrednika (`most/cuvar.sh`) i tri za `odrzavanje.sh`.
 
 ## Umami (analitika)
 
@@ -68,18 +51,12 @@ sh server/objavi.sh
 Skripta pošalje zadnji commit (`sajt/` i `server/`) preko SSH-a, napravi novu sliku i zamijeni kontejner
 (kratak prekid od par sekundi). Necommitovane izmjene se ne šalju. Verzija je zapisana u `/opt/vladan-sajt/VERZIJA`.
 
-## Ključevi za slanje upita
+## Ključevi
 
-Fajl `/opt/vladan-sajt/server/.env.sajt` (prava 600, samo na serveru; primjer je `server/.env.sajt.example`).
-`objavi.sh` ga ne briše. Poslije izmjene: `docker compose up -d`. Uputstvo: `faza-7-kljucevi.md`.
-
-## Lansiranje na vladandjurovic.me (kasnije, uz tvoje „da“)
-
-1. U `/docker/caddy/Caddyfile` otkomentarisati blokove za `vladandjurovic.me`, `www` (i po želji `hermes.`),
-   pa `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
-2. Tek tada DNS: A zapisi `@` i `www` na `89.116.139.39` (izmjena DNS-a ide uz potvrdu).
-   Mejl zapisi (MX, SPF, DKIM za Hostinger mail) ostaju kakvi jesu.
-3. Caddy sam dobije sertifikat čim DNS proradi. Probnu adresu poslije gasimo.
+Fajl `/opt/vladan-sajt/server/.env.sajt` (prava 600, **samo na serveru**, lokalne kopije nema; imena su u
+`server/.env.sajt.example`). `objavi.sh` ga ne briše. Poslije ručne izmjene: `docker compose up -d`.
+`kljucevi.sh` zamjenjuje cijeli fajl lokalnim, pa ga ne pokretati bez punog lokalnog fajla.
+Google tabela i Cal.com: `kontakti-kljuc.sh` i [klijenti-tabela/README.md](klijenti-tabela/README.md).
 
 ## Korisno
 
@@ -107,14 +84,14 @@ Ovo je podešeno direktno na serveru i `objavi.sh` ga ne postavlja; na novom ser
 - Odblokiranje adrese (sa druge adrese ili poslije isteka sata): `fail2ban-client set sshd unbanip <adresa>`
 - Povratak: obrisati fajl iz `sshd_config.d`, pa `systemctl reload ssh`; za fail2ban `systemctl disable --now fail2ban`.
 
-## Poslije lansiranja (1. 12. 2026.)
+## Objava
 
-`sh server/objavi.sh` mijenja **pravi sajt** (`vladandjurovic.me`). `proba.vladandjurovic.me` pokazuje isti servis, pa se izmjene prije objave provjeravaju lokalno.
-
+`sh server/objavi.sh` mijenja **pravi sajt** (`vladandjurovic.me`), pa samo uz Vladanovu potvrdu; izmjene se prije
+toga provjeravaju lokalno.
 
 ## Čuvanje podataka i oznake klijenata (1. 12. 2026)
 
-Redoslijed pri prvoj objavi ove izmjene:
+Urađeno 1. 12. 2026. Redoslijed za novi server:
 
 1. U Supabase pokrenuti `server/supabase/cuvanje.sql` (prije objave koda).
 2. `sh server/hermes-webchat/postavi.sh`, pa `test_agent.py`. U chatu više nema polja ni linka za mejl: dugme za zakazivanje prikazuje se uz Hermesovu oznaku `[[PREDAJA]]` (novo pravilo u `SOUL.md`). Ako test padne, ne objavljivati.

@@ -1,5 +1,7 @@
 # Plan sajta: Vladan Đurović
 
+> **Istorijski dokument.** Sajt je lansiran 1. 12. 2026. Dio odluka je kasnije promijenjen (chat, rokovi, mejl, repo). Trenutno stanje: [CLAUDE.md](CLAUDE.md).
+
 **Status:** ✅ **plan je odobren 28. 11. 2026.** U toku su faza 0 (Vladanova lista: [faza-0.md](faza-0.md)) i faza 1 (skice logoa: [logo-skice.html](logo-skice.html)).
 **Osnova:** [brend-brief.md](brend-brief.md) (strategija) i [vizuelni-pravac.md](vizuelni-pravac.md) (izgled, reference, fotografije).
 

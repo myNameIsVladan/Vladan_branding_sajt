@@ -1,5 +1,7 @@
 # Faza 8 · Live chat i agent „webchat“
 
+> **Istorijski dokument.** Poslije 1. 12. 2026. promijenjeni su preuzimanje, zatvaranje, rokovi i prikupljanje mejla (chat ga više ne traži). Važe pravila u [CLAUDE.md](CLAUDE.md).
+
 > **Izmjena 1. 12. 2026:** Hermes sada **odgovara odmah**. Ti dobijaš obavještenje i preuzimaš kad dodirneš „Otvori chat i preuzmi“ ili pošalješ poruku (Reply, `/ja`, stranica `/odgovor`, dashboard). Posjetilac tada vidi „Vladan je tu i preuzima razgovor.“ Dok ti vodiš, Hermes se vraća samo ako posjetilac čeka 2 minuta, a ti ćutiš 10 minuta. Ono niže što pominje čekanje od 2 minuta prije prvog Hermesovog odgovora više ne važi.
 
 Napravljeno i objavljeno na probnoj adresi 30. 11. 2026. **Faza je zatvorena 30. 11. 2026.** tvojim testom („Sve radi kako treba“). Spisak testa ostaje za provjeru poslije većih izmjena. Otvoreno je samo ono pod „Prije javnog lansiranja“.

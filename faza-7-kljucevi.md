@@ -1,5 +1,7 @@
 # Faza 7 · Ključevi za slanje upita (Vladanova lista)
 
+> **Istorijski dokument.** Lokalnog `server/.env.sajt` više nema; `sh server/kljucevi.sh` ne pokretati bez punog fajla, jer zamjenjuje sve ključeve na serveru. Trenutno stanje: [CLAUDE.md](CLAUDE.md).
+
 Kod je spreman. Dok ključevi ne budu na serveru, upitnik na kraju kaže „Upit nije poslat“ i nudi slanje mejlom.
 
 **Faza 7 je zatvorena 30. 11. 2026:** probni upit je prošao (baza, mejl potvrde, Telegram, /hvala).
