@@ -23,7 +23,7 @@ docker exec -i -u 10000 "$C" /opt/hermes/.venv/bin/python - <<'PY'
 import json
 path = "/opt/data/pai/config.json"
 cfg = json.load(open(path, encoding="utf-8"))
-cfg.setdefault("agents", {})["webchat"] = {"label": "Webchat", "role": "Odgovara u chatu na sajtu, bez alata", "model": "gpt-6.2-sol", "color": "#5f7d00"}
+cfg.setdefault("agents", {})["webchat"] = {"label": "Webchat", "role": "Odgovara u chatu na sajtu, bez alata", "model": "gpt-6-luna", "color": "#5f7d00"}
 json.dump(cfg, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print("agenata na pregledu:", len(cfg["agents"]))
 PY

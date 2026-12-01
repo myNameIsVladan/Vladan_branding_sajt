@@ -6,7 +6,8 @@
 
 | Adresa | Sada |
 |---|---|
-| `vladandjurovic.me`, `www` | A zapis `2.57.91.91`; sa ovog računara adresa ne odgovara ni na HTTP ni na HTTPS |
+| `vladandjurovic.me` | A zapis `2.57.91.91` (Hostinger); sa ovog računara ne odgovara. Arhiva od 28. 11. pokazuje Hostingerovu stranicu „Parked Domain“ |
+| `www` | CNAME na `vladandjurovic.me`, pa prati glavni zapis |
 | `proba`, `analitika` | `89.116.139.39` (naš server) |
 | `hermes` | nema A zapisa |
 | Serveri imena | `hyperion.dns-parking.com`, `atlas.dns-parking.com` |
@@ -16,22 +17,36 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 
 ## 1. Odluke i poslovi koji su tvoji
 
-- [ ] **Privatnost:** tekst je usklađen 1. 12. (detalji niže). Ostaje nacrt dok ne uradiš ovo:
-  - **Šablon ugovora o obradi podataka** za klijente (jedina preostala oznaka na stranici).
-  - **Pravni pregled**, posebno iznošenje podataka iz Crne Gore: po čl. 41 i 42 Zakona, za države van EU/EEA i bez liste EU (npr. za OpenAI, Resend, Cal.com, Telegram) treba saglasnost Agencije ili neki od izuzetaka. Treba provjeriti i ostale obaveze rukovaoca i da li je u međuvremenu donesen novi zakon.
-  - **Brisanje kopija:** tekst obećava da kopije upita u mejlu i Telegram obavještenja brišeš ručno poslije 12 mjeseci.
-  - **Rok:** na zahtjev posjetioca odgovara se najkasnije za 15 dana (čl. 43 i 44).
+- [ ] **Privatnost i pravni dio:** pripremljeno 1. 12. (noću), ali **nije pravno provjereno**. Ostaje nacrt dok ne uradiš ovo:
+  - **Pravnik i knjigovođa:** pošalji im [pitanja](pravno/pitanja-za-pravnika.md). Najvažnija su registracija djelatnosti i iznošenje podataka.
+  - **Obavještenje Agenciji (član 27):** zakon traži da se prije uspostavljanja automatske zbirke podataka obavijesti Agencija. Ovo ranije nije bilo na spisku. Podaci su pripremljeni u [evidenciji zbirki](pravno/evidencija-zbirki.md).
+  - **Šablon ugovora o obradi:** [nacrt](pravno/ugovor-o-obradi-podataka.md) je napravljen; oznaka „šablon ugovora“ je uklonjena sa stranice.
+  - **Stranica /privatnost:** dodat je odjeljak „Pravni osnov i da li morate dati podatke“ (član 20) i rečenica o mlađima od 18 u chatu, na oba jezika. Oznaku „Nacrt“ ukloni tek poslije pregleda.
+  - **Brisanje kopija:** mejl i Telegram brišeš ručno ([mjesečni spisak](pravno/evidencija-zbirki.md)). Brisanje iz baze radi automatski: oba noćna posla u Supabase su aktivna, po jedno pokretanje 30. 11., bez greške.
+  - **Rok:** na zahtjev posjetioca odgovara se najkasnije za 15 dana, a o ispravci ili brisanju se obavještava u roku od 8 dana (čl. 43 i 44).
 - [x] **Chat:** bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)) potvrdio si 1. 12. Prije prvog klijenta za „Izvještaje i predloge“ treba šablon ugovora o obradi podataka (stavka iznad).
-- [ ] **OpenAI:** pregledaj uslove korišćenja API-ja i odluči hoće li ostati automatsko dopunjavanje kredita.
+- [ ] **OpenAI:** uslovi su pročitani 1. 12. (sažetak niže); ostaje tvoja odluka o dvije stvari:
+  - **Automatsko dopunjavanje:** predlažem da ostane. Mjesečni limit dopune je 10 $, a i kad bi posrednik svaki dan potrošio svih 250 odgovora, trošak bi po dosadašnjoj cijeni odgovora (oko 0,0004 $) bio oko 3 $ mjesečno. Krediti ističu poslije godinu dana i ne vraćaju se.
+  - **Zemlje:** uslovi (16.12) dozvoljavaju pristup uslugama samo iz podržanih zemalja (Crna Gora je na spisku), a chat na javnom sajtu može otvoriti svako. Sada ništa ne blokiramo.
 - [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
 - [x] **Generator faktura i Mojito:** dodata dugmad za demo (1. 12.). Generator počinje prijavom. Linkovi ka kodu nijesu dodati.
 - [x] **Luka Glavčić:** po tvojoj odluci (1. 12.) dugme za sada ostaje, iako pregledna verzija ima dijelove označene kao primjer.
 - [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
-- [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. Prije lansiranja potvrdi da stvarno rade; ako ne rade, vraćamo ih u „U pripremi“.
+- [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. **Na serveru nijesam našao dokaz da redovno rade** (1. 12.): za njih nema zakazanih poslova, Research ima jednu sesiju (26. 11.), a Career nema nijednu. Oba profila imaju konfiguraciju i uputstva. Pokreni ih bar jednom prije lansiranja ili ih vraćamo u „U pripremi“.
 - [x] **LinkedIn:** po tvojoj odluci (1. 12.) ostaje sadašnja adresa profila.
 - [x] **Mejl:** poruke na `kontakt@` i `contact@` stižu (tvoja provjera, 1. 12.).
-- [ ] **Stari Webflow sajt:** gdje je sada i da li se gasi ili preusmjerava.
-- [ ] **Cloudflare (zaštita od DDoS-a):** da li ga uvodimo pri lansiranju. Traži promjenu servera imena i pažljivo prenošenje svih DNS zapisa, uključujući mejl.
+- [ ] **Stari Webflow sajt:** na domenu ga nema bar od 28. 11. (parking stranica), pa preusmjeravanje po svemu sudeći ne treba. Ostaje da u Webflow nalogu odlučiš gasiš li ga; nalog nijesam otvarao.
+- [ ] **Cloudflare (zaštita od DDoS-a):** predlažem lansiranje bez njega, pa uvođenje kao zaseban korak ([plan i DNS zapisi](faza-12-cloudflare.md)).
+
+### OpenAI uslovi, sažetak (pročitano 1. 12. 2026.)
+
+Pročitano: [Usage Policies](https://openai.com/policies/usage-policies/) (od 20. 11. 2026.), [Services Agreement](https://openai.com/policies/services-agreement/) (veći dio), [Service Terms](https://openai.com/policies/service-terms/), [DPA](https://openai.com/policies/data-processing-addendum/), [podržane zemlje](https://developers.openai.com/api/docs/supported-countries), [uslovi za kredite](https://openai.com/policies/service-credit-terms/). Ovo je sažetak, ne pravno tumačenje. Terms of Use nijesam čitao.
+
+- Na pročitanim stranicama nijesam našao zabranu ovakvog chata. DPA se primjenjuje samim korišćenjem API-ja kad se obrađuju lični podaci.
+- Ti obavještavaš posjetioce i obezbjeđuješ potrebne saglasnosti (Services Agreement 3.2, DPA 3.1).
+- Maloljetnici samo uz saglasnost roditelja ili staratelja (3.3 c); rečenica je dodata na /privatnost.
+- Na pročitanim stranicama nema opšte obaveze da se za tekstualni chat kaže da je AI, ali su zabranjeni obmana i lažno predstavljanje. Chat to ionako jasno piše.
+- Bez tvog izričitog pristanka sadržaj se ne koristi za treniranje (4.2). Za tačnost odgovora odgovaraš ti (4.3).
 
 ### Odakle su podaci o privatnosti (1. 12. 2026.)
 
@@ -51,21 +66,25 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 
 ## 3. Dan lansiranja (radim ja, uz tvoje „da“)
 
-1. Kod: izbaciti `proba` iz `ANALYTICS.domains` (`sajt/lib/site.ts`), u `server/docker-compose.yml` postaviti `SITE_URL: https://vladandjurovic.me`; objava.
-2. Caddy: otkomentarisati blokove `vladandjurovic.me` i `www`, uz kopiju stare postavke i provjeru prije učitavanja.
-3. DNS: **prije izmjene pokazujem tačne stare i nove zapise** i čekam potvrdu. Mijenjaju se samo A zapisi za `@` i `www` na `89.116.139.39`; MX i TXT ostaju.
-4. Provjera: HTTPS certifikat, sve stranice na oba jezika, 404, da **nema** zaglavlja `noindex`, mapa sajta, slike za dijeljenje, upitnik i chat.
-5. Na serveru `sh telegram-webhook.sh https://vladandjurovic.me`; na računaru `sh server/hermes-dashboard/instaliraj.sh https://vladandjurovic.me`.
-6. Proba: odlučiti da li se gasi ili ostaje (sa `noindex`).
+Pripremljeno i provjereno unaprijed: `python server/lansiranje.py` pokazuje izmjene koda (ništa ne upisuje bez `--primijeni`), a buduća Caddy postavka je na serveru prošla `caddy validate` na privremenoj kopiji.
 
-Povratak ako nešto ne valja: vratiti stare A zapise i kopiju Caddy postavke.
+1. **DNS:** prije izmjene pokazujem staru i novu vrijednost i čekam potvrdu. Mijenja se **samo A zapis `@`: `2.57.91.91` → `89.116.139.39`** (TTL je 50 s). `www` je CNAME i prati ga. MX, TXT i ostalo se ne diraju.
+2. **Kod:** `python server/lansiranje.py --primijeni`, pregled `git diff`, commit, `sh server/objavi.sh`.
+3. **Caddy**, čim DNS pokaže novu adresu (kopija stare postavke, upis, provjera, učitavanje):
+   `ssh root@89.116.139.39 'cd /docker/caddy && cp Caddyfile Caddyfile.prije-lansiranja && cat /opt/vladan-sajt/server/caddy/Caddyfile > Caddyfile && docker exec caddy-caddy-1 caddy validate --adapter caddyfile --config /etc/caddy/Caddyfile && docker exec caddy-caddy-1 caddy reload --config /etc/caddy/Caddyfile'`
+   Ako provjera ne prođe: `cat Caddyfile.prije-lansiranja > Caddyfile`. Isti Caddy služi i Hermes i analitiku.
+4. **Provjera:** HTTPS certifikat, sve stranice na oba jezika, 404, preusmjerenje sa `www`, da **nema** zaglavlja `noindex`, mapa sajta, slike za dijeljenje, upitnik i chat, mejl u oba smjera.
+5. **Telegram i dashboard:** na serveru `cd /opt/vladan-sajt/server && sh telegram-webhook.sh https://vladandjurovic.me`; na računaru `sh server/hermes-dashboard/instaliraj.sh https://vladandjurovic.me`.
+6. **Proba:** odlučiti da li se gasi ili ostaje (sa `noindex`).
+
+Povratak ako nešto ne valja: vratiti A zapis `@`, kopiju Caddy postavke, prethodni commit i Telegram webhook na probnu adresu.
 
 ## 4. Poslije lansiranja
 
 - [ ] Google Search Console: potvrda domena i prijava `https://vladandjurovic.me/sitemap.xml`.
 - [ ] PageSpeed na pravom domenu; SEO se očekuje 100 jer nema zabrane indeksiranja.
 - [ ] Pregled analitike (Umami) i potrošnje OpenAI poslije nekoliko dana.
-- [ ] Pojmovi za pretragu i naslovi (ranije predloženo).
+- [ ] Pojmovi za pretragu i naslovi: [prijedlog](faza-12-pretraga.md) čeka tvoje odobrenje; na sajtu ništa nije promijenjeno.
 - [ ] Linkovi na mrežama.
 - [ ] Studija Luka Glavčić kad redizajn bude uživo.
 

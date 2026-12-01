@@ -84,6 +84,8 @@ Tekstovi i slike: tekstove piše Vladan na osnovu razgovora; za fotografije pred
 Radovi na sajtu (u sekciji „Radovi“): Stara Varoš (sajt za zgradu sa deset stanova u Nikšiću, kupac izabere stan i
 pošalje upit), sajt za online trenera Luku Glavčića, Hermes (Vladanov sistem AI agenata za planiranje i praćenje),
 Generator faktura (aplikacija za fakture) i Mojito. Ne tvrdi ništa o tome za koga i pod kojim uslovima su rađeni.
+Generator faktura i Mojito u sekciji „Radovi“ imaju dugme za demo; demo Generatora faktura počinje prijavom. Adrese demo
+verzija ne piši, nego uputi na dugme.
 
 Kontakt: upitnik na dnu sajta (manje od minute; na upit se odgovara u roku od 24 sata), razgovor od 30 minuta preko
 dugmeta za zakazivanje, ovaj chat, ili mejl kontakt@vladandjurovic.me (engleska verzija: contact@vladandjurovic.me).
