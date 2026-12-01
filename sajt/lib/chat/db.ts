@@ -19,13 +19,14 @@ export type Conversation = {
   kvarovi: number;
   stvoren: string;
   posljednja_poruka: string;
+  zakazivanje_klik: string | null;
 };
 
 const MESSAGE_FIELDS = "id,od,tekst,predaja,stigla";
 
 export const dbReady = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
 
-async function rest<T>(method: string, path: string, body?: unknown, prefer?: string): Promise<T> {
+export async function rest<T>(method: string, path: string, body?: unknown, prefer?: string): Promise<T> {
   const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
   if (!url || !key) throw new Error("baza nije podešena");
   const headers: Record<string, string> = { apikey: key, "content-type": "application/json" };
@@ -83,7 +84,7 @@ export async function addMessage(conversationId: string, od: ChatAuthor, tekst: 
     { razgovor_id: conversationId, od, tekst: tekst.slice(0, 2000), predaja },
     "return=representation",
   );
-  await updateConversation(conversationId, { posljednja_poruka: rows[0].stigla });
+  // posljednja_poruka upisuje okidač u bazi (server/supabase/cuvanje.sql)
   return rows[0];
 }
 
@@ -120,12 +121,28 @@ export async function latestOpenConversation(since: Date): Promise<Conversation 
   return rows[0] ?? null;
 }
 
+/** Otvoreni razgovori u kojima od `before` ništa nije stiglo (kandidati za automatsko zatvaranje). */
+export async function quietConversations(before: Date): Promise<Conversation[]> {
+  return rest("GET", `chat_razgovori?stanje=neq.zatvoren&posljednja_poruka=lt.${q(before.toISOString())}&order=posljednja_poruka.asc&limit=200`);
+}
+
 export async function listConversations(limit = 50): Promise<(Conversation & { chat_poruke: ChatMessage[] })[]> {
   return rest(
     "GET",
     `chat_razgovori?select=*,chat_poruke(${MESSAGE_FIELDS})&order=posljednja_poruka.desc&limit=${limit}` +
       "&chat_poruke.od=neq.sistem&chat_poruke.order=id.desc&chat_poruke.limit=1",
   );
+}
+
+/** Upisuje prvi klik na zakazivanje. true samo tada, da Vladan dobije jedno obavještenje. */
+export async function markBookingClick(id: string): Promise<boolean> {
+  const rows = await rest<{ id: string }[]>(
+    "PATCH",
+    `chat_razgovori?id=eq.${q(id)}&zakazivanje_klik=is.null&select=id`,
+    { zakazivanje_klik: new Date().toISOString() },
+    "return=representation",
+  );
+  return rows.length > 0;
 }
 
 export async function deleteConversation(id: string): Promise<void> {

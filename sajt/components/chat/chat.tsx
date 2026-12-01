@@ -10,7 +10,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CALL_URL, CONTACT } from "@/lib/site";
 import { getLenis } from "@/lib/lenis";
-import { EMAIL_RE } from "@/lib/inquiry/schema";
 import { OPEN_CHAT_EVENT } from "@/lib/chat/open";
 import { CHAT_MAX_TEXT, type ChatAuthor, type ChatMessage, type SystemCode } from "@/lib/chat/types";
 import { useChat } from "./use-chat";
@@ -47,7 +46,6 @@ export function Chat() {
   const [unread, setUnread] = useState(0);
   const [peek, setPeek] = useState<ChatMessage | null>(null);
   const [text, setText] = useState("");
-  const [askMail, setAskMail] = useState(false);
   const [clock, setClock] = useState(0);
   const openRef = useRef(false);
   const wasOpen = useRef(false);
@@ -55,7 +53,7 @@ export function Chat() {
   const launcher = useRef<HTMLButtonElement>(null);
   const body = useRef<HTMLDivElement>(null);
 
-  const { messages, meta, pending, error, send, sendEmail } = useChat(open, locale, (fresh) => {
+  const { messages, meta, pending, error, send, end, bookClicked } = useChat(open, locale, (fresh) => {
     const replies = fresh.filter((m) => m.od === "vladan" || m.od === "hermes" || isJoin(m));
     if (!replies.length || openRef.current) return;
     setUnread((n) => n + replies.length);
@@ -126,7 +124,7 @@ export function Chat() {
   useEffect(() => {
     const el = body.current;
     if (el && open) el.scrollTop = el.scrollHeight;
-  }, [count, open, meta.pise, askMail]);
+  }, [count, open, meta.pise]);
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
@@ -143,9 +141,8 @@ export function Chat() {
   const hermes = meta.stanje === "hermes" || meta.stanje === "ceka";
   const lastVladan = messages.findLast((m) => m.od === "vladan" || isJoin(m));
   const vladanHere = meta.stanje === "vladan" && !!lastVladan && clock - Date.parse(lastVladan.stigla) < VLADAN_HERE_MS;
-  const lastReply = messages.findLast((m) => m.od !== "posjetilac" && !(m.od === "sistem" && m.tekst === "mejl_sacuvan"));
-  const needsMail = !!lastReply && (lastReply.predaja || (lastReply.od === "sistem" && lastReply.tekst === "hermes_nedostupan"));
-  const showMail = !meta.imaMejl && messages.length > 0 && (needsMail || askMail);
+  const lastReply = messages.findLast((m) => m.od !== "posjetilac");
+  const offerCall = !!lastReply && (lastReply.predaja || (lastReply.od === "sistem" && lastReply.tekst === "hermes_nedostupan"));
   const started = messages.length > 0 || pending.length > 0;
 
   const time = (iso: string) => new Date(iso).toLocaleTimeString(locale === "en" ? "en-GB" : "sr-Latn-ME", { hour: "2-digit", minute: "2-digit" });
@@ -225,10 +222,10 @@ export function Chat() {
 
             {meta.pise && <div className="typing" aria-label={t("status.writing")}><i /><i /><i /></div>}
 
-            {showMail && <MailCard onSend={sendEmail} />}
-            {needsMail && CALL_URL && (
-              <div className="chips">
-                <a className="chip" href={CALL_URL} target="_blank" rel="noopener noreferrer">{t("book")}</a>
+            {offerCall && CALL_URL && (
+              <div className="card">
+                <p>{t("bookNote")}</p>
+                <a className="book" href={CALL_URL} target="_blank" rel="noopener noreferrer" onClick={bookClicked} onAuxClick={bookClicked}>{t("book")}</a>
               </div>
             )}
             {error && <div className="m in warn" role="alert">{t(`errors.${error}`, { email })}</div>}
@@ -256,9 +253,7 @@ export function Chat() {
             </form>
             <div className="note">
               <span className="keys">{t("hint")}</span>
-              {messages.length > 0 && !meta.imaMejl && !showMail && (
-                <button type="button" onClick={() => setAskMail(true)}>{t("mail.link")}</button>
-              )}
+              {messages.length > 0 && !pending.length && meta.stanje !== "zatvoren" && <EndButton onEnd={end} />}
             </div>
           </div>
         </div>
@@ -297,27 +292,24 @@ export function Chat() {
   );
 }
 
-function MailCard({ onSend }: { onSend: (mail: string) => Promise<boolean> }) {
-  const t = useTranslations("Chat.mail");
-  const [value, setValue] = useState("");
-  const [problem, setProblem] = useState<"bad" | "fail" | null>(null);
-  const [busy, setBusy] = useState(false);
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (busy) return;
-    if (!EMAIL_RE.test(value.trim())) return setProblem("bad");
-    setBusy(true);
-    setProblem((await onSend(value.trim())) ? null : "fail");
-    setBusy(false);
+/** Završavanje u dva klika, da se razgovor ne zatvori slučajno. */
+function EndButton({ onEnd }: { onEnd: () => Promise<boolean> }) {
+  const t = useTranslations("Chat.end");
+  const [step, setStep] = useState<"idle" | "confirm" | "busy" | "fail">("idle");
+  useEffect(() => {
+    if (step !== "confirm" && step !== "fail") return;
+    const id = window.setTimeout(() => setStep("idle"), 5000);
+    return () => window.clearTimeout(id);
+  }, [step]);
+  const click = async () => {
+    if (step === "idle") return setStep("confirm");
+    setStep("busy");
+    if (!(await onEnd())) setStep("fail");
   };
   return (
-    <form className="card" onSubmit={submit} noValidate>
-      <label htmlFor="chat-mejl">{t("label")}</label>
-      <div className="row">
-        <input id="chat-mejl" type="email" autoComplete="email" maxLength={160} placeholder={t("placeholder")} value={value} onChange={(e) => setValue(e.target.value)} />
-        <button type="submit" disabled={busy}>{t("send")}</button>
-      </div>
-      {problem && <p role="alert">{t(problem)}</p>}
-    </form>
+    <button type="button" className="end" data-step={step} onClick={click} disabled={step === "busy"} aria-live="polite">
+      <Icon d={step === "confirm" || step === "busy" ? "M3 8.5l3.5 3.5L13 4.5" : "M4.5 4.5l7 7M11.5 4.5l-7 7"} />
+      {t(step === "confirm" || step === "busy" ? "confirm" : step === "fail" ? "fail" : "link")}
+    </button>
   );
 }

@@ -111,3 +111,14 @@ Ovo je podešeno direktno na serveru i `objavi.sh` ga ne postavlja; na novom ser
 
 `sh server/objavi.sh` mijenja **pravi sajt** (`vladandjurovic.me`). `proba.vladandjurovic.me` pokazuje isti servis, pa se izmjene prije objave provjeravaju lokalno.
 
+
+## Čuvanje podataka i oznake klijenata (1. 12. 2026)
+
+Redoslijed pri prvoj objavi ove izmjene:
+
+1. U Supabase pokrenuti `server/supabase/cuvanje.sql` (prije objave koda).
+2. `sh server/hermes-webchat/postavi.sh`, pa `test_agent.py`. U chatu više nema polja ni linka za mejl: dugme za zakazivanje prikazuje se uz Hermesovu oznaku `[[PREDAJA]]` (novo pravilo u `SOUL.md`). Ako test padne, ne objavljivati.
+3. `sh server/objavi.sh`
+4. Na serveru: `sh /opt/vladan-sajt/server/telegram-webhook.sh https://vladandjurovic.me` (da bi radila dugmad u Telegramu).
+5. Na serveru u `crontab -e` dodati tri reda iz zaglavlja `server/odrzavanje.sh`.
+6. Provjeriti: `sh /opt/vladan-sajt/server/odrzavanje.sh chat` ne ispisuje ništa, a `/klijenti` u Telegramu dobija odgovor.

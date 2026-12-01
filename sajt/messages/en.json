@@ -742,20 +742,17 @@
     "system": {
       "hermes_preuzeo": "Hermes is carrying on",
       "vladan_ukljucio": "Vladan is here and is taking over the chat.",
-      "hermes_nedostupan": "Hermes can’t answer right now. Leave your email for Vladan.",
+      "hermes_nedostupan": "Hermes can’t answer right now.",
       "mejl_sacuvan": "Email saved",
       "razgovor_zavrsen": "The conversation has ended"
     },
-    "mail": {
-      "label": "Your email, so a reply reaches you if you close this window",
-      "placeholder": "name@example.com",
-      "send": "Send",
-      "done": "Email saved · Vladan can reply there too",
-      "bad": "Please check the address.",
-      "fail": "Not saved. Please try again.",
-      "link": "Leave your email"
-    },
     "book": "Book a 30-minute call →",
+    "bookNote": "Pick a time. You enter your name and email when you book.",
+    "end": {
+      "link": "End chat",
+      "confirm": "Confirm: end it",
+      "fail": "That didn’t work"
+    },
     "message": "Message",
     "placeholder": "Write a message…",
     "send": "Send",

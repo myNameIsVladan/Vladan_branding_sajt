@@ -11,6 +11,9 @@ import { CHAT_RETURN_SECONDS, type ChatMessage, type ChatView } from "./types";
 const VLADAN_ACTIVE_MS = 10 * 60 * 1000;
 const RETURN_MS = CHAT_RETURN_SECONDS * 1000;
 const LOCK_MS = 90_000;
+/** Razgovor bez nove poruke se sam zatvara; ako posjetilac čeka Vladana, tek mnogo kasnije. */
+const IDLE_MS = 2 * 60 * 60 * 1000;
+const IDLE_WAITING_MS = 24 * 60 * 60 * 1000;
 
 /** `base` i `told` idu na početku razgovora, `back` kad se Hermes vraća poslije Vladana. */
 const GREETING = {
@@ -36,13 +39,32 @@ export function isDue(c: db.Conversation, now = Date.now()): boolean {
   return false;
 }
 
+export function isStale(c: db.Conversation, now = Date.now()): boolean {
+  if (c.stanje === "zatvoren") return false;
+  const waiting = c.treba_vladana || c.ceka_od !== null;
+  return since(c.posljednja_poruka, now) >= (waiting ? IDLE_WAITING_MS : IDLE_MS);
+}
+
+/** Zatvara razgovor ako je zastario i vraća ga u stanju koje sada važi. */
+export async function closeIfStale(c: db.Conversation): Promise<db.Conversation> {
+  if (!isStale(c)) return c;
+  await closeConversation(c);
+  return { ...c, stanje: "zatvoren", ceka_od: null, ai_zakljucan_do: null, treba_vladana: false };
+}
+
+/** Redovno održavanje (/api/odrzavanje). Vraća broj zatvorenih razgovora. */
+export async function closeStaleConversations(): Promise<number> {
+  const stale = (await db.quietConversations(new Date(Date.now() - IDLE_MS))).filter((c) => isStale(c));
+  for (const c of stale) await closeConversation(c);
+  return stale.length;
+}
+
 export function view(c: db.Conversation, poruke: ChatMessage[], now = Date.now()): ChatView {
   const locked = c.ai_zakljucan_do !== null && Date.parse(c.ai_zakljucan_do) > now;
   return {
     stanje: c.stanje,
     pise: locked && c.kvarovi === 0 && isDue(c, now),
     trebaVladana: c.treba_vladana,
-    imaMejl: Boolean(c.mejl),
     obavijesten: c.obavijesten,
     poruke,
   };
@@ -92,7 +114,7 @@ export async function maybeAnswer(id: string, ip?: string): Promise<void> {
     const c = await db.claimForAnswer(id, new Date(Date.now() + LOCK_MS));
     if (!c || !isDue(c)) return;
 
-    // Previše AI odgovora sa iste adrese: ne zove se agent, posjetiocu se predlaže mejl, a Vladan dobija upozorenje.
+    // Previše AI odgovora sa iste adrese: ne zove se agent, posjetiocu se nudi zakazivanje, a Vladan dobija upozorenje.
     if (ip && aiLimited(ip)) {
       if (firstLimitNote(id)) await db.addMessage(id, "sistem", "hermes_nedostupan");
       await db.updateConversation(id, { ceka_od: null, ai_zakljucan_do: null, treba_vladana: true });

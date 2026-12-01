@@ -31,7 +31,7 @@ export const blocks: Block[] = [
           head={["Odakle", "Koji podaci", "Zašto"]}
           rows={[
             ["Upitnik", "ime, mejl, telefon (ako ga upišete), vaši odgovori i opis, jezik stranice i vrijeme slanja", "da vam odgovorim i pošaljem prijedlog"],
-            ...(CHAT_ENABLED ? [["Live chat", "poruke, mejl ako ga ostavite, stranica sa koje pišete i jezik", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
+            ...(CHAT_ENABLED ? [["Live chat", "poruke i sve što u njima napišete, stranica sa koje pišete, jezik i da li ste u chatu otvorili zakazivanje", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
             ...(call ? [["Zakazivanje", "ime, mejl, izabrani termin", "da održimo dogovoreni razgovor"]] : []),
             ["Analitika", "anonimni podaci: koja stranica, iz koje zemlje, koji uređaj", "da znam šta je korisno na sajtu, bez praćenja pojedinaca i bez kolačića"],
           ]}
@@ -50,7 +50,7 @@ export const blocks: Block[] = [
           <li><b>{CHAT_ENABLED && call ? "Chat i zakazivanje" : CHAT_ENABLED ? "Chat" : "Zakazivanje"}:</b> da bih na vaš zahtjev odgovorio na pitanja prije mogućeg ugovora.</li>
           <li><b>Zaštita od spama i anonimna analitika:</b> moj opravdani interes da sajt bude bezbjedan i da znam šta je na njemu korisno.</li>
         </ul>
-        <p>Davanje podataka je dobrovoljno. Bez imena i mejla upit ne mogu primiti preko upitnika, a telefon i opis ne morate upisati.{CHAT_ENABLED ? " U chat možete pisati i bez ostavljanja mejla." : ""}</p>
+        <p>Davanje podataka je dobrovoljno. Bez imena i mejla upit ne mogu primiti preko upitnika, a telefon i opis ne morate upisati.{CHAT_ENABLED ? " Za chat ne morate ostaviti ni ime ni mejl." : ""}</p>
       </>
     ),
   },
@@ -95,7 +95,18 @@ export const blocks: Block[] = [
       </>
     ),
   },
-  { id: "rok", toc: "Koliko dugo čuvam", title: "Koliko dugo čuvam podatke", body: <p>{CHAT_ENABLED ? "Upite i chat razgovore" : "Upite"} čuvam <b>12 mjeseci</b> od posljednjeg kontakta, a zatim ih brišem: iz baze sajta automatski, a kopije u mom mejlu i Telegram obavještenja ručno. Ako postanemo saradnici, podaci se čuvaju onoliko koliko je potrebno za saradnju i zakonske obaveze (npr. računi).</p> },
+  {
+    id: "rok", toc: "Koliko dugo čuvam", title: "Koliko dugo čuvam podatke",
+    body: (
+      <>
+        <ul>
+          {CHAT_ENABLED && <li><b>Chat razgovori:</b> <b>30 dana</b> od posljednje poruke. <b>6 mjeseci</b> ako je razgovor predat meni, ako AI asistent nije mogao da odgovori, ako sam vam pisao, ako ste u njemu otvorili zakazivanje ili ranije ostavili mejl.</li>}
+          <li><b>Upiti:</b> <b>12 mjeseci</b> od slanja. Ako počnemo da sarađujemo, upit čuvam dok saradnja traje i još <b>12 mjeseci</b> po njenom završetku.</li>
+        </ul>
+        <p>Iz baze sajta se brišu automatski, a kopije u mom mejlu i Telegram obavještenja brišem ručno, jednom mjesečno. U mejlu se rok za upite računa od našeg posljednjeg kontakta. Ono što zakon nalaže da se čuva duže (npr. računi) čuvam koliko zakon traži.</p>
+      </>
+    ),
+  },
   {
     id: "prava", toc: "Vaša prava", title: "Vaša prava",
     body: (
@@ -111,7 +122,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>Sajt <b>ne postavlja kolačiće</b>, zato nema ni bannera za kolačiće. Analitika (Umami) radi bez kolačića. Stranica za zakazivanje (Cal.com) je zaseban sajt sa svojim pravilima.</p>
-        <p>U vašem pregledaču sajt pamti izbor svijetle ili tamne teme, a ako pišete u chat, i slučajnu oznaku razgovora, da ga vidite i kad se vratite. Poslije slanja upita kratko pamti i podatke za stranicu zahvalnice, koji nestaju kad zatvorite karticu.</p>
+        <p>U vašem pregledaču sajt pamti izbor svijetle ili tamne teme, a ako pišete u chat, i slučajnu oznaku razgovora, da ga vidite i kad se vratite. Tu oznaku pregledač briše kad sami završite razgovor, ili pri prvoj sljedećoj provjeri ako 24 sata nije bilo nove poruke. Poslije slanja upita kratko pamti i podatke za stranicu zahvalnice, koji nestaju kad zatvorite karticu.</p>
       </>
     ),
   },

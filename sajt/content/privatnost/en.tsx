@@ -29,7 +29,7 @@ export const blocks: Block[] = [
           head={["Source", "Data", "Why"]}
           rows={[
             ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you and send a proposal"],
-            ...(CHAT_ENABLED ? [["Live chat", "messages, your email if you leave it, the page you write from and the language", "to answer your questions, either me or my AI assistant"]] : []),
+            ...(CHAT_ENABLED ? [["Live chat", "messages and anything you write in them, the page you write from, the language and whether you opened booking from the chat", "to answer your questions, either me or my AI assistant"]] : []),
             ...(call ? [["Booking", "name, email, chosen time", "to hold the call we agreed on"]] : []),
             ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
           ]}
@@ -48,7 +48,7 @@ export const blocks: Block[] = [
           <li><b>{CHAT_ENABLED && call ? "Chat and booking" : CHAT_ENABLED ? "Chat" : "Booking"}:</b> to answer your questions, at your request, before a possible contract.</li>
           <li><b>Spam protection and anonymous analytics:</b> my legitimate interest in keeping the site secure and knowing what is useful on it.</li>
         </ul>
-        <p>Giving data is voluntary. Without your name and email I can&apos;t receive an inquiry through the questionnaire; phone and description are optional.{CHAT_ENABLED ? " You can use the chat without leaving your email." : ""}</p>
+        <p>Giving data is voluntary. Without your name and email I can&apos;t receive an inquiry through the questionnaire; phone and description are optional.{CHAT_ENABLED ? " The chat doesn't ask for your name or email." : ""}</p>
       </>
     ),
   },
@@ -93,7 +93,18 @@ export const blocks: Block[] = [
       </>
     ),
   },
-  { id: "rok", toc: "How long I keep it", title: "How long I keep your data", body: <p>I keep {CHAT_ENABLED ? "inquiries and chat conversations" : "inquiries"} for <b>12 months</b> from our last contact, then delete them: automatically from the site database, and by hand for copies in my email and Telegram notifications. If we start working together, data is kept as long as the work and legal obligations require (for example, invoices).</p> },
+  {
+    id: "rok", toc: "How long I keep it", title: "How long I keep your data",
+    body: (
+      <>
+        <ul>
+          {CHAT_ENABLED && <li><b>Chat conversations:</b> <b>30 days</b> from the last message. <b>6 months</b> if the conversation was handed to me, the AI assistant couldn&apos;t answer, I wrote to you, you opened booking from it, or you left your email earlier.</li>}
+          <li><b>Inquiries:</b> <b>12 months</b> from sending. If we start working together, I keep the inquiry while we work together and for another <b>12 months</b> after that ends.</li>
+        </ul>
+        <p>They are deleted from the site database automatically; I delete the copies in my email and the Telegram notifications by hand, once a month. In email, the period for inquiries is counted from our last contact. Anything the law requires to be kept longer (for example, invoices) is kept as long as the law requires.</p>
+      </>
+    ),
+  },
   {
     id: "prava", toc: "Your rights", title: "Your rights",
     body: (
@@ -109,7 +120,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>The site <b>sets no cookies</b>, so there is no cookie banner. Analytics (Umami) works without cookies. The booking page (Cal.com) is a separate site with its own rules.</p>
-        <p>In your browser the site remembers your choice of light or dark theme and, if you use the chat, a random conversation key so you can see it when you come back. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
+        <p>In your browser the site remembers your choice of light or dark theme and, if you use the chat, a random conversation key so you can see it when you come back. Your browser removes that key when you end the chat yourself, or at its next check if there has been no new message for 24 hours. After you send an inquiry it also briefly keeps the data for the thank-you page, which disappears when you close the tab.</p>
       </>
     ),
   },

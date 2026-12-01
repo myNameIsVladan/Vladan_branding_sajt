@@ -3,7 +3,7 @@
 // Veza chat prozora sa serverom: čita razgovor (češće dok je prozor otvoren), šalje poruke
 // i ponavlja slanje kad veza pukne, da se poruka ne izgubi.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CHAT_TOKEN_KEY, type ChatMessage, type ChatState, type ChatView } from "@/lib/chat/types";
+import { CHAT_FORGET_MS, CHAT_TOKEN_KEY, type ChatMessage, type ChatState, type ChatView } from "@/lib/chat/types";
 
 const OPEN_MS = 2500;
 const CLOSED_MS = 12_000;
@@ -13,8 +13,8 @@ const FRESH_MS = 30 * 60 * 1000;
 export type Pending = { key: number; tekst: string; failed: boolean };
 export type SendError = "limit" | "full" | "down" | null;
 
-type Meta = { stanje: ChatState | null; pise: boolean; trebaVladana: boolean; imaMejl: boolean; obavijesten: boolean };
-const EMPTY: Meta = { stanje: null, pise: false, trebaVladana: false, imaMejl: false, obavijesten: false };
+type Meta = { stanje: ChatState | null; pise: boolean; trebaVladana: boolean; obavijesten: boolean };
+const EMPTY: Meta = { stanje: null, pise: false, trebaVladana: false, obavijesten: false };
 
 const readToken = () => {
   try {
@@ -46,6 +46,8 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
   const polling = useRef(false);
   const queue = useRef<Pending[]>([]);
   const sending = useRef(false);
+  // vrijeme posljednje poruke nekog od učesnika (sistemske se ne računaju)
+  const lastMessageAt = useRef(0);
   const incoming = useRef(onIncoming);
   useEffect(() => {
     incoming.current = onIncoming;
@@ -54,11 +56,25 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
   const merge = useCallback((list: ChatMessage[]) => {
     if (!list.length) return;
     lastActivity.current = Math.max(lastActivity.current, ...list.map((m) => Date.parse(m.stigla)));
+    lastMessageAt.current = Math.max(lastMessageAt.current, ...list.filter((m) => m.od !== "sistem").map((m) => Date.parse(m.stigla)));
     setMessages((old) => {
       const byId = new Map(old.map((m) => [m.id, m]));
       for (const m of list) byId.set(m.id, m);
       return [...byId.values()].sort((a, b) => a.id - b.id);
     });
+  }, []);
+
+  /** Pregledač zaboravlja razgovor i chat kreće prazan. U bazi ostaje. */
+  const forget = useCallback(() => {
+    token.current = null;
+    readUpTo.current = 0;
+    lastMessageAt.current = 0;
+    lastActivity.current = 0;
+    restored.current = true;
+    writeToken(null);
+    setMessages([]);
+    setMeta(EMPTY);
+    setError(null);
   }, []);
 
   const poll = useCallback(async () => {
@@ -67,17 +83,15 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
     try {
       const asked = token.current;
       const res = await fetch(`/api/chat?poslije=${readUpTo.current}`, { headers: { "x-chat-token": asked }, cache: "no-store" });
-      if (res.status === 404) {
-        // razgovor više ne postoji (obrisan): počinje se ispočetka
-        token.current = null;
-        readUpTo.current = 0;
-        writeToken(null);
-        setMessages([]);
-        setMeta(EMPTY);
-        return;
-      }
+      // dok smo čekali, razgovor je možda završen: stari odgovor se odbacuje
+      if (token.current !== asked) return;
+      // razgovor više ne postoji (obrisan): počinje se ispočetka
+      if (res.status === 404) return forget();
       if (!res.ok) return;
       const data = (await res.json()) as ChatView;
+      if (token.current !== asked) return;
+      const newest = Math.max(lastMessageAt.current, ...data.poruke.filter((m) => m.od !== "sistem").map((m) => Date.parse(m.stigla)));
+      if (newest > 0 && now() - newest > CHAT_FORGET_MS) return forget();
       const fresh = data.poruke.filter((m) => m.id > readUpTo.current);
       if (fresh.length) readUpTo.current = fresh[fresh.length - 1].id;
       merge(fresh);
@@ -85,7 +99,6 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
         stanje: data.stanje,
         pise: data.pise,
         trebaVladana: data.trebaVladana,
-        imaMejl: data.imaMejl,
         obavijesten: data.obavijesten,
       });
       // pri vraćanju starog razgovora ništa se ne broji kao novo
@@ -96,7 +109,7 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
     } finally {
       polling.current = false;
     }
-  }, [merge]);
+  }, [merge, forget]);
 
   const flush = useCallback(async () => {
     if (sending.current) return;
@@ -141,34 +154,43 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
   const send = useCallback(
     (tekst: string) => {
       const item: Pending = { key: now() + Math.random(), tekst, failed: false };
+      if (lastMessageAt.current > 0 && now() - lastMessageAt.current > CHAT_FORGET_MS) forget();
       lastActivity.current = now();
       queue.current.push(item);
       setPending((p) => [...p, item]);
       void flush();
     },
-    [flush],
+    [flush, forget],
   );
 
-  const sendEmail = useCallback(
-    async (mejl: string) => {
-      if (!token.current) return false;
-      try {
-        const res = await fetch("/api/chat/mejl", {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-chat-token": token.current },
-          body: JSON.stringify({ mejl }),
-          signal: AbortSignal.timeout(15_000),
-        });
-        if (!res.ok) return false;
-        setMeta((m) => ({ ...m, imaMejl: true }));
-        void poll();
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    [poll],
-  );
+  /** Posjetilac sam završava razgovor. */
+  const end = useCallback(async () => {
+    if (!token.current || queue.current.length) return false;
+    try {
+      const res = await fetch("/api/chat/kraj", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-chat-token": token.current },
+        body: "{}",
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!res.ok && res.status !== 404) return false;
+      forget();
+      return true;
+    } catch {
+      return false;
+    }
+  }, [forget]);
+
+  // keepalive: zahtjev stiže i ako pregledač odmah pređe na stranicu za zakazivanje
+  const bookClicked = useCallback(() => {
+    if (!token.current) return;
+    fetch("/api/chat/zakazivanje", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-chat-token": token.current },
+      body: "{}",
+      keepalive: true,
+    }).catch(() => {});
+  }, []);
 
   // Ranije započet razgovor se vraća pri učitavanju stranice
   useEffect(() => {
@@ -193,5 +215,5 @@ export function useChat(open: boolean, locale: string, onIncoming: (messages: Ch
     };
   }, [open, poll, flush]);
 
-  return { messages, meta, pending, error, send, sendEmail };
+  return { messages, meta, pending, error, send, end, bookClicked };
 }

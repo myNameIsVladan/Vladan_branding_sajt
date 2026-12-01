@@ -52,14 +52,15 @@ export async function POST(request: Request) {
   const now = new Date();
   const due = new Date(now.getTime() + DAY);
 
-  const [saved, mailed] = await Promise.all([saveInquiry(inquiry, due), sendMail(confirmationMail(inquiry, due))]);
+  const [savedId, mailed] = await Promise.all([saveInquiry(inquiry, due), sendMail(confirmationMail(inquiry, due))]);
+  const saved = savedId !== null;
   const problems = [
     ...(saved ? [] : ["Upit NIJE sačuvan u bazi. Ova poruka je možda jedina kopija."]),
     ...(mailed ? [] : ["Mejl potvrde NIJE poslat klijentu."]),
   ];
   const copied = await sendMail(ownerMail(inquiry, now, due, problems));
   if (!copied) problems.push("Kopija upita NIJE poslata na tvoj mejl.");
-  const notified = await sendTelegram(telegramText(inquiry, now, due, problems));
+  const notified = await sendTelegram(telegramText(inquiry, now, due, problems), savedId);
 
   if (!saved && !notified && !copied) return reply(503, { ok: false, error: "unavailable" });
   return reply(200, { ok: true, steps: { mail: mailed, telegram: notified, saved, copy: copied } });

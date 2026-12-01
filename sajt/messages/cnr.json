@@ -742,20 +742,17 @@
     "system": {
       "hermes_preuzeo": "Hermes nastavlja razgovor",
       "vladan_ukljucio": "Vladan je tu i preuzima razgovor.",
-      "hermes_nedostupan": "Hermes trenutno ne može da odgovori. Ostavite mejl za Vladana.",
+      "hermes_nedostupan": "Hermes trenutno ne može da odgovori.",
       "mejl_sacuvan": "Mejl je sačuvan",
       "razgovor_zavrsen": "Razgovor je završen"
     },
-    "mail": {
-      "label": "Vaš mejl, da odgovor stigne i ako zatvorite prozor",
-      "placeholder": "ime@primjer.com",
-      "send": "Pošalji",
-      "done": "Mejl je sačuvan · Vladan vam može odgovoriti i tamo",
-      "bad": "Provjerite adresu.",
-      "fail": "Nije sačuvano. Probajte ponovo.",
-      "link": "Ostavite mejl"
-    },
     "book": "Zakažite razgovor od 30 min →",
+    "bookNote": "Izaberite termin. Ime i mejl upisujete pri zakazivanju.",
+    "end": {
+      "link": "Završi razgovor",
+      "confirm": "Potvrdi: završi",
+      "fail": "Nije uspjelo"
+    },
     "message": "Poruka",
     "placeholder": "Napišite poruku…",
     "send": "Pošalji",

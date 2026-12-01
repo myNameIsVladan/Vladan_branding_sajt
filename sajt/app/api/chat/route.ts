@@ -5,7 +5,7 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import { limited } from "@/lib/inquiry/limit";
 import * as db from "@/lib/chat/db";
-import { isDue, maybeAnswer, scheduleReturn, view } from "@/lib/chat/engine";
+import { closeIfStale, isDue, maybeAnswer, scheduleReturn, view } from "@/lib/chat/engine";
 import { cleanText, clientIp, hashToken, readJson, reply, visitorToken } from "@/lib/chat/http";
 import { notifyChat } from "@/lib/chat/telegram";
 import { CHAT_MAX_TEXT } from "@/lib/chat/types";
@@ -19,8 +19,9 @@ export async function GET(request: Request) {
   if (!db.dbReady()) return reply(503, { ok: false, error: "unavailable" });
   if (limited(`chat-citanje:${clientIp(request)}`, 3000)) return reply(429, { ok: false, error: "limit" });
   try {
-    const c = await db.findByToken(hashToken(token));
-    if (!c) return reply(404, { ok: false, error: "nema" });
+    const found = await db.findByToken(hashToken(token));
+    if (!found) return reply(404, { ok: false, error: "nema" });
+    const c = await closeIfStale(found);
     const after = Number(new URL(request.url).searchParams.get("poslije")) || 0;
     const messages = await db.messagesAfter(c.id, after);
     if (isDue(c)) void maybeAnswer(c.id, clientIp(request));
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
   try {
     let token = visitorToken(request);
     let c = token ? await db.findByToken(hashToken(token)) : null;
+    // Povratnik poslije duže pauze: stari razgovor se zatvara, pa mu Hermes odgovara odmah.
+    if (c) c = await closeIfStale(c);
     const isNew = !c;
     if (!c) {
       if (limited(`chat-novi:${ip}`, 5) || limited("chat-novi", 150, DAY)) return reply(429, { ok: false, error: "limit" });

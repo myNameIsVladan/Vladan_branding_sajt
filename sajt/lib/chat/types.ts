@@ -11,7 +11,6 @@ export type ChatView = {
   /** Hermes upravo sastavlja odgovor. */
   pise: boolean;
   trebaVladana: boolean;
-  imaMejl: boolean;
   /** Obavještenje je stvarno stiglo Vladanu. */
   obavijesten: boolean;
   poruke: ChatMessage[];
@@ -19,5 +18,7 @@ export type ChatView = {
 
 /** Kad Vladan vodi razgovor, Hermes se vraća tek ako posjetilac čeka ovoliko (i Vladan duže ćuti). */
 export const CHAT_RETURN_SECONDS = 120;
+/** Poslije ovoliko bez poruke pregledač zaboravlja razgovor (zajednički računar). */
+export const CHAT_FORGET_MS = 24 * 60 * 60 * 1000;
 export const CHAT_MAX_TEXT = 1000;
 export const CHAT_TOKEN_KEY = "chat-token";

@@ -1,5 +1,8 @@
-// Tri spoljna koraka. Svaki radi samostalno i vraća true/false; greške se upisuju u log bez ličnih podataka.
+// Tri spoljna koraka. Svaki radi samostalno i javlja da li je uspio; greške se upisuju u log bez ličnih podataka.
 // Ključevi dolaze samo iz promjenljivih okruženja na serveru (server/.env.sajt), nikad iz koda.
+import { dbReady, rest } from "@/lib/chat/db";
+import { telegram } from "@/lib/chat/telegram";
+import { clientButtons } from "./clients";
 import type { Mail } from "./format";
 import type { Inquiry } from "./schema";
 
@@ -21,16 +24,19 @@ async function call(step: string, url: string, body: unknown, headers: Record<st
   }
 }
 
-/** Supabase REST (tabela iz server/supabase/upiti.sql). false i kad nije podešeno. */
-export async function saveInquiry(q: Inquiry, due: Date): Promise<boolean> {
-  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
-  if (!url || !key) return false;
-  const headers: Record<string, string> = { apikey: key, prefer: "return=minimal" };
-  if (key.startsWith("eyJ")) headers.authorization = `Bearer ${key}`; // stari service_role ključ (JWT)
-  return call("baza", `${url.replace(/\/$/, "")}/rest/v1/upiti`, {
-    jezik: q.locale, ime: q.name, mejl: q.email, telefon: q.phone || null,
-    odgovori: q.answers, opis: q.message || null, rok: due.toISOString(),
-  }, headers);
+/** Supabase REST (tabela iz server/supabase/upiti.sql). Vraća broj upita; null i kad nije podešeno. */
+export async function saveInquiry(q: Inquiry, due: Date): Promise<number | null> {
+  if (!dbReady()) return null;
+  try {
+    const rows = await rest<{ id: number }[]>("POST", "upiti?select=id", {
+      jezik: q.locale, ime: q.name, mejl: q.email, telefon: q.phone || null,
+      odgovori: q.answers, opis: q.message || null, rok: due.toISOString(),
+    }, "return=representation");
+    return rows[0].id;
+  } catch (e) {
+    console.error(`[upit] baza: ${e instanceof Error ? e.name : "greška"}`);
+    return null;
+  }
 }
 
 export async function sendMail(m: Mail): Promise<boolean> {
@@ -41,10 +47,11 @@ export async function sendMail(m: Mail): Promise<boolean> {
     { authorization: `Bearer ${key}` });
 }
 
-export async function sendTelegram(text: string): Promise<boolean> {
-  const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
-  if (!token || !chat) return false;
-  // adresa sadrži token, pa se nikad ne upisuje u log
-  return call("telegram", `https://api.telegram.org/bot${token}/sendMessage`,
-    { chat_id: chat, text, link_preview_options: { is_disabled: true } }, {});
+/** Obavještenje o upitu; kad je upit u bazi, ispod njega je dugme „Sarađujemo“. */
+export async function sendTelegram(text: string, inquiryId: number | null): Promise<boolean> {
+  return Boolean(await telegram("sendMessage", {
+    text,
+    link_preview_options: { is_disabled: true },
+    ...(inquiryId ? { reply_markup: { inline_keyboard: clientButtons(inquiryId, "novo") } } : {}),
+  }));
 }

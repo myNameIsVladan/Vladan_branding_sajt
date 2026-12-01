@@ -19,7 +19,7 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 | 4. Svrha | Odgovor na upit i slanje prijedloga |
 | 5. Kategorije lica | Posjetioci sajta koji pošalju upit |
 | 6. Vrste podataka | Ime, mejl, telefon (neobavezan), odgovori na pitanja iz upitnika, opis (slobodan tekst), jezik stranice, vrijeme slanja, status i rok za odgovor |
-| 7. Rok čuvanja | 12 mjeseci od posljednjeg kontakta. Baza: automatsko noćno brisanje. Mejl i Telegram: ručno |
+| 7. Rok čuvanja | 12 mjeseci od slanja. Upit klijenta (oznaka „sarađujemo“ u Telegramu) čuva se dok saradnja traje i još 12 mjeseci po njenom završetku. Baza: automatsko noćno brisanje. Mejl i Telegram: ručno (u mejlu 12 mjeseci od posljednjeg kontakta) |
 | 8. Treće strane i obrađivači | Hostinger, Supabase, Resend, Google Workspace, Telegram |
 | 9. Iznošenje iz Crne Gore | Holandija (server), Njemačka (baza), SAD (Resend); Google i Telegram i van EU |
 | 10. Interna pravila i mjere | Vidi „Mjere zaštite“ |
@@ -32,8 +32,8 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 | 2. Pravni osnov | Radnje na zahtjev lica prije zaključivanja ugovora (član 10 stav 2 tačka 3), odnosno zasnovan interes (tačka 5). ❓ potvrditi |
 | 4. Svrha | Odgovaranje na pitanja posjetilaca (AI asistent i vlasnik) |
 | 5. Kategorije lica | Posjetioci sajta koji pišu u chat |
-| 6. Vrste podataka | Tekst poruka, mejl ako ga posjetilac ostavi, stranica sa koje piše, jezik, vremena poruka i slučajna oznaka razgovora (u bazi samo njen otisak) |
-| 7. Rok čuvanja | Baza: 12 mjeseci od posljednje poruke (automatski). Kopija kod AI agenta na serveru: 7 dana. Tehnički zapisi agenta mogu čuvati početke poruka i duže. OpenAI: po svojim pravilima, do 30 dana radi otkrivanja zloupotreba |
+| 6. Vrste podataka | Tekst poruka (i sve što posjetilac sam napiše u njima), stranica sa koje piše, jezik, vrijeme klika na zakazivanje u chatu, vremena poruka i slučajna oznaka razgovora (u bazi samo njen otisak) |
+| 7. Rok čuvanja | Baza (automatski): 30 dana od posljednje poruke; 6 mjeseci ako je razgovor predat Vladanu, ako agent nije mogao da odgovori, ako je Vladan pisao, ako je posjetilac otvorio zakazivanje ili (stariji razgovori) ostavio mejl. Telegram: ručno, po istim rokovima. Pregledač posjetioca briše oznaku razgovora kad ga posjetilac završi ili poslije 24 sata bez poruke. Kopija kod AI agenta na serveru: 7 dana. Tehnički zapisi agenta mogu čuvati početke poruka i duže. OpenAI: po svojim pravilima, do 30 dana radi otkrivanja zloupotreba |
 | 8. Treće strane i obrađivači | Hostinger, Supabase, OpenAI, Telegram |
 | 9. Iznošenje iz Crne Gore | Holandija (server), Njemačka (baza), SAD i druge zemlje (OpenAI), Telegram i van EU |
 | 10. Interna pravila i mjere | Vidi „Mjere zaštite“ |
@@ -61,8 +61,8 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 3. Kad ispraviš ili obrišeš, u roku od **8 dana** obavijesti to lice i treće strane kojima su podaci dati.
 4. Gdje tražiti podatke: Supabase (`upiti`, `chat_razgovori`), mejl sanduče, Telegram, Cal.com, Resend (poslati mejlovi).
 
-## Ručno brisanje (jednom mjesečno)
+## Ručno brisanje (jednom mjesečno, bot šalje podsjetnik 1. u mjesecu)
 
 - [ ] U mejlu obriši upite i prepiske starije od 12 mjeseci od posljednjeg kontakta (osim za saradnike).
-- [ ] U Telegramu obriši obavještenja sa botom starija od 12 mjeseci.
-- [ ] Ako se sa osobom i dalje dopisuješ, u bazi ažuriraj `posljednji_kontakt`, jer se sam ne mijenja kad odgovoriš mejlom.
+- [ ] U Telegramu obriši obavještenja o chatu starija od 30 dana (o važnim razgovorima starija od 6 mjeseci) i o upitima starija od 12 mjeseci (osim za saradnike).
+- [ ] Provjeri oznake klijenata (`/klijenti` u Telegramu). Kad se saradnja završi, pritisni „Saradnja završena“; tada počinje rok od 12 mjeseci.
