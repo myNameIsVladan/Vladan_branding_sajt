@@ -19,7 +19,7 @@ Lični brend i sajt Vladana Đurovića: „sajt + automatizacija“ za male bizn
 - **Baza je prava.** Izmjene šeme i brisanje samo uz potvrdu; prije brisanja pokazati tačan spisak.
 - Tajne (.env, ključevi, tokeni) ne idu u git ni u chat. Vladan ih sam upisuje.
 - Sajt je dvojezičan; **novi tekst uvijek ide na oba jezika**.
-- Bez izmišljenih rezultata, izjava i tvrdnji o saradnji. Stara Varoš, Generator faktura i Mojito predstavljaju se neutralno. Na sajtu nema cijena i ne pominju se poslodavci. Vladan radi i samo sajtove, i samo automatizacije, i oboje.
+- Bez izmišljenih rezultata, izjava i tvrdnji o saradnji. Stara Varoš, Generator faktura i Mojito predstavljaju se neutralno. Na sajtu nema cijena i ne pominju se poslodavci. Vladan radi i samo sajtove, i samo automatizacije, i oboje, a i web aplikacije i alate po mjeri (1. 12. 2026. dodato u hero, opis za Google, usluge, „O meni“ i `SOUL.md`).
 - Vizuelne odluke: pokazati opcije prije izbora. Alati se dogovaraju sa Vladanom, ne biraju se sami.
 - Mejl na sajtu: `kontakt@vladandjurovic.me` (crnogorski), `contact@vladandjurovic.me` (engleski, i mejl potvrde na engleskom). Aliasi sandučeta `vladan@` na **Google Workspace** (MX `SMTP.GOOGLE.COM`).
 - **Hostinger MCP** (`hostinger` u `.mcp.json`, prijavu radi Vladan): prije svake izmjene DNS-a, mejla ili firewalla i prije brisanja pokazati tačnu izmjenu i sačekati potvrdu. Ništa se ne kupuje ni produžava bez izričitog „da“. MX i TXT zapisi se ne diraju (među njima su potvrde za Google).

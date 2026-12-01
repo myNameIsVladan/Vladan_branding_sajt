@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Vladan Đurović · Sajt + automatizacija za male biznise",
-    "description": "Pravim sajtove i automatizacije za male biznise: sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao."
+    "description": "Pravim sajtove, automatizacije i web aplikacije za male biznise: upiti, zakazivanje i automatski odgovori, dok vi radite svoj posao."
   },
   "Header": {
     "skip": "Preskoči na sadržaj",
@@ -65,7 +65,7 @@
       "w2l": "umjesto",
       "w2r": "vas.",
       "meta": "S.00 · Sajt + automatizacija za male biznise",
-      "lead": "Pravim sajtove i automatizacije, odvojeno ili zajedno. Sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao.",
+      "lead": "Pravim sajtove, automatizacije i web aplikacije, odvojeno ili zajedno. Sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao.",
       "ctaMain": "Pošaljite mi šta vam oduzima vrijeme →",
       "ctaCall": "Zakažite razgovor",
       "note": "Kratka forma · odgovor u roku od 24 sata",
@@ -161,7 +161,7 @@
         "both": "Sajt + automatizacija"
       },
       "notes": {
-        "all": "Radim sajtove i automatizacije, odvojeno ili zajedno. Izaberite šta vas zanima.",
+        "all": "Radim sajtove i automatizacije, odvojeno ili zajedno. Ako vam treba i web aplikacija ili alat po mjeri (admin panel, evidencija, kalkulator), i to radim. Izaberite šta vas zanima.",
         "sajt": "Samo sajt: novi sajt ili redizajn postojećeg, napravljen tako da posjetilac pošalje upit ili zakaže termin.",
         "auto": "Samo automatizacija: radi sa sajtom koji već imate ili bez njega, uz alate koje već koristite (mejl, kalendar, forme, tabele, Instagram).",
         "both": "Sajt + automatizacija: najviše vrijednosti. Sajt dovodi upite, a sistem ih sam prima, odgovara i zakazuje."
@@ -393,7 +393,7 @@
       "titleA": "Čovjek iza",
       "titleEm": "sistema.",
       "paragraphs": [
-        "Ja sam Vladan Đurović iz Nikšića. Pravim sajtove i automatizacije za male biznise, od dizajna i teksta do koda i sistema koji radi iza sajta. Sve na jednom mjestu, bez pet različitih ljudi i pet različitih rokova.",
+        "Ja sam Vladan Đurović iz Nikšića. Pravim sajtove, automatizacije i web aplikacije za male biznise, od dizajna i teksta do koda i sistema koji radi iza sajta. Sve na jednom mjestu, bez pet različitih ljudi i pet različitih rokova.",
         "Završio sam dvije godine informacionih tehnologija na PMF-u, a ostalo sam naučio sam, kroz kurseve i projekte. AI koristim svaki dan, ne da bih preskočio posao, nego da bih ga uradio brže i temeljnije.",
         "Prije nego što počnem da dizajniram, pitam vas gdje gubite vrijeme. Tu obično počinje pravi posao."
       ],
