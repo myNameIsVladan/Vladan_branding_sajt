@@ -39,11 +39,13 @@ if (!owner.online) hermes.reply(lead);
 export default function Site() { return <WorksForYou /> }
 `.repeat(16),
 };
+// Korak 04 je u visini drugog reda naslova, pa mora ostati u procjepu između „umjesto“ i „vas.“
+// (udio 0,31–0,82 širine pozornice, vidi BODY); inače ga prekriju slova, a na nižim ekranima i dugmad.
 const TAG_POS = [
   { left: "2%", top: "16%" },
   { left: "62%", top: "10%" },
   { left: "74%", top: "40%" },
-  { left: "12%", top: "66%" },
+  { left: "40%", top: "66%" },
 ];
 const TOPO = Array.from({ length: 14 }, (_, i) => {
   const o = i * 70;
@@ -525,8 +527,8 @@ export function Hero() {
           <div className="stage">
             <canvas className="codeport" ref={canvasRef} />
             <svg className="flowsys" viewBox="0 0 1300 1755" preserveAspectRatio="none">
-              <path d="M120 360 C 330 200, 640 330, 900 260 S 1240 520, 1150 760 S 520 900, 300 1100 S 760 1420, 1180 1330" />
-              <circle cx="120" cy="360" r="11" /><circle cx="900" cy="260" r="11" /><circle cx="1150" cy="760" r="11" /><circle cx="300" cy="1100" r="11" />
+              <path d="M120 360 C 330 200, 640 330, 900 260 S 1240 520, 1150 760 S 880 900, 660 1100 S 880 1420, 1180 1330" />
+              <circle cx="120" cy="360" r="11" /><circle cx="900" cy="260" r="11" /><circle cx="1150" cy="760" r="11" /><circle cx="660" cy="1100" r="11" />
             </svg>
             {tags.map((tag, i) => <span key={tag} className="tag" style={TAG_POS[i]}>{tag}</span>)}
           </div>
