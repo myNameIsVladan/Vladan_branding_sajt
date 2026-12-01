@@ -24,8 +24,8 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 - [ ] **Chat:** pročitaj bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)).
 - [ ] **OpenAI:** pregledaj uslove korišćenja API-ja i odluči hoće li ostati automatsko dopunjavanje kredita.
 - [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
-- [ ] **Generator faktura i Mojito:** da li imaju adresu demo verzije ili koda koju želiš da prikažeš.
-- [ ] **Luka Glavčić:** dugme u studiji vodi na nezavršeni pregled (`pages.dev`). Ostaje, uklanja se ili se čeka objava.
+- [x] **Generator faktura i Mojito:** dodata dugmad za demo (1. 12.). Generator počinje prijavom. Linkovi ka kodu nijesu dodati.
+- [x] **Luka Glavčić:** po tvojoj odluci (1. 12.) dugme za sada ostaje, iako pregledna verzija ima dijelove označene kao primjer.
 - [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
 - [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. Prije lansiranja potvrdi da stvarno rade; ako ne rade, vraćamo ih u „U pripremi“.
 - [ ] **LinkedIn:** link je privremen.
