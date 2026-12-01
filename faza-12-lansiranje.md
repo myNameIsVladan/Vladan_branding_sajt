@@ -17,6 +17,15 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 
 ## 1. Odluke i poslovi koji su tvoji
 
+**Tvoje odluke od 1. 12. (poslije jutarnjeg izvještaja):**
+- Research i Career ostaju na sajtu kako sada piše.
+- Registracija djelatnosti za sada ostaje ovako.
+- Tekst na /privatnost (i pravni osnovi) ostaje kako je napisan; mijenja se ako ga nekad pregleda pravnik. Pravno i dalje nije provjeren.
+- Ciljno tržište: Crna Gora, region i šire.
+- Cloudflare: da, poslije lansiranja.
+- OpenAI automatsko dopunjavanje ostaje.
+- Koraci u sočivu ostaju gdje su.
+
 - [ ] **Privatnost i pravni dio:** pripremljeno 1. 12. (noću), ali **nije pravno provjereno**. Ostaje nacrt dok ne uradiš ovo:
   - **Pravnik i knjigovođa:** pošalji im [pitanja](pravno/pitanja-za-pravnika.md). Najvažnija su registracija djelatnosti i iznošenje podataka.
   - **Obavještenje Agenciji (član 27):** zakon traži da se prije uspostavljanja automatske zbirke podataka obavijesti Agencija. Ovo ranije nije bilo na spisku. Podaci su pripremljeni u [evidenciji zbirki](pravno/evidencija-zbirki.md).
@@ -25,18 +34,18 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
   - **Brisanje kopija:** mejl i Telegram brišeš ručno ([mjesečni spisak](pravno/evidencija-zbirki.md)). Brisanje iz baze radi automatski: oba noćna posla u Supabase su aktivna, po jedno pokretanje 30. 11., bez greške.
   - **Rok:** na zahtjev posjetioca odgovara se najkasnije za 15 dana, a o ispravci ili brisanju se obavještava u roku od 8 dana (čl. 43 i 44).
 - [x] **Chat:** bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)) potvrdio si 1. 12. Prije prvog klijenta za „Izvještaje i predloge“ treba šablon ugovora o obradi podataka (stavka iznad).
-- [ ] **OpenAI:** uslovi su pročitani 1. 12. (sažetak niže); ostaje tvoja odluka o dvije stvari:
-  - **Automatsko dopunjavanje:** predlažem da ostane. Mjesečni limit dopune je 10 $, a i kad bi posrednik svaki dan potrošio svih 250 odgovora, trošak bi po dosadašnjoj cijeni odgovora (oko 0,0004 $) bio oko 3 $ mjesečno. Krediti ističu poslije godinu dana i ne vraćaju se.
+- [x] **OpenAI:** uslovi su pročitani 1. 12. (sažetak niže). Po tvojoj odluci (1. 12.) automatsko dopunjavanje ostaje, a ograničenje po zemljama se ne uvodi:
+  - **Automatsko dopunjavanje:** mjesečni limit dopune je 10 $, a i kad bi posrednik svaki dan potrošio svih 250 odgovora, trošak bi po dosadašnjoj cijeni odgovora (oko 0,0004 $) bio oko 3 $ mjesečno. Krediti ističu poslije godinu dana i ne vraćaju se.
   - **Zemlje:** uslovi (16.12) dozvoljavaju pristup uslugama samo iz podržanih zemalja (Crna Gora je na spisku), a chat na javnom sajtu može otvoriti svako. Sada ništa ne blokiramo.
 - [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
 - [x] **Generator faktura i Mojito:** dodata dugmad za demo (1. 12.). Generator počinje prijavom. Linkovi ka kodu nijesu dodati.
 - [x] **Luka Glavčić:** po tvojoj odluci (1. 12.) dugme za sada ostaje, iako pregledna verzija ima dijelove označene kao primjer.
 - [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, bez tvrdnje o tvrdom limitu; po tvojoj kasnijoj odluci piše 6 postavljenih i 4 u pripremi). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
-- [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. **Na serveru nijesam našao dokaz da redovno rade** (1. 12.): za njih nema zakazanih poslova, Research ima jednu sesiju (26. 11.), a Career nema nijednu. Oba profila imaju konfiguraciju i uputstva. Pokreni ih bar jednom prije lansiranja ili ih vraćamo u „U pripremi“.
+- [x] **Research i Career:** po tvojoj odluci (1. 12.) ostaju prikazani kao postavljeni. Napomena: na serveru nijesam našao dokaz da redovno rade (nemaju zakazanih poslova, Research ima jednu sesiju od 26. 11., Career nijednu).
 - [x] **LinkedIn:** po tvojoj odluci (1. 12.) ostaje sadašnja adresa profila.
 - [x] **Mejl:** poruke na `kontakt@` i `contact@` stižu (tvoja provjera, 1. 12.).
 - [ ] **Stari Webflow sajt:** na domenu ga nema bar od 28. 11. (parking stranica), pa preusmjeravanje po svemu sudeći ne treba. Ostaje da u Webflow nalogu odlučiš gasiš li ga; nalog nijesam otvarao.
-- [ ] **Cloudflare (zaštita od DDoS-a):** predlažem lansiranje bez njega, pa uvođenje kao zaseban korak ([plan i DNS zapisi](faza-12-cloudflare.md)).
+- [ ] **Cloudflare (zaštita od DDoS-a):** po tvojoj odluci (1. 12.) uvodi se poslije lansiranja, kao zaseban korak ([plan i DNS zapisi](faza-12-cloudflare.md)).
 
 ### OpenAI uslovi, sažetak (pročitano 1. 12. 2026.)
 
@@ -84,10 +93,10 @@ Povratak ako nešto ne valja: vratiti A zapis `@`, kopiju Caddy postavke, pretho
 - [ ] Google Search Console: potvrda domena i prijava `https://vladandjurovic.me/sitemap.xml`.
 - [ ] PageSpeed na pravom domenu; SEO se očekuje 100 jer nema zabrane indeksiranja.
 - [ ] Pregled analitike (Umami) i potrošnje OpenAI poslije nekoliko dana.
-- [ ] Pojmovi za pretragu i naslovi: [prijedlog](faza-12-pretraga.md) čeka tvoje odobrenje; na sajtu ništa nije promijenjeno.
+- [x] Naslovi i opisi: po tvojoj odluci (1. 12.) ne mijenjaju se ([prijedlog](faza-12-pretraga.md) ostaje samo kao bilješka).
 - [ ] Linkovi na mrežama.
 - [ ] Studija Luka Glavčić kad redizajn bude uživo.
 
 ## Zaseban posao na serveru (nije uslov za lansiranje)
 
-SSH prijava lozinkom je uključena, a `fail2ban` nije aktivan. Mijenja se samo uz tvoje odobrenje.
+**Urađeno 1. 12. (uz tvoje odobrenje):** SSH prijava lozinkom je isključena, a `fail2ban` je instaliran i uključen. `root` ni ranije nije mogao da se prijavi lozinkom, a drugog naloga za prijavu nema. Detalji i povratak su u [server/README.md](server/README.md).

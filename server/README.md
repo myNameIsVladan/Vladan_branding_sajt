@@ -96,3 +96,13 @@ i osvježava posrednika ako postoji `most/.env.most`. Prvo postavljanje na novom
 2. Na serveru u `/opt/vladan-sajt/server`: `sh most/kljuc.sh`, `docker compose -f most/docker-compose.yml up -d --build`, `sh telegram-webhook.sh <adresa sajta>`.
 3. U cron na serveru: `*/2 * * * * sh /opt/vladan-sajt/server/most/cuvar.sh` i `35 3 * * * sh /opt/vladan-sajt/server/most/cuvar.sh ciscenje`.
 4. Na računaru: `sh server/hermes-dashboard/instaliraj.sh <adresa sajta>`.
+
+## Zaštita SSH prijave (1. 12. 2026.)
+
+Ovo je podešeno direktno na serveru i `objavi.sh` ga ne postavlja; na novom serveru treba ponoviti.
+
+- Prijava je moguća **samo ključem**: `/etc/ssh/sshd_config.d/10-samo-kljuc.conf` (`PasswordAuthentication no`).
+- `fail2ban` (`/etc/fail2ban/jail.local`): poslije 5 neuspjelih pokušaja u 10 minuta adresa se blokira na sat.
+- Stanje: `fail2ban-client status sshd`
+- Odblokiranje adrese (sa druge adrese ili poslije isteka sata): `fail2ban-client set sshd unbanip <adresa>`
+- Povratak: obrisati fajl iz `sshd_config.d`, pa `systemctl reload ssh`; za fail2ban `systemctl disable --now fail2ban`.

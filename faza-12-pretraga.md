@@ -22,13 +22,13 @@ Sada naslov i opis ne pominju ni „izrada sajtova“, ni Crnu Goru.
 | | Sada | Prijedlog |
 |---|---|---|
 | Naslov (CG) | Vladan Đurović · Sajt + automatizacija za male biznise | Izrada sajtova i automatizacija · Vladan Đurović |
-| Opis (CG) | Pravim sajtove i automatizacije za male biznise: sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao. | Pravim sajtove i automatizacije za male biznise u Crnoj Gori i na daljinu: upiti, online zakazivanje i automatski odgovori. Nikšić. |
+| Opis (CG) | Pravim sajtove i automatizacije za male biznise: sajt koji prima upite i sistem koji zakazuje i odgovara, dok vi radite svoj posao. | Sajtovi i automatizacije za male biznise u Crnoj Gori, regionu i šire: upiti, online zakazivanje i automatski odgovori. |
 | Naslov (EN) | Vladan Đurović · Websites + automation for small businesses | Web design and automation for small businesses · Vladan Đurović |
-| Opis (EN) | I build websites and automations for small businesses: a site that takes inquiries and a system that books and replies while you do your work. | Websites and automations for small businesses, from Montenegro and remotely: inquiries, online booking and automatic replies. |
+| Opis (EN) | I build websites and automations for small businesses: a site that takes inquiries and a system that books and replies while you do your work. | Websites and automations for small businesses in Montenegro, the region and beyond: inquiries, online booking and automatic replies. |
 
 Mijenja se samo ono što se vidi u kartici pregledača, na Googleu i pri dijeljenju linka (`Meta` u `sajt/messages/*.json`). Tekst na samoj stranici ostaje.
 
-Da bi ovo primijenio, napiši „primijeni naslove“. Prvo odluči ciljaš li domaće klijente, region ili šire.
+**Odluka (1. 12.):** naslovi i opisi se ne mijenjaju. Ciljno tržište je Crna Gora, region i šire; prijedlog ostaje samo kao bilješka.
 
 ## Uz lansiranje
 

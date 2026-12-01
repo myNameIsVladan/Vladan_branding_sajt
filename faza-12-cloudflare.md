@@ -14,7 +14,7 @@ Besplatni paket po zvaničnim stranicama uključuje neograničenu DDoS zaštitu 
 
 1. Napraviti nalog i dodati `vladandjurovic.me` (Free).
 2. Uporediti zapise koje Cloudflare uveze sa spiskom ispod. Brzo skeniranje **ne mora naći sve**.
-3. Kao **DNS only** (sivi oblak): sve osim `@` i `www`. Posebno MX, SPF, DKIM, DMARC, `send`, `rsend`, `analitika`, `proba`.
+3. Kao **DNS only** (sivi oblak): sve osim `@` i `www`. Posebno MX, SPF, DKIM, DMARC, `send`, `rsend`, `analitika`, `proba`. **Pažnja:** `analitika` i `proba` pokazuju na isti server, pa kao DNS only otkrivaju njegovu adresu i napad može zaobići Cloudflare. Za punu zaštitu treba i njih sakriti (ili ugasiti probu), pa na serveru propustiti portove 80 i 443 samo sa Cloudflare adresa. I tada ranije javna adresa može ostati poznata. Firewall se mijenja samo uz tvoje odobrenje.
 4. Provjeriti da li je kod Hostingera uključen DNSSEC; ako jeste, prvo ga isključiti.
 5. SSL način **Full (strict)**, nikad Flexible. Certifikat na serveru mora već raditi prije uključivanja narandžastog oblaka.
 6. Promijeniti servere imena kod Hostingera i sačekati status „Active“ (do 24 h).
