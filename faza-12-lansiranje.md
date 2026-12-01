@@ -21,15 +21,15 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
   - **Pravni pregled**, posebno iznošenje podataka iz Crne Gore: po čl. 41 i 42 Zakona, za države van EU/EEA i bez liste EU (npr. za OpenAI, Resend, Cal.com, Telegram) treba saglasnost Agencije ili neki od izuzetaka. Treba provjeriti i ostale obaveze rukovaoca i da li je u međuvremenu donesen novi zakon.
   - **Brisanje kopija:** tekst obećava da kopije upita u mejlu i Telegram obavještenja brišeš ručno poslije 12 mjeseci.
   - **Rok:** na zahtjev posjetioca odgovara se najkasnije za 15 dana (čl. 43 i 44).
-- [ ] **Chat:** pročitaj bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)).
+- [x] **Chat:** bazu znanja i granice agenta ([SOUL.md](server/hermes-webchat/SOUL.md)) potvrdio si 1. 12. Prije prvog klijenta za „Izvještaje i predloge“ treba šablon ugovora o obradi podataka (stavka iznad).
 - [ ] **OpenAI:** pregledaj uslove korišćenja API-ja i odluči hoće li ostati automatsko dopunjavanje kredita.
 - [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
 - [x] **Generator faktura i Mojito:** dodata dugmad za demo (1. 12.). Generator počinje prijavom. Linkovi ka kodu nijesu dodati.
 - [x] **Luka Glavčić:** po tvojoj odluci (1. 12.) dugme za sada ostaje, iako pregledna verzija ima dijelove označene kao primjer.
 - [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
 - [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. Prije lansiranja potvrdi da stvarno rade; ako ne rade, vraćamo ih u „U pripremi“.
-- [ ] **LinkedIn:** link je privremen.
-- [ ] **Mejl:** pošalji po jednu poruku na `kontakt@` i `contact@` i potvrdi da stižu.
+- [x] **LinkedIn:** po tvojoj odluci (1. 12.) ostaje sadašnja adresa profila.
+- [x] **Mejl:** poruke na `kontakt@` i `contact@` stižu (tvoja provjera, 1. 12.).
 - [ ] **Stari Webflow sajt:** gdje je sada i da li se gasi ili preusmjerava.
 - [ ] **Cloudflare (zaštita od DDoS-a):** da li ga uvodimo pri lansiranju. Traži promjenu servera imena i pažljivo prenošenje svih DNS zapisa, uključujući mejl.
 
