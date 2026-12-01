@@ -106,3 +106,8 @@ Ovo je podešeno direktno na serveru i `objavi.sh` ga ne postavlja; na novom ser
 - Stanje: `fail2ban-client status sshd`
 - Odblokiranje adrese (sa druge adrese ili poslije isteka sata): `fail2ban-client set sshd unbanip <adresa>`
 - Povratak: obrisati fajl iz `sshd_config.d`, pa `systemctl reload ssh`; za fail2ban `systemctl disable --now fail2ban`.
+
+## Poslije lansiranja (1. 12. 2026.)
+
+`sh server/objavi.sh` mijenja **pravi sajt** (`vladandjurovic.me`). `proba.vladandjurovic.me` pokazuje isti servis, pa se izmjene prije objave provjeravaju lokalno.
+

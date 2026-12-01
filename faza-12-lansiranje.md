@@ -1,6 +1,20 @@
 # Faza 12 · Lansiranje
 
-**Sajt ide na `vladandjurovic.me` samo uz tvoje izričito „da“.** Ovaj spisak je pripremljen 1. 12. 2026.; ništa na glavnom domenu nije mijenjano.
+**Sajt je lansiran 1. 12. 2026.** na https://vladandjurovic.me, uz tvoje „da“.
+
+## Šta je urađeno pri lansiranju
+
+- **DNS:** A zapis `@` `2.57.91.91` → `89.116.139.39`. TTL je 60 s (Hostinger ne prima kraći od 60; ranije 50). Ostali zapisi su nepromijenjeni.
+- **Kod:** `server/lansiranje.py --primijeni`, commit `fc19d92`, `sh server/objavi.sh`.
+- **Caddy:** uključeni `vladandjurovic.me` i `www`; certifikati izdati. Stara postavka: `/docker/caddy/Caddyfile.prije-lansiranja`.
+- **Telegram i dashboard:** prebačeni na glavni domen; inbox iz dashboarda dobija odgovor 200.
+- **Provjereno:** svih 12 stranica iz mape sajta odgovara 200 bez `noindex`, preusmjerenja sa `http` i `www`, 404, `robots.txt`, slika za dijeljenje, analitika; u pregledaču na početnoj nema grešaka u konzoli.
+- **Nije provjereno poslije lansiranja:** pravi upit, poruka u chatu i mejl u oba smjera.
+- **Prijava Agenciji (član 27):** po tvojoj odluci sajt je lansiran prije nje; nije poslata.
+
+**Od sada `sh server/objavi.sh` mijenja pravi sajt.** Proba (`proba.vladandjurovic.me`) pokazuje isti servis i nije zasebno okruženje.
+
+Ostatak dokumenta je spisak kakav je bio prije lansiranja.
 
 ## Stanje domena (provjereno 1. 12. 2026.)
 
