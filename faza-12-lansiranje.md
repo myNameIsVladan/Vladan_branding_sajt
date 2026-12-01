@@ -9,7 +9,7 @@
 - **Caddy:** uključeni `vladandjurovic.me` i `www`; certifikati izdati. Stara postavka: `/docker/caddy/Caddyfile.prije-lansiranja`.
 - **Telegram i dashboard:** prebačeni na glavni domen; inbox iz dashboarda dobija odgovor 200.
 - **Provjereno:** svih 12 stranica iz mape sajta odgovara 200 bez `noindex`, preusmjerenja sa `http` i `www`, 404, `robots.txt`, slika za dijeljenje, analitika; u pregledaču na početnoj nema grešaka u konzoli.
-- **Nije provjereno poslije lansiranja:** pravi upit, poruka u chatu i mejl u oba smjera.
+- **Poslije lansiranja:** probni upit i poruka u chat rade (tvoja provjera, 1. 12.). Mejl u oba smjera poslije lansiranja nije posebno potvrđen.
 - **Prijava Agenciji (član 27):** po tvojoj odluci sajt je lansiran prije nje; nije poslata.
 
 **Od sada `sh server/objavi.sh` mijenja pravi sajt.** Proba (`proba.vladandjurovic.me`) pokazuje isti servis i nije zasebno okruženje.
@@ -104,8 +104,18 @@ Povratak ako nešto ne valja: vratiti A zapis `@`, kopiju Caddy postavke, pretho
 
 ## 4. Poslije lansiranja
 
-- [ ] Google Search Console: potvrda domena i prijava `https://vladandjurovic.me/sitemap.xml`.
-- [ ] PageSpeed na pravom domenu; SEO se očekuje 100 jer nema zabrane indeksiranja.
+- [x] Google Search Console (1. 12.): domen je potvrđen, mapa sajta poslata i indeksiranje zatraženo (tvoja potvrda). Za potvrdu je dodat drugi TXT zapis `google-site-verification=jkAJgH…` na `@`; ne brisati ga. Da li je Google stranice indeksirao, provjeriti za nekoliko dana.
+- [x] PageSpeed na pravom domenu (1. 12., pagespeed.web.dev, Lighthouse 13.6.0, po jedno mjerenje). Pristupačnost, dobre prakse i SEO su **100** na svim izmjerenim stranicama (SEO provjeren na svakoj od njih).
+
+  | Stranica | Brzina | LCP | Blokiranje |
+  |---|---|---|---|
+  | Početna, telefon | 94 | 2,0 s | 10 ms |
+  | Početna, engleski, telefon | 99 | 1,1 s | 20 ms |
+  | /radovi, telefon | 89 | 3,6 s | 20 ms |
+  | Stara Varoš, telefon | 88 | 3,8 s | 60 ms |
+  | /hermes, telefon | 99 | 1,1 s | 30 ms |
+  | /privatnost, telefon | 99 | 1,1 s | 20 ms |
+  | Početna, računar | 98 | | |
 - [ ] Pregled analitike (Umami) i potrošnje OpenAI poslije nekoliko dana.
 - [x] Naslovi i opisi: po tvojoj odluci (1. 12.) ne mijenjaju se ([prijedlog](faza-12-pretraga.md) ostaje samo kao bilješka).
 - [ ] Linkovi na mrežama.
