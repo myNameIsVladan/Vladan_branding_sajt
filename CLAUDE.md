@@ -158,5 +158,5 @@ Upitnik (7 koraka) → `/api/upit` → istovremeno: Supabase (`upiti`), mejl pot
 - Pregled analitike i potrošnje OpenAI; provjera da li je Google indeksirao stranice; linkovi na mrežama.
 - Studija Luka Glavčić kad redizajn bude uživo; prava fotografija „za radom“; odluka o starom Webflow nalogu.
 - Cal.com ima i javni događaj „15 min meeting“ bez kvačice i webhooka; predloženo je da se isključi ako se ne koristi.
-- **Još nije potvrđeno uživo (stanje 1. 12. uveče):** prave Telegram komande i dugmad, uključujući brisanje (Vladan nije javio rezultat); prvo noćno brisanje po novim pravilima; dnevni i mjesečni posao po rasporedu (posao za chat se pokreće sam svakih 10 min).
+- **Još nije potvrđeno uživo (stanje 1. 12. uveče):** prave Telegram komande i dugmad osim brisanja upita (to je Vladan potvrdio 1. 12.: upit obrisan dugmetom, sve radilo; brisanje chata i ostale komande nijesu posebno potvrđene); prvo noćno brisanje po novim pravilima; dnevni i mjesečni posao po rasporedu (posao za chat se pokreće sam svakih 10 min).
 - Detaljan spisak lansiranja: [faza-12-lansiranje.md](faza-12-lansiranje.md).
