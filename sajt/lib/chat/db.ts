@@ -145,6 +145,10 @@ export async function markBookingClick(id: string): Promise<boolean> {
   return rows.length > 0;
 }
 
+export async function findByNumber(broj: number): Promise<Conversation | null> {
+  return (await rest<Conversation[]>("GET", `chat_razgovori?broj=eq.${broj}&limit=1`))[0] ?? null;
+}
+
 export async function deleteConversation(id: string): Promise<void> {
   await rest("DELETE", `chat_razgovori?id=eq.${q(id)}`, undefined, "return=minimal");
 }

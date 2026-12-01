@@ -92,7 +92,8 @@ Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
 
 ### Vladanove opcije
 - **Telegram, chat:** `/chatovi` (aktivni, prvo oni koji čekaju; najviše 10; samo gledanje, a dugme „Otvori chat i preuzmi“ preuzima), `/ja` ili `/ja tekst`, `/hermes`, `/kraj`. Bez Reply komande važe za otvoren razgovor sa najnovijom porukom (do 24 h).
-- **Telegram, klijenti:** ispod upita dugme „✅ Sarađujemo“, zatim „🏁 Saradnja završena“; `/klijenti`, `/upiti` (zadnjih 10). Bot svakih 6 mjeseci pita da li saradnja traje; bez odgovora ništa se ne briše i pita opet za 30 dana. Upiti nemaju drugi ekran za uređivanje.
+- **Telegram, klijenti:** ispod upita dugme „✅ Sarađujemo“, zatim „🏁 Saradnja završena“; `/klijenti`, `/upiti` (zadnjih 10). Bot svakih 6 mjeseci pita da li saradnja traje; bez odgovora ništa se ne briše i pita opet za 30 dana. Upiti nemaju ekran za uređivanje (samo ova dugmad ili Supabase).
+- **Telegram, brisanje:** „🗑 Obriši upit“ ispod upita (i u `/upiti`, `/klijenti`), „🗑 Obriši chat“ ispod stavki u `/chatovi`, a za bilo koji chat (i zatvoren) `/obrisi` kao Reply ili `/obrisi <broj>`. Uvijek traži potvrdu. Briše samo iz baze sajta, ne iz Google tabele, Telegrama, mejla ni Cal.com-a (`lib/admin/delete.ts`). **U kodu od 1. 12. 2026, još nije objavljeno** (poslije `sh server/objavi.sh` ukloniti ovu napomenu).
 - **Pregled svih chatova:** Hermes dashboard (https://upbeat-fern-964029.hostingersite.com, Vladan se sam prijavljuje), kartica „Chat“.
 
 ### Server i provjere

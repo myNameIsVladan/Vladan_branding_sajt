@@ -39,14 +39,21 @@ export async function telegram(method: string, body: Record<string, unknown>): P
   }
 }
 
+/** Dugmad pod porukom o chatu: preuzimanje i dodatni redovi. */
+export function chatKeyboard(conversationId: string, rows: object[][]): object[][] {
+  const link = replyLink(conversationId);
+  return [...(link ? [[{ text: "💬 Otvori chat i preuzmi", url: link }]] : []), ...rows];
+}
+
 /** Šalje poruku Vladanu. Ako je vezana za razgovor, „Reply“ na nju ide posjetiocu, a dugme otvara razgovor. false ako nije stigla. */
-export async function notify(text: string, options: { conversationId?: string; silent?: boolean; replyTo?: number } = {}): Promise<boolean> {
+export async function notify(text: string, options: { conversationId?: string; silent?: boolean; replyTo?: number; keyboard?: object[][] } = {}): Promise<boolean> {
   const link = options.conversationId ? replyLink(options.conversationId) : null;
+  const keyboard = [...(link ? [[{ text: "💬 Otvori chat i preuzmi", url: link }]] : []), ...(options.keyboard ?? [])];
   const result = await telegram("sendMessage", {
     text: text.slice(0, 4000),
     link_preview_options: { is_disabled: true },
     disable_notification: options.silent ?? false,
-    ...(link ? { reply_markup: { inline_keyboard: [[{ text: "💬 Otvori chat i preuzmi", url: link }]] } } : {}),
+    ...(keyboard.length ? { reply_markup: { inline_keyboard: keyboard } } : {}),
     ...(options.replyTo ? { reply_parameters: { message_id: options.replyTo, allow_sending_without_reply: true } } : {}),
   });
   if (!result) return false;

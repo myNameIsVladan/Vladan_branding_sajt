@@ -1,24 +1,84 @@
 // Webhook Telegram bota sajta: Vladanov „Reply“ na obavještenje ide posjetiocu; komande rade i bez „Reply“.
 // Prihvata se samo poziv sa tajnom koju zna Telegram i samo poruke iz Vladanovog chata.
+import { confirmButtons, deleteButton, deleteInquiry, parseDelete } from "@/lib/admin/delete";
 import * as db from "@/lib/chat/db";
 import { closeConversation, giveToHermes, isStale, takeOver, vladanReply } from "@/lib/chat/engine";
 import { cleanText, reply, sameSecret } from "@/lib/chat/http";
-import { notify, telegram, webhookSecret } from "@/lib/chat/telegram";
+import { chatKeyboard, notify, telegram, webhookSecret } from "@/lib/chat/telegram";
 import * as clientsDb from "@/lib/inquiry/clients";
 
 const HELP =
   "Da odgovoriš posjetiocu, uradi „Reply“ na poruku o njegovom chatu.\n" +
   "Komande:\n/ja – preuzimam razgovor (/ja tekst – preuzimam i šaljem poruku)\n/hermes – vraćam ga Hermesu\n/kraj – završavam razgovor\n\n" +
   "Komanda kao Reply važi za taj razgovor. Bez Reply važi za otvoren razgovor sa najnovijom porukom.\n" +
-  "/chatovi – aktivni razgovori\n\n" +
+  "/chatovi – aktivni razgovori\n/obrisi – brisanje chata: kao Reply na poruku o njemu, ili /obrisi broj\n\n" +
   "Klijenti:\n/klijenti – s kim sarađuješ\n/upiti – zadnjih 10 upita, sa dugmetom za oznaku";
 
 const COMMANDS = ["/ja", "/hermes", "/kraj"];
 /** Bez „Reply“ se ne dira razgovor u kome zadnja 24 sata ništa nije stiglo. */
 const RECENT_MS = 24 * 60 * 60 * 1000;
 
-/** Pritisak na dugme ispod poruke o upitu. */
+const LEFT_BEHIND = "Kopije u Google tabeli, Telegramu, mejlu i Cal.com-u ostaju.";
+
+/** Brisanje upita ili chata: pitanje, potvrda ili odustajanje. */
+async function handleDelete(query: NonNullable<Update["callback_query"]>, target: NonNullable<ReturnType<typeof parseDelete>>): Promise<string> {
+  const messageId = query.message?.message_id;
+  const setButtons = (rows: object[][]) => telegram("editMessageReplyMarkup", { message_id: messageId, reply_markup: { inline_keyboard: rows } });
+  const done = async (text: string) => {
+    await notify(`🗑 ${text}\n${LEFT_BEHIND}`, { silent: true, replyTo: messageId });
+  };
+
+  if (target.kind === "u") {
+    const id = Number(target.id);
+    const row = await clientsDb.findInquiry(id);
+    if (!row) {
+      await setButtons([]);
+      return "Tog upita više nema u bazi.";
+    }
+    if (target.step === "b") {
+      await setButtons(confirmButtons("u", id));
+      return row.status === "klijent" ? "Pažnja: ovo je klijent. Potvrdi brisanje." : "Potvrdi brisanje upita.";
+    }
+    if (target.step === "bn") {
+      await setButtons(clientsDb.clientButtons(id, row.status));
+      return "Ništa nije obrisano.";
+    }
+    if (!(await deleteInquiry(id))) return "Tog upita više nema u bazi.";
+    await setButtons([]);
+    await done(`Upit je trajno obrisan: ${clientsDb.describe(row)}`);
+    return "Upit je obrisan.";
+  }
+
+  const chat = await db.findById(target.id);
+  if (!chat) {
+    await setButtons([]);
+    return "Tog chata više nema u bazi.";
+  }
+  if (target.step === "b") {
+    await setButtons(confirmButtons("c", chat.id));
+    return "Potvrdi brisanje chata i svih poruka.";
+  }
+  if (target.step === "bn") {
+    await setButtons(chatKeyboard(chat.id, [[deleteButton("c", chat.id)]]));
+    return "Ništa nije obrisano.";
+  }
+  await db.deleteConversation(chat.id);
+  await setButtons([]);
+  await done(`Chat #${chat.broj} i sve njegove poruke su trajno obrisani.`);
+  return "Chat je obrisan.";
+}
+
+/** Pritisak na dugme ispod poruke. */
 async function handleButton(query: NonNullable<Update["callback_query"]>): Promise<void> {
+  const removal = parseDelete(query.data ?? "");
+  if (removal) {
+    let text = "Nije uspjelo. Probaj ponovo za minut.";
+    try {
+      text = await handleDelete(query, removal);
+    } catch {}
+    await telegram("answerCallbackQuery", { callback_query_id: query.id, text });
+    return;
+  }
   const parsed = clientsDb.parseCallback(query.data ?? "");
   let answer = "Ovo dugme više ne važi.";
   try {
@@ -67,7 +127,7 @@ const LIST_MAX = 10;
 const WHO = { posjetilac: "Posjetilac", hermes: "Hermes", vladan: "Ti", sistem: "Sistem" } as const;
 
 /** /chatovi: otvoreni razgovori, prvo oni koji čekaju Vladana. Samo gledanje, ništa ne preuzima. */
-async function listActiveChats(say: (text: string, conversationId?: string) => Promise<boolean>): Promise<void> {
+async function listActiveChats(say: (text: string, conversationId?: string, keyboard?: object[][]) => Promise<boolean>): Promise<void> {
   const waits = (c: db.Conversation) => c.treba_vladana || (c.stanje === "vladan" && c.ceka_od !== null);
   const open = (await db.listConversations())
     .filter((c) => c.stanje !== "zatvoren" && !isStale(c))
@@ -81,7 +141,7 @@ async function listActiveChats(say: (text: string, conversationId?: string) => P
     const state = waits(c) ? "🔴 čeka tebe" : c.stanje === "vladan" ? "vodiš ti" : c.stanje === "hermes" ? "vodi Hermes" : "čeka odgovor";
     const when = new Date(c.posljednja_poruka).toLocaleString("sr-Latn-ME", { timeZone: "Europe/Podgorica", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
     const last = c.chat_poruke[0];
-    await say(`💬 Chat #${c.broj} · ${state} · ${c.jezik}\nZadnja poruka: ${when}${last ? `\n${WHO[last.od]}: „${last.tekst.slice(0, 200)}“` : ""}`, c.id);
+    await say(`💬 Chat #${c.broj} · ${state} · ${c.jezik}\nZadnja poruka: ${when}${last ? `\n${WHO[last.od]}: „${last.tekst.slice(0, 200)}“` : ""}`, c.id, [[deleteButton("c", c.id)]]);
   }
 }
 
@@ -110,7 +170,7 @@ export async function POST(request: Request) {
   const message = update.message;
   if (!message || String(message.chat?.id) !== chat) return reply(200, { ok: true });
 
-  const say = (text: string, conversationId?: string) => notify(text, { silent: true, replyTo: message.message_id, conversationId });
+  const say = (text: string, conversationId?: string, keyboard?: object[][]) => notify(text, { silent: true, replyTo: message.message_id, conversationId, keyboard });
   try {
     const text = cleanText(message.text, 4000);
     if (!text) {
@@ -119,6 +179,15 @@ export async function POST(request: Request) {
     }
     const command = text.startsWith("/") ? text.toLowerCase().split(/[\s@]/)[0] : null;
     if (await handleClientCommand(command)) return reply(200, { ok: true });
+    // Radi i za zatvorene razgovore. Samo preko Reply ili broja, nikad „posljednji“, da se ne obriše pogrešan.
+    if (command === "/obrisi") {
+      const broj = /^\S+\s+#?(\d{1,12})$/.exec(text)?.[1];
+      const reply_to = message.reply_to_message;
+      const doomed = broj ? await db.findByNumber(Number(broj)) : reply_to ? await db.conversationForTelegram(reply_to.message_id) : null;
+      if (!doomed) await say("Koji chat? Uradi „Reply“ na poruku o njemu ili upiši /obrisi i broj, npr. /obrisi 12.");
+      else await notify(`Obrisati chat #${doomed.broj} i sve njegove poruke? Ovo se ne može vratiti.`, { silent: true, replyTo: message.message_id, keyboard: confirmButtons("c", doomed.id) });
+      return reply(200, { ok: true });
+    }
     if (command === "/chatovi") {
       await listActiveChats(say);
       return reply(200, { ok: true });

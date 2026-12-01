@@ -1,5 +1,6 @@
 // Oznake klijenata preko Telegrama. Dok je upit označen kao „klijent“, noćno brisanje ga preskače
 // (server/supabase/cuvanje.sql). Kad se saradnja završi, od tog dana teče 12 mjeseci.
+import { deleteButton } from "@/lib/admin/delete";
 import { rest } from "@/lib/chat/db";
 import { telegram } from "@/lib/chat/telegram";
 
@@ -24,11 +25,13 @@ type Button = { text: string; callback_data: string };
 const CODE: Record<ClientAction, string> = { saradjujemo: "s", zavrsena: "z" };
 const data = (action: ClientAction, id: number) => `u:${CODE[action]}:${id}`;
 
-/** Dugme koje ima smisla za trenutno stanje upita. */
+/** Dugme koje ima smisla za trenutno stanje upita, i ispod njega brisanje. */
 export function clientButtons(id: number, status: ClientStatus): Button[][] {
-  return status === "klijent"
-    ? [[{ text: "🏁 Saradnja završena", callback_data: data("zavrsena", id) }]]
-    : [[{ text: "✅ Sarađujemo", callback_data: data("saradjujemo", id) }]];
+  const mark: Button =
+    status === "klijent"
+      ? { text: "🏁 Saradnja završena", callback_data: data("zavrsena", id) }
+      : { text: "✅ Sarađujemo", callback_data: data("saradjujemo", id) };
+  return [[mark], [deleteButton("u", id)]];
 }
 
 export function parseCallback(value: string): { action: ClientAction; id: number } | null {
