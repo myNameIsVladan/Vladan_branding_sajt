@@ -31,7 +31,7 @@ Caddy na serveru već drži portove 80 i 443, a blokovi za glavni domen su zakom
 - [x] **Fotografija „za radom“:** po tvojoj odluci (1. 12.) sadašnja slika ide i uživo, sa oznakom da je privremena. Zamijenićeš je kad snimiš pravu.
 - [x] **Generator faktura i Mojito:** dodata dugmad za demo (1. 12.). Generator počinje prijavom. Linkovi ka kodu nijesu dodati.
 - [x] **Luka Glavčić:** po tvojoj odluci (1. 12.) dugme za sada ostaje, iako pregledna verzija ima dijelove označene kao primjer.
-- [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, 4 postavljena agenta i 6 u pripremi, bez tvrdnje o tvrdom limitu). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
+- [x] **/hermes:** usklađeno sa serverom 1. 12. (raspored po `pai_conversation.py`, bez tvrdnje o tvrdom limitu; po tvojoj kasnijoj odluci piše 6 postavljenih i 4 u pripremi). Tvrdnje o tome kako Chief provjerava rad i o nivoima dozvola nijesu provjerene sa servera.
 - [ ] **Research i Career:** na sajtu su po tvojoj odluci prikazani kao postavljeni. **Na serveru nijesam našao dokaz da redovno rade** (1. 12.): za njih nema zakazanih poslova, Research ima jednu sesiju (26. 11.), a Career nema nijednu. Oba profila imaju konfiguraciju i uputstva. Pokreni ih bar jednom prije lansiranja ili ih vraćamo u „U pripremi“.
 - [x] **LinkedIn:** po tvojoj odluci (1. 12.) ostaje sadašnja adresa profila.
 - [x] **Mejl:** poruke na `kontakt@` i `contact@` stižu (tvoja provjera, 1. 12.).
