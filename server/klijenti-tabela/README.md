@@ -45,7 +45,7 @@ Redoslijed istog dana: tabela (korak 1) → `sh server/objavi.sh` → ključevi 
 → webhook (korak 5). Nova stranica o privatnosti pominje tabelu, pa se objavljuje tek kad je tabela napravljena.
 
 ### 5. Cal.com webhook
-Settings → Developer → Webhooks → novi:
+U događaju „razgovor“ → Webhooks → Novo (webhook samo za taj događaj):
 - adresa: `https://vladandjurovic.me/api/cal`
 - događaji: Booking created, Booking rescheduled, Booking cancelled
 - Secret: vrijednost koju je ispisala skripta iz koraka 2
@@ -56,5 +56,4 @@ Settings → Developer → Webhooks → novi:
 2. Zakazati probni poziv drugim mejlom, pa ga pomjeriti i otkazati: isti red se mijenja.
 3. Obrisati probne redove (i probni upit i poziv na ostalim mjestima).
 
-Nazivi menija u Google-u i Cal.com-u mogu se malo razlikovati. Oblik Cal.com poruke još nije provjeren pravim
-pozivom; to je korak 6.
+Nazivi menija u Google-u i Cal.com-u mogu se malo razlikovati. Uključeno i provjereno uživo 1. 12. 2026 (svi koraci).

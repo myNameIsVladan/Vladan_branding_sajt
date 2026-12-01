@@ -105,11 +105,11 @@ Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
 - Još nije potvrđeno uživo: prave Telegram komande i dugmad (Vladan treba da proba), samostalno pokretanje poslova po rasporedu i probni upit kroz upitnik poslije ove objave.
 
 ### Evidencija kontakata (Google tabela, 1. 12. 2026)
-**Napravljeno lokalno, nije objavljeno ni uključeno** (čeka Vladanove korake iz [server/klijenti-tabela/README.md](server/klijenti-tabela/README.md); kad se uključi, ovaj red i status gore treba promijeniti).
+**Objavljeno i uključeno 1. 12. 2026** (verzija `88af9a5`). Uživo provjereno: upit, zakazivanje, pomjeranje i otkazivanje mijenjaju isti red. Tabela je „Kontakti sa sajta“, list „Kontakti“, na `vladan@vladandjurovic.me` (pregledač u aplikaciji ima i drugi Google nalog, pa provjeriti koji je izabran). Skripta ima `@OnlyCurrentDoc`. Cal.com webhook je **samo na događaju „razgovor“**; kvačica je na istom događaju. Ključevi (`KONTAKTI_URL`, `KONTAKTI_KLJUC`, `CAL_WEBHOOK_SECRET`) su samo u `.env.sajt` na serveru, upisuju se sa `server/kontakti-kljuc.sh`; lokalnog `.env.sajt` nema, pa `server/kljucevi.sh` ne pokretati bez punog fajla (zamijenio bi serverski). Uputstvo: [server/klijenti-tabela/README.md](server/klijenti-tabela/README.md). Javni događaj „15 min meeting“ nema kvačicu ni webhook.
 - Upit i Cal.com poziv (`/api/cal`, potpisan webhook) upisuju se u tabelu, jedan red po mejlu (`server/klijenti-tabela/Kod.gs`, `sajt/lib/contacts/sheet.ts`). Sajt ne dira Vladanove kolone. Novi red samo uz saglasnost; raniji upiti se ne prenose.
 - Rok **5 godina od posljednjeg kontakta važi samo za tabelu**, briše se ručno. Ostali rokovi se ne mijenjaju.
 - **Jedna obavezna kvačica** (upitnik i Cal.com forma, identifikator `saglasnost`) obuhvata čuvanje, odgovor i kasnije javljanje. To je Vladanov izbor, iako je upozoren da takva saglasnost za kasnije ponude vjerovatno ne važi; pitanje je u `pravno/pitanja-za-pravnika.md`. U chatu nema obavještenja, jer se tamo mejl ne prikuplja.
-- Privatnost sa ovim tekstom ne objavljivati prije nego što su tabela i Cal.com kvačica spremne.
+- Kad se mijenja tekst kvačice: `messages/*.json`, pitanje u Cal.com-u i `CONSENT_VERSION` (`lib/contacts/sheet.ts`).
 
 ## Pravila
 
