@@ -19,8 +19,8 @@ services:
         required: false
     environment:
       MOST_SOCKET: /run/most/most.sock
-      # Adresa za dugme „Otvori chat“ u Telegramu. Pri lansiranju: https://vladandjurovic.me
-      SITE_URL: https://proba.vladandjurovic.me
+      # Adresa za dugme „Otvori chat“ u Telegramu.
+      SITE_URL: https://vladandjurovic.me
     # Soket posrednika do Hermes agenta „webchat“ (server/most)
     volumes:
       - most_sock:/run/most:ro

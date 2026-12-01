@@ -25,7 +25,7 @@ export const THEME_SCRIPT = `(function(){var t="dark";try{if(localStorage.getIte
 export const ANALYTICS = {
   src: "https://analitika.vladandjurovic.me/s.js",
   websiteId: "fb5cdfea-014e-4bfd-b3f9-8c867003c476",
-  domains: "vladandjurovic.me,www.vladandjurovic.me,proba.vladandjurovic.me", // proba se izbacuje pri lansiranju
+  domains: "vladandjurovic.me,www.vladandjurovic.me",
 };
 
 // Live chat (faza 8). Kad je isključen, sekcije ne pominju „pišite u chat“ i nema dugmeta za chat.

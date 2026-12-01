@@ -50,16 +50,16 @@ analitika.vladandjurovic.me {
 	reverse_proxy umami:3000
 }
 
-# Lansiranje: otkomentarisati tek kad Caddy radi na portu 80, pa onda usmjeriti DNS (pravilo iz CLAUDE.md).
-#
-# vladandjurovic.me {
-# 	import sajt
-# }
-#
-# www.vladandjurovic.me {
-# 	redir https://vladandjurovic.me{uri} permanent
-# }
-#
+# Glavni domen.
+vladandjurovic.me {
+	import sajt
+}
+
+www.vladandjurovic.me {
+	redir https://vladandjurovic.me{uri} permanent
+}
+
+# Hermes na sopstvenoj adresi: za sada isključeno.
 # hermes.vladandjurovic.me {
 # 	reverse_proxy hermes:9119
 # }
