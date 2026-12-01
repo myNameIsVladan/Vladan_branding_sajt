@@ -104,6 +104,13 @@ Odluke od 1. 12. 2026. Objavljeno na pravom sajtu (`d65561d`).
 - Testni podaci na pravoj bazi brišu se samo uz Vladanovu potvrdu tačnog spiska. 1. 12. 2026. obrisano je svih 11 testnih chatova; 4 upita su ostala.
 - Još nije potvrđeno uživo: prave Telegram komande i dugmad (Vladan treba da proba), samostalno pokretanje poslova po rasporedu i probni upit kroz upitnik poslije ove objave.
 
+### Evidencija kontakata (Google tabela, 1. 12. 2026)
+**Napravljeno lokalno, nije objavljeno ni uključeno** (čeka Vladanove korake iz [server/klijenti-tabela/README.md](server/klijenti-tabela/README.md); kad se uključi, ovaj red i status gore treba promijeniti).
+- Upit i Cal.com poziv (`/api/cal`, potpisan webhook) upisuju se u tabelu, jedan red po mejlu (`server/klijenti-tabela/Kod.gs`, `sajt/lib/contacts/sheet.ts`). Sajt ne dira Vladanove kolone. Novi red samo uz saglasnost; raniji upiti se ne prenose.
+- Rok **5 godina od posljednjeg kontakta važi samo za tabelu**, briše se ručno. Ostali rokovi se ne mijenjaju.
+- **Jedna obavezna kvačica** (upitnik i Cal.com forma, identifikator `saglasnost`) obuhvata čuvanje, odgovor i kasnije javljanje. To je Vladanov izbor, iako je upozoren da takva saglasnost za kasnije ponude vjerovatno ne važi; pitanje je u `pravno/pitanja-za-pravnika.md`. U chatu nema obavještenja, jer se tamo mejl ne prikuplja.
+- Privatnost sa ovim tekstom ne objavljivati prije nego što su tabela i Cal.com kvačica spremne.
+
 ## Pravila
 
 - **Hostinger MCP** (`hostinger` u `.mcp.json`, prijava OAuth-om koju radi Vladan): prije svake izmjene DNS-a, mejla ili firewalla i prije brisanja pokazati tačnu izmjenu i sačekati potvrdu. Ništa se ne kupuje ni produžava bez izričitog „da“. DNS glavnog domena se ne usmjerava na server dok Caddy ne preuzme port 80.

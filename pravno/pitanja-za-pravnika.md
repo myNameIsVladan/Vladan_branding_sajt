@@ -13,6 +13,12 @@ Pošalji zajedno sa: [evidencijom zbirki](evidencija-zbirki.md), [šablonom ugov
    - Šta je osnov za **Telegram**, gdje nijesam našao takav ugovor?
    - Pokriva li SAD okvir „EU–SAD“ i Crnu Goru (tačka 6 pominje listu Evropske Unije)?
 
+## Evidencija kontakata (dodato 1. 12. 2026.)
+
+- **Jedna obavezna kvačica** u upitniku i na formi za zakazivanje obuhvata i čuvanje i odgovor i **kasnije javljanje sa prijedlozima**. Da li je takva saglasnost za kasnije javljanje slobodno data i važeća, ili mora biti odvojena i neobavezna? (AI je upozorio da vjerovatno ne važi; Vladan je izabrao jednu kvačicu.) Smijem li tim licima slati ponude?
+- Da li je rok od **5 godina** od posljednjeg kontakta opravdan i za lica sa kojima nije bilo saradnje?
+- Treba li zbirku prijaviti Agenciji posebno?
+
 ## Tekst na sajtu
 
 4. **Obavještenje iz člana 20.** Dodat je odjeljak „Pravni osnov i da li morate dati podatke“. Jesu li osnovi tačni: saglasnost i radnje prije ugovora za upitnik, radnje prije ugovora za chat i zakazivanje, zasnovan interes za zaštitu od spama i analitiku?

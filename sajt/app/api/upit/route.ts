@@ -7,6 +7,7 @@ import cnr from "@/messages/cnr.json";
 import en from "@/messages/en.json";
 import { parseInquiry, type Question } from "@/lib/inquiry/schema";
 import { limited } from "@/lib/inquiry/limit";
+import { CONSENT_VERSION, saveContact, sheetReady } from "@/lib/contacts/sheet";
 import { confirmationMail, ownerMail, telegramText } from "@/lib/inquiry/format";
 import { saveInquiry, sendMail, sendTelegram } from "@/lib/inquiry/services";
 
@@ -52,11 +53,22 @@ export async function POST(request: Request) {
   const now = new Date();
   const due = new Date(now.getTime() + DAY);
 
-  const [savedId, mailed] = await Promise.all([saveInquiry(inquiry, due), sendMail(confirmationMail(inquiry, due))]);
+  const listing = sheetReady()
+    ? saveContact({
+        mejl: inquiry.email,
+        ime: inquiry.name,
+        telefon: inquiry.phone,
+        odakle: "upitnik",
+        opis: `Upit${locale === "en" ? " (EN)" : ""}: ${inquiry.answers[0].answer}${inquiry.message ? ` · „${inquiry.message.slice(0, 500)}“` : ""}`,
+        saglasnost: `upitnik: ${CONSENT_VERSION}, ${now.toISOString().slice(0, 10)}`,
+      })
+    : Promise.resolve(undefined);
+  const [savedId, mailed, listed] = await Promise.all([saveInquiry(inquiry, due), sendMail(confirmationMail(inquiry, due)), listing]);
   const saved = savedId !== null;
   const problems = [
     ...(saved ? [] : ["Upit NIJE sačuvan u bazi. Ova poruka je možda jedina kopija."]),
     ...(mailed ? [] : ["Mejl potvrde NIJE poslat klijentu."]),
+    ...(listed === null ? ["Upit možda NIJE upisan u Google tabelu. Provjeri je."] : []),
   ];
   const copied = await sendMail(ownerMail(inquiry, now, due, problems));
   if (!copied) problems.push("Kopija upita NIJE poslata na tvoj mejl.");

@@ -17,7 +17,7 @@ export const page = {
   description: "Koje podatke prikupljam na sajtu, zašto, ko ih još vidi i koliko dugo ih čuvam.",
   updated: "Nacrt od 1. 12. 2026.",
   sumLabel: "Ukratko",
-  sum: "Čuvam samo ono što mi pošaljete, koristim to samo da vam odgovorim i ne prodajem niti dijelim vaše podatke radi reklama. Sajt ne koristi kolačiće za praćenje.",
+  sum: "Čuvam ono što mi pošaljete ili upišete pri zakazivanju. Koristim to da vam odgovorim i da vam se kasnije javim sa svojim prijedlozima. Podatke ne prodajem niti ih dajem drugima radi reklama. Sajt ne koristi kolačiće za praćenje.",
   tocLabel: "Sadržaj",
 };
 
@@ -30,9 +30,9 @@ export const blocks: Block[] = [
         <Table
           head={["Odakle", "Koji podaci", "Zašto"]}
           rows={[
-            ["Upitnik", "ime, mejl, telefon (ako ga upišete), vaši odgovori i opis, jezik stranice i vrijeme slanja", "da vam odgovorim i pošaljem prijedlog"],
+            ["Upitnik", "ime, mejl, telefon (ako ga upišete), vaši odgovori i opis, jezik stranice i vrijeme slanja", "da vam odgovorim, pošaljem prijedlog i kasnije vam se javim sa svojim prijedlozima"],
             ...(CHAT_ENABLED ? [["Live chat", "poruke i sve što u njima napišete, stranica sa koje pišete, jezik i da li ste u chatu otvorili zakazivanje", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
-            ...(call ? [["Zakazivanje", "ime, mejl, izabrani termin", "da održimo dogovoreni razgovor"]] : []),
+            ...(call ? [["Zakazivanje", "ime, mejl, telefon (ako ga upišete), ono što upišete u formu, izabrani termin i njegove izmjene", "da održimo razgovor, vodim evidenciju kontakata i kasnije vam se javim sa svojim prijedlozima"]] : []),
             ["Analitika", "anonimni podaci: koja stranica, iz koje zemlje, koji uređaj", "da znam šta je korisno na sajtu, bez praćenja pojedinaca i bez kolačića"],
           ]}
         />
@@ -46,11 +46,11 @@ export const blocks: Block[] = [
     body: (
       <>
         <ul>
-          <li><b>Upitnik:</b> vaša saglasnost, koju dajete označavanjem polja, i radnje koje na vaš zahtjev preduzimam prije mogućeg ugovora. Saglasnost možete povući kad god želite.</li>
-          <li><b>{CHAT_ENABLED && call ? "Chat i zakazivanje" : CHAT_ENABLED ? "Chat" : "Zakazivanje"}:</b> da bih na vaš zahtjev odgovorio na pitanja prije mogućeg ugovora.</li>
+          <li><b>{call ? "Upitnik i zakazivanje" : "Upitnik"}:</b> vaša saglasnost, koju dajete označavanjem polja, i radnje koje na vaš zahtjev preduzimam prije mogućeg ugovora. Saglasnost obuhvata čuvanje podataka, odgovor i kasnije javljanje. Možete je povući kad god želite.</li>
+          {CHAT_ENABLED && <li><b>Chat:</b> da bih na vaš zahtjev odgovorio na pitanja prije mogućeg ugovora.</li>}
           <li><b>Zaštita od spama i anonimna analitika:</b> moj opravdani interes da sajt bude bezbjedan i da znam šta je na njemu korisno.</li>
         </ul>
-        <p>Davanje podataka je dobrovoljno. Bez imena i mejla upit ne mogu primiti preko upitnika, a telefon i opis ne morate upisati.{CHAT_ENABLED ? " Za chat ne morate ostaviti ni ime ni mejl." : ""}</p>
+        <p>Davanje podataka je dobrovoljno. Bez imena, mejla i saglasnosti upit ne mogu primiti preko upitnika{call ? ", a ni termin preko forme za zakazivanje" : ""}. Telefon i opis ne morate upisati. Ako ne želite da vam se kasnije javljam, pišite mi i neću.{CHAT_ENABLED ? " Za chat ne morate ostaviti ni ime ni mejl." : ""}</p>
       </>
     ),
   },
@@ -66,6 +66,15 @@ export const blocks: Block[] = [
     ),
   }] : []),
   {
+    id: "evidencija", toc: "Evidencija kontakata", title: "Evidencija kontakata i kasnije javljanje",
+    body: (
+      <>
+        <p>Kontakte iz upitnika{call ? " i zakazivanja" : ""} upisujem u svoju tabelu (Google tabela): mejl, ime, telefon, firmu ili djelatnost, odakle ste mi se javili, šta vas je zanimalo ili šta smo radili, status saradnje, termine i datume kontakta i kratke poslovne bilješke.</p>
+        <p>Koristim je da pratim saradnju i da vam se kasnije javim sa svojim prijedlozima. Kad god želite, možete mi na <Mail /> pisati da vam se više ne javljam ili da vas obrišem.</p>
+      </>
+    ),
+  },
+  {
     id: "obradjivaci", toc: "Ko još vidi podatke", title: "Ko još vidi podatke (obrađivači)",
     body: (
       <>
@@ -73,12 +82,12 @@ export const blocks: Block[] = [
           head={["Servis", "Za šta", "Gdje"]}
           rows={[
             ["Hostinger", "server sajta", "EU (Holandija)"],
-            ["Google Workspace", "mejl sanduče (kopija svakog upita i poruke koje mi pošaljete ili odgovorite na potvrdu), kalendar i Google Meet za zakazane razgovore", "i van EU, tamo gdje Google i njegovi podizvođači imaju kapacitete, uz ugovorne mjere zaštite"],
+            ["Google Workspace", "mejl sanduče (kopija svakog upita i poruke koje mi pošaljete ili odgovorite na potvrdu), tabela sa evidencijom kontakata, kalendar i Google Meet za zakazane razgovore", "i van EU, tamo gdje Google i njegovi podizvođači imaju kapacitete, uz ugovorne mjere zaštite"],
             ["Supabase", "baza u koju se upisuju upiti i chat razgovori", "EU (Njemačka)"],
             ["Resend", "slanje mejl potvrde i kopije upita meni", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"],
-            ["Telegram", "obavještenje meni o novim upitima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "kompanija van EU; podaci se mogu obrađivati van EU"],
+            ["Telegram", "obavještenje meni o novim upitima, zakazanim pozivima i porukama u chatu, sa njihovim sadržajem; odatle i odgovaram", "kompanija van EU; podaci se mogu obrađivati van EU"],
             ...(CHAT_ENABLED ? [["OpenAI", "AI odgovori u chatu", "SAD i druge zemlje van EU, uz ugovor o obradi podataka sa standardnim ugovornim klauzulama"]] : []),
-            ...(call ? [["Cal.com", "zakazivanje razgovora", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"]] : []),
+            ...(call ? [["Cal.com", "zakazivanje razgovora i slanje podataka o terminu mom sajtu", "SAD (okvir EU–SAD za privatnost podataka i standardne ugovorne klauzule)"]] : []),
             ["Umami", "anonimna analitika, na mom serveru", "isto kao server"],
           ]}
         />
@@ -101,9 +110,10 @@ export const blocks: Block[] = [
       <>
         <ul>
           {CHAT_ENABLED && <li><b>Chat razgovori:</b> <b>30 dana</b> od posljednje poruke. <b>6 mjeseci</b> ako je razgovor predat meni, ako AI asistent nije mogao da odgovori, ako sam vam pisao, ako ste u njemu otvorili zakazivanje ili ranije ostavili mejl.</li>}
-          <li><b>Upiti:</b> <b>12 mjeseci</b> od slanja. Ako počnemo da sarađujemo, upit čuvam dok saradnja traje i još <b>12 mjeseci</b> po njenom završetku.</li>
+          <li><b>Upiti u bazi sajta:</b> <b>12 mjeseci</b> od slanja. Ako počnemo da sarađujemo, upit čuvam dok saradnja traje i još <b>12 mjeseci</b> po njenom završetku.</li>
+          <li><b>Evidencija kontakata (tabela):</b> <b>5 godina</b> od posljednjeg kontakta. Iz nje brišem ručno.</li>
         </ul>
-        <p>Iz baze sajta se brišu automatski, a kopije u mom mejlu i Telegram obavještenja brišem ručno, jednom mjesečno. U mejlu se rok za upite računa od našeg posljednjeg kontakta. Ono što zakon nalaže da se čuva duže (npr. računi) čuvam koliko zakon traži.</p>
+        <p>Iz baze sajta chat i upiti se brišu automatski, a kopije u mom mejlu i Telegram obavještenja brišem ručno, jednom mjesečno. U mejlu se rok za upite računa od našeg posljednjeg kontakta. Ono što zakon nalaže da se čuva duže (npr. računi) čuvam koliko zakon traži.</p>
       </>
     ),
   },

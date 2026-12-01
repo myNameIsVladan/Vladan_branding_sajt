@@ -15,7 +15,7 @@ export const page = {
   description: "What data I collect on this site, why, who else sees it and how long I keep it.",
   updated: "Draft of 1 December 2026",
   sumLabel: "In short",
-  sum: "I keep only what you send me, use it only to reply to you, and I don’t sell or share your data for advertising. The site uses no tracking cookies.",
+  sum: "I keep what you send me or enter when booking. I use it to reply to you and to contact you later with my proposals. I don't sell your data or give it to others for advertising. The site uses no tracking cookies.",
   tocLabel: "Contents",
 };
 
@@ -28,9 +28,9 @@ export const blocks: Block[] = [
         <Table
           head={["Source", "Data", "Why"]}
           rows={[
-            ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you and send a proposal"],
+            ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you, send a proposal and contact you later with my proposals"],
             ...(CHAT_ENABLED ? [["Live chat", "messages and anything you write in them, the page you write from, the language and whether you opened booking from the chat", "to answer your questions, either me or my AI assistant"]] : []),
-            ...(call ? [["Booking", "name, email, chosen time", "to hold the call we agreed on"]] : []),
+            ...(call ? [["Booking", "name, email, phone (if you enter it), what you write in the form, the chosen time and any changes to it", "to hold the call, keep a contact list and contact you later with my proposals"]] : []),
             ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
           ]}
         />
@@ -44,11 +44,11 @@ export const blocks: Block[] = [
     body: (
       <>
         <ul>
-          <li><b>The questionnaire:</b> your consent, which you give by ticking the box, and steps I take at your request before a possible contract. You can withdraw your consent at any time.</li>
-          <li><b>{CHAT_ENABLED && call ? "Chat and booking" : CHAT_ENABLED ? "Chat" : "Booking"}:</b> to answer your questions, at your request, before a possible contract.</li>
+          <li><b>{call ? "The questionnaire and booking" : "The questionnaire"}:</b> your consent, which you give by ticking the box, and steps I take at your request before a possible contract. The consent covers keeping your data, replying and contacting you later. You can withdraw it at any time.</li>
+          {CHAT_ENABLED && <li><b>Chat:</b> to answer your questions, at your request, before a possible contract.</li>}
           <li><b>Spam protection and anonymous analytics:</b> my legitimate interest in keeping the site secure and knowing what is useful on it.</li>
         </ul>
-        <p>Giving data is voluntary. Without your name and email I can&apos;t receive an inquiry through the questionnaire; phone and description are optional.{CHAT_ENABLED ? " The chat doesn't ask for your name or email." : ""}</p>
+        <p>Giving data is voluntary. Without your name, email and consent I can&apos;t receive an inquiry through the questionnaire{call ? " or a booking through the booking form" : ""}. Phone and description are optional. If you don&apos;t want me to contact you later, tell me and I won&apos;t.{CHAT_ENABLED ? " The chat doesn't ask for your name or email." : ""}</p>
       </>
     ),
   },
@@ -64,6 +64,15 @@ export const blocks: Block[] = [
     ),
   }] : []),
   {
+    id: "evidencija", toc: "Contact list", title: "Contact list and getting in touch later",
+    body: (
+      <>
+        <p>I add contacts from the questionnaire{call ? " and from bookings" : ""} to my own spreadsheet (Google Sheets): email, name, phone, company or line of work, how you reached me, what you were interested in or what we worked on, the status of our work, appointment and contact dates, and short business notes.</p>
+        <p>I use it to keep track of our work and to contact you later with my proposals. At any time you can write to <Mail /> and ask me to stop contacting you or to delete you.</p>
+      </>
+    ),
+  },
+  {
     id: "obradjivaci", toc: "Who else sees the data", title: "Who else sees the data (processors)",
     body: (
       <>
@@ -71,12 +80,12 @@ export const blocks: Block[] = [
           head={["Service", "What for", "Where"]}
           rows={[
             ["Hostinger", "website server", "EU (Netherlands)"],
-            ["Google Workspace", "mailbox (a copy of every inquiry, and messages you send me, including replies to the confirmation), calendar and Google Meet for booked calls", "also outside the EU, wherever Google and its subprocessors have facilities, with contractual safeguards"],
+            ["Google Workspace", "mailbox (a copy of every inquiry, and messages you send me, including replies to the confirmation), the spreadsheet with my contact list, calendar and Google Meet for booked calls", "also outside the EU, wherever Google and its subprocessors have facilities, with contractual safeguards"],
             ["Supabase", "database where inquiries and chat conversations are stored", "EU (Germany)"],
             ["Resend", "sending the confirmation email and a copy of the inquiry to me", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"],
-            ["Telegram", "notifying me of new inquiries and chat messages, including their contents; I also reply from there", "a company outside the EU; data may be processed outside the EU"],
+            ["Telegram", "notifying me of new inquiries, bookings and chat messages, including their contents; I also reply from there", "a company outside the EU; data may be processed outside the EU"],
             ...(CHAT_ENABLED ? [["OpenAI", "AI replies in chat", "USA and other countries outside the EU, under a data processing agreement with Standard Contractual Clauses"]] : []),
-            ...(call ? [["Cal.com", "booking calls", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"]] : []),
+            ...(call ? [["Cal.com", "booking calls and sending the booking details to my site", "USA (EU–US Data Privacy Framework and Standard Contractual Clauses)"]] : []),
             ["Umami", "anonymous analytics, on my own server", "same as the server"],
           ]}
         />
@@ -99,9 +108,10 @@ export const blocks: Block[] = [
       <>
         <ul>
           {CHAT_ENABLED && <li><b>Chat conversations:</b> <b>30 days</b> from the last message. <b>6 months</b> if the conversation was handed to me, the AI assistant couldn&apos;t answer, I wrote to you, you opened booking from it, or you left your email earlier.</li>}
-          <li><b>Inquiries:</b> <b>12 months</b> from sending. If we start working together, I keep the inquiry while we work together and for another <b>12 months</b> after that ends.</li>
+          <li><b>Inquiries in the site database:</b> <b>12 months</b> from sending. If we start working together, I keep the inquiry while we work together and for another <b>12 months</b> after that ends.</li>
+          <li><b>Contact list (spreadsheet):</b> <b>5 years</b> from our last contact. I delete from it by hand.</li>
         </ul>
-        <p>They are deleted from the site database automatically; I delete the copies in my email and the Telegram notifications by hand, once a month. In email, the period for inquiries is counted from our last contact. Anything the law requires to be kept longer (for example, invoices) is kept as long as the law requires.</p>
+        <p>Chats and inquiries are deleted from the site database automatically; I delete the copies in my email and the Telegram notifications by hand, once a month. In email, the period for inquiries is counted from our last contact. Anything the law requires to be kept longer (for example, invoices) is kept as long as the law requires.</p>
       </>
     ),
   },

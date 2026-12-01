@@ -38,6 +38,20 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 | 9. Iznošenje iz Crne Gore | Holandija (server), Njemačka (baza), SAD i druge zemlje (OpenAI), Telegram i van EU |
 | 10. Interna pravila i mjere | Vidi „Mjere zaštite“ |
 
+## Zbirka 3: Evidencija kontakata (Google tabela)
+
+| Tačka | Podatak |
+|---|---|
+| 1. Naziv | Evidencija kontakata (klijenti i mogući klijenti) |
+| 2. Pravni osnov | Saglasnost: jedna obavezna oznaka u upitniku i na formi za zakazivanje, koja obuhvata čuvanje, odgovor i kasnije javljanje. ❓ potvrditi, vidi pitanja za pravnika |
+| 4. Svrha | Praćenje saradnje i kasnije javljanje sa prijedlozima |
+| 5. Kategorije lica | Lica koja pošalju upit ili zakažu razgovor |
+| 6. Vrste podataka | Mejl, ime, telefon, firma ili djelatnost, odakle su se javili, status, šta ih je zanimalo ili šta je rađeno, termini i datumi kontakta, saglasnost, oznaka „ne javljati“, kratke poslovne bilješke |
+| 7. Rok čuvanja | 5 godina od posljednjeg kontakta. Brisanje ručno (tabela boji istekle rokove) |
+| 8. Treće strane i obrađivači | Google Workspace, Cal.com, Hostinger (sajt prosljeđuje podatke) |
+| 9. Iznošenje iz Crne Gore | Google i Cal.com van EU |
+| 10. Interna pravila i mjere | Tabela se ne dijeli linkom; pristup samo Vladan; sajt upisuje preko ključa koji je samo na serveru |
+
 **Zakazivanje (Cal.com) i mejl sanduče:** i tu postoje lični podaci. ❓ Pitati da li se vode kao zasebne zbirke.
 
 **Analitika (Umami):** radi bez kolačića i, prema opisu alata, ne čuva IP adrese. ❓ Pitati da li je uopšte zbirka ličnih podataka.
@@ -65,4 +79,5 @@ Rukovalac (tačka 3): **Vladan Đurović**, fizičko lice, Nikšić, Crna Gora, 
 
 - [ ] U mejlu obriši upite i prepiske starije od 12 mjeseci od posljednjeg kontakta (osim za saradnike).
 - [ ] U Telegramu obriši obavještenja o chatu starija od 30 dana (o važnim razgovorima starija od 6 mjeseci) i o upitima starija od 12 mjeseci (osim za saradnike).
+- [ ] U Google tabeli kontakata filtriraj „Brisati poslije“ (crveno) i obriši istekle redove, osim za saradnike. Ko je tražio da mu se ne javljaš: upiši „DA“ u „Ne javljati“.
 - [ ] Provjeri oznake klijenata (`/klijenti` u Telegramu). Kad se saradnja završi, pritisni „Saradnja završena“; tada počinje rok od 12 mjeseci.
