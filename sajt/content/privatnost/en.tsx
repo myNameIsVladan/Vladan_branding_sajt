@@ -3,11 +3,10 @@ import type { Block } from "@/components/pages/legal";
 import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
 
 /*
-  Privacy policy (English version of cnr.tsx). DRAFT: needs a legal review before launch,
-  and the <Todo> labels must be resolved. Chat and booking are mentioned only once they exist.
+  Privacy policy (English version of cnr.tsx). DRAFT: needs a legal review before launch
+  (pravno/pitanja-za-pravnika.md). Chat and booking are mentioned only once they exist.
   Checked on 1 December 2026 (sources in faza-12-lansiranje.md). Change both languages together.
 */
-const Todo = ({ children }: { children: string }) => <span className="todo">{children}</span>;
 const Mail = () => <a href={`mailto:${CONTACT.emailEn}`}>{CONTACT.emailEn}</a>;
 const call = Boolean(CALL_URL);
 
@@ -40,6 +39,19 @@ export const blocks: Block[] = [
       </>
     ),
   },
+  {
+    id: "osnov", toc: "Legal basis", title: "Legal basis and whether you have to give data",
+    body: (
+      <>
+        <ul>
+          <li><b>The questionnaire:</b> your consent, which you give by ticking the box, and steps I take at your request before a possible contract. You can withdraw your consent at any time.</li>
+          <li><b>{CHAT_ENABLED && call ? "Chat and booking" : CHAT_ENABLED ? "Chat" : "Booking"}:</b> to answer your questions, at your request, before a possible contract.</li>
+          <li><b>Spam protection and anonymous analytics:</b> my legitimate interest in keeping the site secure and knowing what is useful on it.</li>
+        </ul>
+        <p>Giving data is voluntary. Without your name and email I can&apos;t receive an inquiry through the questionnaire; phone and description are optional.{CHAT_ENABLED ? " You can use the chat without leaving your email." : ""}</p>
+      </>
+    ),
+  },
   ...(CHAT_ENABLED ? [{
     id: "ai", toc: "AI assistant in chat", title: "AI assistant in chat",
     body: (
@@ -47,7 +59,7 @@ export const blocks: Block[] = [
         <div className="ai-box"><p><b>Hermes, my AI assistant</b>, replies to the chat right away, and I can take over. This is also stated at the start of every conversation.</p></div>
         <p>While it is replying, the text of the conversation goes through my server to the OpenAI API, to write the reply. OpenAI doesn’t use data sent through its API to train models without my permission, and sharing data for training is switched off in my account. To detect abuse, it keeps those logs for up to 30 days, unless the law requires longer.</p>
         <p>This agent has no tools: it can’t see email, calendar or files. It deletes its saved copy of the conversation on my server after 7 days. In its technical logs on the same server, the beginnings of messages may remain longer.</p>
-        <p>Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me. Please don’t put sensitive data in the chat, such as passwords, card numbers or health information.</p>
+        <p>Hermes doesn’t make decisions for me: when a question needs my answer, it hands the conversation to me. Please don’t put sensitive data in the chat, such as passwords, card numbers or health information. If you are under 18, use the chat only with the consent of a parent or guardian.</p>
       </>
     ),
   }] : []),
@@ -77,7 +89,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>This page covers visitors to the site. If I monitor your website or Instagram analytics and send you reports, the system <b>only reads</b> your statistics: it publishes nothing and changes nothing. You can revoke access at any time.</p>
-        <p>What exactly is processed, where and for how long is set out in a data processing agreement we sign before we start.<Todo>agreement template</Todo></p>
+        <p>What exactly is processed, where and for how long is set out in a data processing agreement we sign before we start.</p>
       </>
     ),
   },

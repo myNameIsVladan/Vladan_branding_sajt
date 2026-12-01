@@ -3,13 +3,12 @@ import type { Block } from "@/components/pages/legal";
 import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
 
 /*
-  Tekst politike privatnosti. NACRT: prije lansiranja ide na pravnu provjeru, a oznake <Todo> moraju nestati.
+  Tekst politike privatnosti. NACRT: prije lansiranja ide na pravnu provjeru (pravno/pitanja-za-pravnika.md).
   Chat i zakazivanje se pominju tek kad zaista postoje na sajtu.
   Provjereno 1. 12. 2026. (izvori u faza-12-lansiranje.md): lokacije i prenos kod servisa, OpenAI API (bez
   treniranja, zapisi do 30 dana, dijeljenje podataka isključeno u nalogu) i rokovi iz čl. 43 i 44 Zakona.
   Kad se promijeni šta sajt prikuplja, koji servis koristi ili koliko čuva, mijenja se i ovaj tekst.
 */
-const Todo = ({ children }: { children: string }) => <span className="todo">{children}</span>;
 const Mail = () => <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>;
 const call = Boolean(CALL_URL);
 
@@ -42,6 +41,19 @@ export const blocks: Block[] = [
       </>
     ),
   },
+  {
+    id: "osnov", toc: "Pravni osnov", title: "Pravni osnov i da li morate dati podatke",
+    body: (
+      <>
+        <ul>
+          <li><b>Upitnik:</b> vaša saglasnost, koju dajete označavanjem polja, i radnje koje na vaš zahtjev preduzimam prije mogućeg ugovora. Saglasnost možete povući kad god želite.</li>
+          <li><b>{CHAT_ENABLED && call ? "Chat i zakazivanje" : CHAT_ENABLED ? "Chat" : "Zakazivanje"}:</b> da bih na vaš zahtjev odgovorio na pitanja prije mogućeg ugovora.</li>
+          <li><b>Zaštita od spama i anonimna analitika:</b> moj opravdani interes da sajt bude bezbjedan i da znam šta je na njemu korisno.</li>
+        </ul>
+        <p>Davanje podataka je dobrovoljno. Bez imena i mejla upit ne mogu primiti preko upitnika, a telefon i opis ne morate upisati.{CHAT_ENABLED ? " U chat možete pisati i bez ostavljanja mejla." : ""}</p>
+      </>
+    ),
+  },
   ...(CHAT_ENABLED ? [{
     id: "ai", toc: "AI asistent u chatu", title: "AI asistent u chatu",
     body: (
@@ -49,7 +61,7 @@ export const blocks: Block[] = [
         <div className="ai-box"><p>Na chat odmah odgovara <b>Hermes, moj AI asistent</b>, a ja mogu da preuzmem razgovor. To piše i na početku svakog razgovora.</p></div>
         <p>Dok on odgovara, tekst razgovora ide preko mog servera do OpenAI API-ja, da bi se sastavio odgovor. OpenAI podatke poslate preko API-ja ne koristi za treniranje modela bez mog odobrenja, a dijeljenje podataka za treniranje u mom nalogu je isključeno. Radi otkrivanja zloupotreba te zapise čuva do 30 dana, osim ako zakon traži duže.</p>
         <p>Taj agent nema nijedan alat: ne vidi mejl, kalendar ni fajlove. Sačuvanu kopiju razgovora na mom serveru briše poslije 7 dana. U njegovim tehničkim zapisima na istom serveru počeci poruka mogu ostati i duže.</p>
-        <p>Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor. Ne upisujte u chat osjetljive podatke, npr. lozinke, brojeve kartica ili zdravstvene podatke.</p>
+        <p>Hermes ne donosi odluke umjesto mene: kad pitanje traži moj odgovor, on mi preda razgovor. Ne upisujte u chat osjetljive podatke, npr. lozinke, brojeve kartica ili zdravstvene podatke. Ako ste mlađi od 18 godina, chat koristite samo uz saglasnost roditelja ili staratelja.</p>
       </>
     ),
   }] : []),
@@ -79,7 +91,7 @@ export const blocks: Block[] = [
     body: (
       <>
         <p>Ova stranica se odnosi na posjetioce sajta. Ako za vas pratim analitiku sajta ili Instagram profila i šaljem izvještaje, sistem vašu statistiku <b>samo čita</b>: ništa ne objavljuje i ništa ne mijenja. Pristup možete ukinuti kad god želite.</p>
-        <p>Šta se tačno obrađuje, gdje i koliko dugo se čuva piše u ugovoru o obradi podataka koji potpisujemo prije početka saradnje.<Todo>šablon ugovora</Todo></p>
+        <p>Šta se tačno obrađuje, gdje i koliko dugo se čuva piše u ugovoru o obradi podataka koji potpisujemo prije početka saradnje.</p>
       </>
     ),
   },

@@ -68,7 +68,6 @@
 .legal .ai-box { margin-top: 20px; background: var(--dark); border-radius: 16px; border-left: 4px solid var(--lime); padding: 20px 22px; }
 .legal article .ai-box p { margin: 0; color: var(--on-dark); font-size: 16px; }
 .legal article .ai-box b { color: var(--lime); }
-.legal .todo { display: inline-block; font: 500 10.5px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px dashed var(--muted); border-radius: 999px; padding: 2px 8px; color: var(--muted); vertical-align: middle; margin-left: 6px; }
 .legal article .stamp { margin-top: 14px; font: 500 12px var(--font-mono); letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
 
 /* ───── 404 ───── */

@@ -79,10 +79,23 @@
 
 @media (max-width: 860px) {
   .problem { padding: 88px 0; }
-  .problem .wrap { grid-template-columns: 1fr; gap: 40px; min-height: 0; }
+  /* minmax(0, …): širina kolone ne smije zavisiti od sadržaja telefona, inače na uskim ekranima tekst izlazi van ekrana */
+  .problem .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; min-height: 0; }
   .problem .device-wrap { position: static; }
   .problem .sticky { position: static; }
   .problem p { font-size: 18px; }
   .problem .device { width: min(372px, 100%); }
   .problem .screen { height: 700px; }
+}
+
+/* najuži telefoni (320 px): redovi poruka se zbiju, da tekst poruke ima mjesta */
+@media (max-width: 360px) {
+  .problem .chat { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; padding-inline: 10px; }
+  .problem .av { width: 38px; height: 38px; font-size: 14px; }
+  .problem .chat + .chat::before { left: 56px; }
+  .problem .done { font-size: 9.5px; padding: 3px 6px; }
+  .problem .switch button { padding-inline: 12px; white-space: nowrap; font-size: 11px; }
+  .problem .island { width: 74px; height: 26px; }
+  .problem .sbar { padding: 14px 14px 0 16px; font-size: 13px; }
+  .problem .tabs { font-size: 10px; }
 }
