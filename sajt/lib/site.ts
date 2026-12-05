@@ -13,7 +13,7 @@ export const CONTACT = {
   email: "kontakt@vladandjurovic.me",
   emailEn: "contact@vladandjurovic.me",
   github: "https://github.com/myNameIsVladan",
-  linkedin: "https://www.linkedin.com/in/vladan-%C4%91urovi%C4%87/",
+  linkedin: "https://www.linkedin.com/in/vladan-djurovic/",
 };
 
 // Tema se pamti kao u dizajnu: localStorage "tema" = "light" | "dark".
