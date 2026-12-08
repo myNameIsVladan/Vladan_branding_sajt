@@ -765,5 +765,26 @@
     "unread": "Novih poruka: {count}",
     "justNow": "upravo",
     "closePeek": "Zatvori pregled"
+  },
+  "SiteCheck": {
+    "metaTitle": "Besplatna provjera sajta · Vladan Đurović",
+    "metaDescription": "Upišite adresu sajta i mejl, a ja vam pošaljem kratak izvještaj sa prijedlozima.",
+    "label": "Besplatna provjera",
+    "title": "Provjerite svoj sajt",
+    "sub": "Dobićete kratak izvještaj: koliko se brzo otvara na telefonu i šta bih prvo popravio. Izvještaj pregledam prije slanja.",
+    "site": "Adresa sajta",
+    "sitePlaceholder": "vassajt.me",
+    "email": "Mejl",
+    "consent": "Slažem se da sačuvate adresu sajta i mejl i da mi na njega pošaljete izvještaj.",
+    "privacy": "Privatnost",
+    "send": "Zatraži provjeru",
+    "sending": "Šaljem…",
+    "doneTitle": "Zahtjev je primljen.",
+    "done": "Izvještaj stiže na vaš mejl kad ga pregledam.",
+    "errors": {
+      "invalid": "Provjerite adresu sajta, mejl i polje za saglasnost.",
+      "limit": "Previše zahtjeva za kratko vrijeme. Pišite mi na {email}.",
+      "down": "Zahtjev nije poslat. Pišite mi na {email}."
+    }
   }
 }

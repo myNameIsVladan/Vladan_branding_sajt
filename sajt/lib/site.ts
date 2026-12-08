@@ -31,6 +31,13 @@ export const ANALYTICS = {
 // Live chat (faza 8). Kad je isključen, sekcije ne pominju „pišite u chat“ i nema dugmeta za chat.
 export const CHAT_ENABLED = true;
 
+// Besplatna provjera sajta (/provjera-sajta). Isključeno: u produkciji stranica i /api/provjera vraćaju 404, a
+// politika privatnosti je ne pominje. Uključuje se tek kad aplikacija koja prima zahtjeve radi na serveru,
+// kad su upisani HQ_PROVJERA_URL i PORTFOLIO_PROVJERA_TOKEN i kad je u politiku dodat rok čuvanja.
+export const SITE_CHECK_ENABLED = false;
+// Lokalno je uvijek uključeno, da se može probati.
+export const siteCheckOn = () => SITE_CHECK_ENABLED || process.env.NODE_ENV !== "production";
+
 // Radovi (S.06), istim redom kao tekstovi u messages/*.json. Dugme se prikazuje tek kad rad ima link, da ništa ne vodi na 404.
 // Generator faktura i Mojito vode na žive demo verzije (Generator počinje prijavom). Link ka kodu: label "code".
 export type WorkLink = { href: string; label: "study" | "hermes" | "demo" | "code"; external?: boolean };

@@ -765,5 +765,26 @@
     "unread": "New messages: {count}",
     "justNow": "just now",
     "closePeek": "Close preview"
+  },
+  "SiteCheck": {
+    "metaTitle": "Free website check · Vladan Đurović",
+    "metaDescription": "Enter your website address and email, and I will send you a short report with suggestions.",
+    "label": "Free check",
+    "title": "Check your website",
+    "sub": "You will get a short report: how fast it opens on a phone and what I would fix first. I review the report before sending it.",
+    "site": "Website address",
+    "sitePlaceholder": "yoursite.com",
+    "email": "Email",
+    "consent": "I agree that you keep the website address and email and send me the report.",
+    "privacy": "Privacy",
+    "send": "Request a check",
+    "sending": "Sending…",
+    "doneTitle": "Request received.",
+    "done": "The report will arrive in your inbox once I have reviewed it.",
+    "errors": {
+      "invalid": "Check the website address, email and consent box.",
+      "limit": "Too many requests in a short time. Write to me at {email}.",
+      "down": "The request was not sent. Write to me at {email}."
+    }
   }
 }

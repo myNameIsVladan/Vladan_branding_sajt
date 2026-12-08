@@ -1,6 +1,6 @@
 import { Table } from "@/components/pages/table";
 import type { Block } from "@/components/pages/legal";
-import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
+import { CALL_URL, CHAT_ENABLED, CONTACT, SITE_CHECK_ENABLED } from "@/lib/site";
 
 /*
   Tekst politike privatnosti. NACRT: prije lansiranja ide na pravnu provjeru (pravno/pitanja-za-pravnika.md).
@@ -33,6 +33,7 @@ export const blocks: Block[] = [
             ["Upitnik", "ime, mejl, telefon (ako ga upišete), vaši odgovori i opis, jezik stranice i vrijeme slanja", "da vam odgovorim, pošaljem prijedlog i kasnije vam se javim sa svojim prijedlozima"],
             ...(CHAT_ENABLED ? [["Live chat", "poruke i sve što u njima napišete, stranica sa koje pišete, jezik i da li ste u chatu otvorili zakazivanje", "da odgovorim na pitanja, ja ili moj AI asistent"]] : []),
             ...(call ? [["Zakazivanje", "ime, mejl, telefon (ako ga upišete), ono što upišete u formu, izabrani termin i njegove izmjene", "da održimo razgovor, vodim evidenciju kontakata i kasnije vam se javim sa svojim prijedlozima"]] : []),
+            ...(SITE_CHECK_ENABLED ? [["Provjera sajta", "adresa sajta, mejl i vrijeme zahtjeva; od IP adrese samo šifrovani otisak, radi ograničenja broja zahtjeva", "da napravim izvještaj, pošaljem ga na vaš mejl i javim vam se u vezi sa njim"]] : []),
             ["Analitika", "anonimni podaci: koja stranica, iz koje zemlje, koji uređaj", "da znam šta je korisno na sajtu, bez praćenja pojedinaca i bez kolačića"],
           ]}
         />

@@ -151,6 +151,12 @@ Upitnik (7 koraka) → `/api/upit` → istovremeno: Supabase (`upiti`), mejl pot
 - **Jedna obavezna kvačica** (upitnik i Cal.com forma, identifikator `saglasnost`) obuhvata čuvanje, odgovor i kasnije javljanje. To je Vladanov izbor, iako je upozoren da takva saglasnost za kasnije ponude vjerovatno ne važi; pitanje je u `pravno/pitanja-za-pravnika.md`. U chatu nema obavještenja, jer se tamo mejl ne prikuplja.
 - Kad se mijenja tekst kvačice: `messages/*.json`, pitanje u Cal.com-u i `CONSENT_VERSION` (`lib/contacts/sheet.ts`).
 
+## Besplatna provjera sajta (`/provjera-sajta`, napravljeno 8. 12. 2026, ISKLJUČENO)
+
+Posjetilac upiše adresu sajta i mejl; `/api/provjera` to prosljeđuje Vladanovoj aplikaciji za klijente (repo `vladan-hq`), koja pravi lead i izvještaj. Sajt ništa ne čuva. U produkciji stranica i API vraćaju 404 dok je `SITE_CHECK_ENABLED = false` (`lib/site.ts`); lokalno su uključeni. Nema je u meniju, mapi sajta ni pretrazi (`noindex`).
+
+**Prije uključivanja:** (1) aplikacija radi na serveru, (2) `HQ_PROVJERA_URL` i `PORTFOLIO_PROVJERA_TOKEN` u `.env.sajt` (upisuje Vladan), (3) Vladan odluči rok čuvanja i on se doda u `content/privatnost/` (oba jezika) i `pravno/evidencija-zbirki.md`, (4) odluka o linku u meniju ili footeru.
+
 ## Otvoreno
 
 - **Pravno (ništa nije pravno provjereno, nacrti su u `pravno/`):** pregled pravnika, registracija djelatnosti, iznošenje podataka, prijava Agenciji (čl. 27, nije poslata; sajt je lansiran prije nje po Vladanovoj odluci). Na `/privatnost` ostaje „Nacrt“ do pregleda. Posebno pitati za jednu obaveznu kvačicu za kasnije javljanje i rok od 5 godina.

@@ -1,6 +1,6 @@
 import { Table } from "@/components/pages/table";
 import type { Block } from "@/components/pages/legal";
-import { CALL_URL, CHAT_ENABLED, CONTACT } from "@/lib/site";
+import { CALL_URL, CHAT_ENABLED, CONTACT, SITE_CHECK_ENABLED } from "@/lib/site";
 
 /*
   Privacy policy (English version of cnr.tsx). DRAFT: needs a legal review before launch
@@ -31,6 +31,7 @@ export const blocks: Block[] = [
             ["Questionnaire", "name, email, phone (if you enter it), your answers and description, page language and time of sending", "to reply to you, send a proposal and contact you later with my proposals"],
             ...(CHAT_ENABLED ? [["Live chat", "messages and anything you write in them, the page you write from, the language and whether you opened booking from the chat", "to answer your questions, either me or my AI assistant"]] : []),
             ...(call ? [["Booking", "name, email, phone (if you enter it), what you write in the form, the chosen time and any changes to it", "to hold the call, keep a contact list and contact you later with my proposals"]] : []),
+            ...(SITE_CHECK_ENABLED ? [["Website check", "website address, email and time of the request; of your IP address only an encrypted fingerprint, to limit the number of requests", "to make the report, send it to your email and follow up on it"]] : []),
             ["Analytics", "anonymous data: which page, which country, which device", "to know what is useful on the site, without tracking individuals and without cookies"],
           ]}
         />
