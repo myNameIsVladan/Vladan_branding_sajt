@@ -771,7 +771,7 @@
     "metaDescription": "Upišite adresu sajta i mejl, a ja vam pošaljem kratak izvještaj sa prijedlozima.",
     "label": "Besplatna provjera",
     "title": "Provjerite svoj sajt",
-    "sub": "Dobićete kratak izvještaj: koliko se brzo otvara na telefonu i šta bih prvo popravio. Izvještaj pregledam prije slanja.",
+    "sub": "Dobićete kratak izvještaj: slike sajta na računaru i telefonu, koliko se brzo otvara i šta bih prvo popravio. Izvještaj pregledam prije slanja.",
     "site": "Adresa sajta",
     "sitePlaceholder": "vassajt.me",
     "email": "Mejl",

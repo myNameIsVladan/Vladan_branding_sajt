@@ -771,7 +771,7 @@
     "metaDescription": "Enter your website address and email, and I will send you a short report with suggestions.",
     "label": "Free check",
     "title": "Check your website",
-    "sub": "You will get a short report: how fast it opens on a phone and what I would fix first. I review the report before sending it.",
+    "sub": "You will get a short report: screenshots on desktop and phone, how fast it opens and what I would fix first. I review the report before sending it.",
     "site": "Website address",
     "sitePlaceholder": "yoursite.com",
     "email": "Email",
