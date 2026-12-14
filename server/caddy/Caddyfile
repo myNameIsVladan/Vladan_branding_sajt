@@ -63,3 +63,38 @@ www.vladandjurovic.me {
 # hermes.vladandjurovic.me {
 # 	reverse_proxy hermes:9119
 # }
+
+# vladan-hq (repo vladan-hq, deploy/caddy-blokovi.txt).
+(hq_zaglavlja) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+	}
+}
+
+app.vladandjurovic.me {
+	import hq_zaglavlja
+	# Poslove rasporeda poziva samo kontejner unutar servera.
+	respond /api/poslovi/* 404
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy hq:3000 {
+		flush_interval -1
+	}
+}
+
+demo.vladandjurovic.com, ponuda.vladandjurovic.com {
+	import hq_zaglavlja
+	request_body {
+		max_size 16KB
+	}
+	reverse_proxy hq:3000 {
+		flush_interval -1
+	}
+}
