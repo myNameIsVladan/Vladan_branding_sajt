@@ -32,6 +32,16 @@ const CARDS = {
     cnr: { kicker: "Studija slučaja · Stambena zgrada · Nikšić", title: "Stara {Varoš}" },
     en: { kicker: "Case study · Residential building · Nikšić", title: "Stara {Varoš}" },
   },
+  frizeraj: {
+    shot: img("rad-frizeraj"),
+    cnr: { kicker: "Studija slučaja · Berbernica · Nikšić", title: "{Frizeraj}" },
+    en: { kicker: "Case study · Barbershop · Nikšić", title: "{Frizeraj}" },
+  },
+  "dental-studio": {
+    shot: img("rad-dental"),
+    cnr: { kicker: "Studija slučaja · Demo za ordinaciju", title: "Dental {Studio}" },
+    en: { kicker: "Case study · Dental practice demo", title: "Dental {Studio}" },
+  },
   "fitness-coaching": {
     shot: img("rad-luka"),
     cnr: { kicker: "Studija slučaja · Online trener", title: "Luka {Glavčić}" },

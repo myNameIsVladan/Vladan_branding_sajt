@@ -1,0 +1,86 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Screens come from the local demo mode, with invented customers. The Instagram view follows the @frizeeraj profile (23 Dec 2026). */}
+
+export const meta = {
+  title: "Frizeraj · case study · Vladan Đurović",
+  description: "Booking for a barbershop in Nikšić: website, admin on the phone, logo and Instagram material.",
+};
+
+<Hero
+  kicker="Work 02 · Barbershop · Nikšić"
+  title={<>Frize<em className="s">raj</em></>}
+  lead="A site where customers book on their own, an admin that runs the whole day, and a brand look from the logo to Instagram."
+  meta={[{ label: "Role", value: "Design · Code · Logo · Instagram" }, { label: "Year", value: "2026" }, { label: "Status", value: "Site is deployed" }]}
+  link={{ href: "https://frizeeraj.vercel.app", label: "View the site" }}
+/>
+
+<Visual>
+  <Browser eager url="frizeeraj.vercel.app" image="/images/studije/fz-desktop.webp" alt="The booking form on the Frizeraj site" />
+  <Caption items={["The home page is the booking form itself", "Desktop"]} />
+</Visual>
+
+<Situation label="Starting point">
+  When appointments are arranged by messages and calls, the barber stops cutting to reply and the customer waits for an <em className="s">answer.</em>
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>The phone comes <em className="s">first.</em></>}
+  items={[
+    { title: "A form instead of a hero", text: "Barber, service with photo and price, day and time: all on the first screen." },
+    { title: "The barber opens the days", text: "They tap the days they want in a calendar and set working hours. A closed day is never offered." },
+    { title: "An account before booking", text: "Name and phone come from the account, and active bookings per account are limited." },
+    { title: "When something comes up", text: "An appointment is moved or cancelled with a reason and a ready message for the customer." },
+  ]}
+/>
+
+<Show label="Site and admin" title={<>The customer books, the barber <em className="s">runs the day.</em></>}>
+  <ShowGrid>
+    <div>
+      <Phones
+        shots={[{ src: "/images/studije/fz-tel-sajt.webp", alt: "Booking on the phone: service and day" }, { src: "/images/studije/fz-tel-termini.webp", alt: "Admin: today’s appointments" }]}
+        caption={["Site and today’s appointments", "Phone"]}
+      />
+    </div>
+    <Phones
+        shots={[{ src: "/images/studije/fz-tel-pregled.webp", alt: "Admin: daily overview with earnings" }, { src: "/images/studije/fz-tel-dani.webp", alt: "Admin: calendar for opening days" }]}
+        caption={["Overview and opening days", "Admin · demo data"]}
+      />
+  </ShowGrid>
+</Show>
+
+<Show label="Logo and Instagram" title={<>One look from the window to the <em className="s">phone.</em></>}>
+  <ShowGrid even>
+    <div>
+      <Browser url="Frizeraj · logo" image="/images/studije/fz-logo.webp" alt="Frizeraj logo in dark and light versions" />
+      <Caption items={["Curls, a razor and a moustache, in two versions", "Logo"]} />
+    </div>
+    <Phones
+      big
+      shots={[{ src: "/images/studije/fz-tel-instagram.webp", alt: "The Frizeraj Instagram profile: bio, highlights and first posts" }, { src: "/images/studije/fz-tel-objave.webp", alt: "The same profile further down, with all nine posts" }]}
+      caption={["The profile as it opens and all nine posts", "Instagram · @frizeeraj"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/fz-istaknuto.webp", alt: "Highlight covers", title: "Highlight covers", text: "Four covers with the tools of the shop." },
+      { image: "/images/studije/fz-objave.webp", alt: "Post templates", title: "Post templates", text: "Price list, booking call and logo in one style." },
+      { image: "/images/studije/fz-profilna.webp", alt: "Profile picture", title: "Profile picture", text: "Readable even when small." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="What runs by itself"
+  title={<>From booking to <em className="s">reminder.</em></>}
+  steps={[
+    { when: "01 · Booking", title: "The slot is saved", text: "A taken time is no longer offered to others." },
+    { when: "02 · Right away", title: "The barber is told", text: "By email or Telegram, once switched on." },
+    { when: "03 · Right away", title: "Calendar", text: "The appointment goes into Google Calendar, once connected." },
+    { when: "04 · When needed", title: "Cancelling", text: "The customer cancels before the deadline and the slot opens up." },
+  ]}
+  note="Customers and appointments in the screenshots are invented."
+/>
+
+<NextWork slug="dental-studio" label="Next work · Work 04" title={<>Dental Studio · <em className="s">dental demo</em></>} image="/images/rad-dental.webp" />

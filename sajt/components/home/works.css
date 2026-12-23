@@ -21,4 +21,6 @@
   .works-sec .txt { left: 22px; right: 22px; bottom: 24px; grid-template-columns: 1fr; gap: 16px; }
   .works-sec p { font-size: 16px; }
   .works-sec .actions { justify-content: flex-start; }
+  /* kartica je niska: drugo dugme (kod) ostaje samo na /radovi */
+  .works-sec .actions .ghost { display: none; }
 }

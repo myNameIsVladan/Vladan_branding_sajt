@@ -1,0 +1,101 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+import { ScrollFrames } from "@/components/study/scroll-frames";
+
+{/* A demo for an invented practice. The animation frames are the same as on the demo site. Booking sends nothing. */}
+
+export const meta = {
+  title: "Dental Studio · case study · Vladan Đurović",
+  description: "A demo website for a dental clinic: an implant and teeth straightening that play as you scroll, a before and after slider and booking in three steps.",
+};
+
+<Hero
+  kicker="Work 04 · Demo · dental practice"
+  title={<>Dental <em className="s">Studio</em></>}
+  lead="A demo website for a dental clinic. The treatment plays out as the patient scrolls, and a free appointment waits at the end."
+  meta={[{ label: "Role", value: "Design · Code · Copy · Animation" }, { label: "Year", value: "2026" }, { label: "Status", value: "Demo, invented practice" }]}
+  link={{ href: "https://mynameisvladan.github.io/dental-studio-demo/", label: "View the demo" }}
+/>
+
+<Visual>
+  <Browser eager url="dental-studio-demo" image="/images/studije/ds-desktop.webp" alt="First screen of the demo site, in Montenegrin: a smile is planned, not repaired" />
+  <Caption items={["“A smile is planned, not repaired”: the plan comes first", "Desktop · in Montenegrin"]} />
+</Visual>
+
+<Situation label="Starting point">
+  The word “implant” scares many people, and few read a treatment description to the end. So the site first <em className="s">shows</em> what happens, and only then offers an appointment.
+</Situation>
+
+<ScrollFrames
+  label="Scroll animation · 01"
+  title="From a gap to a bite"
+  dir="/images/studije/ds-implant" count={127} width={576} height={720}
+  alt="3D cross-section of a jaw with an implant, abutment and crown in place"
+  steps={[
+    { at: 0, title: "Check-up and 3D scan", text: "A grid passes over the jaw and shows what the scan sees." },
+    { at: 0.1, title: "Digital plan", text: "Position and angle are set before the treatment." },
+    { at: 0.2, title: "Placing the implant", text: "The implant enters the bone as fast as you scroll." },
+    { at: 0.39, title: "Healing", text: "The longest part of the journey, explained in one picture." },
+    { at: 0.57, title: "Abutment", text: "The link between the implant and the crown." },
+    { at: 0.74, title: "Crown", text: "The tooth settles into place and the story is complete." },
+  ]}
+/>
+
+<ScrollFrames
+  label="Scroll animation · 02"
+  title="From crooked teeth to a straight smile"
+  dir="/images/studije/ds-orto" count={90} width={960} height={600}
+  alt="3D view of straight teeth with a clear retainer"
+  steps={[
+    { at: 0, title: "Starting point", text: "The teeth are crowded and uneven." },
+    { at: 0.08, title: "Fitting the braces", text: "Brackets and wire go onto the teeth." },
+    { at: 0.21, title: "The teeth move", text: "Months of treatment fit into one swipe." },
+    { at: 0.58, title: "Removing the braces", text: "The brackets disappear, the teeth stay straight." },
+    { at: 0.74, title: "A retainer keeps the result", text: "A clear retainer slides on and holds the teeth in place." },
+  ]}
+/>
+
+<Decisions
+  label="Key decisions"
+  title={<>The patient leads, the <em className="s">site follows.</em></>}
+  items={[
+    { title: "Scroll instead of video", text: "Patients set the pace, stop where they are curious and go a step back." },
+    { title: "Words with every frame", text: "The step title changes with the picture, so it is always clear what is on screen." },
+    { title: "Light on the phone", text: "Frames load only when you get close. With animations switched off, you see the final picture and all the steps." },
+    { title: "Booking without a call", text: "The consultation button is always at the top and leads straight to the calendar." },
+  ]}
+/>
+
+<Show label="Booking" title={<>Service, day and time. <em className="s">That is all.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="dental-studio-demo/#konsultacija" video="/images/studije/ds-termin.mp4" poster="/images/studije/ds-termin-poster.webp" alt="Booking: choosing a service, a date and a free time, then the confirmation" />
+      <Caption items={["Choosing a service, a day and a free time, then the confirmation", "Demo site recording"]} />
+    </div>
+    <Phones
+      big
+      shots={[{ src: "/images/studije/ds-tel-datum.webp", alt: "Booking on the phone: service and calendar" }, { src: "/images/studije/ds-tel-potvrda.webp", alt: "Booking on the phone: time and confirmation" }]}
+      caption={["Days without free times cannot be chosen", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/ds-poredjenje.webp", alt: "Teeth before and after, side by side", title: "Before and after", text: "Drag the line across the 3D model." },
+      { image: "/images/studije/ds-estetika.webp", alt: "Veneers, bonding and whitening compared", title: "Three ways to a smile", text: "Visits, duration and price, side by side." },
+      { image: "/images/studije/ds-proteze.webp", alt: "Four solutions when several teeth are missing", title: "When several teeth are missing", text: "Four solutions, each with its own picture." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>What booking could do <em className="s">by itself.</em></>}
+  steps={[
+    { when: "01 · Request", title: "It reaches the practice", text: "Service, day and time arrive together, with no back and forth." },
+    { when: "02 · Right away", title: "The patient gets a confirmation", text: "A message with the time and a list of what to bring." },
+    { when: "03 · A day before", title: "Reminder", text: "The patient confirms or moves the appointment." },
+    { when: "04 · Afterwards", title: "Check-up invitation", text: "A message when it is time for the next visit." },
+  ]}
+  note="This is a proposal for a real practice. On the demo site the details, prices and times are examples and nothing is sent."
+/>
+
+<NextWork slug="fitness-coaching" label="Next work · Work 05" title={<>Luka Glavčić · <em className="s">online coach</em></>} image="/images/rad-luka.webp" />

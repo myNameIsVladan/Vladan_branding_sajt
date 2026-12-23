@@ -321,6 +321,27 @@
           "alt": "Stara Varoš website"
         },
         {
+          "kicker": "Barbershop · Nikšić",
+          "name": "Frizeraj",
+          "text": "Customers book on their own and the barber runs it all from a phone. Logo and Instagram too.",
+          "tags": "Web app · Admin · Logo · Instagram",
+          "alt": "Frizeraj: logo, booking site, admin panel and Instagram profile"
+        },
+        {
+          "kicker": "Demo · online shop",
+          "name": "Boutique in five styles",
+          "text": "One online shop in five looks, with an admin for products. Demo in Montenegrin.",
+          "tags": "Design · Code · E-commerce demo",
+          "alt": "Five boutique demo shops shown on phones"
+        },
+        {
+          "kicker": "Demo · dental practice",
+          "name": "Dental Studio",
+          "text": "An implant builds as you scroll, and booking takes three steps. Demo in Montenegrin.",
+          "tags": "Design · Code · Copy",
+          "alt": "Demo website for a dental practice"
+        },
+        {
           "kicker": "Online coach",
           "name": "Luka Glavčić",
           "text": "Online coaching for training and nutrition: a site that explains how it works, shows the price and leads visitors to apply.",

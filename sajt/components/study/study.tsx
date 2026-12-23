@@ -98,14 +98,15 @@ export function Show({ label, title, children }: { label: string; title: ReactNo
   );
 }
 
-export function ShowGrid({ children }: { children: ReactNode }) {
-  return <div className="show-grid">{children}</div>;
+export function ShowGrid({ children, even }: { children: ReactNode; even?: boolean }) {
+  return <div className={even ? "show-grid even" : "show-grid"}>{children}</div>;
 }
 
-export function Phones({ shots, caption }: { shots: { src: string; alt: string }[]; caption: [string, string] }) {
+/** `big`: krupniji telefoni; na malom ekranu se listaju prstom umjesto da se smanje. */
+export function Phones({ shots, caption, big }: { shots: { src: string; alt: string }[]; caption: [string, string]; big?: boolean }) {
   return (
     <div>
-      <div className="phone-pair">
+      <div className={big ? "phone-pair big" : "phone-pair"}>
         {shots.map((s) => (
           // eslint-disable-next-line @next/next/no-img-element
           <div className="ph" key={s.src}><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>

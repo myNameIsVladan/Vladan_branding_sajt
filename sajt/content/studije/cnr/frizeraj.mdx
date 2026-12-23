@@ -1,0 +1,86 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Ekrani su iz lokalnog demo režima, sa izmišljenim mušterijama. Instagram prikaz prati profil @frizeeraj (23. 12. 2026). */}
+
+export const meta = {
+  title: "Frizeraj · studija slučaja · Vladan Đurović",
+  description: "Zakazivanje termina za berbernicu u Nikšiću: sajt, admin na telefonu, logo i materijal za Instagram.",
+};
+
+<Hero
+  kicker="Rad 02 · Berbernica · Nikšić"
+  title={<>Frize<em className="s">raj</em></>}
+  lead="Sajt na kojem mušterija sama zakaže termin, admin iz kojeg se vodi cijeli dan i izgled brenda od loga do Instagrama."
+  meta={[{ label: "Uloga", value: "Dizajn · Kod · Logo · Instagram" }, { label: "Godina", value: "2026" }, { label: "Status", value: "Sajt je postavljen" }]}
+  link={{ href: "https://frizeeraj.vercel.app", label: "Pogledajte sajt" }}
+/>
+
+<Visual>
+  <Browser eager url="frizeeraj.vercel.app" image="/images/studije/fz-desktop.webp" alt="Forma za zakazivanje na sajtu Frizeraja" />
+  <Caption items={["Početna strana je odmah forma za zakazivanje", "Desktop"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Kad se termini dogovaraju porukama i pozivima, frizer prekida šišanje da bi odgovorio, a mušterija čeka <em className="s">odgovor.</em>
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Telefon na <em className="s">prvom mjestu.</em></>}
+  items={[
+    { title: "Forma umjesto naslovne", text: "Frizer, usluga sa slikom i cijenom, dan i vrijeme: sve je na prvom ekranu, bez lutanja po sajtu." },
+    { title: "Dane otvara frizer", text: "U kalendaru dodirne dane koje hoće i podesi periode rada. Zatvoren dan se ne nudi mušteriji." },
+    { title: "Nalog prije termina", text: "Ime i telefon dolaze iz naloga, a broj aktivnih termina po nalogu je ograničen." },
+    { title: "Kad nešto iskrsne", text: "Termin se pomjera ili otkazuje uz razlog, sa gotovom porukom za mušteriju." },
+  ]}
+/>
+
+<Show label="Sajt i admin" title={<>Mušterija zakazuje, frizer <em className="s">vodi dan.</em></>}>
+  <ShowGrid>
+    <div>
+      <Phones
+        shots={[{ src: "/images/studije/fz-tel-sajt.webp", alt: "Zakazivanje na telefonu: usluga i dan" }, { src: "/images/studije/fz-tel-termini.webp", alt: "Admin: termini za danas" }]}
+        caption={["Sajt i termini za danas", "Telefon"]}
+      />
+    </div>
+    <Phones
+        shots={[{ src: "/images/studije/fz-tel-pregled.webp", alt: "Admin: pregled dana sa zaradom" }, { src: "/images/studije/fz-tel-dani.webp", alt: "Admin: kalendar za otvaranje dana" }]}
+        caption={["Pregled i otvaranje dana", "Admin · demo podaci"]}
+      />
+  </ShowGrid>
+</Show>
+
+<Show label="Logo i Instagram" title={<>Jedan izgled od izloga do <em className="s">telefona.</em></>}>
+  <ShowGrid even>
+    <div>
+      <Browser url="Frizeraj · logo" image="/images/studije/fz-logo.webp" alt="Logo Frizeraja u tamnoj i svijetloj verziji" />
+      <Caption items={["Kovrdže, britva i brkovi, u dvije verzije", "Logo"]} />
+    </div>
+    <Phones
+      big
+      shots={[{ src: "/images/studije/fz-tel-instagram.webp", alt: "Instagram profil Frizeraja: opis, istaknute priče i prve objave" }, { src: "/images/studije/fz-tel-objave.webp", alt: "Isti profil niže, sa svih devet objava" }]}
+      caption={["Profil kad se otvori i svih devet objava", "Instagram · @frizeeraj"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/fz-istaknuto.webp", alt: "Istaknute priče", title: "Istaknute priče", text: "Četiri naslovnice sa alatima iz radnje." },
+      { image: "/images/studije/fz-objave.webp", alt: "Šabloni objava", title: "Šabloni objava", text: "Cjenovnik, poziv na zakazivanje i logo u istom stilu." },
+      { image: "/images/studije/fz-profilna.webp", alt: "Profilna slika", title: "Profilna slika", text: "Čitljiva i kad je mala." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Šta radi sama"
+  title={<>Od zakazivanja do <em className="s">podsjetnika.</em></>}
+  steps={[
+    { when: "01 · Zakazivanje", title: "Termin se upisuje", text: "Zauzeto vrijeme se više ne nudi drugima." },
+    { when: "02 · Odmah", title: "Javlja frizeru", text: "Obavještenje mejlom ili na Telegram, kad se uključi." },
+    { when: "03 · Odmah", title: "Kalendar", text: "Termin ulazi u Google kalendar, kad se poveže." },
+    { when: "04 · Po potrebi", title: "Otkazivanje", text: "Mušterija sama otkaže do roka, a termin se oslobodi." },
+  ]}
+  note="Mušterije i termini na snimcima su izmišljeni."
+/>
+
+<NextWork slug="dental-studio" label="Sljedeći rad · Rad 04" title={<>Dental Studio · <em className="s">demo ordinacije</em></>} image="/images/rad-dental.webp" />

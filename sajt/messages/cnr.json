@@ -321,6 +321,27 @@
           "alt": "Sajt Stara Varoš"
         },
         {
+          "kicker": "Berbernica · Nikšić",
+          "name": "Frizeraj",
+          "text": "Mušterija sama zakaže termin, a frizer sve vodi iz admina na telefonu. Uz to logo i Instagram.",
+          "tags": "Web aplikacija · Admin · Logo · Instagram",
+          "alt": "Frizeraj: logo, sajt za zakazivanje, admin i Instagram profil"
+        },
+        {
+          "kicker": "Demo · prodavnica",
+          "name": "Butik u pet stilova",
+          "text": "Internet prodavnica u pet izgleda, sa adminom za robu. Birate koji liči na vaš butik.",
+          "tags": "Dizajn · Kod · E-commerce demo",
+          "alt": "Pet demo prodavnica za butik na ekranu telefona"
+        },
+        {
+          "kicker": "Demo · ordinacija",
+          "name": "Dental Studio",
+          "text": "Implant se gradi dok skrolujete, a termin se zakaže u tri koraka.",
+          "tags": "Dizajn · Kod · Tekst",
+          "alt": "Demo sajt stomatološke ordinacije"
+        },
+        {
           "kicker": "Online trener",
           "name": "Luka Glavčić",
           "text": "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",

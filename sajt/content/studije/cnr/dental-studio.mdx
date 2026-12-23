@@ -1,0 +1,101 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+import { ScrollFrames } from "@/components/study/scroll-frames";
+
+{/* Demo za izmišljenu ordinaciju. Kadrovi animacija su isti kao na demo sajtu (mediji/stomatolog/implant i orto). Zakazivanje ništa ne šalje. */}
+
+export const meta = {
+  title: "Dental Studio · studija slučaja · Vladan Đurović",
+  description: "Demo sajt za stomatološku kliniku: put implanta i ispravljanje zuba na skrol, poređenje prije i poslije i zakazivanje u tri koraka.",
+};
+
+<Hero
+  kicker="Rad 04 · Demo · ordinacija"
+  title={<>Dental <em className="s">Studio</em></>}
+  lead="Demo sajt za stomatološku kliniku. Zahvat se odvija pred pacijentom dok skroluje, a na kraju ga čeka slobodan termin."
+  meta={[{ label: "Uloga", value: "Dizajn · Kod · Tekst · Animacija" }, { label: "Godina", value: "2026" }, { label: "Status", value: "Demo, izmišljena ordinacija" }]}
+  link={{ href: "https://mynameisvladan.github.io/dental-studio-demo/", label: "Pogledajte demo" }}
+/>
+
+<Visual>
+  <Browser eager url="dental-studio-demo" image="/images/studije/ds-desktop.webp" alt="Početni ekran demo sajta: Osmijeh se planira, ne popravlja" />
+  <Caption items={["Prvo plan, pa zahvat: to kaže već naslov", "Desktop"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Riječ „implant“ mnoge uplaši, a opis zahvata malo ko pročita do kraja. Zato sajt prvo <em className="s">pokaže</em> šta se dešava, pa tek onda nudi termin.
+</Situation>
+
+<ScrollFrames
+  label="Animacija na skrol · 01"
+  title="Od praznine do zagrižaja"
+  dir="/images/studije/ds-implant" count={127} width={576} height={720}
+  alt="3D presjek vilice sa ugrađenim implantom, nosačem i krunicom"
+  steps={[
+    { at: 0, title: "Pregled i 3D snimak", text: "Mreža prelazi preko vilice i pokazuje šta snimak vidi." },
+    { at: 0.1, title: "Digitalni plan", text: "Položaj i ugao se određuju prije zahvata." },
+    { at: 0.2, title: "Ugradnja implanta", text: "Implant ulazi u kost onoliko brzo koliko Vi skrolujete." },
+    { at: 0.39, title: "Srastanje", text: "Najduži dio puta, objašnjen jednom slikom." },
+    { at: 0.57, title: "Nosač", text: "Veza između implanta i krunice." },
+    { at: 0.74, title: "Krunica", text: "Zub sjeda na mjesto i priča je završena." },
+  ]}
+/>
+
+<ScrollFrames
+  label="Animacija na skrol · 02"
+  title="Od krivih zuba do ravnog osmijeha"
+  dir="/images/studije/ds-orto" count={90} width={960} height={600}
+  alt="3D prikaz ravnih zuba sa providnom folijom"
+  steps={[
+    { at: 0, title: "Početno stanje", text: "Zubi su zbijeni i neravni." },
+    { at: 0.08, title: "Postavljanje aparatića", text: "Bravice i žica dolaze na zube." },
+    { at: 0.21, title: "Zubi se pomjeraju", text: "Mjeseci terapije stanu u jedan pokret prsta." },
+    { at: 0.58, title: "Skidanje aparatića", text: "Bravice nestaju, zubi ostaju ravni." },
+    { at: 0.74, title: "Folija čuva rezultat", text: "Providna folija se navlači i drži zube na mjestu." },
+  ]}
+/>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Pacijent vodi, <em className="s">sajt prati.</em></>}
+  items={[
+    { title: "Skrol umjesto videa", text: "Pacijent sam bira brzinu, stane gdje ga zanima i vrati se korak unazad." },
+    { title: "Tekst uz svaki kadar", text: "Naslov koraka se mijenja zajedno sa slikom, pa se uvijek zna šta se gleda." },
+    { title: "Lagano za telefon", text: "Kadrovi se učitavaju tek kad im se priđe. Ko isključi animacije na telefonu, vidi završnu sliku i sve korake." },
+    { title: "Termin bez poziva", text: "Dugme za konsultaciju je uvijek na vrhu i vodi pravo na kalendar." },
+  ]}
+/>
+
+<Show label="Zakazivanje" title={<>Usluga, dan i sat. <em className="s">To je sve.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="dental-studio-demo/#konsultacija" video="/images/studije/ds-termin.mp4" poster="/images/studije/ds-termin-poster.webp" alt="Zakazivanje: izbor usluge, datuma i slobodnog termina, pa potvrda" />
+      <Caption items={["Izbor usluge, dana i slobodnog termina, pa potvrda", "Snimak demo sajta"]} />
+    </div>
+    <Phones
+      big
+      shots={[{ src: "/images/studije/ds-tel-datum.webp", alt: "Zakazivanje na telefonu: usluga i kalendar" }, { src: "/images/studije/ds-tel-potvrda.webp", alt: "Zakazivanje na telefonu: termin i potvrda" }]}
+      caption={["Dani bez termina se ne mogu izabrati", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[
+      { image: "/images/studije/ds-poredjenje.webp", alt: "Poređenje zuba prije i poslije", title: "Prije i poslije", text: "Linija se povlači prstom preko 3D modela." },
+      { image: "/images/studije/ds-estetika.webp", alt: "Poređenje ljuspica, bondinga i izbjeljivanja", title: "Tri puta do osmijeha", text: "Posjete, trajanje i cijena, jedno pored drugog." },
+      { image: "/images/studije/ds-proteze.webp", alt: "Četiri rješenja kad fali više zuba", title: "Kad fali više zuba", text: "Četiri rješenja, svako sa svojim prikazom." },
+    ]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Šta bi zakazivanje radilo <em className="s">samo.</em></>}
+  steps={[
+    { when: "01 · Zahtjev", title: "Stiže ordinaciji", text: "Usluga, dan i sat dolaze zajedno, bez dopisivanja." },
+    { when: "02 · Odmah", title: "Potvrda pacijentu", text: "Poruka sa terminom i spiskom šta da ponese." },
+    { when: "03 · Dan ranije", title: "Podsjetnik", text: "Pacijent potvrdi dolazak ili pomjeri termin." },
+    { when: "04 · Poslije", title: "Poziv na kontrolu", text: "Poruka kad dođe vrijeme za sljedeći pregled." },
+  ]}
+  note="Ovo je predlog za pravu ordinaciju. Na demo sajtu su podaci, cijene i termini primjer i ništa se ne šalje."
+/>
+
+<NextWork slug="fitness-coaching" label="Sljedeći rad · Rad 05" title={<>Luka Glavčić · <em className="s">online trener</em></>} image="/images/rad-luka.webp" />

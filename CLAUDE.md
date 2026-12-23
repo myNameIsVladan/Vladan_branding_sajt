@@ -159,6 +159,7 @@ Posjetilac upiše adresu sajta i mejl; `/api/provjera` to prosljeđuje Vladanovo
 
 ## Otvoreno
 
+- **Tri nova rada (23. 12. 2026):** Frizeraj (sa studijom `/radovi/frizeraj`), Butik u pet stilova i Dental Studio (sa studijom `/radovi/dental-studio`; animacije na skrol su `components/study/scroll-frames.tsx`). Demo sajtovi su na GitHub Pages (repozitorijumi `butik-prodavnice-demo` i `dental-studio-demo`), logo i Instagram materijal u `frizeraj-brend`. Peja je odobrio fotografije mušterija na Instagram objavama u studiji.
 - **Pravno (ništa nije pravno provjereno, nacrti su u `pravno/`):** pregled pravnika, registracija djelatnosti, iznošenje podataka, prijava Agenciji (čl. 27, nije poslata; sajt je lansiran prije nje po Vladanovoj odluci). Na `/privatnost` ostaje „Nacrt“ do pregleda. Posebno pitati za jednu obaveznu kvačicu za kasnije javljanje i rok od 5 godina.
 - **Cloudflare** poslije lansiranja, kao zaseban korak uz potvrdu ([faza-12-cloudflare.md](faza-12-cloudflare.md)).
 - Pregled analitike i potrošnje OpenAI; provjera da li je Google indeksirao stranice; linkovi na mrežama.

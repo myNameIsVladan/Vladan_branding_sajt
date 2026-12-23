@@ -15,7 +15,7 @@ const WEBCHAT = 3;
 export function Hermes() {
   const t = useTranslations("Home.hermes");
   const agents = t.raw("agents") as Agent[];
-  const more = WORKS[2].links[0];
+  const more = WORKS.flatMap((w) => w.links).find((l) => l.label === "hermes");
   return (
     <section className="hermes" id="hermes" aria-labelledby="hermes-title">
       <div className="wrap">

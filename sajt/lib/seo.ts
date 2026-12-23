@@ -7,7 +7,7 @@ const NAME = "Vladan Đurović";
 /** Adresa stranice na datom jeziku: crnogorski bez prefiksa, engleski na /en. */
 export const localePath = (locale: string, path: string) => (locale !== "en" ? path : path === "/" ? "/en" : `/en${path}`);
 
-export type OgImage = "pocetna" | "radovi" | "stara-varos" | "fitness-coaching" | "hermes";
+export type OgImage = "pocetna" | "radovi" | "stara-varos" | "frizeraj" | "dental-studio" | "fitness-coaching" | "hermes";
 
 export function pageMetadata({ locale, path, title, description, image = "pocetna" }: { locale: string; path: string; title: string; description: string; image?: OgImage }): Metadata {
   const en = locale === "en";

@@ -1,0 +1,55 @@
+/* Animacija na skrol u studiji. Boje su iz sajta koji se prikazuje (tamni tirkiz i menta). */
+.study .sf { background: #0a3b3d; color: #f3f7f5; }
+.study .sf + .sf { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.study .sf .lbl { color: #bdecd9; }
+.study .sf-pin { padding: 90px 0; }
+.study .sf-in { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.study .sf-in > div { min-width: 0; }
+.study .sf-h { margin-top: 16px; font-weight: 800; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.04; letter-spacing: -0.03em; }
+.study .sf ol { margin: 30px 0 0; padding: 0; list-style: none; }
+.study .sf li { display: flex; gap: 16px; padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.study .sf li .n { font: 500 13px/26px var(--font-mono); color: #bdecd9; }
+.study .sf li h3 { font-size: 19px; font-weight: 700; line-height: 26px; letter-spacing: -0.01em; }
+.study .sf li p { margin-top: 4px; font-size: 16px; line-height: 1.45; color: #c6d8d4; }
+.study .sf-pic { position: relative; justify-self: center; width: 100%; max-height: calc(100svh - var(--hdr-h) - 180px); max-width: 100%; border-radius: 24px; overflow: hidden; background: #dcdcf0; }
+.study .sf-pic img, .study .sf-pic canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.study .sf-pic canvas, .study .sf-count, .study .sf-bar { display: none; }
+.study .sf-count { position: absolute; left: 18px; top: 16px; padding: 6px 12px; border-radius: 999px; background: #0a3b3d; color: #fff; font: 500 13px var(--font-mono); }
+.study .sf-bar { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 4px; border-radius: 4px; background: rgba(10, 59, 61, 0.2); overflow: hidden; }
+.study .sf-bar i { display: block; height: 100%; background: #0a3b3d; transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .study .sf { height: 380vh; }
+  .study .sf-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: var(--hdr-h) 0 0; display: grid; align-items: center; overflow: hidden; }
+  .study .sf.live .sf-pic canvas, .study .sf-count, .study .sf-bar { display: block; }
+  .study .sf li h3 { opacity: 0.6; transition: opacity 250ms ease; }
+  .study .sf li.on h3 { opacity: 1; }
+  /* opis se otvara samo za korak koji je u toku */
+  .study .sf li > div { display: grid; grid-template-rows: auto 0fr; transition: grid-template-rows 300ms var(--ease-out); }
+  .study .sf li.on > div { grid-template-rows: auto 1fr; }
+  .study .sf li p { min-height: 0; overflow: hidden; margin: 0; opacity: 0; transition: opacity 250ms ease; }
+  .study .sf li.on p { opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  .study .sf-pin { padding: 70px 0; }
+  .study .sf-in { grid-template-columns: 1fr; gap: 20px; }
+  .study .sf-h { margin-top: 10px; font-size: 30px; }
+  .study .sf-pic { border-radius: 18px; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .study .sf { height: 320vh; }
+  .study .sf-pin { padding: var(--hdr-h) 0 56px; }
+  /* na telefonu: naslov, slika, pa samo korak koji je u toku */
+  .study .sf-in { gap: 0; }
+  .study .sf-text { display: contents; }
+  .study .sf-pic { order: 1; margin-top: 18px; max-height: 46svh; }
+  .study .sf ol { order: 2; margin-top: 14px; display: grid; }
+  .study .sf li { grid-area: 1 / 1; border: 0; padding: 0; visibility: hidden; opacity: 0; transition: opacity 200ms ease; }
+  .study .sf li.on { visibility: visible; opacity: 1; }
+  .study .sf li > div { grid-template-rows: auto 1fr; }
+  .study .sf li p { margin-top: 4px; }
+}
+
+.study .sf + .cs-block.flush-top { padding-top: 110px; }
+@media (max-width: 860px) { .study .sf + .cs-block.flush-top { padding-top: 80px; } }

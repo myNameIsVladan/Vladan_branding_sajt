@@ -48,6 +48,8 @@ export function Curtain() {
       if (p === "/privatnost") return footer("privacy");
       if (p === "/hvala") return thanks("meta");
       if (p === "/radovi/stara-varos") return `${nav("radovi")} · Stara Varoš`;
+      if (p === "/radovi/frizeraj") return `${nav("radovi")} · Frizeraj`;
+      if (p === "/radovi/dental-studio") return `${nav("radovi")} · Dental Studio`;
       if (p === "/radovi/fitness-coaching") return `${nav("radovi")} · Luka Glavčić`;
       return "";
     };

@@ -32,6 +32,7 @@
 .study .dec p { margin-top: 10px; color: var(--ink-2); font-size: 17px; }
 
 .study .show-grid { display: grid; grid-template-columns: 8fr 4fr; gap: 22px; align-items: start; margin-top: 40px; }
+.study .show-grid.even { grid-template-columns: 1fr 1fr; align-items: center; }
 .study .show-grid > div { min-width: 0; }
 .study .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .study .ph { border-radius: 30px; border: 7px solid #141414; overflow: hidden; background: #141414; box-shadow: 0 30px 60px -30px rgba(20, 20, 20, 0.5); }
@@ -83,6 +84,10 @@
   .study .cs-block { padding: 80px 0; }
   .study .cs-block.flush-top { padding-top: 0; }
   .study .two, .study .show-grid, .study .decisions, .study .details, .study .flow, .study .measure { grid-template-columns: 1fr; }
+  .study .show-grid.even { grid-template-columns: 1fr; }
+  .study .phone-pair.big { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) 4px; scroll-padding-inline: var(--pad); }
+  .study .phone-pair.big::-webkit-scrollbar { display: none; }
+  .study .phone-pair.big .ph { flex: 0 0 min(82%, 330px); scroll-snap-align: start; }
   .study .two { gap: 18px; }
   .study .decisions { margin-top: 32px; }
   .study .dec { min-height: 0; padding: 24px; }
