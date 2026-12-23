@@ -21,6 +21,12 @@
 .study .cs-block { padding: 110px 0; }
 .study .cs-block.flush-top { padding-top: 0; }
 .study .cs-block.show { padding-top: 90px; }
+/* kartica sljedećeg rada ne smije da se zalijepi za tamni blok iznad */
+.study .cs-block.dark-block + .cs-block.flush-top { padding-top: 110px; }
+.study .reel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 40px; align-items: center; margin-top: 64px; }
+.study .reel h3 { margin: 12px 0 10px; font-size: clamp(24px, 3vw, 36px); line-height: 1.15; }
+.study .reel p { max-width: 46ch; }
+.study .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 24px; background: #141414; }
 .study .two { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; align-items: start; }
 .study .two .big { font-weight: 650; font-stretch: 103%; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.32; letter-spacing: -0.02em; }
 .study .two .big em.s { font-weight: 400; }
@@ -83,6 +89,9 @@
   .study .cs-meta .btn { margin-left: 0; width: 100%; justify-content: center; }
   .study .cs-block { padding: 80px 0; }
   .study .cs-block.flush-top { padding-top: 0; }
+  .study .cs-block.dark-block + .cs-block.flush-top { padding-top: 56px; }
+  .study .reel { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
+  .study .reel video { max-width: 340px; margin: 0 auto; }
   .study .two, .study .show-grid, .study .decisions, .study .details, .study .flow, .study .measure { grid-template-columns: 1fr; }
   .study .show-grid.even { grid-template-columns: 1fr; }
   .study .phone-pair.big { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) 4px; scroll-padding-inline: var(--pad); }

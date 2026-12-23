@@ -117,6 +117,16 @@ export function Phones({ shots, caption, big }: { shots: { src: string; alt: str
   );
 }
 
+/** Uspravni snimak sa zvukom (reels): pušta se na dodir, učitava se tek tada. */
+export function Reel({ src, poster, label, title, text }: { src: string; poster: string; label: string; title: string; text: string }) {
+  return (
+    <div className="reel">
+      <div><span className="lbl">{label}</span><h3>{title}</h3><p>{text}</p></div>
+      <video src={src} poster={poster} aria-label={title} controls playsInline preload="none" />
+    </div>
+  );
+}
+
 export function Details({ items }: { items: (Item & { image: string; alt: string })[] }) {
   return (
     <div className="details">
