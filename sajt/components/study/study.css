@@ -68,7 +68,7 @@
 .study .measure span { display: block; margin-top: 8px; color: var(--muted); font-size: 16px; }
 .study .measure-note { margin-top: 22px; color: var(--muted); font-size: 15px; max-width: 640px; }
 
-.study .next { display: block; position: relative; border-radius: 24px; overflow: hidden; background: #141414; color: #f3f1eb; aspect-ratio: 21 / 9; }
+.study .next { display: block; position: relative; border-radius: 24px; overflow: hidden; background: #141414; color: #f3f1eb; aspect-ratio: 2 / 1; }
 .study .next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; transform: scale(1.02); transition: transform 900ms var(--ease-out), opacity 400ms ease; }
 .study .next .in { position: absolute; left: 48px; right: 48px; bottom: 44px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .study .next .lbl { color: #c9cbbf; }
@@ -104,7 +104,7 @@
   .study .flow .st:not(:last-child)::after { right: 50%; top: auto; bottom: -7px; transform: translate(50%, 50%) rotate(90deg); }
   .study .measure > div, .study .measure > div + div { padding: 20px 0; border-left: 0; }
   .study .measure > div + div { border-top: 1px solid var(--line); }
-  .study .next { aspect-ratio: 4 / 5; }
+  .study .next { aspect-ratio: 3 / 4; }
   .study .next .in { left: 22px; right: 22px; bottom: 24px; }
   .study .browser { border-radius: 12px; }
   .study .browser .bar .url { display: none; }
