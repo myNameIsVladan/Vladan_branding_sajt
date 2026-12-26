@@ -98,3 +98,9 @@ demo.vladandjurovic.com, ponuda.vladandjurovic.com {
 		flush_interval -1
 	}
 }
+
+# Ognjište, demo za montažne kuće (repo ognjiste, objava/caddy-blok.txt).
+ognjiste.vladandjurovic.com {
+	import hq_zaglavlja
+	reverse_proxy ognjiste:80
+}
