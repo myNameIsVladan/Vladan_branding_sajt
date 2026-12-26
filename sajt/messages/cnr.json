@@ -342,6 +342,13 @@
           "alt": "Demo sajt stomatološke ordinacije"
         },
         {
+          "kicker": "Demo · montažne kuće",
+          "name": "Ognjište",
+          "text": "Dvanaest modela sa filterima, a jednu kuću kupac okrene sa svih strana, uđe u nju i izabere boje.",
+          "tags": "Dizajn · Kod · Tekst · 3D prikaz",
+          "alt": "Demo sajt za montažne kuće: drvena kuća sa velikim staklom na livadi"
+        },
+        {
           "kicker": "Online trener",
           "name": "Luka Glavčić",
           "text": "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",

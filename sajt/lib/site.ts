@@ -48,6 +48,7 @@ export const WORKS: { image: string; links: WorkLink[] }[] = [
   { image: "/images/rad-frizeraj.webp", links: [{ href: "/radovi/frizeraj", label: "study" }, { href: "https://github.com/myNameIsVladan/frizeraj", label: "code", external: true }] },
   { image: "/images/rad-butik.webp", links: [{ href: "https://mynameisvladan.github.io/butik-prodavnice-demo/", label: "demo", external: true }, { href: "https://github.com/myNameIsVladan/butik-prodavnice-demo", label: "code", external: true }] },
   { image: "/images/rad-dental.webp", links: [{ href: "/radovi/dental-studio", label: "study" }, { href: "https://github.com/myNameIsVladan/dental-studio-demo", label: "code", external: true }] },
+  { image: "/images/rad-ognjiste.webp", links: [{ href: "https://ognjiste.vladandjurovic.com", label: "demo", external: true }] },
   { image: "/images/rad-luka.webp", links: [{ href: "/radovi/fitness-coaching", label: "study" }] },
   { image: "/images/hm-dash-pregled.webp", links: [{ href: "/hermes", label: "hermes" }] },
   { image: "/images/rad-generator.webp", links: [{ href: "https://invoice-generator-eight-dusky.vercel.app", label: "demo", external: true }] },
