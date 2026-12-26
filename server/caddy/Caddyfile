@@ -104,3 +104,24 @@ ognjiste.vladandjurovic.com {
 	import hq_zaglavlja
 	reverse_proxy ognjiste:80
 }
+
+# Demo Okucnica (repo montazne-kuce-2, objava/caddy-blok.txt).
+okucnica.vladandjurovic.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+	}
+	@trajno path /_astro/* /pisma/*
+	header @trajno Cache-Control "public, max-age=31536000, immutable"
+	@slike path /media/* /kartice/* /uzorci/*
+	header @slike Cache-Control "public, max-age=604800"
+	request_body {
+		max_size 16KB
+	}
+	reverse_proxy okucnica:4321
+}
