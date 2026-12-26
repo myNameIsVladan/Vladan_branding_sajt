@@ -356,6 +356,13 @@
           "alt": "Demo sajt za montažne kuće: prizemna kuća sa garažom u naselju"
         },
         {
+          "kicker": "Demo · kuhinje po mjeri",
+          "name": "Taman",
+          "text": "Kupac sam složi kuhinju u 3D, odmah vidi okvirnu cijenu i dobije nacrt. Može i da ubaci sliku kuhinje koja mu se sviđa, a AI je složi od elemenata iz ponude.",
+          "tags": "Dizajn · Kod · Tekst · 3D · AI",
+          "alt": "Demo sajt za kuhinje po mjeri: 3D konfigurator sa kuhinjom od oraha i cijenom"
+        },
+        {
           "kicker": "Online trener",
           "name": "Luka Glavčić",
           "text": "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",
