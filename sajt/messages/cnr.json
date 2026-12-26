@@ -349,6 +349,13 @@
           "alt": "Demo sajt za montažne kuće: drvena kuća sa velikim staklom na livadi"
         },
         {
+          "kicker": "Demo · montažne kuće",
+          "name": "Okućnica",
+          "text": "Kupac izabere boje kuće, prođe kroz nju i skine nacrt sa mjerama u PDF-u.",
+          "tags": "Dizajn · Kod · Tekst · 3D prikaz",
+          "alt": "Demo sajt za montažne kuće: prizemna kuća sa garažom u naselju"
+        },
+        {
           "kicker": "Online trener",
           "name": "Luka Glavčić",
           "text": "Online mentorstvo za trening i ishranu: sajt koji objasni kako saradnja izgleda, pokaže cijenu i posjetioca vodi do prijave.",
