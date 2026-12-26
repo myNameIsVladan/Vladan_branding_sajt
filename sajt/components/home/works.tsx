@@ -38,7 +38,8 @@ export function Works() {
         <div className="lbl">{t("label")}</div>
         <h2 className="h2" id="works-title">{t("title")}</h2>
         {items.map((w, i) => {
-          const { image, links } = WORKS[i];
+          const { image, links, home } = WORKS[i];
+          if (home === false) return null;
           return (
             <article className="work" key={w.name}>
               <div className="frame">

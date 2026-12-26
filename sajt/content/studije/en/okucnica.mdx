@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Kuće i cijene su primjer, a upit se na demou ne šalje. */}
+
+export const meta = {
+  title: "Okućnica · case study · Vladan Đurović",
+  description: "A demo website for prefab houses: a house in a real-looking neighbourhood with changeable colours, a walkthrough and dimensioned plans as a PDF.",
+};
+
+<Hero
+  kicker="Work 06 · Demo · prefab houses"
+  title={<><em className="s">Okućnica</em></>}
+  lead="The house stands in a neighbourhood the buyer recognises. They change its colours, walk through the rooms and download dimensioned plans."
+  meta={[{"label": "Role", "value": "Design · Code · Copy · 3D views · Two languages"}, {"label": "Year", "value": "2026"}, {"label": "Status", "value": "Demo, fictional company"}]}
+  link={{"href": "https://okucnica.vladandjurovic.com", "label": "View the demo"}}
+/>
+
+<Visual>
+  <Browser eager url="okucnica.vladandjurovic.com" video="/images/studije/ok-film.mp4" poster="/images/studije/ok-film-poster.webp" alt="Walking through the rooms of the Lipa house" />
+  <Caption items={["Scrolling leads through the house, room by room", "Walkthrough film from the demo"]} />
+</Visual>
+
+<Situation label="The starting point">
+  In a catalogue picture the house stands alone on a perfect lawn. The buyer is trying to imagine something else: <em className="s">what will it look like where I live, and can I take this to a builder?</em>
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>From first picture <em className="s">to plans.</em></>}
+  items={[{"title": "A house in a neighbourhood", "text": "Choose the setting: plains, sea, mountains or evening. The house is seen among other houses."}, {"title": "Colours with prices", "text": "Facade, wood, roof and windows change on the picture, and any surcharge shows at once."}, {"title": "Scroll to walk through", "text": "Rooms pass by as you scroll, with no buttons and no extra app."}, {"title": "Plans as a PDF", "text": "Dimensioned floor plans, sections, elevations and quantities, for talking to designers and builders."}]}
+/>
+
+<Show label="A closer look" title={<>Every choice shows <em className="s">on the house.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="okucnica.vladandjurovic.com" image="/images/studije/ok-boje.webp" alt="The Lipa house with a terracotta facade by the sea" />
+      <Caption items={["Terracotta facade, seaside setting", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/ok-tel-kuca.webp", "alt": "Okućnica on a phone: the Lipa house"}, {"src": "/images/studije/ok-tel-soba.webp", "alt": "Okućnica on a phone: interior"}]}
+      caption={["Outside and inside", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/ok-osnova.webp", "alt": "Dimensioned floor plan", "title": "Dimensioned floor plan", "text": "Walls, openings and areas, drawn to scale."}, {"image": "/images/studije/ok-faze.webp", "alt": "Building stages", "title": "Building stages", "text": "From plot to keys: how long, who does it and what the buyer prepares."}, {"image": "/images/studije/ok-nacrt.webp", "alt": "Downloadable plans", "title": "Downloadable plans", "text": "Fifteen A3 sheets."}]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>What the site could do <em className="s">on its own.</em></>}
+  steps={[{"when": "01 · Choice", "title": "Buyer sets up a house", "text": "Model and colours go into the enquiry."}, {"when": "02 · Enquiry", "title": "It reaches the company", "text": "The buyer does not have to explain what they saw."}, {"when": "03 · Right away", "title": "Plans and price", "text": "The buyer gets a PDF of the chosen house."}, {"when": "04 · Later", "title": "Site visit", "text": "A suggested time to measure the plot."}]}
+  note="This is a proposal for a real company. On the demo the houses and prices are examples, enquiries are not sent, and the plans are a concept design: building needs a project by a licensed engineer."
+/>
+
+<NextWork slug="taman" label="Next work · Work 07" title={<>Taman · <em className="s">custom kitchens</em></>} image="/images/rad-taman.webp" />

@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Kuhinje i cijene su primjer. */}
+
+export const meta = {
+  title: "Taman · case study · Vladan Đurović",
+  description: "A demo website for custom kitchens: customers build a kitchen in 3D, see an estimated price and get drawings, with help from AI.",
+};
+
+<Hero
+  kicker="Work 07 · Demo · custom kitchens"
+  title={<><em className="s">Taman</em></>}
+  lead="Customers enter their wall length, pick materials and see the kitchen in 3D right away, with an estimated price including fitting."
+  meta={[{"label": "Role", "value": "Design · Code · Copy · 3D · AI · Two languages"}, {"label": "Year", "value": "2026"}, {"label": "Status", "value": "Demo, fictional company"}]}
+  link={{"href": "https://taman.vladandjurovic.com", "label": "View the demo"}}
+/>
+
+<Visual>
+  <Browser eager url="taman.vladandjurovic.com" video="/images/studije/tm-uvod.mp4" poster="/images/studije/tm-uvod-poster.webp" alt="An intro where a kitchen is drawn and assembled on an empty wall" />
+  <Caption items={["From an empty room to a finished kitchen", "Recording of the demo"]} />
+</Visual>
+
+<Situation label="The starting point">
+  A custom kitchen starts with a question that takes days to answer: <em className="s">what would this cost in my home?</em> Getting a quote means measuring, sketching and messaging.
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>The price shows <em className="s">while you choose.</em></>}
+  items={[{"title": "The wall comes first", "text": "Customers enter the wall length and the units are arranged to fit."}, {"title": "A price on every choice", "text": "Each colour and door style shows how it changes the estimate."}, {"title": "A kitchen that opens", "text": "Drawers and doors open, so you can see what fits inside."}, {"title": "AI that sticks to the range", "text": "From a photo or a wish, AI proposes a kitchen using only units the company actually sells."}]}
+/>
+
+<Show label="A closer look" title={<>A configurator with <em className="s">price and drawings.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="taman.vladandjurovic.com/napravite" image="/images/studije/tm-napravite.webp" alt="3D configurator showing a walnut kitchen with an island" />
+      <Caption items={["Kitchen, materials and price on one screen", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/tm-tel-kuhinja.webp", "alt": "Taman on a phone: configurator"}, {"src": "/images/studije/tm-tel-kuhinje.webp", "alt": "Taman on a phone: ready-made kitchens"}]}
+      caption={["Works on a phone too", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/tm-ladica.webp", "alt": "An open drawer", "title": "An open drawer", "text": "Crockery inside shows how much room there is."}, {"image": "/images/studije/tm-boja.webp", "alt": "Another colour", "title": "Another colour", "text": "Olive fronts, with the new price."}, {"image": "/images/studije/tm-materijali.webp", "alt": "Materials up close", "title": "Materials up close", "text": "Stone, wood and taps on a real kitchen."}]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>From photo <em className="s">to request.</em></>}
+  steps={[{"when": "01 · Photo", "title": "Customer adds a picture", "text": "A kitchen they like, or their own wall."}, {"when": "02 · AI", "title": "A kitchen from the range", "text": "Closest units and colours, noting what differs."}, {"when": "03 · Price", "title": "Estimate with fitting", "text": "Calculated from the price list, not by the AI."}, {"when": "04 · Request", "title": "Drawings attached", "text": "The company gets measurements and layout instead of a description."}]}
+  note="The brand, kitchens and prices on the demo are examples. The AI features have daily and monthly limits."
+/>
+
+<NextWork slug="fitness-coaching" label="Next work · Work 08" title={<>Luka Glavčić · <em className="s">online coach</em></>} image="/images/rad-luka.webp" />

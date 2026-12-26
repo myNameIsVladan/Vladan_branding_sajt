@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Upit se ne šalje, a odgovori asistenta na demou su unaprijed napisani. */}
+
+export const meta = {
+  title: "Ognjište · studija slučaja · Vladan Đurović",
+  description: "Demo sajt za montažne kuće: dvanaest modela sa filterima, kuća u 3D-u, presjek zida i kuća na fotografiji Vašeg placa.",
+};
+
+<Hero
+  kicker="Rad 05 · Demo · montažne kuće"
+  title={<><em className="s">Ognjište</em></>}
+  lead="Demo sajt za proizvođača montažnih kuća. Kupac filtrira dvanaest modela, a jednu kuću okrene, uđe u nju i vidi šta je u zidu."
+  meta={[{"label": "Uloga", "value": "Dizajn · Kod · Tekst · 3D prikaz"}, {"label": "Godina", "value": "2026"}, {"label": "Status", "value": "Demo, izmišljen proizvođač"}]}
+  link={{"href": "https://ognjiste.vladandjurovic.com", "label": "Pogledajte demo"}}
+/>
+
+<Visual>
+  <Browser eager url="ognjiste.vladandjurovic.com" video="/images/studije/og-3d.mp4" poster="/images/studije/og-3d-poster.webp" alt="Kuća Panorama 100 se okreće na sajtu Ognjište" />
+  <Caption items={["Kupac povlači i gleda kuću sa strane koja ga zanima", "Snimak demo sajta"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Montažna kuća se kupuje prije nego što postoji. Katalog sa nekoliko slika ne odgovara na ono što kupca stvarno zanima: <em className="s">kako izgleda sa moje strane i šta je u zidu?</em>
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Kuća se ne opisuje, <em className="s">nego se gleda.</em></>}
+  items={[{"title": "Cijena uz svaku kuću", "text": "Cijena piše na kartici, a filteri za tip, sobe, površinu i cijenu sužavaju izbor."}, {"title": "Jedna kuća do kraja", "text": "Panorama 100 ima pogled spolja, presjek, osnovu, unutrašnjost i izbor boja na istom ekranu."}, {"title": "Zid sloj po sloj", "text": "Klizač rastavlja zid na slojeve, a svaki ima debljinu i objašnjenje."}, {"title": "Kuća na svom placu", "text": "Kupac doda fotografiju placa i namjesti kuću na nju. Slika ostaje na njegovom uređaju."}]}
+/>
+
+<Show label="Prikaz" title={<>Od kataloga <em className="s">do placa.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="ognjiste.vladandjurovic.com/#kuce" image="/images/studije/og-kuce.webp" alt="Spisak kuća sa filterima i cijenama" />
+      <Caption items={["Dvanaest modela, sa filterima i poretkom", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/og-tel-pocetna.webp", "alt": "Ognjište na telefonu: početak"}, {"src": "/images/studije/og-tel-3d.webp", "alt": "Panorama 100 na telefonu"}]}
+      caption={["Ista kuća u ruci", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/og-presjek.webp", "alt": "Šta je u zidu", "title": "Šta je u zidu", "text": "Osam slojeva, od fasade do unutrašnje obloge."}, {"image": "/images/studije/og-unutra.webp", "alt": "Uđi u kuću", "title": "Uđi u kuću", "text": "Pogled iz prostorije, uz izbor doba dana."}, {"image": "/images/studije/og-plac.webp", "alt": "Kuća na tvom placu", "title": "Kuća na tvom placu", "text": "Udaljenost i svjetlo se podese da kuća sjedne na sliku."}]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Šta bi sajt radio <em className="s">sam.</em></>}
+  steps={[{"when": "01 · Izbor", "title": "Kupac složi kuću", "text": "Model, boje i okvirna cijena stoje uz upit."}, {"when": "02 · Upit", "title": "Stiže proizvođaču", "text": "Sa mjestom gradnje i fotografijom placa, bez dopisivanja."}, {"when": "03 · Odmah", "title": "Potvrda kupcu", "text": "Pregled izbora u PDF-u i šta slijedi."}, {"when": "04 · Kasnije", "title": "Podsjetnik", "text": "Poruka ako se o upitu nije razgovaralo."}]}
+  note="Ovo je predlog za pravu firmu. Na demo sajtu su kuće i cijene primjer, upit se ne šalje, a odgovori asistenta su unaprijed napisani."
+/>
+
+<NextWork slug="okucnica" label="Sljedeći rad · Rad 06" title={<>Okućnica · <em className="s">demo za montažne kuće</em></>} image="/images/rad-okucnica.webp" />

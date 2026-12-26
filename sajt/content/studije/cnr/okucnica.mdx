@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Kuće i cijene su primjer, a upit se na demou ne šalje. */}
+
+export const meta = {
+  title: "Okućnica · studija slučaja · Vladan Đurović",
+  description: "Demo sajt za montažne kuće: kuća u naselju kojoj kupac mijenja boje, prolazak kroz prostorije i nacrt sa mjerama u PDF-u.",
+};
+
+<Hero
+  kicker="Rad 06 · Demo · montažne kuće"
+  title={<><em className="s">Okućnica</em></>}
+  lead="Kuća stoji u naselju kakvo kupac poznaje. Mijenja joj boje, prolazi kroz prostorije i skida nacrt sa mjerama."
+  meta={[{"label": "Uloga", "value": "Dizajn · Kod · Tekst · 3D prikaz · Dva jezika"}, {"label": "Godina", "value": "2026"}, {"label": "Status", "value": "Demo, izmišljen proizvođač"}]}
+  link={{"href": "https://okucnica.vladandjurovic.com", "label": "Pogledajte demo"}}
+/>
+
+<Visual>
+  <Browser eager url="okucnica.vladandjurovic.com" video="/images/studije/ok-film.mp4" poster="/images/studije/ok-film-poster.webp" alt="Prolazak kroz prostorije kuće Lipa" />
+  <Caption items={["Skrol vodi kroz kuću, sobu po sobu", "Film obilaska sa demo sajta"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Na slici iz kataloga kuća stoji sama na savršenom travnjaku. Kupac pokušava da zamisli nešto drugo: <em className="s">kako će izgledati kod mene, i mogu li sa ovim do majstora?</em>
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Od prve slike <em className="s">do nacrta.</em></>}
+  items={[{"title": "Kuća u naselju", "text": "Pozadina se bira: ravnica, more, planina ili veče. Kuća se vidi među drugim kućama."}, {"title": "Boje sa cijenom", "text": "Fasada, drvo, krov i stolarija se mijenjaju na slici, a doplata piše odmah."}, {"title": "Obilazak na skrol", "text": "Kroz prostorije se prolazi skrolom, bez dugmadi i posebnih aplikacija."}, {"title": "Nacrt u PDF-u", "text": "Osnove sa mjerama, presjeci, izgledi i količine, za razgovor sa projektantom i majstorima."}]}
+/>
+
+<Show label="Prikaz" title={<>Izbor se vidi <em className="s">odmah na kući.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="okucnica.vladandjurovic.com" image="/images/studije/ok-boje.webp" alt="Kuća Lipa sa terakota fasadom, uz more" />
+      <Caption items={["Terakota fasada i pogled uz more", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/ok-tel-kuca.webp", "alt": "Okućnica na telefonu: kuća Lipa"}, {"src": "/images/studije/ok-tel-soba.webp", "alt": "Okućnica na telefonu: unutrašnjost"}]}
+      caption={["Spolja i unutra", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/ok-osnova.webp", "alt": "Osnova sa mjerama", "title": "Osnova sa mjerama", "text": "Zidovi, otvori i površine, u razmjeri."}, {"image": "/images/studije/ok-faze.webp", "alt": "Faze gradnje", "title": "Faze gradnje", "text": "Od placa do ključa: koliko traje, ko radi i šta priprema kupac."}, {"image": "/images/studije/ok-nacrt.webp", "alt": "Nacrt za preuzimanje", "title": "Nacrt za preuzimanje", "text": "Petnaest listova u formatu A3."}]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Šta bi sajt radio <em className="s">sam.</em></>}
+  steps={[{"when": "01 · Izbor", "title": "Kupac složi kuću", "text": "Model i boje ulaze u upit."}, {"when": "02 · Upit", "title": "Stiže proizvođaču", "text": "Kupac ne mora da objašnjava šta je gledao."}, {"when": "03 · Odmah", "title": "Nacrt i cijena", "text": "Kupac dobija PDF izabrane kuće."}, {"when": "04 · Kasnije", "title": "Obilazak placa", "text": "Predlog termina za mjerenje."}]}
+  note="Ovo je predlog za pravu firmu. Na demo sajtu su kuće i cijene primjer, upit se ne šalje, a nacrt je idejno rješenje: za gradnju treba projekat ovlašćenog inženjera."
+/>
+
+<NextWork slug="taman" label="Sljedeći rad · Rad 07" title={<>Taman · <em className="s">kuhinje po mjeri</em></>} image="/images/rad-taman.webp" />

@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Kuhinje i cijene su primjer. */}
+
+export const meta = {
+  title: "Taman · studija slučaja · Vladan Đurović",
+  description: "Demo sajt za kuhinje po mjeri: kupac složi kuhinju u 3D, vidi okvirnu cijenu i dobije nacrt, uz pomoć AI-ja.",
+};
+
+<Hero
+  kicker="Rad 07 · Demo · kuhinje po mjeri"
+  title={<><em className="s">Taman</em></>}
+  lead="Kupac upiše dužinu zida, izabere materijale i odmah vidi kuhinju u 3D-u i okvirnu cijenu sa montažom."
+  meta={[{"label": "Uloga", "value": "Dizajn · Kod · Tekst · 3D · AI · Dva jezika"}, {"label": "Godina", "value": "2026"}, {"label": "Status", "value": "Demo, izmišljen proizvođač"}]}
+  link={{"href": "https://taman.vladandjurovic.com", "label": "Pogledajte demo"}}
+/>
+
+<Visual>
+  <Browser eager url="taman.vladandjurovic.com" video="/images/studije/tm-uvod.mp4" poster="/images/studije/tm-uvod-poster.webp" alt="Uvod u kojem se kuhinja crta i slaže na praznom zidu" />
+  <Caption items={["Od prazne prostorije do gotove kuhinje", "Snimak demo sajta"]} />
+</Visual>
+
+<Situation label="Polazna situacija">
+  Kuhinja po mjeri počinje pitanjem na koje se čeka danima: <em className="s">koliko bi ovo koštalo kod mene?</em> Do ponude se ide kroz mjerenje, skice i poruke.
+</Situation>
+
+<Decisions
+  label="Ključne odluke"
+  title={<>Cijena se vidi <em className="s">dok se bira.</em></>}
+  items={[{"title": "Zid je polazna tačka", "text": "Kupac upiše dužinu zida, a elementi se slože da stanu."}, {"title": "Cijena uz svaki izbor", "text": "Uz svaku boju i oblik fronta piše koliko mijenja okvirnu cijenu."}, {"title": "Kuhinja koja se otvara", "text": "Ladice i vrata se otvaraju, pa se vidi šta unutra staje."}, {"title": "AI samo iz ponude", "text": "AI od slike kuhinje ili želje kupca predlaže kuhinju od elemenata koje firma stvarno ima."}]}
+/>
+
+<Show label="Prikaz" title={<>Konfigurator sa <em className="s">cijenom i nacrtom.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="taman.vladandjurovic.com/napravite" image="/images/studije/tm-napravite.webp" alt="3D konfigurator sa kuhinjom od oraha i ostrvom" />
+      <Caption items={["Kuhinja, izbor materijala i cijena na istom ekranu", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/tm-tel-kuhinja.webp", "alt": "Taman na telefonu: konfigurator"}, {"src": "/images/studije/tm-tel-kuhinje.webp", "alt": "Taman na telefonu: gotove kuhinje"}]}
+      caption={["Radi i na telefonu", "Telefon"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/tm-ladica.webp", "alt": "Otvorena ladica", "title": "Otvorena ladica", "text": "Posuđe u ladici pokazuje koliko prostora ima."}, {"image": "/images/studije/tm-boja.webp", "alt": "Druga boja", "title": "Druga boja", "text": "Maslinasti frontovi, sa novom cijenom."}, {"image": "/images/studije/tm-materijali.webp", "alt": "Materijali izbliza", "title": "Materijali izbliza", "text": "Kamen, drvo i slavine na stvarnoj kuhinji."}]}
+  />
+</Show>
+
+<Automation
+  label="Automatizacija"
+  title={<>Od slike <em className="s">do zahtjeva.</em></>}
+  steps={[{"when": "01 · Slika", "title": "Kupac doda fotografiju", "text": "Kuhinja koja mu se sviđa ili njegov zid."}, {"when": "02 · AI", "title": "Kuhinja iz ponude", "text": "Najbliži elementi i boje, sa napomenom šta nije isto."}, {"when": "03 · Cijena", "title": "Okvirno, sa montažom", "text": "Računa se iz cjenovnika, ne iz AI odgovora."}, {"when": "04 · Zahtjev", "title": "Nacrt uz upit", "text": "Firma dobija mjere i raspored umjesto opisa riječima."}]}
+  note="Brend, kuhinje i cijene na demo sajtu su primjer. AI dijelovi imaju dnevni i mjesečni limit."
+/>
+
+<NextWork slug="fitness-coaching" label="Sljedeći rad · Rad 08" title={<>Luka Glavčić · <em className="s">online trener</em></>} image="/images/rad-luka.webp" />

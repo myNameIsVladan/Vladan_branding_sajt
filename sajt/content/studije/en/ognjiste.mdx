@@ -1,0 +1,56 @@
+import { Hero, Visual, Browser, Caption, Situation, Decisions, Show, ShowGrid, Phones, Details, Automation, NextWork } from "@/components/study/study";
+
+{/* Demo za izmišljenog proizvođača. Upit se ne šalje, a odgovori asistenta na demou su unaprijed napisani. */}
+
+export const meta = {
+  title: "Ognjište · case study · Vladan Đurović",
+  description: "A demo website for prefab houses: twelve models with filters, a house in 3D, a wall cross-section and the house placed on a photo of your plot.",
+};
+
+<Hero
+  kicker="Work 05 · Demo · prefab houses"
+  title={<><em className="s">Ognjište</em></>}
+  lead="A demo website for a prefab house maker. Buyers filter twelve models, and can turn one house around, walk in and see what is inside the wall."
+  meta={[{"label": "Role", "value": "Design · Code · Copy · 3D views"}, {"label": "Year", "value": "2026"}, {"label": "Status", "value": "Demo, fictional company"}]}
+  link={{"href": "https://ognjiste.vladandjurovic.com", "label": "View the demo"}}
+/>
+
+<Visual>
+  <Browser eager url="ognjiste.vladandjurovic.com" video="/images/studije/og-3d.mp4" poster="/images/studije/og-3d-poster.webp" alt="The Panorama 100 house turning on the Ognjište website" />
+  <Caption items={["Buyers drag to see the house from any side", "Recording of the demo, in Montenegrin"]} />
+</Visual>
+
+<Situation label="The starting point">
+  A prefab house is bought before it exists. A catalogue with a few pictures does not answer what a buyer really wants to know: <em className="s">what does it look like from my side, and what is inside the wall?</em>
+</Situation>
+
+<Decisions
+  label="Key decisions"
+  title={<>The house is not described, <em className="s">it is seen.</em></>}
+  items={[{"title": "A price on every house", "text": "The price is on the card, and filters for type, bedrooms, area and price narrow the choice."}, {"title": "One house all the way", "text": "Panorama 100 has the outside view, cross-section, floor plan, interior and colours on one screen."}, {"title": "The wall, layer by layer", "text": "A slider takes the wall apart, and every layer has its thickness and a short explanation."}, {"title": "The house on your plot", "text": "Buyers add a photo of their land and fit the house onto it. The photo stays on their device."}]}
+/>
+
+<Show label="A closer look" title={<>From catalogue <em className="s">to plot.</em></>}>
+  <ShowGrid>
+    <div>
+      <Browser url="ognjiste.vladandjurovic.com/#kuce" image="/images/studije/og-kuce.webp" alt="List of houses with filters and prices" />
+      <Caption items={["Twelve models with filters and sorting", "Desktop"]} />
+    </div>
+    <Phones
+      shots={[{"src": "/images/studije/og-tel-pocetna.webp", "alt": "Ognjište on a phone: start"}, {"src": "/images/studije/og-tel-3d.webp", "alt": "Panorama 100 on a phone"}]}
+      caption={["The same house in your hand", "Phone"]}
+    />
+  </ShowGrid>
+  <Details
+    items={[{"image": "/images/studije/og-presjek.webp", "alt": "Inside the wall", "title": "Inside the wall", "text": "Eight layers, from the cladding to the inner lining."}, {"image": "/images/studije/og-unutra.webp", "alt": "Walk in", "title": "Walk in", "text": "A view from inside the room, at the time of day you pick."}, {"image": "/images/studije/og-plac.webp", "alt": "On your plot", "title": "On your plot", "text": "Set distance and light so the house sits in the photo."}]}
+  />
+</Show>
+
+<Automation
+  label="Automation"
+  title={<>What the site could do <em className="s">on its own.</em></>}
+  steps={[{"when": "01 · Choice", "title": "Buyer sets up a house", "text": "Model, colours and an estimate travel with the enquiry."}, {"when": "02 · Enquiry", "title": "It reaches the company", "text": "With the location and a photo of the plot, no back and forth."}, {"when": "03 · Right away", "title": "Confirmation to the buyer", "text": "A PDF summary of the choice and what happens next."}, {"when": "04 · Later", "title": "Reminder", "text": "A nudge if nobody has followed up."}]}
+  note="This is a proposal for a real company. On the demo the houses and prices are examples, enquiries are not sent and the assistant replies are written in advance."
+/>
+
+<NextWork slug="okucnica" label="Next work · Work 06" title={<>Okućnica · <em className="s">prefab house demo</em></>} image="/images/rad-okucnica.webp" />

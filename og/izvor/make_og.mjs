@@ -1,5 +1,5 @@
 // Slike za dijeljenje linkova (Open Graph), 1200 × 630, u oba jezika → sajt/public/og/*.jpg
-// Pokretanje iz korijena projekta:  node og/izvor/make_og.mjs
+// Pokretanje iz korijena projekta:  node og/izvor/make_og.mjs  (sve kartice; uz imena, npr. „taman“, samo te)
 // Crta ih sistemski Chrome (bez prozora), sa lokalnim fontom Mona Sans, kao logo i potpis.
 import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, mkdtempSync } from "node:fs";
@@ -46,6 +46,21 @@ const CARDS = {
     shot: img("rad-luka"),
     cnr: { kicker: "Studija slučaja · Online trener", title: "Luka {Glavčić}" },
     en: { kicker: "Case study · Online coach", title: "Luka {Glavčić}" },
+  },
+  ognjiste: {
+    shot: img("rad-ognjiste"),
+    cnr: { kicker: "Studija slučaja · Demo za montažne kuće", title: "{Ognjište}" },
+    en: { kicker: "Case study · Prefab house demo", title: "{Ognjište}" },
+  },
+  okucnica: {
+    shot: img("rad-okucnica"),
+    cnr: { kicker: "Studija slučaja · Demo za montažne kuće", title: "{Okućnica}" },
+    en: { kicker: "Case study · Prefab house demo", title: "{Okućnica}" },
+  },
+  taman: {
+    shot: img("rad-taman"),
+    cnr: { kicker: "Studija slučaja · Demo za kuhinje po mjeri", title: "{Taman}" },
+    en: { kicker: "Case study · Custom kitchen demo", title: "{Taman}" },
   },
   hermes: {
     shot: img("hm-dash-pregled"),
@@ -98,7 +113,9 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
   mkdirSync(OUT, { recursive: true });
   const { frameTree } = await send("Page.getFrameTree");
+  const only = process.argv.slice(2);
   for (const [name, card] of Object.entries(CARDS)) {
+    if (only.length && !only.includes(name)) continue;
     for (const lang of ["cnr", "en"]) {
       await send("Page.setDocumentContent", { frameId: frameTree.frame.id, html: page(card, card[lang]) });
       await send("Runtime.evaluate", { expression: "Promise.all([document.fonts.ready, ...[...document.images].map(i=>i.decode())]).then(()=>1)", awaitPromise: true });
